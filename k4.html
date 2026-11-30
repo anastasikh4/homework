@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phrasal Verbs & Prepositions · Dialogue Complete</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #fdf2f8 0%, #fae8ff 50%, #e0e7ff 100%);
+      color: #1f2937;
+      padding: 20px;
+      text-align: center;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .box {
+      background: #ffffff;
+      border-radius: 26px;
+      padding: 28px 24px;
+      max-width: 560px;
+      width: 100%;
+      margin: 20px auto;
+      box-shadow: 0 16px 38px rgba(219, 39, 119, 0.16);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      transition: transform 0.25s ease;
+    }
+    h3 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fdf2f8;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid #fbcfe8;
+    }
+    #pts { color: #db2777; font-weight: 900; }
+    #instruction {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #9d174d;
+      margin: 14px 0 8px;
+    }
+    #dialogue {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 18px 16px;
+      font-size: 1.15rem;
+      line-height: 1.6;
+      color: #0f172a;
+      font-weight: 600;
+      margin: 8px 0 18px;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+    .gap {
+      display: inline-block;
+      min-width: 72px;
+      padding: 0 10px;
+      border-bottom: 3px dashed #db2777;
+      color: #db2777;
+      font-weight: 800;
+    }
+    #opts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    button {
+      padding: 12px 20px;
+      margin: 2px;
+      border-radius: 14px;
+      border: 2px solid #db2777;
+      background: #fce7f3;
+      color: #831843;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 15px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.2s ease;
+      box-shadow: 0 4px 0 #f472b6;
+    }
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #fbcfe8;
+      box-shadow: 0 6px 0 #db2777;
+    }
+    button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #db2777;
+    }
+    button:disabled { cursor: default; opacity: 0.85; }
+    .ok {
+      background: #bbf7d0 !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+      box-shadow: 0 4px 0 #16a34a !important;
+    }
+    .bad {
+      background: #fecaca !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+      box-shadow: 0 4px 0 #dc2626 !important;
+      animation: shake 0.35s ease;
+    }
+    #end { margin-top: 16px; font-size: 1rem; line-height: 1.5; }
+    .notebook-card {
+      background: #fffbeb;
+      border: 2px dashed #f59e0b;
+      border-radius: 16px;
+      padding: 14px;
+      margin: 12px 0;
+      color: #78350f;
+      font-size: 0.98rem;
+    }
+    .reveal-hint {
+      background: #fdf2f8;
+      border: 1px dashed #db2777;
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #9d174d;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    @media (max-width: 480px) {
+      .box { padding: 20px 16px; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h3>
+      <span id="stageLabel">COMMUNICATION · 1 / 9</span>
+      <span>POINTS: <span id="pts">0</span></span>
+    </h3>
+    <p id="instruction">Choose the correct particle or preposition:</p>
+    <p id="dialogue"></p>
+    <div id="opts"></div>
+    <div id="end"></div>
+  </div>
+
+  <script>
+    const TEST_NAME = "Phrasal Verbs with Bring & Prepositions (B1)";
+    const SEND_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+    let userMistakes = [];
+    let currentStep = 0;
+    let firstTryScore = 0;
+    let points = 0;
+    let hadMistakeOnStep = false;
+    let solvedStep = false;
+
+    const tasks = [
+      {
+        label: "PHRASAL VERB · BRING BACK",
+        hint: "возвращать (вещь на место)",
+        enHint: "bring back — возвращать",
+        before: "Maya: \"Please bring ",
+        after: " my hoodie when you come to school tomorrow.\"",
+        correct: "back",
+        options: ["back", "up", "about", "out"],
+        full: "Please bring back my hoodie when you come to school tomorrow."
+      },
+      {
+        label: "PHRASAL VERB · BRING UP",
+        hint: "воспитывать; поднимать (тему)",
+        enHint: "bring up — воспитывать; поднимать (тему)",
+        before: "Liam: \"Alex's grandparents helped bring him ",
+        after: " in a small town near the coast.\"",
+        correct: "up",
+        options: ["up", "back", "about", "out"],
+        full: "Alex's grandparents helped bring him up in a small town near the coast."
+      },
+      {
+        label: "PHRASAL VERB · BRING ABOUT",
+        hint: "приводить к чему-то; вызывать",
+        enHint: "bring about — вызывать; приводить к",
+        before: "Zoe: \"New school rules can bring ",
+        after: " positive changes for everyone.\"",
+        correct: "about",
+        options: ["about", "back", "up", "out"],
+        full: "New school rules can bring about positive changes for everyone."
+      },
+      {
+        label: "PHRASAL VERB · BRING OUT",
+        hint: "выпускать (продукт); выявлять",
+        enHint: "bring out — выявлять; выпускать",
+        before: "Ethan: \"That gaming studio will bring ",
+        after: " a new update next month.\"",
+        correct: "out",
+        options: ["out", "back", "up", "about"],
+        full: "That gaming studio will bring out a new update next month."
+      },
+      {
+        label: "PREPOSITIONS · IN",
+        hint: "карьера в сфере рекламы",
+        enHint: "a career in advertising",
+        before: "Chloe: \"My cousin is dreaming of a career ",
+        after: " advertising after university.\"",
+        correct: "in",
+        options: ["in", "at", "under", "by"],
+        full: "My cousin is dreaming of a career in advertising after university."
+      },
+      {
+        label: "PREPOSITIONS · IN",
+        hint: "отвечать за проект",
+        enHint: "be in charge of a project",
+        before: "Noah: \"Mia will be ",
+        after: " charge of a project for our media class.\"",
+        correct: "in",
+        options: ["in", "at", "under", "by"],
+        full: "Mia will be in charge of a project for our media class."
+      },
+      {
+        label: "PREPOSITIONS · UNDER",
+        hint: "под давлением",
+        enHint: "under pressure",
+        before: "Mia: \"Our basketball team was ",
+        after: " pressure during the final two minutes.\"",
+        correct: "under",
+        options: ["under", "in", "at", "by"],
+        full: "Our basketball team was under pressure during the final two minutes."
+      },
+      {
+        label: "PREPOSITIONS · AT",
+        hint: "в начале месяца",
+        enHint: "at the beginning of the month",
+        before: "Leo: \"We always get our new schedule ",
+        after: " the beginning of the month.\"",
+        correct: "at",
+        options: ["at", "by", "in", "under"],
+        full: "We always get our new schedule at the beginning of the month."
+      },
+      {
+        label: "PREPOSITIONS · BY",
+        hint: "к тому времени, как…",
+        enHint: "by the time",
+        before: "Sofia: \"The concert tickets had already sold out ",
+        after: " the time I opened the website.\"",
+        correct: "by",
+        options: ["by", "at", "in", "under"],
+        full: "The concert tickets had already sold out by the time I opened the website."
+      }
+    ];
+
+    function shuffle(a) {
+      a = a.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function renderStep() {
+      const t = tasks[currentStep];
+      hadMistakeOnStep = false;
+      solvedStep = false;
+
+      document.getElementById('stageLabel').innerText = t.label + ' · ' + (currentStep + 1) + ' / ' + tasks.length;
+      // Только русский перевод — английская фраза с частицей скрыта до первой ошибки
+      document.getElementById('instruction').innerText = t.hint;
+      document.getElementById('dialogue').innerHTML = t.before + '<span class="gap" id="gapSlot">___</span>' + t.after;
+      document.getElementById('end').innerHTML = '';
+
+      const optsBox = document.getElementById('opts');
+      optsBox.innerHTML = '';
+
+      shuffle(t.options).forEach(function(w) {
+        var b = document.createElement('button');
+        b.innerText = w;
+        b.onclick = function() { pick(b, w === t.correct); };
+        optsBox.appendChild(b);
+      });
+    }
+
+    function pick(btn, ok) {
+      if (solvedStep) return;
+      const t = tasks[currentStep];
+
+      if (ok) {
+        solvedStep = true;
+        btn.classList.add('ok');
+        document.getElementById('gapSlot').innerText = btn.innerText;
+        document.getElementById('gapSlot').style.borderBottomStyle = 'solid';
+        document.getElementById('gapSlot').style.color = '#16a34a';
+        document.getElementById('gapSlot').style.borderColor = '#16a34a';
+
+        document.querySelectorAll('#opts button').forEach(function(b) {
+          b.disabled = true;
+        });
+
+        if (!hadMistakeOnStep) {
+          firstTryScore++;
+        }
+        points += 10;
+        document.getElementById('pts').innerText = points;
+
+        const isLast = currentStep === tasks.length - 1;
+        document.getElementById('end').innerHTML =
+          '<div class="notebook-card">Write in your notebook: <b>' + t.full + '</b></div>' +
+          '<button onclick="' + (isLast ? 'done()' : 'nextStep()') + '">' +
+          (isLast ? 'FINISH MISSION 🏆' : 'NEXT DIALOGUE →') +
+          '</button>';
+      } else {
+        hadMistakeOnStep = true;
+        btn.classList.add('bad');
+        btn.disabled = true;
+        userMistakes.push('Q' + (currentStep + 1) + ': ' + btn.innerText);
+        // После первой ошибки раскрываем английскую фразу с частицей
+        if (!document.getElementById('enHintBox')) {
+          var box = document.createElement('div');
+          box.id = 'enHintBox';
+          box.className = 'reveal-hint';
+          box.innerText = '💡 ' + t.enHint;
+          document.getElementById('end').appendChild(box);
+        }
+      }
+    }
+
+    function nextStep() {
+      currentStep++;
+      renderStep();
+    }
+
+    function done() {
+      document.getElementById('stageLabel').innerText = 'MISSION COMPLETE';
+      document.getElementById('instruction').innerText = 'Final Score: ' + firstTryScore + ' / ' + tasks.length + ' (' + points + ' pts)';
+      document.getElementById('dialogue').innerHTML = 'You practiced all 9 target phrasal verbs and prepositions!';
+      document.getElementById('opts').innerHTML = '';
+      document.getElementById('end').innerHTML = '';
+
+      var wrap = document.createElement('div');
+      wrap.appendChild(Object.assign(document.createElement('div'), {
+        innerHTML: '<b>DIALOGUE COMPLETE! 🎉</b><br>Try again to beat your first-try score.'
+      }));
+      var r = document.createElement('button');
+      r.innerText = 'PLAY AGAIN 🔄';
+      r.onclick = restart;
+      wrap.appendChild(r);
+      document.getElementById('end').appendChild(wrap);
+
+      sendResultsToGoogle();
+    }
+
+    function restart() {
+      userMistakes = [];
+      currentStep = 0;
+      firstTryScore = 0;
+      points = 0;
+      document.getElementById('pts').innerText = '0';
+      renderStep();
+    }
+
+    function sendResultsToGoogle() {
+      var p = new URLSearchParams({
+        name: TEST_NAME,
+        score: firstTryScore,
+        total: tasks.length,
+        mistakes: userMistakes.join(', ')
+      });
+      fetch(SEND_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: p
+      }).then(function() {
+        document.getElementById('end').innerHTML += '<div>Results request sent ✅</div>';
+      }).catch(function() {
+        document.getElementById('end').innerHTML += '<div>Results request sent (offline)</div>';
+      });
+    }
+
+    renderStep();
+  </script>
+</body>
+</html>

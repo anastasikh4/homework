@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phrasal Verbs & Prepositions · Teen Edition</title>
+  
+  <!-- Modern Teen Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-color: #0f172a;       /* Dark Navy Background */
+      --card-bg: #ffffff;        /* White Card */
+      --primary: #8b5cf6;        /* Electric Violet */
+      --accent: #ec4899;         /* Hot Pink */
+      --success: #10b981;        /* Neon Green */
+      --error: #ef4444;          /* Bright Red */
+      --text-main: #1e293b;      /* Dark Slate */
+      --border-width: 3px;
+      --shadow-offset: 5px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-color);
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.2) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.2) 0%, transparent 20%);
+      color: var(--text-main);
+      padding: 20px;
+      text-align: center;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .box {
+      background: var(--card-bg);
+      border: var(--border-width) solid #000;
+      border-radius: 20px;
+      padding: 30px 25px;
+      max-width: 600px;
+      width: 100%;
+      margin: 20px auto;
+      /* Neo-brutalist shadow */
+      box-shadow: var(--shadow-offset) var(--shadow-offset) 0px #000; 
+      position: relative;
+    }
+
+    /* Decorative "Sticker" effect on top right */
+    .box::before {
+      content: "B1 LEVEL";
+      position: absolute;
+      top: -15px;
+      right: -10px;
+      background: var(--accent);
+      color: white;
+      padding: 5px 15px;
+      font-weight: 900;
+      font-size: 0.8rem;
+      border: 2px solid #000;
+      transform: rotate(5deg);
+      box-shadow: 3px 3px 0px #000;
+      z-index: 10;
+    }
+
+    h3 {
+      margin: 0 0 15px;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f1f5f9;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+    }
+
+    #pts {
+      color: var(--primary);
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    #instruction {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 15px 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    #dialogue {
+      background: #fff;
+      border: 2px dashed #cbd5e1;
+      border-radius: 16px;
+      padding: 20px;
+      font-size: 1.25rem;
+      line-height: 1.6;
+      color: #0f172a;
+      font-weight: 600;
+      margin: 10px 0 20px;
+      position: relative;
+    }
+
+    /* Speech bubble tail effect */
+    #dialogue::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 10px 0;
+      border-style: solid;
+      border-color: #cbd5e1 transparent;
+      display: block;
+      width: 0;
+    }
+
+    .gap {
+      display: inline-block;
+      min-width: 80px;
+      padding: 0 5px;
+      border-bottom: 3px solid var(--accent);
+      color: var(--accent);
+      font-weight: 900;
+      text-align: center;
+    }
+
+    #opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 15px 10px;
+      border: 2px solid #000;
+      border-radius: 12px;
+      background: #fff;
+      color: #000;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 16px;
+      font-family: 'Outfit', sans-serif;
+      transition: all 0.1s ease;
+      box-shadow: 4px 4px 0px #000;
+      text-transform: uppercase;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #000;
+      background: #f8fafc;
+    }
+
+    button:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px #000;
+    }
+
+    button:disabled {
+      cursor: default;
+      opacity: 0.7;
+      box-shadow: none;
+      transform: none;
+    }
+
+    /* Specific Button Colors for Options */
+    #opts button:nth-child(1) { background: #e0f2fe; border-color: #0284c7; color: #0284c7; box-shadow: 4px 4px 0px #0284c7; }
+    #opts button:nth-child(2) { background: #fce7f3; border-color: #db2777; color: #db2777; box-shadow: 4px 4px 0px #db2777; }
+    #opts button:nth-child(3) { background: #dcfce7; border-color: #16a34a; color: #16a34a; box-shadow: 4px 4px 0px #16a34a; }
+    #opts button:nth-child(4) { background: #ffedd5; border-color: #ea580c; color: #ea580c; box-shadow: 4px 4px 0px #ea580c; }
+
+    #opts button:hover:not(:disabled) {
+      filter: brightness(1.1);
+    }
+
+    .ok {
+      background: var(--success) !important;
+      border-color: #000 !important;
+      color: #fff !important;
+      box-shadow: 4px 4px 0px #000 !important;
+    }
+
+    .bad {
+      background: var(--error) !important;
+      border-color: #000 !important;
+      color: #fff !important;
+      box-shadow: 4px 4px 0px #000 !important;
+      animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    #end {
+      margin-top: 20px;
+    }
+
+    .notebook-card {
+      background: #fef9c3;
+      border: 2px solid #000;
+      border-radius: 12px;
+      padding: 15px;
+      margin: 15px 0;
+      color: #854d0e;
+      font-size: 1rem;
+      box-shadow: 3px 3px 0px #000;
+      transform: rotate(-1deg);
+    }
+
+    @keyframes shake {
+      10%, 90% { transform: translate3d(-1px, 0, 0); }
+      20%, 80% { transform: translate3d(2px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+      40%, 60% { transform: translate3d(4px, 0, 0); }
+    }
+
+    @media (max-width: 480px) {
+      .box { padding: 20px 15px; }
+      #opts { grid-template-columns: 1fr; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h3>
+      <span id="stageLabel">COMMUNICATION · 1 / 8</span>
+      <span>POINTS: <span id="pts">0</span></span>
+    </h3>
+    <p id="instruction">Choose the correct word:</p>
+    <p id="dialogue"></p>
+    <div id="opts"></div>
+    <div id="end"></div>
+  </div>
+
+  <script>
+    const TEST_NAME = "Prepositions & Job Conversation (B1)";
+    let userMistakes = [];
+    let currentStep = 0;
+    let firstTryScore = 0;
+    let points = 0;
+    let hadMistakeOnStep = false;
+    let solvedStep = false;
+
+    const tasks = [
+      // Section 5: Prepositions (5 tasks)
+      {
+        label: "5. PREPOSITIONS · WORK FIELD",
+        hint: "Choose the correct preposition for a field of work:",
+        before: "Maya: \"My older brother is planning a career ",
+        after: " digital advertising.\"",
+        correct: "in",
+        options: ["in", "at", "under", "by"],
+        full: "My older brother is planning a career in digital advertising."
+      },
+      {
+        label: "5. PREPOSITIONS · RESPONSIBILITY",
+        hint: "Choose the correct preposition meaning 'responsible for':",
+        before: "Liam: \"Chloe will be ",
+        after: " charge of a project for our school media club.\"",
+        correct: "in",
+        options: ["in", "on", "under", "at"],
+        full: "Chloe will be in charge of a project for our school media club."
+      },
+      {
+        label: "5. PREPOSITIONS · STRESS",
+        hint: "Choose the correct preposition before 'pressure':",
+        before: "Zoe: \"Our robotics team was ",
+        after: " pressure to finish the design before Friday.\"",
+        correct: "under",
+        options: ["under", "in", "by", "at"],
+        full: "Our robotics team was under pressure to finish the design before Friday."
+      },
+      {
+        label: "5. PREPOSITIONS · TIME START",
+        hint: "Choose the correct preposition before 'the beginning of':",
+        before: "Ethan: \"The new summer coding course starts ",
+        after: " the beginning of the month.\"",
+        correct: "at",
+        options: ["at", "in", "by", "under"],
+        full: "The new summer coding course starts at the beginning of the month."
+      },
+      {
+        label: "5. PREPOSITIONS · DEADLINE",
+        hint: "Choose the correct preposition meaning 'not later than':",
+        before: "Noah: \"All the festival passes had sold out ",
+        after: " the time I logged onto the site.\"",
+        correct: "by",
+        options: ["by", "at", "in", "under"],
+        full: "All the festival passes had sold out by the time I logged onto the site."
+      },
+
+      // Section 6: Job Conversation (3 tasks)
+      {
+        label: "6. JOB CONVERSATION · PROFESSION",
+        hint: "Choose the best response to the interviewer's question:",
+        before: "Interviewer: \"What do you do?\"\nAlex: \"I'm a ",
+        after: " at a local tech startup.\"",
+        correct: "software developer",
+        options: ["software developer", "hardworking", "help customers", "at the beginning"],
+        full: "What do you do? — I'm a software developer at a local tech startup."
+      },
+      {
+        label: "6. JOB CONVERSATION · MOTIVATION",
+        hint: "Choose the best reason for wanting the job:",
+        before: "Interviewer: \"Why do you want this job?\"\nSofia: \"I want to ",
+        after: " young athletes stay fit and healthy.\"",
+        correct: "help",
+        options: ["help", "responsible", "vet", "pressure"],
+        full: "Why do you want this job? — I want to help young athletes stay fit and healthy."
+      },
+      {
+        label: "6. JOB CONVERSATION · STRENGTHS",
+        hint: "Choose the best answer describing personal strengths:",
+        before: "Interviewer: \"What are your strengths?\"\nLeo: \"I'm ",
+        after: " and creative, and I always meet deadlines.\"",
+        correct: "responsible",
+        options: ["responsible", "a graphic designer", "in advertising", "by the time"],
+        full: "What are your strengths? — I'm responsible and creative, and I always meet deadlines."
+      }
+    ];
+
+    function shuffle(a) {
+      a = a.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function renderStep() {
+      const t = tasks[currentStep];
+      hadMistakeOnStep = false;
+      solvedStep = false;
+
+      document.getElementById('stageLabel').innerText = t.label + ' · ' + (currentStep + 1) + ' / ' + tasks.length;
+      document.getElementById('instruction').innerText = t.hint;
+      document.getElementById('dialogue').innerHTML = t.before + '<span class="gap" id="gapSlot">___</span>' + t.after;
+      document.getElementById('end').innerHTML = '';
+
+      const optsBox = document.getElementById('opts');
+      optsBox.innerHTML = '';
+
+      shuffle(t.options).forEach(function(w) {
+        var b = document.createElement('button');
+        b.innerText = w;
+        b.onclick = function() { pick(b, w === t.correct); };
+        optsBox.appendChild(b);
+      });
+    }
+
+    function pick(btn, ok) {
+      if (solvedStep) return;
+      const t = tasks[currentStep];
+
+      if (ok) {
+        solvedStep = true;
+        btn.classList.add('ok');
+        const gapSlot = document.getElementById('gapSlot');
+        gapSlot.innerText = btn.innerText;
+        gapSlot.style.borderBottomStyle = 'solid';
+        gapSlot.style.color = '#000';
+        gapSlot.style.borderColor = '#000';
+
+        document.querySelectorAll('#opts button').forEach(function(b) {
+          b.disabled = true;
+        });
+
+        if (!hadMistakeOnStep) {
+          firstTryScore++;
+        }
+        points += 10;
+        document.getElementById('pts').innerText = points;
+
+        const isLast = currentStep === tasks.length - 1;
+        document.getElementById('end').innerHTML =
+          '<div class="notebook-card">📝 Write in your notebook: <b>' + t.full + '</b></div>' +
+          '<button onclick="' + (isLast ? 'done()' : 'nextStep()') + '">' +
+          (isLast ? 'MISSION COMPLETE 🏆' : 'NEXT CHALLENGE →') +
+          '</button>';
+      } else {
+        hadMistakeOnStep = true;
+        btn.classList.add('bad');
+        btn.disabled = true;
+        userMistakes.push('Q' + (currentStep + 1) + ': ' + btn.innerText);
+      }
+    }
+
+    function nextStep() {
+      currentStep++;
+      renderStep();
+    }
+
+    function done() {
+      document.getElementById('stageLabel').innerText = 'MISSION COMPLETE';
+      document.getElementById('instruction').innerText = 'Final Score: ' + firstTryScore + ' / ' + tasks.length + ' (' + points + ' pts)';
+      document.getElementById('dialogue').innerHTML = 'You crushed it! 🚀<br>All prepositions and interview questions mastered.';
+      document.getElementById('opts').innerHTML = '';
+      
+      // Create the restart button properly
+      const restartBtn = document.createElement('button');
+      restartBtn.innerText = 'PLAY AGAIN 🔄';
+      restartBtn.onclick = restart;
+      restartBtn.style.width = '100%';
+      restartBtn.style.background = '#000';
+      restartBtn.style.color = '#fff';
+      
+      document.getElementById('end').innerHTML = '';
+      document.getElementById('end').appendChild(restartBtn);
+      
+      sendResultsToGoogle();
+    }
+
+    function restart() {
+      userMistakes = [];
+      currentStep = 0;
+      firstTryScore = 0;
+      points = 0;
+      document.getElementById('pts').innerText = '0';
+      renderStep();
+    }
+
+    function sendResultsToGoogle() {
+      var p = new URLSearchParams({
+        name: TEST_NAME,
+        score: firstTryScore,
+        total: tasks.length,
+        mistakes: userMistakes.join(', ')
+      });
+      fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec", {
+        method: "POST",
+        mode: "no-cors",
+        body: p
+      }).then(function() {
+        console.log("Results sent");
+      }).catch(function() {
+        console.log("Results send failed (offline/cors)");
+      });
+    }
+
+    renderStep();
+  </script>
+</body>
+</html>
