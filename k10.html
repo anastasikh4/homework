@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Word Mission: Road Safety & Transport</title>
+<style>
+  :root {
+    --blue: #1976d2;
+    --blue-dark: #0d47a1;
+    --pink: #d81b60;
+    --green: #2e7d32;
+    --red: #c62828;
+    --bg: #ffffff;
+    --text: #1a1a1a;
+    --muted: #666666;
+    --border: #e0e0e0;
+    --card-bg: #f8f9fa;
+    --card-hover: #e3f2fd;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    text-align: center;
+    padding: 20px;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  h1 {
+    color: var(--blue);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+    font-size: 1.8rem;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+
+  .xp-display {
+    color: var(--green);
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    background: #e8f5e9;
+    display: inline-block;
+    padding: 8px 22px;
+    border-radius: 20px;
+  }
+
+  .box {
+    width: 100%;
+    max-width: 650px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 25px;
+    border: 3px solid var(--border);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    display: none;
+  }
+
+  .box.active { display: block; }
+
+  .question-header {
+    font-size: 1.2rem;
+    color: var(--pink);
+    font-weight: bold;
+    margin-bottom: 15px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 15px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 3px solid var(--border);
+    border-radius: 15px;
+    padding: 15px 20px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    color: var(--text);
+    font-weight: 600;
+    user-select: none;
+  }
+
+  .card:hover {
+    border-color: var(--blue);
+    background: var(--card-hover);
+    transform: translateY(-2px);
+  }
+
+  .card.correct {
+    border-color: var(--green);
+    background: #e8f5e9;
+    color: var(--green);
+  }
+
+  .card.wrong {
+    border-color: var(--red);
+    background: #ffebee;
+    color: var(--red);
+  }
+
+  .btn-next {
+    background: var(--blue);
+    color: white;
+    padding: 15px 40px;
+    border-radius: 50px;
+    border: none;
+    font-size: 1.15rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    font-family: inherit;
+    transition: 0.2s;
+    text-transform: uppercase;
+  }
+
+  .btn-next:hover {
+    background: var(--blue-dark);
+    box-shadow: 0 4px 12px rgba(25, 118, 210, 0.4);
+  }
+
+  .btn-next:active {
+    transform: translateY(2px);
+  }
+
+  .status-msg {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-top: 15px;
+    min-height: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h1>🚦 Word Mission: Road Safety</h1>
+<div class="subtitle">Adapted from Spotlight-6, Module 3</div>
+<div class="xp-display">XP SCORE: <span id="xp">0</span></div>
+
+<!-- QUIZ CONTAINER -->
+<div class="box active" id="quizBox">
+  <div class="question-header" id="question-text">Loading question...</div>
+  <div class="grid" id="options-container"></div>
+</div>
+
+<!-- FINAL SCREEN -->
+<div class="box" id="finalBox">
+  <div class="question-header" style="color: var(--green); font-size: 2rem;">🏆 MISSION COMPLETE!</div>
+  <p style="font-size: 1.2rem; font-weight: bold;">You are a Road Safety Master!</p>
+  <p style="font-size: 1.2rem; font-weight: bold; color: var(--green);" id="final-score">Final Score: 0 XP</p>
+  <button class="btn-next" onclick="location.reload()">PLAY AGAIN 🔄</button>
+  <div id="send-status" class="status-msg"></div>
+</div>
+
+<script>
+  // ========== MANDATORY TRACKING DATA ==========
+  const TEST_NAME = "Spotlight 6 Module 3 Adaptation: Road Safety & Transport";
+  let userMistakes = [];
+  let correctAnswers = 0;
+
+  /* =========================================================
+     DATA (Adapted from the textbook, same rules, new sentences)
+     ========================================================= */
+  const quizData = [
+    // Task 2 adaptation: Match words (Vocabulary)
+    { 
+      q: "Complete the phrase: 'zebra _______'", 
+      options: ["crossing", "belt", "lane", "lights"], 
+      answer: "crossing" 
+    },
+    { 
+      q: "Complete the phrase: 'seat _______'", 
+      options: ["lane", "belt", "station", "driver"], 
+      answer: "belt" 
+    },
+    { 
+      q: "Complete the phrase: 'traffic _______'", 
+      options: ["stop", "lights", "pavement", "handles"], 
+      answer: "lights" 
+    },
+    
+    // Task 5 adaptation: Prepositions of transport
+    { 
+      q: "My dad usually goes to work _______ train.", 
+      options: ["by", "on", "in"], 
+      answer: "by" 
+    },
+    { 
+      q: "You must always walk _______ the pavement.", 
+      options: ["in", "on", "at"], 
+      answer: "on" 
+    },
+    { 
+      q: "Always wear a helmet when you travel _______ a motorbike.", 
+      options: ["by", "on", "in"], 
+      answer: "on" 
+    },
+
+    // Task 6 adaptation: Can / Can't
+    { 
+      q: "Tom is only 10 years old. He _______ drive a car.", 
+      options: ["can", "can't"], 
+      answer: "can't" 
+    },
+    { 
+      q: "She is from Canada. She _______ speak English very well.", 
+      options: ["can", "can't"], 
+      answer: "can" 
+    },
+    { 
+      q: "You _______ cross the street when the light is red.", 
+      options: ["can", "can't"], 
+      answer: "can't" 
+    },
+
+    // Task 7 adaptation: Directions / Responses
+    { 
+      q: "Excuse me, how do I get to the museum?", 
+      options: ["Go straight on and turn left.", "No, you don't.", "Don't mention it."], 
+      answer: "Go straight on and turn left." 
+    },
+    { 
+      q: "Is the hospital far from here?", 
+      options: ["Yes, there is one.", "Not really, it's 5 minutes on foot.", "Well, turn right."], 
+      answer: "Not really, it's 5 minutes on foot." 
+    },
+
+    // Task 4 adaptation: Road instructions
+    { 
+      q: "When you ride your bike, always _______ a bicycle helmet.", 
+      options: ["wear", "wave", "lean"], 
+      answer: "wear" 
+    },
+    { 
+      q: "When you are in the car, don't _______ out of the window.", 
+      options: ["walk", "lean", "talk"], 
+      answer: "lean" 
+    }
+  ];
+
+  let currentIndex = 0;
+  let xp = 0;
+
+  /* =========================================================
+     QUIZ LOGIC
+     ========================================================= */
+  function loadQuestion() {
+    if (currentIndex >= quizData.length) {
+      finish();
+      return;
+    }
+
+    const q = quizData[currentIndex];
+    document.getElementById('question-text').innerText = q.q;
+    
+    const container = document.getElementById('options-container');
+    container.innerHTML = '';
+
+    // Shuffle options for each question
+    const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
+
+    shuffledOptions.forEach(opt => {
+      const btn = document.createElement('div');
+      btn.className = 'card';
+      btn.innerText = opt;
+      btn.onclick = () => checkAnswer(opt, q.answer, btn);
+      container.appendChild(btn);
+    });
+  }
+
+  function checkAnswer(selected, correct, btnElement) {
+    // Disable all buttons to prevent double clicking
+    const allButtons = document.querySelectorAll('#options-container .card');
+    allButtons.forEach(btn => btn.style.pointerEvents = 'none');
+
+    if (selected === correct) {
+      btnElement.classList.add('correct');
+      xp += 50;
+      correctAnswers++;
+      document.getElementById('xp').innerText = xp;
+      
+      setTimeout(() => {
+        currentIndex++;
+        loadQuestion();
+      }, 800);
+    } else {
+      btnElement.classList.add('wrong');
+      // MANDATORY: Track wrong answer
+      userMistakes.push(selected);
+
+      // Highlight the correct answer
+      allButtons.forEach(btn => {
+        if (btn.innerText === correct) {
+          btn.classList.add('correct');
+        }
+      });
+
+      setTimeout(() => {
+        currentIndex++;
+        loadQuestion();
+      }, 1500);
+    }
+  }
+
+  /* =========================================================
+     FINISH & GOOGLE SHEETS
+     ========================================================= */
+  function finish() {
+    document.getElementById('quizBox').classList.remove('active');
+    document.getElementById('finalBox').classList.add('active');
+    document.getElementById('final-score').innerText = `Final Score: ${xp} XP`;
+    
+    sendResultsToGoogle();
+  }
+
+  // ========== MANDATORY GOOGLE SHEETS SENDING FUNCTION ==========
+  function sendResultsToGoogle() {
+    const url = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+    
+    const formData = new URLSearchParams();
+    formData.append("name", TEST_NAME);
+    formData.append("score", correctAnswers);
+    formData.append("total", quizData.length);
+    formData.append("mistakes", userMistakes.join(', '));
+
+    const statusEl = document.getElementById('send-status');
+    statusEl.style.color = "#666";
+    statusEl.innerText = "Sending telemetry...";
+
+    fetch(url, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: formData.toString()
+    })
+    .then(() => {
+      // Display the required success message in green
+      statusEl.style.color = '#2e7d32'; 
+      statusEl.innerText = "Results sent successfully! ✅";
+    })
+    .catch((error) => {
+      console.error("Error sending results:", error);
+      statusEl.style.color = '#c62828'; 
+      statusEl.innerText = "Failed to send results ❌.";
+    });
+  }
+
+  /* =========================================================
+     START
+     ========================================================= */
+  loadQuestion();
+</script>
+
+</body>
+</html>
