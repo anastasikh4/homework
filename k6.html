@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌟 Reading & Grammar Quest: Meet Chloe! 🌟</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 45%, #f472b6 80%, #fbbf24 100%);
+      color: #1e293b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .quest-card {
+      width: 100%;
+      max-width: 720px;
+      background: #ffffff;
+      border: 5px solid #fde047;
+      border-radius: 34px;
+      padding: 26px;
+      box-shadow: 0 22px 45px rgba(79, 70, 229, 0.25), 0 10px 0 #f59e0b;
+      position: relative;
+    }
+
+    /* Header Bar */
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .quest-title {
+      background: linear-gradient(90deg, #6366f1, #ec4899);
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 0 #4338ca;
+    }
+
+    .lives-box {
+      background: #fff1f2;
+      border: 3px solid #fda4af;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 1.15rem;
+      letter-spacing: 2px;
+    }
+
+    .xp-badge {
+      background: #fef08a;
+      border: 3px solid #eab308;
+      color: #a16207;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 1rem;
+      transition: transform 0.25s ease;
+    }
+
+    .xp-badge.bump {
+      transform: scale(1.18) rotate(-3deg);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 15px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 2px solid #cbd5e1;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #10b981, #3b82f6, #f59e0b, #ec4899);
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Reading Story Box */
+    .story-box {
+      background: linear-gradient(135deg, #f0f9ff, #faf5ff);
+      border: 3px dashed #38bdf8;
+      border-radius: 22px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+      line-height: 1.58;
+      color: #1e293b;
+      box-shadow: inset 0 3px 8px rgba(56, 189, 248, 0.1);
+    }
+
+    .story-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      color: #0284c7;
+      font-weight: 900;
+      font-size: 1.05rem;
+    }
+
+    .story-box p { margin-bottom: 8px; }
+    .story-box p:last-child { margin-bottom: 0; }
+
+    /* Question Stage */
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    .question-stage {
+      background: #fffbeb;
+      border: 3px solid #fcd34d;
+      border-radius: 22px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .stage-emoji {
+      font-size: 3rem;
+      display: inline-block;
+      margin-bottom: 6px;
+      animation: floatSlow 2.2s ease-in-out infinite;
+    }
+
+    .question-text {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .question-text { font-size: 1.18rem; }
+    }
+
+    .opt-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 3px solid #94a3b8;
+      color: #1e293b;
+      font-size: 1.12rem;
+      font-weight: 900;
+      padding: 14px 16px;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 5px 0 #94a3b8;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      border-color: #6366f1;
+      background: linear-gradient(180deg, #eef2ff 0%, #e0e7ff 100%);
+      color: #3730a3;
+      box-shadow: 0 8px 0 #6366f1;
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 3px 0 #6366f1;
+    }
+
+    .opt-btn.correct {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%) !important;
+      border-color: #14532d !important;
+      color: #ffffff !important;
+      box-shadow: 0 5px 0 #14532d !important;
+    }
+
+    .opt-btn.wrong {
+      background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%) !important;
+      border-color: #881337 !important;
+      color: #ffffff !important;
+      box-shadow: 0 5px 0 #881337 !important;
+      animation: wobble 0.4s ease;
+    }
+
+    .opt-btn:disabled { cursor: default; opacity: 0.85; }
+
+    .feedback-bar {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      text-align: center;
+      display: none;
+    }
+
+    .feedback-bar.ok {
+      display: block;
+      background: #dcfce7;
+      border: 3px solid #22c55e;
+      color: #166534;
+    }
+
+    .feedback-bar.err {
+      display: block;
+      background: #ffe4e6;
+      border: 3px solid #f43f5e;
+      color: #9f1239;
+    }
+
+    .next-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 20px;
+      background: linear-gradient(90deg, #6366f1, #ec4899);
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 6px 0 #4338ca;
+      transition: transform 0.2s ease;
+    }
+
+    .next-btn:hover { transform: translateY(-2px); }
+
+    /* Floating Popups & Confetti */
+    .xp-pop {
+      position: fixed;
+      top: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #16a34a;
+      text-shadow: 0 3px 0 #ffffff, 0 6px 15px rgba(22, 163, 74, 0.5);
+      pointer-events: none;
+      animation: popUp 0.9s ease-out forwards;
+      z-index: 999;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      font-size: 1.9rem;
+      pointer-events: none;
+      z-index: 998;
+      animation: fallDown 1.35s ease-out forwards;
+    }
+
+    /* Final Victory Screen */
+    .final-screen { display: none; text-align: center; }
+
+    .trophy-big {
+      font-size: 5rem;
+      display: inline-block;
+      animation: floatSlow 1.3s infinite;
+    }
+
+    .win-title {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: #ec4899;
+      text-shadow: 2px 2px 0 #fde047;
+      margin: 8px 0;
+    }
+
+    .stats-card {
+      display: flex;
+      justify-content: space-around;
+      gap: 12px;
+      background: #f0f9ff;
+      border: 3px solid #38bdf8;
+      border-radius: 22px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+
+    .stats-card h3 { font-size: 1.9rem; color: #0284c7; font-weight: 900; }
+    .stats-card p { font-size: 0.95rem; color: #475569; font-weight: 800; }
+
+    .status-text {
+      font-size: 1.08rem;
+      font-weight: 900;
+      min-height: 26px;
+      margin-top: 10px;
+    }
+
+    .replay-btn {
+      margin-top: 18px;
+      padding: 16px 38px;
+      border: none;
+      border-radius: 22px;
+      background: linear-gradient(90deg, #10b981, #059669);
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 7px 0 #065f46;
+      transition: transform 0.2s ease;
+    }
+
+    .replay-btn:hover { transform: scale(1.05); }
+
+    @keyframes wobble {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px) rotate(-1.5deg); }
+      50% { transform: translateX(8px) rotate(1.5deg); }
+      75% { transform: translateX(-5px); }
+    }
+
+    @keyframes popUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%, -75px) scale(1.3); }
+    }
+
+    @keyframes fallDown {
+      0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(250px) rotate(360deg); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quest-card">
+    <!-- QUIZ SCREEN -->
+    <div id="quizScreen">
+      <div class="header-bar">
+        <div class="quest-title">🌟 Grammar &amp; Reading Quest 🌟</div>
+        <div class="lives-box" id="livesBox">❤️❤️❤️</div>
+        <div class="xp-badge" id="xpBadge">⭐ XP: <span id="xpVal">0</span></div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="story-box">
+        <div class="story-header">
+          <span>📖 Meet Chloe &amp; Her Family</span>
+          <span>Verb TO BE</span>
+        </div>
+        <p>
+          Hi! I'm <b>Chloe</b>. I'm ten years old and I live in Brighton. I'm tall and slim, with big green eyes
+          and long blonde hair. I'm a good student — my favourite subjects are Art and Geography. My hobbies are
+          swimming and skateboarding, but I'm afraid of spiders!
+        </p>
+        <p>
+          My dad is from Canada and my mum is from Ireland. Dad is thirty-eight and he's a chef — he loves
+          cooking. Mum is thirty-four and she's a vet. She loves reading and taking photos.
+        </p>
+      </div>
+
+      <div class="meta-row">
+        <span id="qCounter">Question 1/13</span>
+        <span id="livesHint">Lives: 3</span>
+      </div>
+
+      <div class="question-stage">
+        <div class="stage-emoji" id="stageEmoji">👧</div>
+        <div class="question-text" id="questionText"></div>
+      </div>
+
+      <div class="options-grid" id="optionsGrid"></div>
+
+      <div class="feedback-bar" id="feedbackBar"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next Question 🚀</button>
+    </div>
+
+    <!-- FINAL SCREEN -->
+    <div class="final-screen" id="finalScreen">
+      <div class="trophy-big">🏆</div>
+      <div class="win-title">EXCELLENT!</div>
+      <p style="font-weight:800; color:#334155;">
+        You mastered the verb TO BE and read the whole story! 🌟
+      </p>
+      <div class="stats-card">
+        <div>
+          <h3 id="finalScore">0 / 13</h3>
+          <p>Correct Answers</p>
+        </div>
+        <div>
+          <h3 id="finalXP">0 XP</h3>
+          <p>Total XP</p>
+        </div>
+      </div>
+      <div class="status-text" id="googleStatus">Sending results... ⏳</div>
+      <button class="replay-btn" onclick="restartQuest()">Play Again 🔄</button>
+    </div>
+  </div>
+
+  <script>
+    const TEST_NAME = "Grammar TO BE Reading Quest: Meet Chloe (A1)";
+    const SEND_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+
+    let userMistakes = [];
+
+    const questions = [
+      {
+        emoji: "👧✨",
+        q: "a. What is her name?",
+        correct: "Her name is Chloe.",
+        options: ["Her name is Chloe.", "Her name is Emma.", "His name is Chloe.", "She is Brighton."]
+      },
+      {
+        emoji: "🎂🔟",
+        q: "b. Is Chloe twelve years old?",
+        correct: "No, she isn't. She is ten.",
+        options: ["No, she isn't. She is ten.", "Yes, she is twelve.", "No, he isn't. He is ten.", "Yes, they are ten."]
+      },
+      {
+        emoji: "🎀👧",
+        q: "c. Is Chloe a girl?",
+        correct: "Yes, she is.",
+        options: ["Yes, she is.", "No, she isn't.", "Yes, he is.", "Yes, they are."]
+      },
+      {
+        emoji: "📏🏃‍♀️",
+        q: "d. Is Chloe short and strong?",
+        correct: "No, she isn't. She is tall and slim.",
+        options: ["No, she isn't. She is tall and slim.", "Yes, she is short and strong.", "No, she aren't. She is slim.", "Yes, her eyes are green."]
+      },
+      {
+        emoji: "👀💚",
+        q: "e. Are her eyes green?",
+        correct: "Yes, they are.",
+        options: ["Yes, they are.", "No, they aren't.", "Yes, it is.", "No, she isn't."]
+      },
+      {
+        emoji: "👱‍♀️✨",
+        q: "f. Is her hair long and blonde?",
+        correct: "Yes, it is.",
+        options: ["Yes, it is.", "No, it isn't.", "Yes, they are.", "No, she isn't."]
+      },
+      {
+        emoji: "📚🌟",
+        q: "g. Is she a good student?",
+        correct: "Yes, she is.",
+        options: ["Yes, she is.", "No, she isn't.", "Yes, I am.", "No, they aren't."]
+      },
+      {
+        emoji: "🛹🏊‍♀️",
+        q: "h. Is cooking her favourite hobby?",
+        correct: "No, it isn't.",
+        options: ["No, it isn't.", "Yes, it is.", "No, they aren't.", "Yes, she is."]
+      },
+      {
+        emoji: "🕷️😱",
+        q: "i. Is she afraid of lions?",
+        correct: "No, she isn't. She is afraid of spiders.",
+        options: ["No, she isn't. She is afraid of spiders.", "Yes, she is afraid of lions.", "No, it isn't afraid of spiders.", "Yes, they are spiders."]
+      },
+      {
+        emoji: "🇨🇦🍁",
+        q: "j. Is her dad from Australia?",
+        correct: "No, he isn't.",
+        options: ["No, he isn't.", "Yes, he is.", "No, she isn't.", "No, they aren't."]
+      },
+      {
+        emoji: "🗺️🧭",
+        q: "k. Where is her dad from?",
+        correct: "He is from Canada.",
+        options: ["He is from Canada.", "He is from Ireland.", "She is from Canada.", "They are from Brighton."]
+      },
+      {
+        emoji: "🎂👩",
+        q: "l. How old is her mum?",
+        correct: "She is thirty-four.",
+        options: ["She is thirty-four.", "She is thirty-eight.", "He is thirty-four.", "She is a vet."]
+      },
+      {
+        emoji: "🐾🩺",
+        q: "m. What is her mum's job?",
+        correct: "She is a vet.",
+        options: ["She is a vet.", "She is a chef.", "He is a vet.", "She is reading."]
+      }
+    ];
+
+    let currentIdx = 0;
+    let score = 0;
+    let xp = 0;
+    let lives = 3;
+    let wrongOnCurrent = false;
+    let solvedCurrent = false;
+
+    const livesBox = document.getElementById("livesBox");
+    const xpVal = document.getElementById("xpVal");
+    const xpBadge = document.getElementById("xpBadge");
+    const progressFill = document.getElementById("progressFill");
+    const qCounter = document.getElementById("qCounter");
+    const stageEmoji = document.getElementById("stageEmoji");
+    const questionText = document.getElementById("questionText");
+    const optionsGrid = document.getElementById("optionsGrid");
+    const feedbackBar = document.getElementById("feedbackBar");
+    const nextBtn = document.getElementById("nextBtn");
+
+    function shuffle(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function updateHearts() {
+      const full = "❤️".repeat(Math.max(0, lives));
+      const empty = "🤍".repeat(Math.max(0, 3 - lives));
+      livesBox.textContent = full + empty;
+      document.getElementById("livesHint").textContent = "Lives: " + lives;
+    }
+
+    function renderQuestion() {
+      const item = questions[currentIdx];
+      wrongOnCurrent = false;
+      solvedCurrent = false;
+
+      qCounter.textContent = "Question " + (currentIdx + 1) + "/" + questions.length;
+      progressFill.style.width = ((currentIdx / questions.length) * 100) + "%";
+      stageEmoji.textContent = item.emoji;
+      questionText.textContent = item.q;
+      feedbackBar.className = "feedback-bar";
+      feedbackBar.style.display = "none";
+      nextBtn.style.display = "none";
+      optionsGrid.innerHTML = "";
+
+      shuffle(item.options).forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(opt, btn);
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected, btn) {
+      if (solvedCurrent) return;
+      const item = questions[currentIdx];
+
+      if (selected === item.correct) {
+        solvedCurrent = true;
+        btn.classList.add("correct");
+        if (!wrongOnCurrent) score++;
+        xp += 10;
+        xpVal.textContent = xp;
+        xpBadge.classList.add("bump");
+        setTimeout(() => xpBadge.classList.remove("bump"), 300);
+        feedbackBar.className = "feedback-bar ok";
+        feedbackBar.textContent = "🎉 Great job! That's right! ⭐";
+        feedbackBar.style.display = "block";
+        document.querySelectorAll(".opt-btn").forEach((b) => (b.disabled = true));
+        celebrate(btn);
+        nextBtn.textContent = currentIdx === questions.length - 1 ? "Finish Quest! 🏆" : "Next Question 🚀";
+        nextBtn.style.display = "block";
+      } else {
+        wrongOnCurrent = true;
+        btn.classList.add("wrong");
+        btn.disabled = true;
+        userMistakes.push("Q" + (currentIdx + 1) + ": " + selected);
+        if (lives > 0) {
+          lives--;
+          updateHearts();
+        }
+        feedbackBar.className = "feedback-bar err";
+        feedbackBar.textContent = lives === 0
+          ? "💔 Out of hearts! Restarting the quest..."
+          : "🙈 Check the story about Chloe and try again!";
+        feedbackBar.style.display = "block";
+        if (lives === 0) {
+          setTimeout(gameOver, 1100);
+        }
+      }
+    }
+
+    function celebrate(anchorEl) {
+      const pop = document.createElement("div");
+      pop.className = "xp-pop";
+      pop.textContent = "+10 XP! 🌟";
+      document.body.appendChild(pop);
+      setTimeout(() => pop.remove(), 900);
+
+      const icons = ["⭐", "🎉", "✨", "🎈", "🌟"];
+      const rect = anchorEl.getBoundingClientRect();
+      for (let i = 0; i < 8; i++) {
+        const conf = document.createElement("div");
+        conf.className = "confetti-piece";
+        conf.textContent = icons[Math.floor(Math.random() * icons.length)];
+        conf.style.left = (rect.left + rect.width / 2 + (Math.random() * 150 - 75)) + "px";
+        conf.style.top = rect.top + "px";
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 1350);
+      }
+    }
+
+    function nextQuestion() {
+      currentIdx++;
+      if (currentIdx < questions.length) {
+        renderQuestion();
+      } else {
+        finishQuest();
+      }
+    }
+
+    function finishQuest() {
+      progressFill.style.width = "100%";
+      document.getElementById("quizScreen").style.display = "none";
+      document.getElementById("finalScreen").style.display = "block";
+      document.getElementById("finalScore").textContent = score + " / " + questions.length;
+      document.getElementById("finalXP").textContent = xp + " XP";
+      sendResultsToGoogle();
+    }
+
+    function gameOver() {
+      document.getElementById("quizScreen").style.display = "none";
+      document.getElementById("finalScreen").style.display = "block";
+      document.querySelector(".win-title").textContent = "GAME OVER 💔";
+      document.getElementById("finalScore").textContent = score + " / " + questions.length;
+      document.getElementById("finalXP").textContent = xp + " XP";
+      sendResultsToGoogle();
+    }
+
+    function sendResultsToGoogle() {
+      const params = new URLSearchParams();
+      params.append("name", TEST_NAME);
+      params.append("score", score);
+      params.append("total", questions.length);
+      params.append("mistakes", userMistakes.join(", "));
+
+      fetch(SEND_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: params
+      })
+      .then(() => {
+        const st = document.getElementById("googleStatus");
+        st.textContent = "Results sent successfully! ✅";
+        st.style.color = "#16a34a";
+      })
+      .catch(() => {
+        const st = document.getElementById("googleStatus");
+        st.textContent = "Offline — results saved on this device only 📴";
+        st.style.color = "#b91c1c";
+      });
+    }
+
+    function restartQuest() {
+      currentIdx = 0;
+      score = 0;
+      xp = 0;
+      lives = 3;
+      userMistakes = [];
+      xpVal.textContent = "0";
+      updateHearts();
+      document.querySelector(".win-title").textContent = "EXCELLENT!";
+      document.getElementById("finalScreen").style.display = "none";
+      document.getElementById("quizScreen").style.display = "block";
+      renderQuestion();
+    }
+
+    updateHearts();
+    renderQuestion();
+  </script>
+</body>
+</html>

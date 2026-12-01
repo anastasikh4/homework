@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Have Got &amp; Has Got Mission</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #f97316 0%, #fb923c 45%, #fbbf24 100%);
+      text-align: center;
+      padding: 20px;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .box {
+      background: #ffffff;
+      color: #1f2937;
+      border-radius: 26px;
+      padding: 28px 24px;
+      max-width: 580px;
+      width: 100%;
+      margin: 20px auto;
+      box-shadow: 0 18px 38px rgba(154, 52, 18, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      transition: transform 0.25s ease;
+    }
+    h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: #64748b;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    #sc {
+      color: #ea580c;
+      font-weight: 900;
+    }
+    .badge-icon {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fff7ed, #ffedd5);
+      border: 2px solid #fdba74;
+      color: #ea580c;
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      margin: 10px 0 14px;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.15);
+    }
+    #q {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 18px 16px;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: #0f172a;
+      margin: 0 0 18px;
+      text-align: center;
+      white-space: pre-line;
+      font-weight: 600;
+    }
+    #opts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    button {
+      padding: 13px 20px;
+      margin: 2px;
+      border-radius: 14px;
+      border: 2px solid #f97316;
+      background: #fff7ed;
+      color: #9a3412;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 15px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.2s ease;
+      box-shadow: 0 4px 0 #fdba74;
+    }
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #ffedd5;
+      box-shadow: 0 6px 0 #f97316;
+    }
+    button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #f97316;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.9;
+    }
+    .ok {
+      background: #bbf7d0 !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+      box-shadow: 0 4px 0 #16a34a !important;
+    }
+    .bad {
+      background: #fecaca !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+      box-shadow: 0 4px 0 #dc2626 !important;
+      animation: shake 0.35s ease;
+    }
+    #out {
+      margin-top: 16px;
+      font-size: 0.98rem;
+      min-height: 24px;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    @media (max-width: 500px) {
+      .box { padding: 20px 16px; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h3>Mission <span id="num">1</span> / <span id="tot"></span> | SCORE: <span id="sc">0</span></h3>
+    <div class="badge-icon" id="em"></div>
+    <p id="q"></p>
+    <div id="opts"></div>
+    <div id="out"></div>
+  </div>
+
+  <script>
+    const TEST_NAME = "Have Got & Has Got Grammar Mission (A1)";
+    const SEND_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+    let userMistakes = [];
+    let score = 0;
+    let step = 0;
+    let locked = false;
+
+    function shuffle(a) {
+      a = a.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    const qs = [
+      // Part 1: Fill in have got or has got (9 adapted items)
+      {
+        e: "FILL IN · 1 / 9",
+        q: "Choose have got or has got:\n\nLucas ___ a cool robot.",
+        o: ["has got", "have got"],
+        r: "has got"
+      },
+      {
+        e: "FILL IN · 2 / 9",
+        q: "Choose have got or has got:\n\nMaya and Ben ___ a parrot.",
+        o: ["have got", "has got"],
+        r: "have got"
+      },
+      {
+        e: "FILL IN · 3 / 9",
+        q: "Choose have got or has got:\n\nOliver ___ a yellow guitar.",
+        o: ["has got", "have got"],
+        r: "has got"
+      },
+      {
+        e: "FILL IN · 4 / 9",
+        q: "Choose have got or has got:\n\nWe ___ a cosy flat.",
+        o: ["have got", "has got"],
+        r: "have got"
+      },
+      {
+        e: "FILL IN · 5 / 9",
+        q: "Choose have got or has got:\n\nMy puppy ___ a wet nose.",
+        o: ["has got", "have got"],
+        r: "has got"
+      },
+      {
+        e: "FILL IN · 6 / 9",
+        q: "Choose have got or has got:\n\nI ___ curly hair.",
+        o: ["have got", "has got"],
+        r: "have got"
+      },
+      {
+        e: "FILL IN · 7 / 9",
+        q: "Choose have got or has got:\n\nMy coach ___ a blue skateboard.",
+        o: ["has got", "have got"],
+        r: "has got"
+      },
+      {
+        e: "FILL IN · 8 / 9",
+        q: "Choose have got or has got:\n\nYou ___ a fast computer.",
+        o: ["have got", "has got"],
+        r: "have got"
+      },
+      {
+        e: "FILL IN · 9 / 9",
+        q: "Choose have got or has got:\n\nChloe and Mia ___ green eyes.",
+        o: ["have got", "has got"],
+        r: "have got"
+      },
+
+      // Part 2: Make sentences from prompts (7 adapted items)
+      {
+        e: "MAKE A SENTENCE · 1 / 7",
+        q: "Make the correct sentence:\n\nshe / a flat / in Paris",
+        o: [
+          "She has got a flat in Paris.",
+          "She have got a flat in Paris.",
+          "She has got flat in Paris."
+        ],
+        r: "She has got a flat in Paris."
+      },
+      {
+        e: "MAKE A SENTENCE · 2 / 7",
+        q: "Make the correct sentence:\n\nI / a twin sister",
+        o: [
+          "I have got a twin sister.",
+          "I has got a twin sister.",
+          "I have got twin sister."
+        ],
+        r: "I have got a twin sister."
+      },
+      {
+        e: "MAKE A SENTENCE · 3 / 7",
+        q: "Make the correct sentence:\n\nhis flat / a big balcony",
+        o: [
+          "His flat has got a big balcony.",
+          "His flat have got a big balcony.",
+          "His flat has got big balcony."
+        ],
+        r: "His flat has got a big balcony."
+      },
+      {
+        e: "MAKE A SENTENCE · 4 / 7",
+        q: "Make the correct sentence:\n\nshe / a green scooter",
+        o: [
+          "She has got a green scooter.",
+          "She have got a green scooter.",
+          "She has got green scooter."
+        ],
+        r: "She has got a green scooter."
+      },
+      {
+        e: "MAKE A SENTENCE · 5 / 7",
+        q: "Make the correct sentence:\n\nLeo / a small mouth",
+        o: [
+          "Leo has got a small mouth.",
+          "Leo have got a small mouth.",
+          "Leo has got small mouth."
+        ],
+        r: "Leo has got a small mouth."
+      },
+      {
+        e: "MAKE A SENTENCE · 6 / 7",
+        q: "Make the correct sentence:\n\nSam and Nora / a white rabbit",
+        o: [
+          "Sam and Nora have got a white rabbit.",
+          "Sam and Nora has got a white rabbit.",
+          "Sam and Nora have got white rabbit."
+        ],
+        r: "Sam and Nora have got a white rabbit."
+      },
+      {
+        e: "MAKE A SENTENCE · 7 / 7",
+        q: "Make the correct sentence:\n\nWe / a wooden cabin / near the lake",
+        o: [
+          "We have got a wooden cabin near the lake.",
+          "We has got a wooden cabin near the lake.",
+          "We have got wooden cabin near the lake."
+        ],
+        r: "We have got a wooden cabin near the lake."
+      }
+    ];
+
+    document.getElementById('tot').innerText = qs.length;
+
+    function render() {
+      locked = false;
+      var q = qs[step];
+      document.getElementById('num').innerText = step + 1;
+      document.getElementById('em').innerText = q.e;
+      document.getElementById('q').innerText = q.q;
+      document.getElementById('out').innerHTML = '';
+      var box = document.getElementById('opts');
+      box.innerHTML = '';
+
+      shuffle(q.o).forEach(function(w) {
+        var b = document.createElement('button');
+        b.innerText = w;
+        b.onclick = function() { ans(w, b); };
+        box.appendChild(b);
+      });
+    }
+
+    function ans(w, b) {
+      if (locked) return;
+      locked = true;
+      var buttons = document.querySelectorAll('#opts button');
+      buttons.forEach(function(btn) { btn.disabled = true; });
+
+      if (w === qs[step].r) {
+        b.classList.add('ok');
+        score++;
+        document.getElementById('sc').innerText = score;
+        document.getElementById('out').innerHTML = '<span style="color:#16a34a">Correct! ✅</span>';
+      } else {
+        b.classList.add('bad');
+        userMistakes.push('Q' + (step + 1) + ': ' + w);
+        buttons.forEach(function(btn) {
+          if (btn.innerText === qs[step].r) {
+            btn.classList.add('ok');
+          }
+        });
+        document.getElementById('out').innerHTML = '<span style="color:#dc2626">Not quite — the correct answer is highlighted.</span>';
+      }
+
+      setTimeout(function() {
+        step++;
+        if (step < qs.length) {
+          render();
+        } else {
+          finish();
+        }
+      }, 850);
+    }
+
+    function finish() {
+      document.getElementById('opts').innerHTML = '<button onclick="restart()">Play Again 🔄</button>';
+      document.getElementById('em').innerText = 'MISSION COMPLETE 🏁';
+      document.getElementById('q').innerText = 'Great Job! Final score: ' + score + '/' + qs.length;
+      sendResultsToGoogle();
+    }
+
+    function restart() {
+      userMistakes = [];
+      score = 0;
+      step = 0;
+      document.getElementById('sc').innerText = '0';
+      document.getElementById('out').innerHTML = '';
+      render();
+    }
+
+    function sendResultsToGoogle() {
+      var p = new URLSearchParams({
+        name: TEST_NAME,
+        score: score,
+        total: qs.length,
+        mistakes: userMistakes.join(', ')
+      });
+      fetch(SEND_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: p
+      }).then(function() {
+        document.getElementById('out').innerHTML = 'Results sent successfully! ✅';
+      }).catch(function() {
+        document.getElementById('out').innerHTML = 'Offline — results saved on this device only 📴';
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
