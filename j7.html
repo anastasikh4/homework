@@ -1,540 +1,160 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang=en>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>English Quiz: Math & Friends</title>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #58cc02;
-            --primary-dark: #46a302;
-            --secondary: #1cb0f6;
-            --secondary-dark: #1899d6;
-            --danger: #ff4b4b;
-            --danger-dark: #ea2b2b;
-            --bg: #f7f9fc;
-            --card-bg: #ffffff;
-            --text-main: #3c3c3c;
-            --text-muted: #777777;
-            --border: #e5e5e5;
-            --correct-bg: #d7ffb8;
-            --correct-text: #58a700;
-            --correct-border: #a5ed6e;
-            --wrong-bg: #ffdfe0;
-            --wrong-text: #ea2b2b;
-            --wrong-border: #ff4b4b;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Nunito', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            background-color: var(--bg);
-            color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* --- TOP PROGRESS BAR --- */
-        .progress-container {
-            width: 100%;
-            max-width: 800px;
-            padding: 20px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        .progress-bar-bg {
-            flex-grow: 1;
-            height: 16px;
-            background-color: var(--border);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .progress-bar-fill {
-            height: 100%;
-            width: 0%;
-            background-color: var(--primary);
-            border-radius: 10px;
-            transition: width 0.4s ease;
-        }
-
-        .progress-text {
-            font-weight: 800;
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            min-width: 45px;
-            text-align: right;
-        }
-
-        /* --- QUIZ CONTAINER --- */
-        .quiz-container {
-            width: 100%;
-            max-width: 800px;
-            padding: 0 20px 40px;
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .question-card {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 30px 20px;
-            box-shadow: 0 4px 0 var(--border);
-            margin-bottom: 30px;
-            border: 2px solid var(--border);
-            transition: all 0.2s;
-        }
-
-        .russian-hint {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            margin-bottom: 25px;
-            text-align: center;
-            font-style: italic;
-        }
-
-        .english-sentence {
-            font-size: 1.5rem;
-            font-weight: 800;
-            line-height: 1.5;
-            text-align: center;
-            margin-bottom: 30px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .blank-space {
-            display: inline-block;
-            min-width: 100px;
-            border-bottom: 3px dashed var(--secondary);
-            color: var(--secondary);
-            font-weight: 900;
-            transition: all 0.3s;
-        }
-
-        /* --- OPTIONS GRID --- */
-        .options-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
-        @media (max-width: 600px) {
-            .options-grid {
-                grid-template-columns: 1fr;
-            }
-            .english-sentence {
-                font-size: 1.3rem;
-            }
-        }
-
-        /* --- TACTILE BUTTONS --- */
-        .option-btn {
-            background: var(--card-bg);
-            border: 2px solid var(--border);
-            border-radius: 16px;
-            padding: 20px;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--text-main);
-            cursor: pointer;
-            box-shadow: 0 4px 0 var(--border);
-            transition: transform 0.1s, box-shadow 0.1s, background 0.2s, border-color 0.2s;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            user-select: none;
-            -webkit-user-select: none;
-            word-break: break-word;
-        }
-
-        .option-btn:active:not(.disabled) {
-            transform: translateY(4px);
-            box-shadow: 0 0 0 transparent;
-        }
-
-        .option-btn.disabled {
-            pointer-events: none;
-        }
-
-        /* --- STATES --- */
-        .option-btn.correct {
-            background-color: var(--correct-bg);
-            border-color: var(--correct-border);
-            color: var(--correct-text);
-            box-shadow: 0 4px 0 var(--correct-border);
-        }
-
-        .option-btn.wrong {
-            background-color: var(--wrong-bg);
-            border-color: var(--wrong-border);
-            color: var(--wrong-text);
-            box-shadow: 0 4px 0 var(--wrong-border);
-        }
-
-        /* --- ANIMATIONS --- */
-        .flash-green {
-            animation: flashGreen 0.5s ease;
-        }
-        .flash-red {
-            animation: flashRed 0.5s ease;
-        }
-        .shake {
-            animation: shake 0.4s ease;
-        }
-
-        @keyframes flashGreen {
-            0% { background-color: var(--card-bg); }
-            50% { background-color: var(--correct-bg); }
-            100% { background-color: var(--card-bg); }
-        }
-
-        @keyframes flashRed {
-            0% { background-color: var(--card-bg); }
-            50% { background-color: var(--wrong-bg); }
-            100% { background-color: var(--card-bg); }
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20% { transform: translateX(-10px); }
-            40% { transform: translateX(10px); }
-            60% { transform: translateX(-10px); }
-            80% { transform: translateX(10px); }
-        }
-
-        /* --- NEXT BUTTON --- */
-        .next-btn-container {
-            margin-top: 30px;
-            text-align: center;
-            display: none;
-        }
-
-        .next-btn {
-            background: var(--secondary);
-            color: white;
-            border: none;
-            border-radius: 16px;
-            padding: 18px 40px;
-            font-size: 1.2rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            cursor: pointer;
-            box-shadow: 0 4px 0 var(--secondary-dark);
-            transition: transform 0.1s, box-shadow 0.1s;
-            width: 100%;
-            max-width: 300px;
-        }
-
-        .next-btn:active {
-            transform: translateY(4px);
-            box-shadow: 0 0 0 transparent;
-        }
-
-        /* --- FINAL SCREEN --- */
-        .final-screen {
-            display: none;
-            text-align: center;
-            padding: 50px 20px;
-            background: var(--card-bg);
-            border-radius: 20px;
-            border: 2px solid var(--border);
-            box-shadow: 0 4px 0 var(--border);
-            width: 100%;
-        }
-
-        .final-screen h1 {
-            font-size: 2.2rem;
-            color: var(--primary);
-            margin-bottom: 20px;
-        }
-
-        .score-text {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            margin-bottom: 30px;
-        }
-
-        .restart-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 16px;
-            padding: 18px 40px;
-            font-size: 1.2rem;
-            font-weight: 800;
-            cursor: pointer;
-            box-shadow: 0 4px 0 var(--primary-dark);
-            transition: transform 0.1s, box-shadow 0.1s;
-        }
-
-        .restart-btn:active {
-            transform: translateY(4px);
-            box-shadow: 0 0 0 transparent;
-        }
-    </style>
+<meta charset=UTF-8>
+<meta name=viewport content=width=device-width, initial-scale=1.0>
+<title>Tongue Twister Fill in the Blank</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Arial,sans-serif;min-height:100vh;background:linear-gradient(135deg,#e8f5e9 0%,#fff9c4 50%,#fce4ec 100%);color:#1e293b;display:flex;flex-direction:column;align-items:center;padding:24px 12px}
+.top-progress{width:100%;max-width:640px;height:10px;background:#e0e0e0;border-radius:999px;overflow:hidden;margin-bottom:20px}
+.progress-fill{height:100%;width:0%;background:#58cc02;border-radius:999px;transition:width 0.4s ease}
+.stage{width:100%;max-width:640px;display:flex;flex-direction:column;align-items:center}
+.card{width:100%;background:#ffffff;border-radius:28px;padding:34px 30px;box-shadow:0 16px 40px rgba(0,0,0,0.12);text-align:center;transition:background 0.35s ease,transform 0.35s ease;border:3px solid transparent}
+.card.flash-ok{background:#e8f5e9;border-color:#2e7d32;animation:fadeFlash 0.4s ease}
+.card.flash-err{background:#ffebee;border-color:#c62828;animation:shake 0.4s ease}
+.q-counter{font-size:0.95rem;font-weight:800;color:#546e7a;margin-bottom:14px}
+.ru-hint{font-size:1.7rem;font-weight:900;color:#2e7d32;margin-bottom:22px;line-height:1.4}
+.en-sentence{font-size:1.55rem;font-weight:800;color:#263238;margin-bottom:26px;line-height:1.5}
+.blank-slot{display:inline-block;min-width:110px;border-bottom:5px dashed #58cc02;color:#58cc02;font-weight:900;letter-spacing:2px;margin:0 4px}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.duo-btn{background:#58cc02;color:#ffffff;border:none;border-radius:18px;padding:18px 20px;font-size:1.15rem;font-weight:900;cursor:pointer;box-shadow:0 7px 0 #3da000;transition:transform 0.08s ease,box-shadow 0.08s ease;font-family:inherit}
+.duo-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 9px 0 #3da000}
+.duo-btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #3da000}
+.duo-btn:disabled{cursor:default;opacity:0.92}
+.duo-btn.correct-btn{background:#2e7d32;box-shadow:0 7px 0 #1b5e20}
+.duo-btn.wrong-btn{background:#c62828;box-shadow:0 7px 0 #8e3b3b}
+.feedback-line{margin-top:20px;font-size:1.15rem;font-weight:800;min-height:24px;color:#455a64}
+.final-card{display:none;text-align:center}
+.win-emoji{font-size:4.2rem;margin-bottom:10px}
+.win-title{font-size:2.1rem;font-weight:900;color:#2e7d32;margin-bottom:8px}
+.win-score{font-size:1.55rem;font-weight:800;color:#455a64;margin-bottom:24px}
+.try-btn{background:#58cc02;color:#fff;border:none;border-radius:18px;padding:18px 40px;font-size:1.2rem;font-weight:900;cursor:pointer;box-shadow:0 7px 0 #3da000;font-family:inherit;transition:transform 0.08s ease}
+.try-btn:hover{transform:translateY(-2px);box-shadow:0 9px 0 #3da000}
+.try-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #3da000}
+@keyframes fadeFlash{0%{background:#ffffff}100%{background:#e8f5e9}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px) rotate(-1deg)}40%{transform:translateX(9px) rotate(1deg)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@media(max-width:460px){.card{padding:26px 18px}.ru-hint{font-size:1.4rem}.en-sentence{font-size:1.3rem}.duo-btn{padding:15px 14px;font-size:1.02rem}.btn-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-
-    <!-- PROGRESS BAR -->
-    <div class="progress-container">
-        <div class="progress-bar-bg">
-            <div class="progress-bar-fill" id="progressBar"></div>
-        </div>
-        <div class="progress-text" id="progressText">1/10</div>
-    </div>
-
-    <!-- MAIN QUIZ CONTAINER -->
-    <div class="quiz-container" id="quizContainer">
-        <div class="question-card" id="questionCard">
-            <div class="russian-hint" id="russianHint">Loading...</div>
-            <div class="english-sentence" id="englishSentence"></div>
-        </div>
-
-        <div class="options-grid" id="optionsGrid"></div>
-
-        <div class="next-btn-container" id="nextBtnContainer">
-            <button class="next-btn" onclick="nextQuestion()">Continue</button>
-        </div>
-    </div>
-
-    <!-- FINAL SCREEN -->
-    <div class="quiz-container" id="finalScreenContainer">
-        <div class="final-screen" id="finalScreen">
-            <h1 id="finalTitle">Great Job!</h1>
-            <div class="score-text" id="finalScoreText">You got 0 out of 10 correct</div>
-            <button class="restart-btn" onclick="startQuiz()">Try Again</button>
-        </div>
-    </div>
-
-    <script>
-        // ========== DATA ==========
-        const rawData = [
-            { ru: "Что случилось?", en: "What's wrong?" },
-            { ru: "Я готовлюсь к экзамену по математике.", en: "I'm studying for a math exam." },
-            { ru: "Ответ неверный!", en: "The answer is incorrect!" },
-            { ru: "Как у тебя получается это решать?", en: "How did you solve it?" },
-            { ru: "Взгляни на это!", en: "Look at this!" },
-            { ru: "Ты нас недооцениваешь?", en: "Are you looking down on us?" },
-            { ru: "Сначала нужно делать умножение.", en: "You have to calculate multiplication first." },
-            { ru: "Я не понимаю, что такое дробь.", en: "I don't understand what a fraction is." },
-            { ru: "Математика слишком сложная.", en: "Mathematics is too hard." },
-            { ru: "Это отличная идея!", en: "That's a great idea!" }
-        ];
-
-        let questions = [];
-        let currentIndex = 0;
-        let score = 0;
-        let canClick = true;
-
-        // ========== HELPER FUNCTIONS ==========
-        function shuffle(array) {
-            const a = [...array];
-            for (let i = a.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [a[i], a[j]] = [a[j], a[i]];
-            }
-            return a;
-        }
-
-        // Extract a random word to be the blank (ignoring punctuation)
-        function createQuestionObject(item, allItems) {
-            const words = item.en.split(" ");
-            
-            // Find a suitable word to blank out (not too short, not the first word if possible)
-            let targetIndex = Math.floor(Math.random() * words.length);
-            // Simple heuristic: don't pick a 1-2 letter word if possible
-            while (words[targetIndex].replace(/[^a-zA-Z]/g, '').length < 3 && words.length > 3) {
-                targetIndex = Math.floor(Math.random() * words.length);
-            }
-
-            const correctWord = words[targetIndex];
-            const cleanCorrectWord = correctWord.replace(/[^a-zA-Z']/g, ''); // Remove punctuation for the option button
-
-            // Create the sentence with a blank
-            const blankSentence = [...words];
-            blankSentence[targetIndex] = "<span class='blank-space'>____</span>";
-            const displayEn = blankSentence.join(" ");
-
-            // Generate 3 distractors from other sentences
-            let distractors = [];
-            let pool = allItems.filter(q => q.en !== item.en); // Don't use the same sentence
-            pool = shuffle(pool); // Shuffle the pool
-
-            for (let q of pool) {
-                // Pick a random word from the pool sentence
-                const poolWords = q.en.split(" ");
-                const randomWord = poolWords[Math.floor(Math.random() * poolWords.length)];
-                const cleanDistractor = randomWord.replace(/[^a-zA-Z']/g, '');
-                
-                // Ensure it's different from the correct word and not already in distractors
-                if (cleanDistractor.length > 0 && 
-                    cleanDistractor.toLowerCase() !== cleanCorrectWord.toLowerCase() && 
-                    !distractors.includes(cleanDistractor)) {
-                    distractors.push(cleanDistractor);
-                }
-                if (distractors.length === 3) break;
-            }
-
-            // If we didn't get 3, add some fallback words
-            const fallbacks = ["the", "and", "play", "want", "know", "good", "really", "might"];
-            while(distractors.length < 3) {
-                const fb = fallbacks[Math.floor(Math.random() * fallbacks.length)];
-                if (fb.toLowerCase() !== cleanCorrectWord.toLowerCase() && !distractors.includes(fb)) {
-                    distractors.push(fb);
-                }
-            }
-
-            // Combine and shuffle options
-            const options = shuffle([cleanCorrectWord, ...distractors]);
-
-            return {
-                ru: item.ru,
-                en: displayEn,
-                correct: cleanCorrectWord,
-                options: options
-            };
-        }
-
-        // ========== QUIZ LOGIC ==========
-        function startQuiz() {
-            // Shuffle the raw data first
-            const shuffledData = shuffle(rawData);
-            // Create question objects
-            questions = shuffledData.map(item => createQuestionObject(item, rawData));
-            
-            currentIndex = 0;
-            score = 0;
-            canClick = true;
-
-            document.getElementById('quizContainer').style.display = 'block';
-            document.getElementById('finalScreenContainer').style.display = 'none';
-            
-            loadQuestion();
-        }
-
-        function loadQuestion() {
-            if (currentIndex >= questions.length) {
-                showFinalScreen();
-                return;
-            }
-
-            canClick = true;
-            const q = questions[currentIndex];
-
-            // Update Progress Bar
-            const progressPercent = (currentIndex / questions.length) * 100;
-            document.getElementById('progressBar').style.width = `${progressPercent}%`;
-            document.getElementById('progressText').innerText = `${currentIndex + 1}/${questions.length}`;
-
-            // Update Card Content
-            document.getElementById('russianHint').innerText = q.ru;
-            document.getElementById('englishSentence').innerHTML = q.en;
-
-            // Reset Card Styles
-            const card = document.getElementById('questionCard');
-            card.classList.remove('flash-green', 'flash-red', 'shake');
-            card.style.borderColor = 'var(--border)';
-
-            // Hide Next Button
-            document.getElementById('nextBtnContainer').style.display = 'none';
-
-            // Render Options
-            const optionsGrid = document.getElementById('optionsGrid');
-            optionsGrid.innerHTML = '';
-            
-            q.options.forEach(option => {
-                const btn = document.createElement('button');
-                btn.className = 'option-btn';
-                btn.innerText = option;
-                btn.onclick = () => checkAnswer(btn, option, q.correct);
-                optionsGrid.appendChild(btn);
-            });
-        }
-
-        function checkAnswer(btnClicked, selectedOption, correctAnswer) {
-            if (!canClick) return;
-            canClick = false;
-
-            const card = document.getElementById('questionCard');
-            const allBtns = document.querySelectorAll('.option-btn');
-            
-            // Disable all buttons
-            allBtns.forEach(b => b.classList.add('disabled'));
-
-            if (selectedOption.toLowerCase() === correctAnswer.toLowerCase()) {
-                // CORRECT
-                score++;
-                btnClicked.classList.add('correct');
-                card.classList.add('flash-green');
-                card.style.borderColor = 'var(--correct-border)';
-            } else {
-                // WRONG
-                btnClicked.classList.add('wrong');
-                card.classList.add('flash-red', 'shake');
-                card.style.borderColor = 'var(--wrong-border)';
-
-                // Mobile Vibration
-                if (navigator.vibrate) {
-                    navigator.vibrate(200);
-                }
-
-                // Reveal correct answer
-                allBtns.forEach(b => {
-                    if (b.innerText.toLowerCase() === correctAnswer.toLowerCase()) {
-                        b.classList.add('correct');
-                    }
-                });
-            }
-
-            // Show Next Button
-            setTimeout(() => {
-                document.getElementById('nextBtnContainer').style.display = 'block';
-            }, 500);
-        }
-
-        function nextQuestion() {
-            currentIndex++;
-            loadQuestion();
-        }
-
-        function showFinalScreen() {
-            document.getElementById('progressBar').style.width = '100%';
-            document.getElementById('progressText').innerText = `${questions.length}/${questions.length}`;
-            
-            document.getElementById('quizContainer').style.display = 'none';
-            document.getElementById('finalScreenContainer').style.display = 'block';
-            
-            // Update final screen text based on score
-            let title = "Great Job!";
-            if (score < 5) title = "Keep Practicing!";
-            else if (score === 10) title = "Perfect Score!";
-            
-            document.getElementById('finalTitle').innerText = title;
-            document.getElementById('finalScoreText').innerText = `You got ${score} out of ${questions.length} correct`;
-        }
-
-        // Start automatically on load
-        window.onload = startQuiz;
-    </script>
+<div class=top-progress><div class=progress-fill id=progressFill></div></div>
+<div class=stage>
+<div class=card id=quizCard>
+<div class=q-counter id=qCounter>Question 1 / 10</div>
+<div class=ru-hint id=ruHint>Повтори предложение</div>
+<div class=en-sentence id=enSentence>The sentence appears <span class=blank-slot id=blankSlot>_____</span></div>
+<div class=btn-grid id=btnGrid></div>
+<div class=feedback-line id=feedbackLine></div>
+</div>
+<div class=final-card id=finalCard>
+<div class=win-emoji>Owl</div>
+<div class=win-title>Great job!</div>
+<div class=win-score id=winScore>0 / 10</div>
+<button class=try-btn onclick=restartQuiz()>Try Again</button>
+</div>
+</div>
+<script>
+const phrases=[
+{ru:`Скороговорка`,en:`A tongue twister`,blank:`twister`},
+{ru:`Трудно произносить`,en:`Difficult to pronounce`,blank:`pronounce`},
+{ru:`Маринованный перец`,en:`Pickled peppers`,blank:`peppers`},
+{ru:`Большой черный жук`,en:`A big black bug`,blank:`bug`},
+{ru:`Большой черный медведь`,en:`A big black bear`,blank:`bear`},
+{ru:`Повтори предложение`,en:`Repeat the sentence`,blank:`sentence`},
+{ru:`По одному предложению`,en:`One sentence at a time`,blank:`sentence`},
+{ru:`У тебя талант`,en:`You have a talent`,blank:`talent`},
+{ru:`Мороженое`,en:`Ice cream`,blank:`cream`},
+{ru:`Состоит из слов`,en:`Made up of words`,blank:`words`},
+];
+let order=[];
+let currentIdx=0;
+let correctCount=0;
+const progressFill=document.getElementById(`progressFill`);
+const quizCard=document.getElementById(`quizCard`);
+const finalCard=document.getElementById(`finalCard`);
+const qCounter=document.getElementById(`qCounter`);
+const ruHint=document.getElementById(`ruHint`);
+const enSentence=document.getElementById(`enSentence`);
+const blankSlot=document.getElementById(`blankSlot`);
+const btnGrid=document.getElementById(`btnGrid`);
+const feedbackLine=document.getElementById(`feedbackLine`);
+const winScore=document.getElementById(`winScore`);
+function shuffle(arr){
+const copy=arr.slice();
+for(let i=copy.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[copy[i],copy[j]]=[copy[j],copy[i]];
+}
+return copy;
+}
+function buildQuestion(){
+const item=order[currentIdx];
+qCounter.textContent=`Question ${currentIdx + 1} / ${order.length}`;
+progressFill.style.width=`${(currentIdx / order.length) * 100}%`;
+ruHint.textContent=item.ru;
+const sentence=item.en;
+const blankWord=item.blank;
+const shown=sentence.replace(blankWord,`<span class=blank-slot>_____</span>`);
+enSentence.innerHTML=shown;
+feedbackLine.textContent=``;
+quizCard.classList.remove(`flash-ok`,`flash-err`);
+btnGrid.innerHTML=``;
+const pool=new Set([blankWord]);
+const others=order.map(function(o){return o.blank;}).filter(function(w){return w!==blankWord;});
+shuffle(others);
+for(let i=0;i<others.length;i++){if(pool.size>=4){break;}
+pool.add(others[i]);
+}
+const options=shuffle(Array.from(pool));
+options.forEach(function(w){
+const btn=document.createElement(`button`);
+btn.className=`duo-btn`;
+btn.textContent=w;
+btn.onclick=function(){answer(btn,w===blankWord,blankWord);};
+btnGrid.appendChild(btn);
+});
+}
+function answer(btn,isCorrect,blankWord){
+if(btnGrid.querySelector(`.correct-btn`)||btnGrid.querySelector(`.wrong-btn`))return;
+btnGrid.querySelectorAll(`button`).forEach(function(b){b.disabled=true;});
+if(isCorrect){
+btn.classList.add(`correct-btn`);
+correctCount++;
+quizCard.classList.add(`flash-ok`);
+feedbackLine.textContent=`Correct!`;
+setTimeout(nextQuestion,900);
+}else{
+btn.classList.add(`wrong-btn`);
+quizCard.classList.add(`flash-err`);
+if(navigator.vibrate)navigator.vibrate(120);
+feedbackLine.textContent=`The correct answer is ${blankWord}`;
+btnGrid.querySelectorAll(`button`).forEach(function(b){
+if(b.textContent===blankWord){b.classList.add(`correct-btn`);}
+});
+setTimeout(nextQuestion,1500);
+}
+}
+function nextQuestion(){
+currentIdx++;
+if(currentIdx<order.length){buildQuestion();}else{finishQuiz();}
+}
+function finishQuiz(){
+progressFill.style.width=`100%`;
+quizCard.style.display=`none`;
+finalCard.style.display=`block`;
+winScore.textContent=`${correctCount} / ${order.length}`;
+}
+function restartQuiz(){
+order=shuffle(phrases.slice());
+currentIdx=0;
+correctCount=0;
+finalCard.style.display=`none`;
+quizCard.style.display=`block`;
+buildQuestion();
+}
+order=shuffle(phrases.slice());
+buildQuestion();
+</script>
 </body>
 </html>

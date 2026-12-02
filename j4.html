@@ -1,687 +1,808 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TechPro Academy | Rig Operations Assessment</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --brand-primary: #0ea5e9;
-    --brand-primary-hover: #0284c7;
-    --brand-secondary: #8b5cf6;
-    --brand-dark: #0f172a;
-    --brand-light: #f8fafc;
-    --success: #10b981;
-    --success-light: #ecfdf5;
-    --error: #ef4444;
-    --error-light: #fef2f2;
-    --text-main: #1e293b;
-    --text-muted: #64748b;
-    --border: #e2e8f0;
-    --card-bg: #ffffff;
-  }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar Hero: Prepositions of Time (at, in, on)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap');
 
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+        }
 
-  body {
-    background-color: #0b1120;
-    background-image: radial-gradient(circle at 15% 50%, rgba(14, 165, 233, 0.15), transparent 25%),
-                      radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.15), transparent 25%);
-    color: var(--text-main);
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-  }
+        body {
+            background: radial-gradient(circle at top, #e0f7fa 0%, #fff7ed 55%, #eef4ff 100%);
+            color: #2d3436;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
 
-  .app-container {
-    width: 100%;
-    max-width: 850px;
-    background: var(--card-bg);
-    border-radius: 24px;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-    overflow: hidden;
-    position: relative;
-  }
+        .hero-container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 820px;
+            border-radius: 26px;
+            border: 3px solid #018e8f;
+            box-shadow: 0 18px 40px rgba(1, 142, 143, 0.16);
+            padding: 30px;
+        }
 
-  /* MARKETING HEADER */
-  .hero-header {
-    background: linear-gradient(135deg, var(--brand-dark) 0%, #1e1b4b 100%);
-    padding: 40px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-header::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: url('data:image/svg+xml;utf8,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><path d="M10 10 H 90 V 90 H 10 Z" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2"/></svg>');
-    opacity: 0.5;
-  }
-  .badge {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #38bdf8;
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 15px;
-  }
-  .hero-header h1 {
-    color: white;
-    font-size: 32px;
-    font-weight: 800;
-    margin-bottom: 10px;
-    letter-spacing: -0.5px;
-  }
-  .hero-header p {
-    color: #94a3b8;
-    font-size: 16px;
-    font-weight: 500;
-    max-width: 500px;
-    margin: 0 auto;
-  }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 18px;
+            border-bottom: 2px solid #eef2f5;
+            margin-bottom: 25px;
+        }
 
-  /* PROGRESS TRACKER */
-  .progress-section {
-    padding: 20px 40px;
-    background: var(--brand-light);
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .progress-text {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text-muted);
-  }
-  .progress-bar-bg {
-    flex-grow: 1;
-    height: 8px;
-    background: #e2e8f0;
-    border-radius: 4px;
-    margin: 0 20px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));
-    width: 0%;
-    transition: width 0.4s ease;
-  }
+        .header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5rem;
+            color: #018e8f;
+            letter-spacing: 0.5px;
+        }
 
-  /* CONTENT AREA */
-  .content-area {
-    padding: 40px;
-  }
-  .level-screen { display: none; }
-  .level-screen.active { display: block; animation: slideUp 0.4s ease; }
-  
-  @keyframes slideUp {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+        .xp-pill {
+            background: linear-gradient(135deg, #ffe29a, #ffc8a0);
+            color: #7a4a00;
+            font-weight: 800;
+            font-size: 1.15rem;
+            padding: 8px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 12px rgba(255, 159, 67, 0.25);
+        }
 
-  .level-badge {
-    background: #e0f2fe;
-    color: var(--brand-primary);
-    font-size: 12px;
-    font-weight: 800;
-    padding: 4px 12px;
-    border-radius: 6px;
-    display: inline-block;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-  }
-  .level-title { font-size: 24px; font-weight: 800; color: var(--text-main); margin-bottom: 8px; }
-  .level-desc { font-size: 15px; color: var(--text-muted); margin-bottom: 25px; }
+        .level-box {
+            text-align: center;
+        }
 
-  /* LEVEL 1: MATCHING */
-  .memory-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;
-  }
-  .mem-card {
-    background: white; color: var(--text-main); border-radius: 12px;
-    padding: 20px 15px; text-align: center; font-weight: 700; font-size: 14px;
-    cursor: pointer; transition: all 0.2s; user-select: none;
-    display: flex; align-items: center; justify-content: center; min-height: 90px;
-    border: 2px solid var(--border);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
-  }
-  .mem-card:hover:not(.matched) { border-color: var(--brand-primary); transform: translateY(-3px); box-shadow: 0 8px 15px rgba(14, 165, 233, 0.1); }
-  .mem-card.selected { background: #e0f2fe; border-color: var(--brand-primary); }
-  .mem-card.matched { background: var(--success-light); color: var(--success); border-color: var(--success); pointer-events: none; opacity: 0.7; }
-  .mem-card.wrong { background: var(--error-light); border-color: var(--error); color: var(--error); animation: shake 0.4s; }
+        .level-box h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.45rem;
+            color: #e67e22;
+            margin-bottom: 8px;
+        }
 
-  /* LEVEL 2: GAP FILL */
-  .word-bank {
-    display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px;
-    padding: 20px; background: var(--brand-light); border-radius: 16px; border: 1px dashed var(--border);
-  }
-  .chip {
-    background: white; border: 2px solid var(--border); border-radius: 8px;
-    padding: 10px 18px; font-weight: 700; cursor: pointer; transition: 0.2s; color: var(--text-main);
-    box-shadow: 0 2px 0 var(--border);
-  }
-  .chip:hover { border-color: var(--brand-secondary); transform: translateY(-2px); }
-  .chip.selected { background: var(--brand-primary); color: white; border-color: var(--brand-primary); box-shadow: 0 2px 0 var(--brand-primary-hover); }
-  .chip.used { opacity: 0.3; pointer-events: none; box-shadow: none; }
-  
-  .text-content { font-size: 18px; line-height: 2.2; font-weight: 600; color: var(--text-main); }
-  .blank {
-    display: inline-block; min-width: 120px; border-bottom: 3px solid var(--border);
-    text-align: center; color: var(--text-muted); cursor: pointer; margin: 0 5px; transition: 0.2s;
-  }
-  .blank.filled { border-color: var(--brand-primary); color: var(--brand-primary); background: #f0f9ff; border-radius: 4px 4px 0 0; }
-  .blank.correct { border-color: var(--success); color: var(--success); background: var(--success-light); pointer-events: none; }
-  .blank.wrong { border-color: var(--error); color: var(--error); background: var(--error-light); animation: shake 0.4s; }
+        .level-desc {
+            color: #636e72;
+            font-size: 1.05rem;
+            margin-bottom: 22px;
+        }
 
-  /* LEVEL 3: MATCHING */
-  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .match-col { display: flex; flex-direction: column; gap: 10px; }
-  .match-item {
-    background: white; border: 2px solid var(--border); border-radius: 12px;
-    padding: 15px; font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; color: var(--text-main);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.02); line-height: 1.4;
-  }
-  .match-item:hover { border-color: var(--brand-primary); }
-  .match-item.selected { background: #e0f2fe; border-color: var(--brand-primary); }
-  .match-item.matched { background: var(--success-light); border-color: var(--success); color: var(--success); pointer-events: none; opacity: 0.7; }
-  .match-item.wrong { background: var(--error-light); border-color: var(--error); animation: shake 0.4s; }
+        /* Level 1: Pair Matching */
+        .pairs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
 
-  /* BUTTONS */
-  .action-btn {
-    background: var(--brand-primary); color: white;
-    padding: 16px 32px; border: none; border-radius: 12px;
-    font-size: 16px; font-weight: 800; cursor: pointer;
-    transition: all 0.2s; font-family: inherit;
-    text-transform: uppercase; letter-spacing: 0.5px;
-    width: 100%; margin-top: 30px;
-    box-shadow: 0 4px 0 var(--brand-primary-hover);
-  }
-  .action-btn:hover { background: var(--brand-primary-hover); transform: translateY(-1px); }
-  .action-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--brand-primary-hover); }
-  .action-btn:disabled { background: #cbd5e1; box-shadow: 0 4px 0 #94a3b8; cursor: not-allowed; }
+        @media (max-width: 600px) {
+            .pairs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
 
-  /* FINAL SCREEN */
-  .final-screen {
-    display: none; text-align: center; padding: 20px 0;
-  }
-  .final-screen.active { display: block; animation: slideUp 0.5s ease; }
-  .trophy-icon { font-size: 70px; margin-bottom: 20px; line-height: 1; }
-  .final-title { font-size: 28px; font-weight: 800; color: var(--text-main); margin-bottom: 10px; }
-  .final-subtitle { font-size: 18px; color: var(--text-muted); margin-bottom: 30px; font-weight: 500; }
-  
-  .score-card {
-    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
-    border: 2px solid var(--border);
-    border-radius: 20px;
-    padding: 30px;
-    margin-bottom: 30px;
-  }
-  .score-number { font-size: 48px; font-weight: 800; color: var(--brand-primary); line-height: 1; }
-  .score-total { font-size: 20px; color: var(--text-muted); font-weight: 600; }
-  
-  .success-msg {
-    display: none; color: var(--success); font-weight: 800; font-size: 16px;
-    padding: 15px; background: var(--success-light); border-radius: 12px; margin-bottom: 20px;
-    border: 1px solid var(--success);
-  }
+        .pair-col {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
 
-  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+        .pair-btn {
+            background: #f7fafc;
+            border: 2px solid #d3dce3;
+            color: #2d3436;
+            padding: 14px 16px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            min-height: 58px;
+            display: flex;
+            align-items: center;
+        }
 
-  @media (max-width: 650px) {
-    .memory-grid { grid-template-columns: repeat(2, 1fr); }
-    .match-grid { grid-template-columns: 1fr; }
-    .hero-header { padding: 30px 20px; }
-    .hero-header h1 { font-size: 24px; }
-    .content-area { padding: 20px; }
-    .progress-section { padding: 15px 20px; }
-  }
-</style>
+        .pair-btn:hover:not(:disabled) {
+            border-color: #018e8f;
+            background: #effcfc;
+        }
+
+        .pair-btn.selected {
+            border-color: #f6b93b;
+            background: #fff8e6;
+            box-shadow: 0 0 0 4px rgba(246, 185, 59, 0.25);
+        }
+
+        .pair-btn.matched {
+            border-color: #10ac84;
+            background: #e6f9f2;
+            color: #0e8c6d;
+            cursor: default;
+        }
+
+        .pair-btn.error {
+            border-color: #ee5253;
+            background: #ffecec;
+            animation: shake 0.35s;
+        }
+
+        /* Level 2: Choose the right option */
+        .l2-card {
+            background: #f7fafc;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 2px solid #d3dce3;
+        }
+
+        .l2-progress {
+            font-size: 0.95rem;
+            color: #018e8f;
+            font-weight: 800;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        .l2-options {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .l2-option-btn {
+            background: #ffffff;
+            border: 2px solid #74c7fc;
+            color: #1b4f72;
+            padding: 16px 20px;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+        }
+
+        .l2-option-btn:hover:not(:disabled) {
+            background: #eff8ff;
+            transform: translateY(-2px);
+        }
+
+        .l2-option-btn.correct {
+            background: #10ac84;
+            border-color: #10ac84;
+            color: #ffffff;
+        }
+
+        .l2-option-btn.wrong {
+            background: #ee5253;
+            border-color: #ee5253;
+            color: #ffffff;
+        }
+
+        .next-btn {
+            background: linear-gradient(135deg, #01a3a4, #018e8f);
+            color: #ffffff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .next-btn:hover {
+            transform: scale(1.03);
+        }
+
+        /* Level 3: Audio Radar */
+        .radar-btn {
+            background: radial-gradient(circle, #55e6c1, #01a3a4);
+            border: 4px solid #ffffff;
+            box-shadow: 0 0 0 3px #01a3a4, 0 8px 20px rgba(1, 163, 164, 0.35);
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            font-size: 2.8rem;
+            cursor: pointer;
+            margin: 10px auto 22px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+
+        .radar-btn:hover {
+            transform: scale(1.08);
+        }
+
+        .radar-btn:active {
+            transform: scale(0.95);
+        }
+
+        .l3-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+        }
+
+        .l3-choice-btn {
+            background: #f7fafc;
+            border: 2px solid #d3dce3;
+            color: #2d3436;
+            padding: 16px 14px;
+            border-radius: 16px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .l3-choice-btn span.choice-icon {
+            font-size: 2rem;
+        }
+
+        .l3-choice-btn:hover:not(:disabled) {
+            border-color: #f6b93b;
+            transform: translateY(-2px);
+        }
+
+        .l3-choice-btn.correct {
+            background: #10ac84;
+            border-color: #10ac84;
+            color: #ffffff;
+        }
+
+        .l3-choice-btn.wrong {
+            background: #ee5253;
+            border-color: #ee5253;
+            color: #ffffff;
+            animation: shake 0.35s;
+        }
+
+        .feedback-msg {
+            min-height: 28px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-top: 16px;
+        }
+
+        /* Final Screen */
+        .final-box {
+            display: none;
+            text-align: center;
+            padding: 15px 10px;
+        }
+
+        .final-box h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            color: #e67e22;
+            margin-bottom: 18px;
+        }
+
+        .final-line {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .rules-note {
+            background: #f7fafc;
+            color: #57606f;
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            margin: 18px 0;
+            line-height: 1.5;
+            border: 1px solid #e4ecf1;
+        }
+
+        .status-text {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 18px;
+            min-height: 26px;
+        }
+
+        .replay-btn {
+            background: linear-gradient(135deg, #10ac84, #0e8c6d);
+            color: #ffffff;
+            border: none;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(16, 172, 132, 0.35);
+            margin-bottom: 14px;
+        }
+
+        .replay-btn:hover {
+            transform: scale(1.04);
+        }
+
+        .auto-note {
+            font-size: 0.85rem;
+            color: #95a5a6;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-6px); }
+        }
+    </style>
 </head>
 <body>
 
-<div class="app-container">
-  
-  <div class="hero-header">
-    <div class="badge">Global Rig Certification</div>
-    <h1>Rig Operations Assessment</h1>
-    <p>Prove your readiness for offshore work. Validate your technical vocabulary, daily operations, and grammar skills.</p>
-  </div>
-
-  <div class="progress-section">
-    <div class="progress-text">Progress</div>
-    <div class="progress-bar-bg">
-      <div class="progress-fill" id="progressBar"></div>
+<div class="hero-container">
+    <div class="header">
+        <h1>🦸 MISSION: AT, IN, ON &amp; FAVOURITE DAY</h1>
+        <div class="xp-pill" id="xp-score">⭐ XP: 0</div>
     </div>
-    <div class="progress-text" id="progressPercent">0%</div>
-  </div>
-
-  <div class="content-area">
 
     <!-- LEVEL 1 -->
-    <div class="level-screen active" id="level1">
-      <div class="level-badge">Module 01</div>
-      <h2 class="level-title">Job Actions</h2>
-      <p class="level-desc">Match the technical terms with their definitions to demonstrate core vocabulary.</p>
-      <div class="memory-grid" id="memoryGrid"></div>
+    <div id="level-1" class="level-box">
+        <h2>🎯 Уровень 1: Поиск пар</h2>
+        <p class="level-desc">Соедини начало предложения с правильным предлогом и временем!</p>
+
+        <div class="pairs-grid">
+            <div class="pair-col" id="l1-left"></div>
+            <div class="pair-col" id="l1-right"></div>
+        </div>
     </div>
 
     <!-- LEVEL 2 -->
-    <div class="level-screen" id="level2">
-      <div class="level-badge">Module 02</div>
-      <h2 class="level-title">A Day on the Rig</h2>
-      <p class="level-desc">Complete the daily report. Click a word from the bank, then click a blank. Instant feedback will tell you if you're right!</p>
-      
-      <div class="word-bank" id="gapBank"></div>
+    <div id="level-2" class="level-box hidden">
+        <h2>🧩 Уровень 2: Выбери правильный вариант</h2>
+        <p class="level-desc">Прочитай два предложения из блога о любимом дне. Выбери правильное.</p>
 
-      <div class="text-content">
-        Every day, I <span class="blank" data-answer="operate">_____</span> 
-        big machines. I always <span class="blank" data-answer="report to">_____</span> 
-        the manager. My friend <span class="blank" data-answer="repair">_____</span> 
-        broken pipes. We <span class="blank" data-answer="maintain">_____</span> 
-        the equipment.
-      </div>
-      
-      <!-- Auto-advance message -->
-      <div id="gapSuccess" style="display:none; text-align:center; color:var(--success); font-weight:800; margin-top:20px; font-size: 18px;">
-        Great job! Moving to the next module...
-      </div>
+        <div class="l2-card">
+            <div class="l2-progress" id="l2-counter">Вопрос 1 из 5</div>
+            <div class="l2-options" id="l2-options"></div>
+            <button class="next-btn" id="l2-next-btn" onclick="nextLevel2()">СЛЕДУЮЩИЙ ▶</button>
+        </div>
     </div>
 
     <!-- LEVEL 3 -->
-    <div class="level-screen" id="level3">
-      <div class="level-badge">Module 03</div>
-      <h2 class="level-title">Professional Communication</h2>
-      <p class="level-desc">Match the interview questions with the appropriate technical responses.</p>
-      
-      <div class="match-grid">
-        <div class="match-col" id="matchLeft"></div>
-        <div class="match-col" id="matchRight"></div>
-      </div>
-      <button class="action-btn" id="checkMatchBtn" onclick="checkMatch()" style="display: none;">Complete Assessment</button>
+    <div id="level-3" class="level-box hidden">
+        <h2>🎧 Уровень 3: Слуховой радар</h2>
+        <p class="level-desc">Нажми на антенну, послушай рассказ школьника и выбери верное утверждение!</p>
+
+        <div class="l2-progress" id="l3-counter">Сигнал 1 из 5</div>
+        <button class="radar-btn" onclick="playRadarAudio()">📡</button>
+        <div class="l3-grid" id="l3-grid"></div>
     </div>
+
+    <div class="feedback-msg" id="feedback"></div>
 
     <!-- FINAL SCREEN -->
-    <div class="final-screen" id="finalScreen">
-      <div class="trophy-icon">🏅</div>
-      <h2 class="final-title">Assessment Complete</h2>
-      <p class="final-subtitle">You are ready to work with global teams on the rig.</p>
-      
-      <div class="score-card">
-        <div class="score-number" id="finalScoreText">0</div>
-        <div class="score-total">out of 14 points</div>
-      </div>
-      
-      <div class="success-msg" id="successMsg">Results sent successfully! ✅</div>
-      
-      <button class="action-btn" style="background: var(--brand-dark); box-shadow: 0 4px 0 #000;" onclick="location.reload()">Start New Session</button>
+    <div class="final-box" id="final-screen">
+        <h1>🏆 МИССИЯ ВЫПОЛНЕНА!</h1>
+        <p class="final-line" id="final-xp">Твой финальный счёт: 0 XP</p>
+        <p class="final-line" id="final-tasks">Выполнено заданий: 0 из 15</p>
+        <div class="rules-note">
+            В уровнях 1 и 3 можно исправлять ошибки и пробовать снова.
+            В уровне 2 засчитывается первый ответ.
+        </div>
+        <p class="status-text" id="send-status"></p>
+        <button class="replay-btn" onclick="startMission()">ИГРАТЬ СНОВА 🔄</button>
+        <p class="auto-note">После завершения автоматически отправляются название теста, результат и выбранные ошибочные ответы. Имя вводить не нужно.</p>
     </div>
-
-  </div>
 </div>
 
 <script>
-  // --- CONFIGURATION & RESULTS TRACKING ---
-  const TEST_NAME = "TechPro Academy - Rig Operations Assessment (Instant Feedback)";
-  let userMistakes = [];
-  let score = 0;
-  const maxScore = 14; // 4 (Memory) + 4 (Gaps) + 6 (Matching) = 14
+    const TEST_NAME = "Prepositions_Of_Time_At_In_On";
+    const SEND_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+    let userMistakes = [];
 
-  function shuffleArray(array) {
-    let currentIndex = array.length, randomIndex;
-    while (currentIndex !== 0) {
-      randomIndex = Math.floor(Math.random() * currentIndex);
-      currentIndex--;
-      [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
-    }
-    return array;
-  }
+    // Level 1: 5 pairs testing AT / IN / ON rules
+    const level1Pairs = [
+        { id: "p1", left: "Our school bus always arrives at...", right: "8.15 every morning." },
+        { id: "p2", left: "Leo and his sister eat ...", right: "sandwiches at lunchtime in the school garden." },
+        { id: "p3", left: "We have Art and Geography on...", right: "Thursday afternoon." },
+        { id: "p4", left: "My grandparents usually ...", right: "visit us at the weekend." },
+        { id: "p5", left: "After dinner, Clara reads ...", right: "comics in the evening before bed." }
+    ];
 
-  /* =====================================================
-     LEVEL 1: MEMORY
-     ===================================================== */
-  const memoryPairs = [
-    { id: 1, word: "Supervise", def: "To watch and manage people" },
-    { id: 2, word: "Operate", def: "To use a machine" },
-    { id: 3, word: "Maintain", def: "To keep things in good condition" },
-    { id: 4, word: "Report to", def: "To have a boss" }
-  ];
-
-  let selectedMemCard = null;
-  let matchedMemory = 0;
-  let lockBoard = false;
-
-  function initMemory() {
-    const grid = document.getElementById('memoryGrid');
-    grid.innerHTML = '';
-    let cards = [];
-    memoryPairs.forEach(p => {
-      cards.push({ id: p.id, text: p.word });
-      cards.push({ id: p.id, text: p.def });
-    });
-    shuffleArray(cards);
-
-    cards.forEach(c => {
-      const div = document.createElement('div');
-      div.className = 'mem-card';
-      div.innerText = c.text;
-      div.dataset.id = c.id;
-      div.dataset.text = c.text;
-      
-      div.onclick = () => selectMemoryCard(div);
-      grid.appendChild(div);
-    });
-  }
-
-  function selectMemoryCard(card) {
-    if (lockBoard || card.classList.contains('matched')) return;
-
-    if (!selectedMemCard) {
-      selectedMemCard = card;
-      card.classList.add('selected');
-      return;
-    }
-
-    if (selectedMemCard === card) {
-      card.classList.remove('selected');
-      selectedMemCard = null;
-      return;
-    }
-
-    lockBoard = true;
-    card.classList.add('selected');
-    
-    const c1 = selectedMemCard;
-    const c2 = card;
-
-    if (c1.dataset.id === c2.dataset.id && c1.dataset.text !== c2.dataset.text) {
-      setTimeout(() => {
-        c1.classList.remove('selected');
-        c2.classList.remove('selected');
-        c1.classList.add('matched');
-        c2.classList.add('matched');
-        
-        score++;
-        matchedMemory++;
-        updateProgress();
-        
-        selectedMemCard = null;
-        lockBoard = false;
-
-        if (matchedMemory === 4) {
-          setTimeout(() => goToLevel(2), 800);
+    // Level 2: 5 binary choice questions (at/in/on)
+    const level2Data = [
+        {
+            options: [
+                "My favourite weekday is Wednesday, and I wake up at 7 o'clock.",
+                "My favourite weekday is Wednesday, and I wake up on 7 o'clock."
+            ],
+            correct: "My favourite weekday is Wednesday, and I wake up at 7 o'clock."
+        },
+        {
+            options: [
+                "On Wednesday, we have Maths, Drama and PE at school.",
+                "In Wednesday, we have Maths, Drama and PE at school."
+            ],
+            correct: "On Wednesday, we have Maths, Drama and PE at school."
+        },
+        {
+            options: [
+                "In the morning, our class plays drums and sings songs.",
+                "At the morning, our class plays drums and sings songs."
+            ],
+            correct: "In the morning, our class plays drums and sings songs."
+        },
+        {
+            options: [
+                "We eat warm soup and apples at lunchtime.",
+                "We eat warm soup and apples on lunchtime."
+            ],
+            correct: "We eat warm soup and apples at lunchtime."
+        },
+        {
+            options: [
+                "In the evening, I always practise karate with my brother.",
+                "At the evening, I always practise karate with my brother."
+            ],
+            correct: "In the evening, I always practise karate with my brother."
         }
-      }, 300);
-    } else {
-      setTimeout(() => {
-        c1.classList.add('wrong');
-        c2.classList.add('wrong');
-        setTimeout(() => {
-          c1.classList.remove('selected', 'wrong');
-          c2.classList.remove('selected', 'wrong');
-          selectedMemCard = null;
-          lockBoard = false;
-        }, 600);
-      }, 300);
+    ];
+
+    // Level 3: 5 listening items about Oliver
+    const level3Data = [
+        {
+            audioText: "Hi, I'm Oliver! My favourite school subject is Geography because I love maps.",
+            answer: "Oliver's favourite subject is Geography.",
+            choices: [
+                { label: "Oliver's favourite subject is Geography.", icon: "🌍" },
+                { label: "Oliver's favourite subject is Art.", icon: "🎨" },
+                { label: "Oliver hates learning about maps.", icon: "🗺️" }
+            ]
+        },
+        {
+            audioText: "I really like Biology, too, because we study animals and plants.",
+            answer: "He likes Biology.",
+            choices: [
+                { label: "He likes Biology.", icon: "🌿" },
+                { label: "He doesn't like Biology.", icon: "🚫" },
+                { label: "He studies Music on Tuesdays.", icon: "🎹" }
+            ]
+        },
+        {
+            audioText: "On Friday afternoon, I always play table tennis in the school gym.",
+            answer: "He plays table tennis at school.",
+            choices: [
+                { label: "He plays table tennis at school.", icon: "🏓" },
+                { label: "He plays basketball in the park.", icon: "🏀" },
+                { label: "He swims at the weekend.", icon: "🏊" }
+            ]
+        },
+        {
+            audioText: "At the weekend, on Saturday evening, I always play board games with my dad.",
+            answer: "He plays board games on Saturday.",
+            choices: [
+                { label: "He plays board games on Saturday.", icon: "🎲" },
+                { label: "He plays board games on Monday.", icon: "📅" },
+                { label: "He watches TV at lunchtime.", icon: "📺" }
+            ]
+        },
+        {
+            audioText: "My guitar lesson starts at half past four on Thursday.",
+            answer: "His guitar lesson is at 4.30.",
+            choices: [
+                { label: "His guitar lesson is at 4.30.", icon: "🎸" },
+                { label: "His guitar lesson is in the morning.", icon: "🌅" },
+                { label: "He plays the piano on Sunday.", icon: "🎼" }
+            ]
+        }
+    ];
+
+    let xp = 0;
+    let completedTasks = 0;
+    const totalTasks = level1Pairs.length + level2Data.length + level3Data.length;
+
+    let selectedLeft = null;
+    let matchedCount = 0;
+    let l2Index = 0;
+    let l2Shuffled = [];
+    let l3Index = 0;
+    let l3Shuffled = [];
+    let l3Locked = false;
+
+    function shuffle(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
     }
-  }
 
-  /* =====================================================
-     LEVEL 2: GAP FILL (Instant Feedback)
-     ===================================================== */
-  const gapWords = [
-    "operate", "report to", "repair", "maintain", // Correct
-    "check", "fix", "use" // Distractors
-  ];
+    function updateXP(points) {
+        xp += points;
+        document.getElementById("xp-score").textContent = "⭐ XP: " + xp;
+    }
 
-  let selectedBankWord = null;
-  let gapsCompleted = 0;
+    function showFeedback(text, color) {
+        const fb = document.getElementById("feedback");
+        fb.textContent = text;
+        fb.style.color = color;
+    }
 
-  function initGapFill() {
-    const bank = document.getElementById('gapBank');
-    bank.innerHTML = '';
-    const shuffledWords = shuffleArray([...gapWords]);
-    
-    shuffledWords.forEach(word => {
-      const chip = document.createElement('div');
-      chip.className = 'chip';
-      chip.dataset.word = word;
-      chip.innerText = word;
-      chip.onclick = () => {
-        if (chip.classList.contains('used')) return;
-        if (selectedBankWord) selectedBankWord.classList.remove('selected');
-        selectedBankWord = chip;
-        chip.classList.add('selected');
-      };
-      bank.appendChild(chip);
-    });
+    function startMission() {
+        xp = 0;
+        completedTasks = 0;
+        userMistakes = [];
+        selectedLeft = null;
+        matchedCount = 0;
+        l2Index = 0;
+        l3Index = 0;
+        l3Locked = false;
+        document.getElementById("xp-score").textContent = "⭐ XP: 0";
+        document.getElementById("send-status").textContent = "";
+        showFeedback("", "#2d3436");
+        document.getElementById("final-screen").style.display = "none";
+        document.getElementById("level-1").classList.remove("hidden");
+        document.getElementById("level-2").classList.add("hidden");
+        document.getElementById("level-3").classList.add("hidden");
+        initLevel1();
+    }
 
-    const blanks = document.querySelectorAll('.blank');
-    blanks.forEach(blank => {
-      blank.onclick = () => {
-        if (blank.classList.contains('correct')) return; // Locked if correct
+    // --- LEVEL 1 ---
+    function initLevel1() {
+        const leftCol = document.getElementById("l1-left");
+        const rightCol = document.getElementById("l1-right");
+        leftCol.innerHTML = "";
+        rightCol.innerHTML = "";
 
-        // If blank is filled but not yet correct, allow removing the word
-        if (blank.classList.contains('filled')) {
-          const wordToFree = blank.innerText;
-          const targetChip = document.querySelector(`.chip[data-word="${wordToFree}"]`);
-          if(targetChip) targetChip.classList.remove('used');
-          
-          blank.innerText = '_____';
-          blank.classList.remove('filled');
-          blank.style.color = 'var(--text-muted)';
-          blank.style.borderColor = 'var(--border)';
-          return;
+        const leftItems = shuffle(level1Pairs);
+        const rightItems = shuffle(level1Pairs);
+
+        leftItems.forEach(item => {
+            const btn = document.createElement("button");
+            btn.className = "pair-btn";
+            btn.textContent = item.left;
+            btn.dataset.id = item.id;
+            btn.onclick = () => selectLeftItem(btn);
+            leftCol.appendChild(btn);
+        });
+
+        rightItems.forEach(item => {
+            const btn = document.createElement("button");
+            btn.className = "pair-btn";
+            btn.textContent = item.right;
+            btn.dataset.id = item.id;
+            btn.onclick = () => selectRightItem(btn);
+            rightCol.appendChild(btn);
+        });
+    }
+
+    function selectLeftItem(btn) {
+        if (btn.classList.contains("matched")) return;
+        document.querySelectorAll("#l1-left .pair-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedLeft = btn;
+        showFeedback("", "#2d3436");
+    }
+
+    function selectRightItem(rightBtn) {
+        if (rightBtn.classList.contains("matched")) return;
+        if (!selectedLeft) {
+            showFeedback("Сначала выбери начало предложения слева! 👈", "#e67e22");
+            return;
         }
 
-        // If a bank word is selected, place it and check immediately
-        if (selectedBankWord) {
-          const word = selectedBankWord.dataset.word;
-          const correctAnswer = blank.dataset.answer;
+        if (selectedLeft.dataset.id === rightBtn.dataset.id) {
+            selectedLeft.classList.remove("selected");
+            selectedLeft.classList.add("matched");
+            selectedLeft.disabled = true;
+            rightBtn.classList.add("matched");
+            rightBtn.disabled = true;
+            selectedLeft = null;
+            matchedCount++;
+            completedTasks++;
+            updateXP(100);
+            showFeedback("Отлично! Пара найдена! +100 XP ✨", "#0e8c6d");
 
-          if (word === correctAnswer) {
-            // CORRECT INSTANT FEEDBACK
-            blank.innerText = word;
-            blank.classList.add('filled', 'correct');
-            blank.style.color = 'var(--success)';
-            blank.style.borderColor = 'var(--success)';
-            
-            selectedBankWord.classList.remove('selected');
-            selectedBankWord.classList.add('used');
-            selectedBankWord = null;
-            
-            score++;
-            gapsCompleted++;
-            updateProgress();
-
-            if (gapsCompleted === 4) { // Changed to 4
-              document.getElementById('gapSuccess').style.display = 'block';
-              setTimeout(() => goToLevel(3), 1500);
+            if (matchedCount === level1Pairs.length) {
+                setTimeout(() => {
+                    showFeedback("", "#2d3436");
+                    document.getElementById("level-1").classList.add("hidden");
+                    document.getElementById("level-2").classList.remove("hidden");
+                    initLevel2();
+                }, 1100);
             }
-          } else {
-            // WRONG INSTANT FEEDBACK
-            blank.innerText = word;
-            blank.classList.add('wrong');
-            
-            // Track mistake
-            userMistakes.push(word);
-
-            // Shake and reset after 500ms
+        } else {
+            userMistakes.push("L1: " + rightBtn.textContent);
+            rightBtn.classList.add("error");
+            showFeedback("Не подходит по смыслу или предлогу! Попробуй ещё раз. ❌", "#d63031");
             setTimeout(() => {
-              blank.classList.remove('wrong');
-              blank.innerText = '_____';
-              if (selectedBankWord) {
-                selectedBankWord.classList.remove('selected');
-                selectedBankWord = null;
-              }
-            }, 500);
-          }
+                rightBtn.classList.remove("error");
+            }, 600);
         }
-      };
-    });
-  }
-
-  /* =====================================================
-     LEVEL 3: MATCHING (Shuffled Columns)
-     ===================================================== */
-  const matchData = [
-    { q: "What is your job?", a: "I am an assistant worker.", id: 1 },
-    { q: "Who is your boss?", a: "I report to the manager.", id: 2 },
-    { q: "What is your daily task?", a: "I operate machines and repair pipes.", id: 3 },
-    { q: "What are you doing now?", a: "I am supervising the team.", id: 4 },
-    { q: "When do you work?", a: "I work two weeks on and two weeks off.", id: 5 },
-    { q: "Where do you work?", a: "On an oil platform.", id: 6 }
-  ];
-
-  let selectedMatch = null;
-  let matchedPairs = 0;
-
-  function initMatching() {
-    const leftCol = document.getElementById('matchLeft');
-    const rightCol = document.getElementById('matchRight');
-    leftCol.innerHTML = '';
-    rightCol.innerHTML = '';
-
-    const questions = shuffleArray(matchData.map(item => ({ id: item.id, text: item.q })));
-    const answers = shuffleArray(matchData.map(item => ({ id: item.id, text: item.a })));
-
-    questions.forEach(q => {
-      const div = document.createElement('div');
-      div.className = 'match-item';
-      div.dataset.id = q.id;
-      div.dataset.type = 'q';
-      div.innerText = q.text;
-      div.onclick = () => handleMatchClick(div);
-      leftCol.appendChild(div);
-    });
-
-    answers.forEach(a => {
-      const div = document.createElement('div');
-      div.className = 'match-item';
-      div.dataset.id = a.id;
-      div.dataset.type = 'a';
-      div.innerText = a.text;
-      div.onclick = () => handleMatchClick(div);
-      rightCol.appendChild(div);
-    });
-  }
-
-  function handleMatchClick(item) {
-    if (item.classList.contains('matched')) return;
-
-    if (!selectedMatch) {
-      selectedMatch = item;
-      item.classList.add('selected');
-      return;
     }
 
-    if (selectedMatch === item) {
-      item.classList.remove('selected');
-      selectedMatch = null;
-      return;
+    // --- LEVEL 2 ---
+    function initLevel2() {
+        l2Shuffled = shuffle(level2Data);
+        l2Index = 0;
+        renderLevel2Question();
     }
 
-    if (selectedMatch.dataset.type === item.dataset.type) {
-      selectedMatch.classList.remove('selected');
-      selectedMatch = item;
-      item.classList.add('selected');
-      return;
+    function renderLevel2Question() {
+        showFeedback("", "#2d3436");
+        document.getElementById("l2-next-btn").style.display = "none";
+        document.getElementById("l2-counter").textContent = "Вопрос " + (l2Index + 1) + " из " + l2Shuffled.length;
+        const q = l2Shuffled[l2Index];
+        const container = document.getElementById("l2-options");
+        container.innerHTML = "";
+
+        shuffle(q.options).forEach(optText => {
+            const btn = document.createElement("button");
+            btn.className = "l2-option-btn";
+            btn.textContent = optText;
+            btn.onclick = () => handleLevel2Answer(btn, optText, q.correct);
+            container.appendChild(btn);
+        });
     }
 
-    if (selectedMatch.dataset.id === item.dataset.id) {
-      selectedMatch.classList.remove('selected');
-      selectedMatch.classList.add('matched');
-      item.classList.add('matched');
-      selectedMatch = null;
-      matchedPairs++;
-      score++;
-      updateProgress();
+    function handleLevel2Answer(clickedBtn, chosen, correct) {
+        const allBtns = document.querySelectorAll(".l2-option-btn");
+        allBtns.forEach(b => b.disabled = true);
 
-      if (matchedPairs === 6) {
-        document.getElementById('checkMatchBtn').style.display = 'block';
-      }
-    } else {
-      item.classList.add('wrong');
-      selectedMatch.classList.add('wrong');
-      userMistakes.push(`Wrong match: ${selectedMatch.innerText} -> ${item.innerText}`);
-      
-      const prev = selectedMatch;
-      setTimeout(() => {
-        item.classList.remove('wrong');
-        prev.classList.remove('wrong', 'selected');
-        selectedMatch = null;
-      }, 600);
+        if (chosen === correct) {
+            clickedBtn.classList.add("correct");
+            completedTasks++;
+            updateXP(100);
+            showFeedback("Верно! Отличный выбор предлога! +100 XP ✨", "#0e8c6d");
+        } else {
+            clickedBtn.classList.add("wrong");
+            userMistakes.push("L2 Q" + (l2Index + 1) + ": " + chosen);
+            showFeedback("Ошибка! Засчитан первый ответ. ❌", "#d63031");
+            allBtns.forEach(b => {
+                if (b.textContent === correct) b.classList.add("correct");
+            });
+        }
+
+        document.getElementById("l2-next-btn").style.display = "inline-block";
     }
-  }
 
-  function checkMatch() {
-    goToFinal();
-  }
-
-  /* =====================================================
-     NAVIGATION & PROGRESS
-     ===================================================== */
-  function goToLevel(lvl) {
-    document.querySelectorAll('.level-screen').forEach(s => s.classList.remove('active'));
-    document.getElementById('level' + lvl).classList.add('active');
-    
-    if (lvl === 2) initGapFill();
-    if (lvl === 3) initMatching();
-  }
-
-  function updateProgress() {
-    const pct = Math.round((score / maxScore) * 100);
-    document.getElementById('progressBar').style.width = pct + '%';
-    document.getElementById('progressPercent').innerText = pct + '%';
-  }
-
-  function goToFinal() {
-    document.querySelectorAll('.level-screen').forEach(s => s.classList.remove('active'));
-    document.getElementById('finalScreen').classList.add('active');
-    document.getElementById('finalScoreText').innerText = score;
-    sendResultsToGoogle();
-  }
-
-  /* =====================================================
-     GOOGLE SHEETS INTEGRATION
-     ===================================================== */
-  async function sendResultsToGoogle() {
-    const url = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
-    
-    const params = new URLSearchParams({
-      name: TEST_NAME,
-      score: score,
-      total: maxScore,
-      mistakes: userMistakes.join(' | ')
-    });
-
-    try {
-      await fetch(url, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: params.toString()
-      });
-      document.getElementById('successMsg').style.display = 'block';
-    } catch (error) {
-      console.error("Error sending results:", error);
+    function nextLevel2() {
+        l2Index++;
+        if (l2Index < l2Shuffled.length) {
+            renderLevel2Question();
+        } else {
+            showFeedback("", "#2d3436");
+            document.getElementById("level-2").classList.add("hidden");
+            document.getElementById("level-3").classList.remove("hidden");
+            initLevel3();
+        }
     }
-  }
 
-  // Init
-  initMemory();
-  updateProgress();
+    // --- LEVEL 3 ---
+    function initLevel3() {
+        l3Shuffled = shuffle(level3Data);
+        l3Index = 0;
+        renderLevel3Question();
+    }
+
+    function renderLevel3Question() {
+        l3Locked = false;
+        showFeedback("Нажми на антенну 📡, чтобы услышать сообщение!", "#018e8f");
+        document.getElementById("l3-counter").textContent = "Сигнал " + (l3Index + 1) + " из " + l3Shuffled.length;
+        const q = l3Shuffled[l3Index];
+        const grid = document.getElementById("l3-grid");
+        grid.innerHTML = "";
+
+        shuffle(q.choices).forEach(choice => {
+            const btn = document.createElement("button");
+            btn.className = "l3-choice-btn";
+            btn.innerHTML = '<span class="choice-icon">' + choice.icon + '</span><span>' + choice.label + '</span>';
+            btn.onclick = () => handleLevel3Answer(btn, choice.label, q.answer);
+            grid.appendChild(btn);
+        });
+
+        setTimeout(() => playRadarAudio(), 400);
+    }
+
+    function playRadarAudio() {
+        const text = l3Shuffled[l3Index].audioText;
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = "en-GB";
+            utterance.rate = 0.92;
+            window.speechSynthesis.speak(utterance);
+        } else {
+            showFeedback('Сигнал: "' + text + '"', "#e67e22");
+        }
+    }
+
+    function handleLevel3Answer(btn, chosenLabel, correctLabel) {
+        if (l3Locked || btn.classList.contains("wrong")) return;
+
+        if (chosenLabel === correctLabel) {
+            l3Locked = true;
+            btn.classList.add("correct");
+            document.querySelectorAll(".l3-choice-btn").forEach(b => b.disabled = true);
+            completedTasks++;
+            updateXP(100);
+            showFeedback("Точное попадание! +100 XP ✨", "#0e8c6d");
+
+            setTimeout(() => {
+                l3Index++;
+                if (l3Index < l3Shuffled.length) {
+                    renderLevel3Question();
+                } else {
+                    finishMission();
+                }
+            }, 1200);
+        } else {
+            userMistakes.push("L3: " + chosenLabel);
+            btn.classList.add("wrong");
+            showFeedback("Неверно! Послушай радар ещё раз и попробуй снова. ❌", "#d63031");
+        }
+    }
+
+    // --- GOOGLE SUBMISSION ---
+    function sendResultsToGoogle() {
+        const params = new URLSearchParams();
+        params.append("name", TEST_NAME);
+        params.append("score", completedTasks);
+        params.append("total", totalTasks);
+        params.append("mistakes", userMistakes.join(", "));
+
+        fetch(SEND_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: params
+        })
+        .then(() => {
+            const statusEl = document.getElementById("send-status");
+            statusEl.textContent = "Results sent successfully! ✅";
+            statusEl.style.color = "#0e8c6d";
+        })
+        .catch(() => {
+            const statusEl = document.getElementById("send-status");
+            statusEl.textContent = "Offline — results saved on this device only 📴";
+            statusEl.style.color = "#d63031";
+        });
+    }
+
+    function finishMission() {
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+        }
+        showFeedback("", "#2d3436");
+        document.getElementById("level-3").classList.add("hidden");
+        const finalScreen = document.getElementById("final-screen");
+        finalScreen.style.display = "block";
+        document.getElementById("final-xp").textContent = "Твой финальный счёт: " + xp + " XP";
+        document.getElementById("final-tasks").textContent = "Выполнено заданий: " + completedTasks + " из " + totalTasks;
+        sendResultsToGoogle();
+    }
+
+    startMission();
 </script>
-
 </body>
 </html>
