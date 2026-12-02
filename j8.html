@@ -1,387 +1,543 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<title>Quiz: Personal Info (Easy)</title>
-<style>
-  /* Underwater Theme CSS */
-  body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(to bottom, #0076a3 0%, #00bfff 100%);
-    padding: 20px;
-    color: #fff;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
-    overflow: hidden;
-    position: relative;
-  }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style & Personality Lab: EN-RU</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-start: #1e1b4b;
+            --bg-end: #312e81;
+            --card-bg: #ffffff;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            
+            --primary: #8b5cf6;
+            --primary-hover: #7c3aed;
+            --accent: #ec4899;
+            
+            --correct: #10b981;
+            --correct-bg: #d1fae5;
+            --wrong: #ef4444;
+            --wrong-bg: #fee2e2;
+            --selected-border: #f59e0b;
+            --selected-bg: #fef3c7;
+        }
 
-  /* Bubble background animation */
-  .bubble {
-    position: absolute;
-    bottom: -100px;
-    width: 20px;
-    height: 20px;
-    background-color: rgba(255, 255, 255, 0.3);
-    border-radius: 50%;
-    animation: rise 15s infinite ease-in;
-    pointer-events: none;
-  }
-  .bubble:nth-child(2) { width: 15px; height: 15px; animation-duration: 10s; left: 10%; }
-  .bubble:nth-child(3) { width: 25px; height: 25px; animation-duration: 12s; left: 20%; background-color: rgba(255, 255, 255, 0.4); }
-  .bubble:nth-child(4) { width: 18px; height: 18px; animation-duration: 8s; left: 30%; }
-  .bubble:nth-child(5) { width: 22px; height: 22px; animation-duration: 14s; left: 40%; }
-  .bubble:nth-child(6) { width: 16px; height: 16px; animation-duration: 9s; left: 50%; background-color: rgba(255, 255, 255, 0.5); }
-  .bubble:nth-child(7) { width: 20px; height: 20px; animation-duration: 11s; left: 60%; }
-  @keyframes rise {
-    0% { transform: translateY(0) scale(1); opacity: 1; }
-    100% { transform: translateY(-120vh) scale(0.7); opacity: 0.1; }
-  }
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background: linear-gradient(135deg, var(--bg-start), var(--bg-end)); 
+            text-align: center; 
+            color: var(--text-dark); 
+            margin: 0; 
+            padding: 20px; 
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-  .quiz-container {
-    max-width: 650px;
-    width: 100%;
-    background: rgba(0, 50, 100, 0.85);
-    padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
-    text-align: center;
-    border: 2px solid #4dceff;
-    position: relative;
-    z-index: 10;
-  }
-  h1 {
-    color: #4dceff;
-    font-size: 2em;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-    margin-top: 0;
-    margin-bottom: 20px;
-  }
-  #question-number-bubble {
-      position: absolute;
-      top: -15px;
-      right: -15px;
-      background-color: #ffeb3b;
-      color: #003366;
-      border-radius: 50%;
-      width: 45px;
-      height: 45px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-weight: bold;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-      font-size: 1.1em;
-  }
-  
-  .question-area h2 {
-    font-size: 1.3em;
-    margin-bottom: 10px;
-    color: #ffeb3b;
-    min-height: 2em;
-  }
-  
-  .visual {
-    font-size: 4em;
-    margin-bottom: 20px;
-    text-shadow: 0 4px 6px rgba(0,0,0,0.3);
-  }
+        .game-container { 
+            max-width: 950px; 
+            width: 100%;
+            margin: 0 auto; 
+            padding: 30px; 
+            background: rgba(255, 255, 255, 0.95); 
+            border-radius: 24px; 
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3); 
+            backdrop-filter: blur(10px);
+        }
 
-  /* Simplified Options */
-  .options {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 20px;
-  }
+        h1 { 
+            margin-top: 0; 
+            color: var(--bg-start); 
+            font-size: 2.2em; 
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        
+        .level { display: none; }
+        .active { display: block; animation: fadeIn 0.4s ease; }
 
-  .options button {
-    padding: 16px 20px;
-    border: none;
-    border-radius: 12px;
-    background-color: #00bcd4;
-    color: white;
-    cursor: pointer;
-    font-size: 1.1em;
-    font-weight: bold;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-    transition: background-color 0.2s, transform 0.1s;
-  }
-  
-  .options button:hover:enabled {
-    background-color: #0097a7;
-    transform: scale(1.02);
-  }
-  
-  .options button:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-      box-shadow: none;
-  }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        #score-board { 
+            font-size: 1.1em; 
+            background: #f3f4f6; 
+            padding: 12px 25px; 
+            border-radius: 15px; 
+            border: 2px solid #e5e7eb; 
+            margin-bottom: 25px; 
+            display: inline-flex; 
+            gap: 25px; 
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
 
-  .feedback {
-    margin-top: 20px;
-    padding: 12px;
-    border-radius: 8px;
-    display: none;
-    font-weight: bold;
-    font-size: 1.1em;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-  }
-  .correct { background-color: #a7f3d0; color: #065f46; }
-  .wrong { background-color: #fecaca; color: #991b1b; }
-  
-  #nextButton {
-    margin-top: 20px;
-    padding: 15px 40px;
-    background-color: #ffeb3b;
-    color: #333;
-    border: none;
-    border-radius: 50px;
-    cursor: pointer;
-    font-size: 1.1em;
-    font-weight: bold;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    transition: transform 0.1s;
-  }
-  #nextButton:active { transform: scale(0.95); }
-  
-  #results {
-    font-size: 1.6em;
-    color: #ffeb3b;
-    text-shadow: 1px 1px 0 #000;
-    line-height: 1.5;
-  }
+        .game-board {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 420px;
+        }
+        
+        .column h3 {
+            margin: 0 0 10px 0;
+            color: var(--bg-start);
+            font-size: 1.1em;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
 
-  .status-msg {
-      margin-top: 20px;
-      font-size: 1.1rem;
-      font-weight: bold;
-      min-height: 20px;
-  }
-</style>
+        .card { 
+            padding: 16px 20px; 
+            background: var(--card-bg); 
+            border-radius: 16px; 
+            border: 2px solid #e5e7eb;
+            border-bottom: 5px solid #d1d5db;
+            font-size: 1.05em; 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: all 0.15s ease;
+            user-select: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            word-wrap: break-word;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 70px;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .card:hover:not(.matched) { 
+            transform: translateY(-2px); 
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1); 
+            border-color: #cbd5e1;
+        }
+
+        .card.selected { 
+            border-color: var(--selected-border); 
+            border-bottom-color: #b45309;
+            background: var(--selected-bg);
+            transform: translateY(2px); 
+            box-shadow: none;
+        }
+
+        .card.matched { 
+            background: var(--correct-bg); 
+            border-color: var(--correct); 
+            border-bottom-color: #047857;
+            color: #065f46; 
+            cursor: default; 
+            pointer-events: none; 
+            opacity: 0.7; 
+            transform: translateY(3px);
+            box-shadow: none;
+        }
+
+        .card.wrong-match { 
+            background: var(--wrong-bg); 
+            border-color: var(--wrong); 
+            border-bottom-color: #b91c1c;
+            color: #991b1b;
+            animation: shake 0.4s; 
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+
+        .feedback { 
+            font-weight: 800; 
+            min-height: 30px; 
+            margin-top: 20px; 
+            font-size: 1.2em; 
+            transition: color 0.3s ease;
+        }
+        
+        button { 
+            padding: 14px 35px; 
+            font-size: 1.1em; 
+            cursor: pointer; 
+            color: white; 
+            border: none; 
+            border-radius: 12px; 
+            transition: 0.2s;
+            font-family: inherit; 
+            font-weight: 800; 
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(139, 92, 246, 0.4);
+            background: var(--primary);
+        }
+        
+        button:hover { 
+            background: var(--primary-hover); 
+            transform: translateY(-2px); 
+        }
+        button:active { transform: translateY(1px); }
+
+        /* PARTY EFFECT */
+        .salute {
+            position: absolute; 
+            width: 10px; 
+            height: 10px; 
+            border-radius: 50%; 
+            pointer-events: none; 
+            z-index: 999;
+            animation: explode 0.8s ease-out forwards;
+        }
+        @keyframes explode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+        
+        .status-msg {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 15px;
+            min-height: 20px;
+            color: var(--text-light);
+        }
+
+        @media (max-width: 600px) {
+            .game-board { flex-direction: column; align-items: center; gap: 30px; }
+            .column { width: 100%; max-width: 100%; }
+            h1 { font-size: 1.6em; }
+        }
+    </style>
 </head>
 <body>
 
-    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
-    <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
-
-<div class="quiz-container">
-  <h1>Personal Info & Spelling</h1>
-  <div id="question-number-bubble"></div>
-  
-  <div id="quiz-area">
-    <div class="question-area">
-      <h2 id="question-text"></h2>
-      <div class="visual" id="question-visual"></div>
-      
-      <div class="options" id="options-container"></div>
+<div class="game-container" id="main-box">
+    <h1>✨ Style & Personality Lab ✨</h1>
+    <div id="score-board">
+        <span>Level: <span id="level-display">1</span> / 3</span>
+        <span>Score: <span id="score">0</span></span>
     </div>
-    <div class="feedback" id="feedback-area"></div>
-    <button id="nextButton" onclick="nextAction()">Next Question</button>
-  </div>
-  
-  <div id="results"></div>
-  <div id="send-status" class="status-msg"></div>
+
+    <!-- MAIN EXERCISE LEVEL -->
+    <div id="level1" class="level active">
+        <h3 id="level-title">Level 1: Appearance & Features</h3>
+        
+        <div class="game-board">
+            <div class="column" id="left-col">
+                <h3>🇬🇧 English</h3>
+            </div>
+            <div class="column" id="right-col">
+                <h3>🇷🇺 Russian</h3>
+            </div>
+        </div>
+        
+        <div id="feedback" class="feedback"></div>
+    </div>
+
+    <!-- WIN SCREEN -->
+    <div id="win-screen" class="level">
+        <h2 style="font-size: 2.5em; color: var(--primary); margin-bottom: 10px;">MASTER COMPLETE! 🏆</h2>
+        <p style="font-size: 1.2em; color: var(--text-light); font-weight: 600;">You successfully matched all vocabulary!</p>
+        
+        <!-- Status Message for Google Sheets Sync -->
+        <div id="send-status" class="status-msg"></div>
+        
+        <button onclick="initGame()">Play Again 🔄</button>
+    </div>
 </div>
 
 <script>
-  // ========== TRACKING DATA ==========
-  const TEST_NAME = "Easy Personal Information & Spelling";
-  let userMistakes = [];
-  let score = 0;
+    // ========== TRACKING DATA ==========
+    const TEST_NAME = "Style & Personality Lab (EN-RU)";
+    let userMistakes = [];
+    let correctMatchesCount = 0;
 
-  const questions_data = [
-    { 
-      question: "Answer: Diego Alvarez", 
-      visual: "👤", 
-      options: ["What's your name?", "Where do you live?", "How old are you?"], 
-      answer: "What's your name?" 
-    },
-    { 
-      question: "Answer: 17 North Road", 
-      visual: "🏠", 
-      options: ["What's your email?", "What's your phone number?", "Where do you live?"], 
-      answer: "Where do you live?" 
-    },
-    { 
-      question: "Answer: diego@xnet.com", 
-      visual: "📧", 
-      options: ["What's your name?", "What's your email address?", "Where are you from?"], 
-      answer: "What's your email address?" 
-    },
-    { 
-      question: "Answer: 06657 241682", 
-      visual: "📞", 
-      options: ["What's your phone number?", "How do you spell it?", "What's your address?"], 
-      answer: "What's your phone number?" 
-    },
-    { 
-      question: "Answer: D-I-E-G-O", 
-      visual: "🔤", 
-      options: ["How are you?", "What's your name?", "How do you spell that?"], 
-      answer: "How do you spell that?" 
-    },
-    { 
-      question: "How do you say @ in an email?", 
-      visual: "📧", 
-      options: ["at", "dot", "and"], 
-      answer: "at" 
-    },
-    { 
-      question: "How do you say .com in an email?", 
-      visual: "📧", 
-      options: ["dot com", "at com", "point com"], 
-      answer: "dot com" 
-    },
-    { 
-      question: "How do you say 0 in a phone number?", 
-      visual: "📞", 
-      options: ["oh or zero", "only zero", "only oh"], 
-      answer: "oh or zero" 
-    },
-    { 
-      question: "How do you say 33 in a phone number?", 
-      visual: "📞", 
-      options: ["thirty three", "double three", "three three"], 
-      answer: "double three" 
-    },
-    { 
-      question: "Answer: Kate", 
-      visual: "👧", 
-      options: ["How old are you?", "What's your name?", "Where do you live?"], 
-      answer: "What's your name?" 
-    }
-  ];
+    let score = 0;
+    let currentLevel = 1;
+    let matchesFound = 0;
+    let selectedLeft = null;
+    let selectedRight = null;
+    let isChecking = false;
 
-  let questions = [...questions_data];
-  let currentQuestionIndex = 0;
-  let answered = false;
-  const totalQuestionsCount = questions_data.length;
+    // --- LEVEL DATA ---
 
-  const questionNumberBubble = document.getElementById('question-number-bubble');
-  const questionTextElem = document.getElementById('question-text');
-  const questionVisualElem = document.getElementById('question-visual');
-  const optionsContainer = document.getElementById('options-container');
-  const feedbackArea = document.getElementById('feedback-area');
-  const nextButton = document.getElementById('nextButton');
+    // Level 1: Appearance (Body & Hair)
+    const level1Data = [
+        { id: 1, left: "Slim", right: "Стройный" },
+        { id: 2, left: "Overweight", right: "С лишним весом" },
+        { id: 3, left: "Frizzy", right: "Вьющийся" },
+        { id: 4, left: "Straight", right: "Прямой" },
+        { id: 5, left: "Bushy", right: "Густой" }
+    ];
 
-  function loadQuestion() {
-    if (currentQuestionIndex >= questions.length) {
-      showResults();
-      return;
-    }
-    
-    questionNumberBubble.textContent = `${currentQuestionIndex + 1}/${questions.length}`;
-    answered = false;
-    nextButton.style.display = 'none';
-    feedbackArea.style.display = 'none';
-    optionsContainer.innerHTML = '';
+    // Level 2: Character & Personality
+    const level2Data = [
+        { id: 1, left: "Well-built", right: "Крепкого телосложения" },
+        { id: 2, left: "Too concerned", right: "Слишком обеспокоенный" },
+        { id: 3, left: "False", right: "Ложный" },
+        { id: 4, left: "Pride", right: "Гордость" }
+    ];
 
-    const currentQ = questions[currentQuestionIndex];
-    questionTextElem.textContent = currentQ.question;
-    questionVisualElem.textContent = currentQ.visual || '';
-    
-    // Shuffle options for replayability
-    const shuffledOptions = [...currentQ.options].sort(() => Math.random() - 0.5);
-    
-    shuffledOptions.forEach(option => {
-      const button = document.createElement('button');
-      button.textContent = option;
-      button.onclick = () => checkAnswer(option, currentQ.answer, button);
-      optionsContainer.appendChild(button);
-    });
-  }
+    // Level 3: Actions & Influence
+    const level3Data = [
+        { id: 1, left: "Looking", right: "Выглядящий" },
+        { id: 2, left: "Match", right: "Соответствовать" },
+        { id: 3, left: "Influences", right: "Влияет" },
+        { id: 4, left: "Concentrate", right: "Концентрироваться" },
+        { id: 5, left: "Comments", right: "Комментарии" },
+        { id: 6, left: "Develops", right: "Развивает" }
+    ];
 
-  function checkAnswer(selectedOption, correctAnswer, buttonElement) {
-    if (answered) return;
-    answered = true;
+    const allLevels = [level1Data, level2Data, level3Data];
+    const levelTitles = [
+        "Level 1: Appearance & Features",
+        "Level 2: Character & Personality",
+        "Level 3: Actions & Influence"
+    ];
 
-    // Disable all buttons
-    const allButtons = optionsContainer.querySelectorAll('button');
-    allButtons.forEach(btn => btn.disabled = true);
+    // Calculate total for final score
+    const totalQuestions = level1Data.length + level2Data.length + level3Data.length;
 
-    if (selectedOption === correctAnswer) {
-      // Correct
-      buttonElement.style.backgroundColor = '#28a745';
-      feedbackArea.style.display = 'block';
-      feedbackArea.innerHTML = '✅ Great!';
-      feedbackArea.classList.add('correct');
-      feedbackArea.classList.remove('wrong');
-      score++;
-    } else {
-      // Wrong
-      userMistakes.push(selectedOption);
-      buttonElement.style.backgroundColor = '#dc3545';
-      
-      // Highlight correct button
-      allButtons.forEach(btn => {
-        if (btn.textContent === correctAnswer) {
-          btn.style.backgroundColor = '#28a745';
+    // --- SHUFFLE UTILITY (Fisher-Yates) ---
+    function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
         }
-      });
-
-      feedbackArea.style.display = 'block';
-      feedbackArea.innerHTML = `❌ Oops! The answer is: ${correctAnswer}`;
-      feedbackArea.classList.add('wrong');
-      feedbackArea.classList.remove('correct');
+        return arr;
     }
 
-    nextButton.style.display = 'block';
-  }
+    // --- PARTY EFFECT ---
+    function triggerSalute() {
+        const box = document.getElementById('main-box');
+        const colors = ['#8b5cf6', '#ec4899', '#06b6d4', '#f59e0b', '#10b981'];
+        for (let i = 0; i < 20; i++) {
+            const part = document.createElement('div');
+            part.className = 'salute';
+            part.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            const x = Math.random() * (box.offsetWidth - 20);
+            const y = Math.random() * (box.offsetHeight - 20);
+            part.style.left = x + 'px';
+            part.style.top = y + 'px';
+            part.style.setProperty('--tx', (Math.random() - 0.5) * 250 + 'px');
+            part.style.setProperty('--ty', (Math.random() - 0.5) * 250 + 'px');
+            box.appendChild(part);
+            setTimeout(() => part.remove(), 800);
+        }
+    }
 
-  function nextAction() {
-    currentQuestionIndex++;
-    loadQuestion();
-  }
+    // --- GAME LOGIC ---
+    function initGame() {
+        score = 0;
+        currentLevel = 1;
+        correctMatchesCount = 0;
+        userMistakes = [];
+        
+        document.getElementById('score').innerText = score;
+        document.getElementById('level-display').innerText = currentLevel;
+        document.getElementById('win-screen').classList.remove('active');
+        document.getElementById('level1').classList.add('active');
+        
+        const statusEl = document.getElementById('send-status');
+        if(statusEl) statusEl.innerText = "";
 
-  function showResults() {
-    document.getElementById('quiz-area').style.display = 'none';
-    questionNumberBubble.style.display = 'none';
-    const resultsDiv = document.getElementById('results');
-    resultsDiv.innerHTML = `🌟 Quiz Finished!<br>Your score: ${score} out of ${totalQuestionsCount}!<br>🎉 Great job!`;
-    
-    sendResultsToGoogle();
-  }
+        loadLevel(currentLevel);
+    }
 
-  // ========== GOOGLE SHEETS SENDING FUNCTION ==========
-  function sendResultsToGoogle() {
-      const url = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
-      
-      const formData = new URLSearchParams();
-      formData.append("name", TEST_NAME);
-      formData.append("score", score);
-      formData.append("total", totalQuestionsCount);
-      formData.append("mistakes", userMistakes.join(', '));
+    function loadLevel(levelNum) {
+        matchesFound = 0;
+        selectedLeft = null;
+        selectedRight = null;
+        isChecking = false;
+        
+        document.getElementById('feedback').innerText = "";
+        document.getElementById('level-title').innerText = levelTitles[levelNum - 1];
+        
+        const data = allLevels[levelNum - 1];
+        renderCards(data);
+    }
 
-      const statusEl = document.getElementById('send-status');
-      statusEl.style.color = "#ffeb3b";
-      statusEl.innerText = "Sending telemetry data...";
+    function renderCards(data) {
+        const leftCol = document.getElementById('left-col');
+        const rightCol = document.getElementById('right-col');
+        
+        // Clear existing cards
+        leftCol.querySelectorAll('.card').forEach(c => c.remove());
+        rightCol.querySelectorAll('.card').forEach(c => c.remove());
 
-      fetch(url, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: {
-              'Content-Type': 'application/x-www-form-urlencoded'
-          },
-          body: formData.toString()
-      })
-      .then(() => {
-          statusEl.style.color = '#28a745'; // Green
-          statusEl.innerText = "Results sent successfully! ✅";
-      })
-      .catch((error) => {
-          console.error("Error sending results:", error);
-          statusEl.style.color = '#dc3545'; // Red
-          statusEl.innerText = "Failed to send results ❌.";
-      });
-  }
-  
-  window.onload = loadQuestion;
+        // Create Left Cards (original order)
+        data.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerText = item.left;
+            card.dataset.id = item.id;
+            card.onclick = () => handleCardClick(card, 'left');
+            leftCol.appendChild(card);
+        });
+
+        // Shuffle Right Cards (Fisher-Yates)
+        const shuffledRight = shuffleArray(data);
+        shuffledRight.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerText = item.right;
+            card.dataset.id = item.id;
+            card.onclick = () => handleCardClick(card, 'right');
+            rightCol.appendChild(card);
+        });
+    }
+
+    function handleCardClick(card, side) {
+        if (isChecking || card.classList.contains('matched')) return;
+        
+        if (card.classList.contains('selected')) {
+            card.classList.remove('selected');
+            if (side === 'left') selectedLeft = null;
+            else selectedRight = null;
+            return;
+        }
+
+        if (side === 'left') {
+            if (selectedLeft) selectedLeft.classList.remove('selected');
+            selectedLeft = card;
+        } else {
+            if (selectedRight) selectedRight.classList.remove('selected');
+            selectedRight = card;
+        }
+        
+        card.classList.add('selected');
+
+        if (selectedLeft && selectedRight) {
+            checkMatch();
+        }
+    }
+
+    function checkMatch() {
+        isChecking = true;
+        const leftId = selectedLeft.dataset.id;
+        const rightId = selectedRight.dataset.id;
+        const feed = document.getElementById('feedback');
+
+        if (leftId === rightId) {
+            // Match found
+            score += 10;
+            correctMatchesCount++;
+            matchesFound++;
+            document.getElementById('score').innerText = score;
+            
+            feed.innerText = "Correct match! ✅";
+            feed.style.color = "var(--correct)";
+            
+            selectedLeft.classList.remove('selected');
+            selectedRight.classList.remove('selected');
+            selectedLeft.classList.add('matched');
+            selectedRight.classList.add('matched');
+            
+            triggerSalute();
+            
+            selectedLeft = null;
+            selectedRight = null;
+            isChecking = false;
+
+            const totalPairs = allLevels[currentLevel - 1].length;
+            if (matchesFound === totalPairs) {
+                setTimeout(nextLevel, 1200);
+            }
+        } else {
+            // Wrong match
+            feed.innerText = "Incorrect pairing! ❌";
+            feed.style.color = "var(--wrong)";
+            
+            // Record mistake
+            userMistakes.push(selectedLeft.innerText + " <> " + selectedRight.innerText);
+            
+            const lCard = selectedLeft;
+            const rCard = selectedRight;
+            
+            lCard.classList.add('wrong-match');
+            rCard.classList.add('wrong-match');
+            
+            setTimeout(() => {
+                lCard.classList.remove('wrong-match', 'selected');
+                rCard.classList.remove('wrong-match', 'selected');
+                selectedLeft = null;
+                selectedRight = null;
+                isChecking = false;
+                feed.innerText = "";
+            }, 800);
+        }
+    }
+
+    function nextLevel() {
+        currentLevel++;
+        if (currentLevel > 3) {
+            showWin();
+        } else {
+            document.getElementById('level-display').innerText = currentLevel;
+            loadLevel(currentLevel);
+        }
+    }
+
+    function showWin() {
+        document.getElementById('level1').classList.remove('active');
+        document.getElementById('win-screen').classList.add('active');
+        for(let i=0; i<4; i++) setTimeout(triggerSalute, i*300);
+        
+        sendResultsToGoogle();
+    }
+
+    // ========== GOOGLE SHEETS SENDING FUNCTION ==========
+    function sendResultsToGoogle() {
+        const url = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+        
+        const formData = new URLSearchParams();
+        formData.append("name", TEST_NAME);
+        formData.append("score", correctMatchesCount);
+        formData.append("total", totalQuestions);
+        formData.append("mistakes", userMistakes.join(', '));
+
+        const statusEl = document.getElementById('send-status');
+        statusEl.innerText = "Sending data...";
+
+        fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+            },
+            body: formData.toString()
+        })
+        .then(() => {
+            statusEl.style.color = '#10b981'; // Green
+            statusEl.innerText = "Results request sent"; // Strict requirement
+        })
+        .catch((error) => {
+            console.error("Error sending results:", error);
+            statusEl.style.color = '#ef4444'; // Red
+            statusEl.innerText = "Failed to send results ❌.";
+        });
+    }
+
+    // Start
+    initGame();
 </script>
-
 </body>
 </html>

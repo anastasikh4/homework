@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion & Style (RU-EN)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --duo-green: #58cc02;
+            --duo-green-dark: #46a302;
+            --duo-blue: #1cb0f6;
+            --duo-gray: #e5e5e5;
+            --duo-text: #4b4b4b;
+            --duo-red: #ff4b4b;
+            --duo-light-green: #d7ffb1;
+            --duo-light-red: #ffdfe0;
+            --duo-purple: #ce82ff;
+            --duo-light-purple: #f3e5ff;
+            --duo-orange: #ff9f43;
+            --duo-light-orange: #ffeaa7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #fff;
+            color: var(--duo-text);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 15px;
+            font-size: 13px;
+            padding-bottom: 120px; /* Space for footer */
+        }
+
+        .progress-container {
+            width: 100%;
+            max-width: 500px;
+            height: 12px;
+            background-color: var(--duo-gray);
+            border-radius: 8px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background-color: var(--duo-green);
+            transition: width 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .card {
+            max-width: 500px;
+            width: 100%;
+            padding: 15px;
+        }
+
+        h1 {
+            font-weight: 800;
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--duo-text);
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 16px;
+            font-weight: 800;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            color: var(--duo-text);
+        }
+
+        /* Vocabulary Boxes */
+        .vocab-box {
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            line-height: 1.6;
+            box-shadow: 0 3px 0;
+        }
+
+        .purple-box {
+            background-color: var(--duo-light-purple);
+            border: 2px solid var(--duo-purple);
+            box-shadow: 0 3px 0 var(--duo-purple);
+        }
+        .purple-box strong { color: #9b59b6; font-weight: 800; }
+
+        .orange-box {
+            background-color: var(--duo-light-orange);
+            border: 2px solid var(--duo-orange);
+            box-shadow: 0 3px 0 var(--duo-orange);
+        }
+        .orange-box strong { color: #d35400; font-weight: 800; }
+
+        .vocab-box ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 8px 0 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+        }
+
+        .vocab-box li {
+            background: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            font-weight: 700;
+            font-size: 12px;
+            color: var(--duo-blue);
+        }
+
+        /* Letter / Question Boxes */
+        .letter-box {
+            border: 2px solid var(--duo-gray);
+            border-radius: 12px;
+            padding: 20px;
+            line-height: 2.2;
+            font-size: 14px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 0 var(--duo-gray);
+            background: #fafafa;
+        }
+
+        .letter-box p {
+            margin: 8px 0;
+        }
+
+        select {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            padding: 4px 10px;
+            border: 2px solid var(--duo-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            outline: none;
+            color: var(--duo-blue);
+            font-size: 13px;
+            transition: all 0.2s;
+            background: white;
+            min-width: 140px;
+        }
+
+        select:focus {
+            border-color: var(--duo-blue);
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            border-top: 2px solid var(--duo-gray);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            z-index: 100;
+        }
+
+        #check-btn {
+            background-color: var(--duo-green);
+            color: white;
+            border: none;
+            border-bottom: 3px solid var(--duo-green-dark);
+            padding: 10px 45px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        #check-btn:active {
+            border-bottom-width: 1px;
+            transform: translateY(2px);
+        }
+
+        .feedback-bar {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            padding: 0 10%;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 101;
+        }
+
+        .feedback-text {
+            font-size: 18px;
+            font-weight: 800;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .status-msg {
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .continue-btn {
+            background-color: var(--duo-green);
+            color: white;
+            border: none;
+            border-bottom: 3px solid var(--duo-green-dark);
+            padding: 10px 30px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .feedback-bar.correct-ui { display: flex; background-color: var(--duo-light-green); color: var(--duo-green-dark); }
+        .feedback-bar.incorrect-ui { display: flex; background-color: var(--duo-light-red); color: var(--duo-red); }
+    </style>
+</head>
+<body>
+
+    <div class="progress-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <div class="card">
+        <h1>Стиль и Мода</h1>
+
+        <!-- ================= SECTION 1: PATTERNS & STYLES ================= -->
+        <h2>Часть 1: Узоры и стили</h2>
+        <div class="vocab-box purple-box">
+            <strong>Выберите правильный перевод на английский.</strong>
+            <ul>
+                <li>floral</li>
+                <li>checked</li>
+                <li>baggy</li>
+                <li>elegant</li>
+                <li>plain</li>
+            </ul>
+        </div>
+
+        <div class="letter-box">
+            <p><strong>1.</strong> Дизайн с цветами — это <select id="A" onchange="updateProgress()">
+                <option value="">---</option>
+                <option value="floral">floral</option>
+                <option value="striped">striped</option>
+                <option value="patterned">patterned</option>
+            </select>.</p>
+
+            <p><strong>2.</strong> Рубашка в клетку — это <select id="B" onchange="updateProgress()">
+                <option value="">---</option>
+                <option value="polka-dot">polka-dot</option>
+                <option value="checked">checked</option>
+                <option value="plain">plain</option>
+            </select>.</p>
+
+            <p><strong>3.</strong> Очень свободная, мешковатая одежда — это <select id="C" onchange="updateProgress()">
+                <option value="">---</option>
+                <option value="tight-fitting">tight-fitting</option>
+                <option value="loose-fitting">loose-fitting</option>
+                <option value="baggy">baggy</option>
+            </select>.</p>
+
+            <p><strong>4.</strong> Платье для особого случая (шикарное) — это <select id="D" onchange="updateProgress()">
+                <option value="">---</option>
+                <option value="casual">casual</option>
+                <option value="elegant">elegant</option>
+                <option value="scruffy">scruffy</option>
+            </select>.</p>
+
+            <p><strong>5.</strong> Однотонная футболка без узоров — это <select id="E" onchange="updateProgress()">
+                <option value="">---</option>
+                <option value="plain">plain</option>
+                <option value="floral">floral</option>
+                <option value="striped">striped</option>
+            </select>.</p>
+        </div>
+
+        <!-- ================= SECTION 2: MATERIALS & VERBS ================= -->
+        <h2>Часть 2: Материалы и глаголы</h2>
+        <div class="vocab-box orange-box">
+            <strong>Выберите правильный перевод на английский.</strong>
+            <ul>
+                <li>leather</li>
+                <li>try it on</li>
+                <li>match</li>
+                <li>fit</li>
+                <li>wool</li>
+            </ul>
+        </div>
+
+        <div class="letter-box">
+            <p><strong>6.</strong> Куртка из натуральной кожи — это <select id="F" onchange="updateProgress()">
+                <option value="">---</option>
+                <option value="leather">leather</option>
+                <option value="cotton">cotton</option>
+                <option value="silk">silk</option>
+            </select> jacket.</p>
+
+            <p><strong>7.</strong> Могу я примерить это? — Can I <select id="G" onchange="updateProgress()">
+                <option value="">---</option>
+                <option value="wear">wear</option>
+                <option value="try it on">try it on</option>
+                <option value="go with">go with</option>
+            </select>?</p>
+
+            <p><strong>8.</strong> Твои туфли сочетаются с сумкой. — Your shoes <select id="H" onchange="updateProgress()">
+                <option value="">---</option>
+                <option value="suit">suit</option>
+                <option value="match">match</option>
+                <option value="fit">fit</option>
+            </select> your bag.</p>
+
+            <p><strong>9.</strong> Эти джинсы мне не по размеру. — These jeans don't <select id="I" onchange="updateProgress()">
+                <option value="">---</option>
+                <option value="fit">fit</option>
+                <option value="match">match</option>
+                <option value="suit">suit</option>
+            </select> me.</p>
+
+            <p><strong>10.</strong> Свитер из шерсти — это <select id="J" onchange="updateProgress()">
+                <option value="">---</option>
+                <option value="linen">linen</option>
+                <option value="nylon">nylon</option>
+                <option value="wool">wool</option>
+            </select> sweater.</p>
+        </div>
+    </div>
+
+    <div id="feedback-bar" class="feedback-bar">
+        <div class="feedback-text">
+            <span id="feedback-message">Correct!</span>
+            <span id="send-status" class="status-msg"></span>
+        </div>
+        <button class="continue-btn" onclick="resetUI()">ЕЩЕ РАЗ</button>
+    </div>
+
+    <div class="footer" id="footer">
+        <button id="check-btn" onclick="checkAnswers()">Проверить</button>
+    </div>
+
+    <script>
+        // ========== MANDATORY TRACKING DATA ==========
+        const TEST_NAME = "Fashion & Style (RU-EN)";
+        let userMistakes = [];
+
+        const answers = { 
+            A: "floral", 
+            B: "checked", 
+            C: "baggy", 
+            D: "elegant", 
+            E: "plain",
+            F: "leather", 
+            G: "try it on", 
+            H: "match", 
+            I: "fit", 
+            J: "wool"
+        };
+        const totalQuestions = Object.keys(answers).length;
+
+        // ========== SHUFFLE UTILITY (Fisher-Yates) ==========
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Shuffle dropdown options on load
+        function shuffleDropdownOptions() {
+            document.querySelectorAll('select').forEach(select => {
+                const options = Array.from(select.options);
+                // Remove first option (---) from shuffle
+                const defaultOption = options.shift(); 
+                
+                // Shuffle the rest
+                const shuffled = shuffleArray(options);
+                
+                // Clear and re-append
+                select.innerHTML = '';
+                select.appendChild(defaultOption);
+                shuffled.forEach(opt => select.appendChild(opt));
+            });
+        }
+
+        // ========== PROGRESS & LOGIC ==========
+        function updateProgress() {
+            const selects = document.querySelectorAll('select');
+            let filled = 0;
+            selects.forEach(s => { if(s.value !== "") filled++; });
+            document.getElementById('progress-bar').style.width = (filled / totalQuestions) * 100 + '%';
+        }
+
+        function checkAnswers() {
+            let correctCount = 0;
+            const selects = document.querySelectorAll('select');
+            let allFilled = Array.from(selects).every(s => s.value !== "");
+
+            if(!allFilled) return alert("Пожалуйста, заполните все пропуски!");
+
+            for (let id in answers) {
+                const select = document.getElementById(id);
+                if (select.value === answers[id]) {
+                    correctCount++;
+                    select.style.borderColor = "var(--duo-green)";
+                    select.style.backgroundColor = "#f0ffe8";
+                } else {
+                    // Track mistake
+                    userMistakes.push(select.value); 
+                    select.style.borderColor = "var(--duo-red)";
+                    select.style.backgroundColor = "#fff0f0";
+                }
+            }
+
+            const bar = document.getElementById('feedback-bar');
+            const msg = document.getElementById('feedback-message');
+            const footer = document.getElementById('footer');
+            
+            if (correctCount === totalQuestions) {
+                bar.className = "feedback-bar correct-ui";
+                msg.innerHTML = "✔️ Отлично! Все верно!";
+            } else {
+                bar.className = "feedback-bar incorrect-ui";
+                msg.innerHTML = `❌ ${correctCount}/${totalQuestions} Правильно`;
+            }
+            
+            footer.style.display = 'none';
+            
+            // Trigger Google Sheets upload
+            sendResultsToGoogle(correctCount, totalQuestions);
+        }
+
+        function resetUI() { 
+            document.getElementById('feedback-bar').className = "feedback-bar"; 
+            document.getElementById('footer').style.display = 'flex';
+            
+            // Reset select borders/backgrounds
+            document.querySelectorAll('select').forEach(s => {
+                s.style.borderColor = "var(--duo-gray)";
+                s.style.backgroundColor = "white";
+            });
+            
+            // Reset status message
+            const statusEl = document.getElementById('send-status');
+            statusEl.innerText = "";
+            statusEl.style.color = "inherit";
+        }
+
+        // ========== GOOGLE SHEETS SENDING FUNCTION ==========
+        function sendResultsToGoogle(score, total) {
+            const url = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+            
+            const formData = new URLSearchParams();
+            formData.append("name", TEST_NAME);
+            formData.append("score", score);
+            formData.append("total", total);
+            formData.append("mistakes", userMistakes.join(', '));
+
+            const statusEl = document.getElementById('send-status');
+            statusEl.style.color = "#666";
+            statusEl.innerText = "Отправка данных...";
+
+            fetch(url, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: formData.toString()
+            })
+            .then(() => {
+                statusEl.style.color = '#2ecc71'; // Green
+                statusEl.innerText = "Results request sent"; // Strict requirement
+            })
+            .catch((error) => {
+                console.error("Error sending results:", error);
+                statusEl.style.color = '#e74c3c'; // Red
+                statusEl.innerText = "Failed to send results ❌.";
+            });
+        }
+
+        // Initialize shuffle on load
+        window.onload = shuffleDropdownOptions;
+    </script>
+</body>
+</html>
