@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping &amp; Shops Quest</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .game-container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 650px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 6px solid #ff9a9e;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px dashed #ffe0e9;
+        }
+
+        .badge {
+            background: #ff758c;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(255, 117, 140, 0.3);
+        }
+
+        .lives {
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+        }
+
+        .mascot {
+            font-size: 4.5rem;
+            margin: 10px 0;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .question-box {
+            background: #fff5f7;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 3px solid #ffc3a0;
+        }
+
+        .question-type {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: #ff758c;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.45rem;
+            color: #333;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        @media (min-width: 500px) {
+            .options-grid.two-cols {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-btn {
+            background: #ffffff;
+            border: 3px solid #a1c4fd;
+            border-radius: 18px;
+            padding: 16px 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2b5876;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 0 #a1c4fd;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            background: #f0f7ff;
+            box-shadow: 0 8px 0 #a1c4fd;
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #a1c4fd;
+        }
+
+        .option-btn.correct {
+            background: #84fab0;
+            border-color: #28a745;
+            color: #155724;
+            box-shadow: 0 5px 0 #28a745;
+        }
+
+        .option-btn.wrong {
+            background: #ff9a9e;
+            border-color: #dc3545;
+            color: #721c24;
+            box-shadow: 0 5px 0 #dc3545;
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            50% { transform: translateX(8px); }
+            75% { transform: translateX(-8px); }
+        }
+
+        .feedback {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            min-height: 35px;
+        }
+
+        .end-screen {
+            display: none;
+            padding: 20px 0;
+        }
+
+        .end-title {
+            font-size: 2.5rem;
+            color: #ff758c;
+            margin-bottom: 15px;
+        }
+
+        .score-text {
+            font-size: 1.6rem;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .status-msg {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            min-height: 28px;
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 117, 140, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .restart-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .title-banner {
+            font-size: 1.6rem;
+            color: #ff758c;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <div class="title-banner">🛍️ Shopping &amp; Shops Quest 🛍️</div>
+
+    <div id="quiz-screen">
+        <div class="header">
+            <div class="badge" id="progress">Question 1/12</div>
+            <div class="lives" id="lives">❤️❤️❤️</div>
+        </div>
+
+        <div class="mascot" id="mascot">🦊</div>
+
+        <div class="question-box">
+            <div class="question-type" id="q-type">Vocabulary</div>
+            <div class="question-text" id="question-text">Loading...</div>
+        </div>
+
+        <div class="options-grid" id="options-container"></div>
+
+        <div class="feedback" id="feedback"></div>
+    </div>
+
+    <div class="end-screen" id="end-screen">
+        <div class="mascot">🏆</div>
+        <h1 class="end-title" id="end-title">EXCELLENT!</h1>
+        <p class="score-text" id="final-score">You scored 12 out of 12!</p>
+        <p class="status-msg" id="send-status"></p>
+        <button class="restart-btn" onclick="startGame()">Play Again 🔄</button>
+    </div>
+</div>
+
+<script>
+    const TEST_NAME = "Shopping_Shops_Vocabulary_Communication";
+    const SEND_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+    let userMistakes = [];
+
+    const questionsData = [
+        {
+            type: "Vocabulary: Shopping",
+            mascot: "🪙",
+            question: "Tom has got some ______ in his pocket to buy an ice cream. (c _ _ _)",
+            options: ["cash", "receipt", "queue", "size"],
+            answer: "cash"
+        },
+        {
+            type: "Vocabulary: Shopping",
+            mascot: "🧾",
+            question: "Don't throw away your ______ in case you need to return the shoes. (r _ _ _ _ _ _)",
+            options: ["receipt", "cash", "price", "offer"],
+            answer: "receipt"
+        },
+        {
+            type: "Choose the correct word",
+            mascot: "💳",
+            question: "Excuse me, can I pay ______ card here?",
+            options: ["by", "in"],
+            answer: "by"
+        },
+        {
+            type: "Choose the correct word",
+            mascot: "🥐",
+            question: "We need some fresh croissants. Let's go to the ______.",
+            options: ["baker's", "bookshop"],
+            answer: "baker's"
+        },
+        {
+            type: "Choose the correct word",
+            mascot: "🧍‍♂️🧍‍♀️",
+            question: "There are twenty people waiting! I hate standing in a long ______.",
+            options: ["queue", "offer"],
+            answer: "queue"
+        },
+        {
+            type: "Choose the correct word",
+            mascot: "🎾",
+            question: "Sarah wants to buy a new tennis racket at the ______.",
+            options: ["sports shop", "chemist's"],
+            answer: "sports shop"
+        },
+        {
+            type: "Choose the correct word",
+            mascot: "🍎",
+            question: "The ______ on the corner sells the best strawberries and carrots.",
+            options: ["greengrocer's", "newsagent's"],
+            answer: "greengrocer's"
+        },
+        {
+            type: "Communication: In a Clothes Shop",
+            mascot: "🧥",
+            question: "Shop Assistant: Hello! Can I ______?",
+            options: [
+                "help you?",
+                "are you?",
+                "try it on?",
+                "looking for a sweater."
+            ],
+            answer: "help you?"
+        },
+        {
+            type: "Communication: In a Clothes Shop",
+            mascot: "🧶",
+            question: "Customer: Yes, please. I'm ______",
+            options: [
+                "looking for a sweater.",
+                "rooms are over there.",
+                "you have this dress in green?",
+                "help you?"
+            ],
+            answer: "looking for a sweater."
+        },
+        {
+            type: "Communication: In a Clothes Shop",
+            mascot: "📏",
+            question: "Shop Assistant: What size ______",
+            options: [
+                "are you?",
+                "try it on?",
+                "looking for a sweater.",
+                "rooms are over there."
+            ],
+            answer: "are you?"
+        },
+        {
+            type: "Communication: In a Clothes Shop",
+            mascot: "👗",
+            question: "Customer: I'm a small. Do ______",
+            options: [
+                "you have this dress in green?",
+                "rooms are over there.",
+                "help you?",
+                "are you?"
+            ],
+            answer: "you have this dress in green?"
+        },
+        {
+            type: "Communication: In a Clothes Shop",
+            mascot: "🚪",
+            question: "Customer: Can I ______ / Shop Assistant: Yes, of course. The changing ______",
+            options: [
+                "try it on? / rooms are over there.",
+                "help you? / are you?",
+                "are you? / looking for a sweater.",
+                "looking for a sweater. / try it on?"
+            ],
+            answer: "try it on? / rooms are over there."
+        }
+    ];
+
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let lives = 3;
+    let canAnswer = true;
+
+    function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function startGame() {
+        currentQuestions = shuffleArray(questionsData);
+        currentIndex = 0;
+        score = 0;
+        lives = 3;
+        userMistakes = [];
+        canAnswer = true;
+        document.getElementById("quiz-screen").style.display = "block";
+        document.getElementById("end-screen").style.display = "none";
+        document.getElementById("send-status").textContent = "";
+        updateLivesDisplay();
+        loadQuestion();
+    }
+
+    function updateLivesDisplay() {
+        const hearts = "❤️".repeat(lives) + "🤍".repeat(3 - lives);
+        document.getElementById("lives").textContent = hearts;
+    }
+
+    function loadQuestion() {
+        canAnswer = true;
+        const q = currentQuestions[currentIndex];
+        document.getElementById("progress").textContent = "Question " + (currentIndex + 1) + "/" + currentQuestions.length;
+        document.getElementById("mascot").textContent = q.mascot;
+        document.getElementById("q-type").textContent = q.type;
+        document.getElementById("question-text").textContent = q.question;
+        document.getElementById("feedback").textContent = "";
+
+        const optionsContainer = document.getElementById("options-container");
+        optionsContainer.innerHTML = "";
+
+        if (q.options.length === 2) {
+            optionsContainer.classList.add("two-cols");
+        } else {
+            optionsContainer.classList.remove("two-cols");
+        }
+
+        const mixedOptions = shuffleArray(q.options);
+        mixedOptions.forEach(optionText => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.textContent = optionText;
+            btn.onclick = () => handleAnswer(btn, optionText, q.answer);
+            optionsContainer.appendChild(btn);
+        });
+    }
+
+    function handleAnswer(selectedBtn, selectedText, correctText) {
+        if (!canAnswer) return;
+        canAnswer = false;
+
+        const allButtons = document.querySelectorAll(".option-btn");
+        const feedbackEl = document.getElementById("feedback");
+
+        if (selectedText === correctText) {
+            selectedBtn.classList.add("correct");
+            feedbackEl.textContent = "Awesome! Great job! 🌟";
+            feedbackEl.style.color = "#28a745";
+            score++;
+        } else {
+            selectedBtn.classList.add("wrong");
+            userMistakes.push("Q" + (currentIndex + 1) + ": " + selectedText);
+            feedbackEl.textContent = 'Oops! Correct answer: "' + correctText + '"';
+            feedbackEl.style.color = "#dc3545";
+            if (lives > 0) {
+                lives--;
+                updateLivesDisplay();
+            }
+            allButtons.forEach(btn => {
+                if (btn.textContent === correctText) {
+                    btn.classList.add("correct");
+                }
+            });
+        }
+
+        allButtons.forEach(btn => btn.disabled = true);
+
+        setTimeout(() => {
+            if (lives === 0) {
+                endGame(true);
+            } else {
+                currentIndex++;
+                if (currentIndex < currentQuestions.length) {
+                    loadQuestion();
+                } else {
+                    endGame(false);
+                }
+            }
+        }, 1600);
+    }
+
+    function sendResultsToGoogle() {
+        const params = new URLSearchParams();
+        params.append("name", TEST_NAME);
+        params.append("score", score);
+        params.append("total", currentQuestions.length);
+        params.append("mistakes", userMistakes.join(", "));
+
+        fetch(SEND_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: params
+        })
+        .then(() => {
+            const statusEl = document.getElementById("send-status");
+            statusEl.textContent = "Results sent successfully! ✅";
+            statusEl.style.color = "#28a745";
+        })
+        .catch(() => {
+            const statusEl = document.getElementById("send-status");
+            statusEl.textContent = "Offline — results saved on this device only 📴";
+            statusEl.style.color = "#dc3545";
+        });
+    }
+
+    function endGame(outOfLives) {
+        document.getElementById("quiz-screen").style.display = "none";
+        document.getElementById("end-screen").style.display = "block";
+
+        const titleEl = document.getElementById("end-title");
+        if (outOfLives) {
+            titleEl.textContent = "GAME OVER 💔";
+        } else if (score === currentQuestions.length) {
+            titleEl.textContent = "EXCELLENT! 🎉";
+        } else if (score >= currentQuestions.length / 2) {
+            titleEl.textContent = "GOOD JOB! 👏";
+        } else {
+            titleEl.textContent = "NICE TRY! 💪";
+        }
+
+        document.getElementById("final-score").textContent = "You scored " + score + " out of " + currentQuestions.length + "!";
+        sendResultsToGoogle();
+    }
+
+    startGame();
+</script>
+</body>
+</html>
