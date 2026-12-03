@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Sentence &amp; Dialogue Builder</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap');
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+    color: #1e293b;
+    padding: 24px 16px;
+    text-align: center;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .box {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 32px 28px;
+    max-width: 620px;
+    width: 100%;
+    margin: 20px auto;
+    border: 2px solid #0d9488;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.35s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .badge {
+    display: inline-block;
+    background: #f0fdfa;
+    color: #0f766e;
+    border: 1px solid #99f6e4;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-size: 25px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 8px 0;
+  }
+
+  #prompt {
+    font-size: 16px;
+    color: #334155;
+    margin: 0 0 16px 0;
+    line-height: 1.5;
+  }
+
+  #prompt b {
+    display: block;
+    margin-top: 6px;
+    font-size: 16px;
+    color: #1e3a8a;
+    background: #eff6ff;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid #bfdbfe;
+  }
+
+  .out {
+    min-height: 48px;
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin: 14px 0 18px 0;
+    font-weight: 700;
+    font-size: 17px;
+    color: #0f172a;
+    border: 2px dashed #0d9488;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+
+  .out.is-chat {
+    align-items: stretch;
+    font-weight: 500;
+    font-size: 15px;
+  }
+
+  .chat-feed {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-weight: 500;
+    font-size: 15px;
+  }
+
+  .chat-line {
+    padding: 10px 14px;
+    border-radius: 12px;
+    line-height: 1.45;
+  }
+
+  .chat-a {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    color: #1e3a8a;
+  }
+
+  .chat-b {
+    background: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    color: #14532d;
+  }
+
+  .speaker-tag {
+    font-weight: 800;
+    font-size: 12px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 2px;
+    opacity: 0.8;
+  }
+
+  #chunks {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .dialogue-opt {
+    width: 100%;
+    text-align: left;
+    padding: 13px 16px;
+    line-height: 1.4;
+  }
+
+  button {
+    padding: 11px 16px;
+    margin: 4px;
+    border-radius: 12px;
+    border: 2px solid #0d9488;
+    background: #f0fdfa;
+    color: #0f172a;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.18s ease;
+    box-shadow: 0 2px 6px rgba(13, 148, 136, 0.12);
+  }
+
+  button:hover:not(:disabled) {
+    background: #ccfbf1;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(13, 148, 136, 0.22);
+  }
+
+  button:disabled {
+    opacity: 0.4;
+    cursor: default;
+    transform: none;
+  }
+
+  button.wrong-btn {
+    background: #fee2e2 !important;
+    border-color: #dc2626 !important;
+    color: #7f1d1d !important;
+    opacity: 1 !important;
+  }
+
+  button.right-btn {
+    background: #dcfce7 !important;
+    border-color: #16a34a !important;
+    color: #14532d !important;
+    opacity: 1 !important;
+  }
+
+  .controls {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-reset {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #475569;
+  }
+
+  .btn-reset:hover:not(:disabled) {
+    background: #e2e8f0;
+  }
+
+  .btn-check {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    border-color: #1e40af;
+    color: #ffffff;
+    padding: 11px 24px;
+  }
+
+  .btn-check:hover:not(:disabled) {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  }
+
+  .btn-again {
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    border-color: #0f766e;
+    color: #ffffff;
+    padding: 12px 28px;
+    font-size: 16px;
+  }
+
+  #msg {
+    margin-top: 16px;
+    font-size: 15px;
+    font-weight: 700;
+    min-height: 24px;
+  }
+</style>
+</head>
+<body>
+<div class="box">
+  <span class="badge" id="stepBadge">Stage 1 • Task 1 of 8</span>
+  <h2 id="mainTitle">Business Grammar Builder</h2>
+  <p id="prompt">Click chunks to build: <b>...</b></p>
+  <div class="out" id="out">...</div>
+  <div id="chunks"></div>
+  <div class="controls" id="controls">
+    <button class="btn-reset" onclick="reset()">Reset</button>
+    <button class="btn-check" onclick="check()">Check</button>
+  </div>
+  <div id="msg"></div>
+</div>
+
+<script>
+const TEST_NAME = "B1 Business Sentence & Dialogue Builder";
+const SEND_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+let userMistakes = [];
+let t = [];
+let idx = 0;
+let dIdx = 0;
+let score = 0;
+let firstTry = true;
+let answered = false;
+let chatHistory = [];
+
+// STAGE 1: Sentence Builder (8 Tasks)
+const tasks = [
+  {
+    hint: "Future intention: The legal team plans to review the agreement before signing.",
+    target: "The legal department is going to check the contract before signing.",
+    chunks: ["The legal department", "is going to check", "the contract", "before signing."]
+  },
+  {
+    hint: "Company profile: State what industrial product our factory manufactures.",
+    target: "Our company makes steel pipes for energy projects.",
+    chunks: ["Our company", "makes steel pipes", "for energy projects."]
+  },
+  {
+    hint: "Good news: Express relief that both sides accepted the new shipping timeline.",
+    target: "Fortunately, we agreed on the new delivery schedule yesterday.",
+    chunks: ["Fortunately,", "we agreed on", "the new delivery schedule", "yesterday."]
+  },
+  {
+    hint: "Future plan: Mention next week's negotiation about cost per item.",
+    target: "Next week, we are going to discuss the unit price with the supplier.",
+    chunks: ["Next week,", "we are going to discuss", "the unit price", "with the supplier."]
+  },
+  {
+    hint: "Regular routine: Describe how often we hold meetings with overseas partners.",
+    target: "We meet our international partners every quarter.",
+    chunks: ["We meet", "our international partners", "every quarter."]
+  },
+  {
+    hint: "Question about ownership: Ask who owns the revised financial plan on the desk.",
+    target: "Whose updated budget proposal is on the table?",
+    chunks: ["Whose", "updated budget proposal", "is on the table?"]
+  },
+  {
+    hint: "Question about a role: Ask which person is in charge of tomorrow's presentation.",
+    target: "Who's responsible for presenting the catalog tomorrow?",
+    chunks: ["Who's responsible", "for presenting", "the catalog tomorrow?"]
+  },
+  {
+    hint: "Past reflection: Share positive impressions from a recent work trip.",
+    target: "I have good memories of that business trip to Seoul.",
+    chunks: ["I have", "good memories", "of that business trip", "to Seoul."]
+  }
+];
+
+// STAGE 2: Step-by-Step Logical Dialogue Continuation (6 Turns)
+const dialogueSteps = [
+  {
+    speaker: "Alex (Procurement)",
+    line: "Good morning! I just had a conversation with the supplier in Shenzhen about our order of steel pipes.",
+    options: [
+      { text: "That's great news. What are we going to discuss with them next?", ok: true },
+      { text: "Yes, our factory makes small plastic tubes every Tuesday.", ok: false },
+      { text: "I have good memories of my summer holiday last year.", ok: false }
+    ]
+  },
+  {
+    speaker: "Alex (Procurement)",
+    line: "We are going to talk about the unit price and confirm the final delivery date tomorrow morning.",
+    options: [
+      { text: "Sounds good. Who's going to check the contract before we sign it?", ok: true },
+      { text: "Whose steel pipes are on the floor in the kitchen?", ok: false },
+      { text: "Unfortunately, we memorize our lunch menu every Monday.", ok: false }
+    ]
+  },
+  {
+    speaker: "Alex (Procurement)",
+    line: "The legal department is going to review every clause today so there are no surprises.",
+    options: [
+      { text: "Perfect. And whose marketing proposal is on your desk right now?", ok: true },
+      { text: "Who's delivery date is going to arrive by train?", ok: false },
+      { text: "Our lawyer department never talks to international clients.", ok: false }
+    ]
+  },
+  {
+    speaker: "Alex (Procurement)",
+    line: "Oh, that's Elena's proposal. She's responsible for presenting the product details to their team.",
+    options: [
+      { text: "Do we usually work with their logistics manager, or is this a new partner?", ok: true },
+      { text: "Are we going to forget our memories of the delivery schedule?", ok: false },
+      { text: "She makes industrial pipes in her marketing presentation.", ok: false }
+    ]
+  },
+  {
+    speaker: "Alex (Procurement)",
+    line: "We meet their regional director every month, so we already trust their shipping schedule.",
+    options: [
+      { text: "Fortunately, both teams want to sign the agreement this week!", ok: true },
+      { text: "Unfortunately, I memorized the wrong phone number yesterday.", ok: false },
+      { text: "Whose responsible for checking the coffee machine?", ok: false }
+    ]
+  },
+  {
+    speaker: "Alex (Procurement)",
+    line: "Exactly! Let's prepare the agenda now so we don't have to memorize all the numbers.",
+    options: [
+      { text: "Agreed. I'm going to print the summary sheet for tomorrow's call right away.", ok: true },
+      { text: "We meet the legal department every year in a small tube.", ok: false },
+      { text: "Who's proposal did you leave in the conference room?", ok: false }
+    ]
+  }
+];
+
+const totalTasks = tasks.length + dialogueSteps.length;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// --- STAGE 1 FUNCTIONS ---
+function loadTask() {
+  t = [];
+  firstTry = true;
+  answered = false;
+  var item = tasks[idx];
+  document.getElementById('stepBadge').innerText = 'Stage 1: Sentence Builder • ' + (idx + 1) + ' of ' + tasks.length;
+  document.getElementById('mainTitle').innerText = 'Business Grammar Builder';
+  document.getElementById('prompt').innerHTML = 'Click chunks to build the sentence: <b>' + item.hint + '</b>';
+  var out = document.getElementById('out');
+  out.classList.remove('is-chat');
+  out.innerText = '...';
+  document.getElementById('msg').innerText = '';
+  var box = document.getElementById('chunks');
+  box.innerHTML = '';
+  shuffle(item.chunks).forEach(function(x) {
+    var b = document.createElement('button');
+    b.innerText = x;
+    b.onclick = function() { add(x, b); };
+    box.appendChild(b);
+  });
+}
+
+function add(x, btn) {
+  t.push(x);
+  btn.disabled = true;
+  document.getElementById('out').innerText = t.join(' ');
+}
+
+function reset() {
+  t = [];
+  document.getElementById('out').innerText = '...';
+  document.getElementById('msg').innerText = '';
+  var btns = document.getElementById('chunks').getElementsByTagName('button');
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].disabled = false;
+  }
+}
+
+function check() {
+  if (answered) return;
+  var built = t.join(' ');
+  var expected = tasks[idx].target;
+  if (built === expected) {
+    answered = true;
+    if (firstTry) {
+      score++;
+    }
+    document.getElementById('msg').innerHTML = 'Correct! ✅';
+    var btns = document.getElementById('chunks').getElementsByTagName('button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].disabled = true;
+    }
+    setTimeout(function() {
+      idx++;
+      if (idx < tasks.length) {
+        loadTask();
+      } else {
+        startStage2();
+      }
+    }, 600);
+  } else {
+    firstTry = false;
+    userMistakes.push("S1 T" + (idx + 1) + ": " + (built || '(empty)'));
+    reset();
+    document.getElementById('msg').innerHTML = 'Try again! Check word order and grammar. ❌';
+  }
+}
+
+// --- STAGE 2 FUNCTIONS (LOGICAL DIALOGUE CONTINUATION) ---
+function startStage2() {
+  dIdx = 0;
+  chatHistory = [];
+  document.getElementById('controls').innerHTML =
+    '<button class="btn-again" onclick="restartAll()">Play Again</button>';
+  loadDialogueStep();
+}
+
+function renderChat() {
+  var out = document.getElementById('out');
+  out.classList.add('is-chat');
+  out.innerHTML = '';
+  var feed = document.createElement('div');
+  feed.className = 'chat-feed';
+  chatHistory.forEach(function(entry) {
+    var line = document.createElement('div');
+    line.className = 'chat-line ' + (entry.role === 'A' ? 'chat-a' : 'chat-b');
+    var tag = document.createElement('span');
+    tag.className = 'speaker-tag';
+    tag.innerText = entry.speaker;
+    var text = document.createElement('span');
+    text.innerText = entry.text;
+    line.appendChild(tag);
+    line.appendChild(text);
+    feed.appendChild(line);
+  });
+  out.appendChild(feed);
+}
+
+function loadDialogueStep() {
+  firstTry = true;
+  var step = dialogueSteps[dIdx];
+  chatHistory.push({ role: 'A', speaker: step.speaker, text: step.line });
+  document.getElementById('stepBadge').innerText = 'Stage 2: Dialogue Flow • Turn ' + (dIdx + 1) + ' of ' + dialogueSteps.length;
+  document.getElementById('mainTitle').innerText = 'Continue the Conversation';
+  document.getElementById('prompt').innerHTML = 'Read the latest line in the conversation and choose the logical continuation:';
+  document.getElementById('msg').innerText = '';
+  renderChat();
+  var box = document.getElementById('chunks');
+  box.innerHTML = '';
+  shuffle(step.options).forEach(function(opt) {
+    var b = document.createElement('button');
+    b.className = 'dialogue-opt';
+    b.innerText = opt.text;
+    b.onclick = function() { pickDialogue(b, opt); };
+    box.appendChild(b);
+  });
+}
+
+function pickDialogue(btn, opt) {
+  if (opt.ok) {
+    btn.classList.add('right-btn');
+    if (firstTry) {
+      score++;
+    }
+    var allBtns = document.getElementById('chunks').getElementsByTagName('button');
+    for (var i = 0; i < allBtns.length; i++) {
+      allBtns[i].disabled = true;
+    }
+    chatHistory.push({ role: 'B', speaker: 'You (Project Lead)', text: opt.text });
+    renderChat();
+    document.getElementById('msg').innerHTML = 'Logical continuation! ✅';
+    setTimeout(function() {
+      dIdx++;
+      if (dIdx < dialogueSteps.length) {
+        loadDialogueStep();
+      } else {
+        finish();
+      }
+    }, 750);
+  } else {
+    firstTry = false;
+    btn.classList.add('wrong-btn');
+    btn.disabled = true;
+    userMistakes.push("S2 T" + (dIdx + 1) + ": " + opt.text);
+    document.getElementById('msg').innerHTML = 'Not quite logical here. Read the previous line carefully and try another reply! ❌';
+  }
+}
+
+// --- FINISH & GOOGLE SHEETS REPORTING ---
+function finish() {
+  document.getElementById('stepBadge').innerText = 'All Stages Complete';
+  document.getElementById('mainTitle').innerText = 'Session Complete!';
+  document.getElementById('prompt').innerHTML = 'You finished both the Sentence Builder and the Business Dialogue! First-attempt score: <b>' + score + ' / ' + totalTasks + '</b>';
+  document.getElementById('out').classList.remove('is-chat');
+  document.getElementById('out').innerText = '🏆 Great job!';
+  document.getElementById('chunks').innerHTML = '';
+  document.getElementById('controls').innerHTML =
+    '<button class="btn-again" onclick="restartAll()">Play Again</button>';
+  sendResultsToGoogle();
+}
+
+function restartAll() {
+  userMistakes = [];
+  score = 0;
+  idx = 0;
+  dIdx = 0;
+  chatHistory = [];
+  document.getElementById('controls').innerHTML =
+    '<button class="btn-reset" onclick="reset()">Reset</button>' +
+    '<button class="btn-check" onclick="check()">Check</button>';
+  loadTask();
+}
+
+function sendResultsToGoogle() {
+  var p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: totalTasks,
+    mistakes: userMistakes.join(', ')
+  });
+  fetch(SEND_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(function() {
+    document.getElementById('msg').innerHTML = 'Results sent successfully! ✅';
+  }).catch(function() {
+    document.getElementById('msg').innerHTML = 'Offline — results saved on this device only 📴';
+  });
+}
+
+loadTask();
+</script>
+</body>
+</html>

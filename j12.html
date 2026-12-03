@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business English: Plans &amp; Vocabulary (12 Tasks)</title>
+<style>
+  @import url('https://googleapis.com');
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0d9488 100%);
+    color: #fff;
+    text-align: center;
+    padding: 24px 16px;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .card {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 24px;
+    padding: 32px 28px;
+    max-width: 600px;
+    width: 100%;
+    margin: 20px auto;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+    border-top: 8px solid #0d9488;
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.5px;
+  }
+
+  #sub {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f766e;
+    background: #f0fdfa;
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid #99f6e4;
+    margin: 0 0 22px 0;
+  }
+
+  #area {
+    margin-top: 8px;
+  }
+
+  #area p {
+    font-size: 18px;
+    line-height: 1.55;
+    color: #1e293b;
+    background: #f8fafc;
+    padding: 18px 20px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    margin: 0 0 20px 0;
+    font-weight: 600;
+  }
+
+  .progress-pill {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #64748b;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  button {
+    padding: 13px 20px;
+    border-radius: 14px;
+    border: 2px solid #0d9488;
+    background: #f0fdfa;
+    color: #0f172a;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 15px;
+    margin: 6px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(13, 148, 136, 0.1);
+  }
+
+  button:hover {
+    background: #ccfbf1;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(13, 148, 136, 0.2);
+  }
+
+  button:active {
+    transform: translateY(0);
+  }
+
+  .ok {
+    background: #bbf7d0 !important;
+    border-color: #16a34a !important;
+    color: #14532d !important;
+    transform: scale(1.03);
+  }
+
+  .bad {
+    background: #fecaca !important;
+    border-color: #dc2626 !important;
+    color: #7f1d1d !important;
+    animation: shake 0.3s ease;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  #res {
+    margin-top: 18px;
+    font-size: 14px;
+  }
+
+  .summary-box {
+    background: #f0fdfa;
+    border: 2px solid #99f6e4;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .summary-box h2 {
+    margin: 0 0 8px 0;
+    color: #0f766e;
+    font-size: 24px;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Business Plans &amp; Vocabulary</h1>
+  <h3 id="sub">Stage 1 - Choose the Natural Phrase</h3>
+  <div id="area"></div>
+  <div id="res"></div>
+</div>
+
+<script>
+const TEST_NAME = "B1 Business Plans & Vocabulary Quest (12 Tasks)";
+let userMistakes = [];
+let score = 0;
+
+// Stage 1: Vocabulary & Collocations (6 Questions)
+const stage1Tasks = [
+  {
+    prompt: "1. Before we sign the agreement with our supplier in Berlin, our ___ must review all clauses.",
+    options: [
+      { label: "legal department", ok: true },
+      { label: "lawyer department", ok: false }
+    ]
+  },
+  {
+    prompt: "2. The factory produces heavy-duty copper ___ for underground heating systems.",
+    options: [
+      { label: "pipes", ok: true },
+      { label: "tubes", ok: false }
+    ]
+  },
+  {
+    prompt: "3. ___, our flight was delayed by three hours, so we missed the morning presentation.",
+    options: [
+      { label: "Unfortunately", ok: true },
+      { label: "Fortunately", ok: false }
+    ]
+  },
+  {
+    prompt: "4. I don't need to write down the security access code—I can easily ___ it.",
+    options: [
+      { label: "memorize", ok: true },
+      { label: "memories", ok: false }
+    ]
+  },
+  {
+    prompt: "5. We had a very productive ___ with the logistics manager about shipping costs.",
+    options: [
+      { label: "conversation", ok: true },
+      { label: "memory", ok: false }
+    ]
+  },
+  {
+    prompt: "6. Working on the Milan trade fair gave me some wonderful ___ of my first year at the firm.",
+    options: [
+      { label: "memories", ok: true },
+      { label: "memorize", ok: false }
+    ]
+  }
+];
+
+// Stage 2: Grammar in Context (6 Questions)
+const stage2Tasks = [
+  {
+    prompt: "7. A: What are your plans for next week?<br>B: We ___ a new marketing strategy with the design team on Tuesday.",
+    options: [
+      { w: "are going to launch", ok: true },
+      { w: "launch", ok: false }
+    ]
+  },
+  {
+    prompt: "8. A: How often do you check inventory?<br>B: Our warehouse staff ___ the stock levels every Monday morning.",
+    options: [
+      { w: "checks", ok: true },
+      { w: "is going to check", ok: false }
+    ]
+  },
+  {
+    prompt: "9. A: Look at this signed proposal on the desk. ___ document is this?<br>B: I think it belongs to the project director.",
+    options: [
+      { w: "Whose", ok: true },
+      { w: "Who's", ok: false }
+    ]
+  },
+  {
+    prompt: "10. A: ___ leading the negotiation call with the Tokyo office tomorrow?<br>B: Sarah is going to chair the meeting.",
+    options: [
+      { w: "Who's", ok: true },
+      { w: "Whose", ok: false }
+    ]
+  },
+  {
+    prompt: "11. A: Why did you book the main conference room?<br>B: Because the CEO ___ the quarterly results at 3 PM.",
+    options: [
+      { w: "is going to present", ok: true },
+      { w: "presents", ok: false }
+    ]
+  },
+  {
+    prompt: "12. A: Does your department work with external auditors?<br>B: Yes, an independent team ___ our financial reports once a year.",
+    options: [
+      { w: "reviews", ok: true },
+      { w: "is going to review", ok: false }
+    ]
+  }
+];
+
+let total = stage1Tasks.length + stage2Tasks.length;
+let s1Index = 0;
+let s2Index = 0;
+let firstAttempt = true;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startStage1() {
+  document.getElementById('sub').innerText = 'Stage 1 - Choose the Natural Phrase';
+  firstAttempt = true;
+  var task = stage1Tasks[s1Index];
+  var area = document.getElementById('area');
+  area.innerHTML = '<span class="progress-pill">Question ' + (s1Index + 1) + ' of ' + total + '</span><p>' + task.prompt + '</p>';
+
+  shuffle(task.options).forEach(function(it) {
+    var b = document.createElement('button');
+    b.innerText = it.label;
+    b.onclick = function() { pick(b, it.ok); };
+    area.appendChild(b);
+  });
+}
+
+function pick(btn, ok) {
+  if (ok) {
+    btn.classList.add('ok');
+    if (firstAttempt) {
+      score++;
+    }
+    setTimeout(function() {
+      s1Index++;
+      if (s1Index < stage1Tasks.length) {
+        startStage1();
+      } else {
+        toDialogue();
+      }
+    }, 450);
+  } else {
+    firstAttempt = false;
+    btn.classList.add('bad');
+    userMistakes.push(btn.innerText);
+  }
+}
+
+function toDialogue() {
+  document.getElementById('sub').innerText = 'Stage 2 - Complete the Workplace Dialogue';
+  firstAttempt = true;
+  var task = stage2Tasks[s2Index];
+  var area = document.getElementById('area');
+  var currentNum = stage1Tasks.length + s2Index + 1;
+  area.innerHTML = '<span class="progress-pill">Question ' + currentNum + ' of ' + total + '</span><p>' + task.prompt + '</p>';
+
+  shuffle(task.options).forEach(function(it) {
+    var b = document.createElement('button');
+    b.innerText = it.w;
+    b.onclick = function() { ans(b, it.ok); };
+    area.appendChild(b);
+  });
+}
+
+function ans(btn, ok) {
+  if (ok) {
+    btn.classList.add('ok');
+    if (firstAttempt) {
+      score++;
+    }
+    setTimeout(function() {
+      s2Index++;
+      if (s2Index < stage2Tasks.length) {
+        toDialogue();
+      } else {
+        finish();
+      }
+    }, 450);
+  } else {
+    firstAttempt = false;
+    btn.classList.add('bad');
+    userMistakes.push(btn.innerText);
+  }
+}
+
+function finish() {
+  document.getElementById('sub').innerText = 'Session Complete';
+  document.getElementById('area').innerHTML =
+    '<div class="summary-box">' +
+      '<h2>Well Done!</h2>' +
+      '<p style="border:none;background:transparent;padding:0;margin:8px 0;">First-Attempt Score: <strong>' + score + ' / ' + total + '</strong></p>' +
+    '</div>' +
+    '<button onclick="restartQuiz()">PLAY AGAIN</button>';
+  sendResultsToGoogle();
+}
+
+function restartQuiz() {
+  userMistakes = [];
+  score = 0;
+  s1Index = 0;
+  s2Index = 0;
+  document.getElementById('res').innerHTML = '';
+  startStage1();
+}
+
+function sendResultsToGoogle() {
+  var p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: total,
+    mistakes: userMistakes.join(', ')
+  });
+  fetch("https://google.com", {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(function() {
+    document.getElementById('res').innerHTML = '<span style="color:#16a34a;font-weight:bold">Results request sent</span>';
+  });
+}
+
+startStage1();
+</script>
+</body>
+</html>

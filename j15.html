@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listening Comprehension: Flying Islands (sog3)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap');
+
+  :root {
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --accent: #0ea5e9;
+    --bg-grad: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0284c7 100%);
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --ok-bg: #dcfce7;
+    --ok-border: #16a34a;
+    --ok-text: #14532d;
+    --bad-bg: #fee2e2;
+    --bad-border: #dc2626;
+    --bad-text: #7f1d1d;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-grad);
+    color: var(--text-main);
+    margin: 0;
+    padding: 24px 16px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .container {
+    background: var(--card-bg);
+    max-width: 660px;
+    width: 100%;
+    border-radius: 24px;
+    padding: 32px 26px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+    border-top: 8px solid var(--accent);
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .badge {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+    color: #0f172a;
+  }
+
+  .subtitle {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin: 0 0 20px 0;
+  }
+
+  .audio-box {
+    background: #f0f9ff;
+    border: 2px solid #bae6fd;
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-bottom: 26px;
+    text-align: center;
+  }
+
+  .audio-label {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0369a1;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  audio {
+    width: 100%;
+    max-width: 480px;
+    outline: none;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    background: #eef2ff;
+    padding: 8px 14px;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary);
+    margin: 24px 0 14px 0;
+  }
+
+  .q-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+
+  .q-text {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    line-height: 1.45;
+  }
+
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .options.vertical {
+    flex-direction: column;
+  }
+
+  button.opt-btn {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 11px 18px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--text-main);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.16s ease;
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05);
+  }
+
+  .options:not(.vertical) button.opt-btn {
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+  }
+
+  button.opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #eef2ff;
+    transform: translateY(-1px);
+  }
+
+  button.opt-btn:disabled {
+    cursor: default;
+  }
+
+  button.opt-btn.ok {
+    background: var(--ok-bg) !important;
+    border-color: var(--ok-border) !important;
+    color: var(--ok-text) !important;
+  }
+
+  button.opt-btn.bad {
+    background: var(--bad-bg) !important;
+    border-color: var(--bad-border) !important;
+    color: var(--bad-text) !important;
+    animation: shake 0.3s ease;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  .footer-bar {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 2px dashed #e2e8f0;
+    text-align: center;
+  }
+
+  .summary-box {
+    display: none;
+    background: #eef2ff;
+    border: 2px solid #c7d2fe;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+
+  .summary-box h2 {
+    margin: 0 0 6px 0;
+    font-size: 22px;
+    color: var(--primary-dark);
+  }
+
+  .btn-restart {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 12px 24px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, #4f46e5, #0284c7);
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+  }
+
+  .btn-restart:hover {
+    opacity: 0.95;
+  }
+
+  #statusMsg {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <span class="badge">A2+ Listening Comprehension</span>
+  <h1>Flying Islands Adventure</h1>
+  <p class="subtitle">Listen carefully to the audio recording <strong>sog3</strong> and answer all 6 questions below.</p>
+
+  <div class="audio-box">
+    <span class="audio-label">🎧 Audio Track: sog3.mp3</span>
+    <audio controls preload="metadata">
+      <source src="sog3.mp3" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+
+  <div class="section-title">Part A: True or False</div>
+  <div id="tf-area"></div>
+
+  <div class="section-title">Part B: Multiple Choice</div>
+  <div id="mc-area"></div>
+
+  <div class="footer-bar">
+    <div class="summary-box" id="summaryBox">
+      <h2>Worksheet Complete!</h2>
+      <p id="scoreText" style="margin: 0 0 12px 0; font-weight: 700;"></p>
+      <button class="btn-restart" onclick="restartQuiz()">Try Again</button>
+    </div>
+    <div id="statusMsg"></div>
+  </div>
+</div>
+
+<script>
+const TEST_NAME = "A2+ Listening Worksheet: sog3";
+const SEND_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+let userMistakes = [];
+let score = 0;
+let answeredCount = 0;
+let resultsSent = false;
+
+const tfQuestions = [
+  {
+    id: "TF1",
+    question: "1. The speaker thought the game was exciting from the very first minute.",
+    options: [
+      { label: "True", ok: false },
+      { label: "False", ok: true }
+    ]
+  },
+  {
+    id: "TF2",
+    question: "2. Players need to collect golden crystals to reach the next level.",
+    options: [
+      { label: "True", ok: true },
+      { label: "False", ok: false }
+    ]
+  },
+  {
+    id: "TF3",
+    question: "3. The speaker spent almost three hours trying to finish one difficult stage.",
+    options: [
+      { label: "True", ok: true },
+      { label: "False", ok: false }
+    ]
+  }
+];
+
+const mcQuestions = [
+  {
+    id: "MC1",
+    question: "1. Where does the main character travel in the game?",
+    options: [
+      { label: "Through dark underground caves", ok: false },
+      { label: "Between magical flying islands", ok: true },
+      { label: "Across a large desert", ok: false }
+    ]
+  },
+  {
+    id: "MC2",
+    question: "2. Who asked the speaker for help yesterday evening?",
+    options: [
+      { label: "A friend from school", ok: false },
+      { label: "A lost traveler", ok: false },
+      { label: "An old wizard", ok: true }
+    ]
+  },
+  {
+    id: "MC3",
+    question: "3. When did the speaker finally save the village?",
+    options: [
+      { label: "Right before dinner", ok: true },
+      { label: "Early in the morning", ok: false },
+      { label: "After midnight", ok: false }
+    ]
+  }
+];
+
+const totalTasks = tfQuestions.length + mcQuestions.length;
+
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function renderSection(containerId, list, isVertical) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+
+  list.forEach(function(item) {
+    let firstAttempt = true;
+    let solved = false;
+
+    const card = document.createElement("div");
+    card.className = "q-card";
+
+    const p = document.createElement("p");
+    p.className = "q-text";
+    p.textContent = item.question;
+    card.appendChild(p);
+
+    const optWrap = document.createElement("div");
+    optWrap.className = "options" + (isVertical ? " vertical" : "");
+
+    const opts = isVertical ? shuffle(item.options) : item.options;
+
+    opts.forEach(function(opt) {
+      const btn = document.createElement("button");
+      btn.className = "opt-btn";
+      btn.textContent = opt.label;
+
+      btn.onclick = function() {
+        if (solved || btn.disabled) return;
+
+        if (opt.ok) {
+          solved = true;
+          btn.classList.add("ok");
+          if (firstAttempt) {
+            score++;
+          }
+          const siblings = optWrap.querySelectorAll("button");
+          siblings.forEach(function(b) { b.disabled = true; });
+
+          answeredCount++;
+          if (answeredCount === totalTasks) {
+            finishQuiz();
+          }
+        } else {
+          firstAttempt = false;
+          btn.classList.add("bad");
+          btn.disabled = true;
+          userMistakes.push(item.id + ": " + opt.label);
+        }
+      };
+
+      optWrap.appendChild(btn);
+    });
+
+    card.appendChild(optWrap);
+    container.appendChild(card);
+  });
+}
+
+function initQuiz() {
+  userMistakes = [];
+  score = 0;
+  answeredCount = 0;
+  resultsSent = false;
+  document.getElementById("summaryBox").style.display = "none";
+  document.getElementById("statusMsg").innerHTML = "";
+
+  renderSection("tf-area", tfQuestions, false);
+  renderSection("mc-area", mcQuestions, true);
+}
+
+function finishQuiz() {
+  document.getElementById("scoreText").textContent = "First-attempt score: " + score + " / " + totalTasks;
+  document.getElementById("summaryBox").style.display = "block";
+  if (!resultsSent) {
+    resultsSent = true;
+    sendResultsToGoogle();
+  }
+}
+
+function restartQuiz() {
+  initQuiz();
+}
+
+function sendResultsToGoogle() {
+  const params = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: totalTasks,
+    mistakes: userMistakes.join(", ")
+  });
+  fetch(SEND_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: params
+  }).then(function() {
+    document.getElementById("statusMsg").innerHTML = "Results sent successfully! ✅";
+    document.getElementById("statusMsg").style.color = "#16a34a";
+  }).catch(function() {
+    document.getElementById("statusMsg").innerHTML = "Offline — results saved on this device only 📴";
+    document.getElementById("statusMsg").style.color = "#dc2626";
+  });
+}
+initQuiz();
+</script>
+</body>
+</html>

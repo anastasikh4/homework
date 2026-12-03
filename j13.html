@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Negotiations &amp; Grammar Worksheet</title>
+<style>
+  @import url('https://googleapis.com');
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #0f766e 100%);
+    padding: 28px 16px;
+    margin: 0;
+    min-height: 100vh;
+    color: #1e293b;
+    box-sizing: border-box;
+  }
+
+  .sheet {
+    background: #ffffff;
+    color: #1e293b;
+    max-width: 680px;
+    margin: 16px auto;
+    padding: 34px 30px;
+    border-radius: 22px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+    border-top: 8px solid #4f46e5;
+    animation: slideUp 0.4s ease-out;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4338ca;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0 0 8px 0;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0 0 22px 0;
+  }
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #0f766e;
+    background: #f0fdfa;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border-left: 4px solid #0d9488;
+    margin: 24px 0 14px 0;
+  }
+
+  .story-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 20px 22px;
+    line-height: 1.9;
+    font-size: 16px;
+  }
+
+  .story-box p {
+    margin: 0;
+  }
+
+  .phrases-list p {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-size: 16px;
+    line-height: 1.7;
+    transition: transform 0.15s ease;
+  }
+
+  .phrases-list p:hover {
+    transform: translateX(3px);
+  }
+
+  .ru-hint {
+    display: block;
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  select {
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 2px solid #6366f1;
+    background: #eef2ff;
+    color: #1e1b4b;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin: 0 3px;
+  }
+
+  select:focus {
+    outline: none;
+    border-color: #4338ca;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+  }
+
+  select.correct-sel {
+    background: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+  }
+
+  select.wrong-sel {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #7f1d1d;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+  }
+
+  button {
+    background: linear-gradient(135deg, #4f46e5, #4338ca);
+    color: #fff;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+  }
+
+  button.secondary {
+    background: #f1f5f9;
+    color: #334155;
+    box-shadow: none;
+    border: 1px solid #cbd5e1;
+  }
+
+  button.secondary:hover {
+    background: #e2e8f0;
+  }
+
+  #res h3 {
+    margin: 20px 0 6px 0;
+    padding: 14px 18px;
+    background: #eef2ff;
+    color: #312e81;
+    border-radius: 12px;
+    border-left: 5px solid #4f46e5;
+    font-size: 18px;
+  }
+
+  #st {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <span class="header-badge">CEFR B1 • Business Negotiations</span>
+  <h2>Level 1: Supplier Partnership &amp; Negotiation Phrases</h2>
+  <p class="subtitle">Select the correct vocabulary item or grammar form to complete the company update and negotiation phrases.</p>
+
+  <div class="section-title">Part A: Working with a European Supplier</div>
+  <div class="story-box">
+    <p>
+      Our manufacturing plant produces heavy-duty steel
+      <select id="q1"></select>
+      for energy projects. Every week, we speak with suppliers in Germany about unit costs, technical specifications, and shipping schedules. Our
+      <select id="q2"></select>
+      prepares product brochures for new buyers, while the
+      <select id="q3"></select>
+      reviews every agreement before management signs it. Next Thursday, our director
+      <select id="q4"></select>
+      a video call with a major logistics partner in Hamburg to negotiate the final
+      <select id="q5"></select>.
+      <select id="q6"></select>,
+      both sides are eager to start this long-term project, which will be a major milestone for our branch.
+    </p>
+  </div>
+
+  <div class="section-title">Part B: Useful Negotiation Phrases</div>
+  <div class="phrases-list">
+    <p>
+      1. Let's <select id="q7"></select> the unit price before we finalize the order.
+      <span class="ru-hint">Давайте обсудим цену за единицу, прежде чем оформим заказ.</span>
+    </p>
+    <p>
+      2. Can we <select id="q8"></select> a delivery schedule that works for both warehouses?
+      <span class="ru-hint">Можем договориться о графике доставки, который устроит оба склада?</span>
+    </p>
+    <p>
+      3. Our engineers <select id="q9"></select> all technical requirements tomorrow morning.
+      <span class="ru-hint">Наши инженеры собираются проверить все технические требования завтра утром.</span>
+    </p>
+    <p>
+      4. Right now, the legal team <select id="q10"></select> the updated draft of the contract.
+      <span class="ru-hint">Прямо сейчас юридический отдел проверяет обновлённый проект договора.</span>
+    </p>
+    <p>
+      5. <select id="q11"></select> responsible for presenting the new catalog to international clients?
+      <span class="ru-hint">Кто отвечает за презентацию нового каталога зарубежным клиентам?</span>
+    </p>
+    <p>
+      6. <select id="q12"></select> revised budget proposal is on the conference table?
+      <span class="ru-hint">Чьё это обновлённое бюджетное предложение лежит на столе в переговорной?</span>
+    </p>
+  </div>
+
+  <div class="actions">
+    <button onclick="check()">Finish!</button>
+    <button class="secondary" onclick="resetQuiz()">Reset &amp; Shuffle</button>
+  </div>
+  <div id="res"></div>
+  <div id="st"></div>
+</div>
+
+<script>
+const TEST_NAME = "B1 Business Negotiations & Grammar Worksheet";
+let userMistakes = [];
+let submitted = false;
+
+const tasks = [
+  { id: 'q1', answer: 'pipes', options: ['pipes', 'tubes', 'memories'] },
+  { id: 'q2', answer: 'marketing team', options: ['marketing team', 'lawyer department', 'delivery date'] },
+  { id: 'q3', answer: 'legal department', options: ['legal department', 'lawyer department', 'conversation'] },
+  { id: 'q4', answer: 'is going to have', options: ['is going to have', 'has', 'are going to have'] },
+  { id: 'q5', answer: 'delivery date', options: ['delivery date', 'achievement', 'memory'] },
+  { id: 'q6', answer: 'Fortunately', options: ['Fortunately', 'Unfortunately', 'Memorize'] },
+  { id: 'q7', answer: 'talk about', options: ['talk about', 'memorize', 'agree on'] },
+  { id: 'q8', answer: 'agree on', options: ['agree on', 'talk about', 'check'] },
+  { id: 'q9', answer: 'are going to check', options: ['are going to check', 'check', 'is going to check'] },
+  { id: 'q10', answer: 'is checking', options: ['is checking', 'checks', 'going to check'] },
+  { id: 'q11', answer: "Who's", options: ["Who's", 'Whose', 'Who'] },
+  { id: 'q12', answer: 'Whose', options: ['Whose', "Who's", 'Who'] }
+];
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function fillSelect(id, opts) {
+  var sel = document.getElementById(id);
+  sel.className = '';
+  sel.innerHTML = '<option value="">---</option>';
+  shuffle(opts).forEach(function(w) {
+    var o = document.createElement('option');
+    o.value = w;
+    o.textContent = w;
+    sel.appendChild(o);
+  });
+}
+
+function initQuiz() {
+  tasks.forEach(function(t) {
+    fillSelect(t.id, t.options);
+  });
+}
+
+function check() {
+  userMistakes = [];
+  var score = 0;
+  var total = tasks.length;
+
+  tasks.forEach(function(t) {
+    var sel = document.getElementById(t.id);
+    var val = sel.value;
+    sel.classList.remove('correct-sel', 'wrong-sel');
+
+    if (val === t.answer) {
+      score++;
+      sel.classList.add('correct-sel');
+    } else {
+      sel.classList.add('wrong-sel');
+      userMistakes.push(val ? (t.id + ': ' + val) : (t.id + ': (blank)'));
+    }
+  });
+
+  document.getElementById('res').innerHTML = '<h3>Quiz Complete! Score: ' + score + '/' + total + '</h3>';
+  if (!submitted) {
+    submitted = true;
+    sendResultsToGoogle(score, total);
+  }
+}
+
+function resetQuiz() {
+  userMistakes = [];
+  submitted = false;
+  document.getElementById('res').innerHTML = '';
+  document.getElementById('st').innerHTML = '';
+  initQuiz();
+}
+
+function sendResultsToGoogle(score, total) {
+  var p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: total,
+    mistakes: userMistakes.join(', ')
+  });
+  fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec", {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(function() {
+    document.getElementById('st').innerHTML = '<span style="color:#16a34a;font-weight:bold">Results request sent</span>';
+  });
+}
+
+initQuiz();
+</script>
+</body>
+</html>
