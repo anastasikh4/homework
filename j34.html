@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F1 Grand Prix · Spotlight 6 Unit 4 (Styled + Art)</title>
+<style>html,body{height:100%;margin:0}body{overflow:hidden;background:#f5f6fa}#root{position:fixed;inset:0}
+.lb-root{--lb-accent:#4262ff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#1f2a44}
+.lb-block{position:relative;box-sizing:border-box}
+.lb-block *{box-sizing:border-box}
+.lb-heading h1,.lb-heading h2,.lb-heading h3{margin:0;line-height:1.2}
+.lb-heading h1{font-size:40px}.lb-heading h2{font-size:30px}.lb-heading h3{font-size:22px}
+.lb-text .lb-rich{font-size:17px;line-height:1.6}
+.lb-image figure{margin:0;height:100%;display:flex;flex-direction:column}
+.lb-image img{display:block;width:100%;flex:1;min-height:0;border-radius:12px}
+.lb-image figcaption{font-size:14px;color:#6a7591;text-align:center;padding-top:6px}
+.lb-ph{display:grid;place-items:center;min-height:120px;height:100%;padding:14px;border:2px dashed #c3cadb;border-radius:12px;background:#fafbfd;color:#7a849c;font-size:14px;text-align:center}
+.lb-media{position:relative;width:100%;height:100%;min-height:200px;border-radius:12px;overflow:hidden;background:#000}
+.lb-media iframe,.lb-media video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lb-embed iframe{display:block;width:100%;border:0;border-radius:12px;background:#fff}
+.lb-sticky{padding:16px;border-radius:4px;box-shadow:0 6px 16px #0002;font-size:18px;font-weight:600;white-space:pre-wrap;height:100%}
+.lb-shape-in{width:100%;height:100%;border-radius:18px}
+.lb-divider hr{border:0;border-top:2px dashed #d5dbe8;margin:12px 0}
+.lb-dialogue .lb-dl{display:flex;flex-direction:column;gap:10px;padding:14px}
+.lb-line{display:flex;gap:8px;align-items:flex-end;max-width:85%}
+.lb-line.r{align-self:flex-end;flex-direction:row-reverse}
+.lb-av{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.lb-bub{padding:9px 13px;border-radius:16px;background:#eef1ff;font-size:16px;line-height:1.4}
+.lb-line.r .lb-bub{background:#fff3c4}
+.lb-who{display:block;font-size:12px;font-weight:800;color:#6a7591;margin-bottom:2px}
+.lb-card{background:#fff;border:1px solid #e1e5ee;border-radius:16px;box-shadow:0 4px 18px #1f2a4412;overflow:hidden}
+.lb-card-h{display:flex;align-items:center;gap:8px;padding:11px 14px;font-weight:800;font-size:15px;border-bottom:1px solid #eef0f5}
+.lb-card-h::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--lb-accent)}
+.lb-card-img{display:block;width:100%;max-height:220px;object-fit:contain;background:#f6f7fb}
+.lb-card-b{padding:14px}
+.lb-q{font-size:18px;font-weight:700;margin-bottom:10px;line-height:1.4}
+.lb-row{display:flex;flex-wrap:wrap;gap:8px}
+.lb-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border:2px solid #d9def0;border-radius:12px;background:#f7f8fe;color:#1f2a44;font:700 15px Inter,Arial,sans-serif;cursor:pointer;transition:transform .12s,background .12s}
+.lb-b:hover:not(:disabled){background:#eef1ff;transform:translateY(-1px)}
+.lb-b:disabled{cursor:default}
+.lb-b.ok{background:#d6f7e7;border-color:#2fbf85;color:#0b5e40}
+.lb-b.bad{background:#ffe1e7;border-color:#e0657f;color:#8a1d37;animation:lbShake .35s}
+.lb-b.sel{background:var(--lb-accent);border-color:var(--lb-accent);color:#fff}
+.lb-lab img{display:block;max-width:120px;max-height:80px;border-radius:8px;object-fit:contain}
+@keyframes lbShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.lb-fb{min-height:22px;margin-top:10px;font-weight:700;font-size:14px}
+.lb-fb.good{color:#0b7a52}.lb-fb.bad{color:#b0244a}
+.lb-zone{min-height:50px;border:2px dashed #c3cadb;border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;background:#fafbfd}
+.lb-cols{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.lb-col{flex:1;min-width:120px;display:flex;flex-direction:column;gap:7px}
+.lb-col .lb-b{width:100%}
+.lb-group{flex:1;min-width:120px;border:2px solid #e1e5ee;border-radius:12px;padding:7px;background:#fafbfd;display:flex;flex-direction:column;gap:6px;min-height:90px}
+.lb-chip{padding:5px 9px;border-radius:8px;background:#d6f7e7;font-weight:700;font-size:14px}
+.lb-gap{font-size:18px;line-height:2.1}
+.lb-gap input,.lb-gap select{font:700 16px Inter,Arial,sans-serif;padding:4px 7px;margin:0 4px;border:2px solid #c3cadb;border-radius:8px;background:#fff}
+.lb-gap input{width:120px}
+.lb-tf{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eef0f5}
+.lb-tf span{flex:1;font-size:16px}
+.lb-ord{display:flex;align-items:center;gap:8px;padding:7px 9px;margin:5px 0;border:2px solid #e1e5ee;border-radius:10px;background:#fafbfd;font-weight:700}
+.lb-ord span{flex:1}
+.lb-ord .lb-b{padding:4px 9px}
+.lb-open{width:100%;min-height:90px;padding:10px;border:2px solid #d9def0;border-radius:10px;font:16px Inter,Arial,sans-serif;resize:vertical}
+.lb-muted{color:#7a849c;font-size:14px;line-height:1.45}
+/* player */
+.lb-play{position:absolute;inset:0;display:flex;flex-direction:column;background:#f5f6fa}
+.lb-ph-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:#fff;box-shadow:0 1px 0 #e4e7ef}
+.lb-ph-title{font-weight:800;font-size:17px;margin-right:auto}
+.lb-prog{flex:1 1 160px;max-width:320px;height:8px;background:#e6e9f2;border-radius:6px;overflow:hidden}
+.lb-prog i{display:block;height:100%;width:0;background:var(--lb-accent);transition:width .3s}
+.lb-nav{padding:9px 15px;border:0;border-radius:10px;background:var(--lb-accent);color:#fff;font:800 14px Inter,Arial,sans-serif;cursor:pointer}
+.lb-nav.ghost{background:#eef1ff;color:#1f2a44}
+.lb-nav:disabled{opacity:.4;cursor:default}
+.lb-scroll{flex:1;min-height:0;overflow:auto;padding:28px 16px 60px}
+.lb-page{max-width:780px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 6px 30px #1f2a4414;padding:34px;display:flex;flex-direction:column;gap:20px}
+.lb-board{flex:1;position:relative;overflow:hidden;touch-action:none;background-color:#f5f6fa;background-image:radial-gradient(#cfd5e3 1.2px,transparent 1.2px);background-size:24px 24px}
+.lb-world{position:absolute;left:0;top:0;transform-origin:0 0}
+.lb-world>.lb-block{position:absolute}
+.lb-move{cursor:grab;touch-action:none;user-select:none}
+.lb-move:active{cursor:grabbing}
+.lb-zoom{position:absolute;right:14px;bottom:14px;display:flex;gap:6px;background:#fff;padding:6px;border-radius:12px;box-shadow:0 4px 16px #0002}
+.lb-center{flex:1;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.lb-panel{background:#fff;border-radius:20px;box-shadow:0 10px 40px #1f2a4420;padding:30px;max-width:620px;width:100%;text-align:center}
+.lb-panel h2{margin:0 0 10px;font-size:30px}
+.lb-panel input{width:100%;max-width:320px;padding:11px;border:2px solid #d9def0;border-radius:10px;font:16px Inter,Arial,sans-serif;margin:10px 0}
+.lb-big{font-size:46px;font-weight:900;color:var(--lb-accent)}
+.lb-res{text-align:left;margin:16px 0;display:flex;flex-direction:column;gap:6px}
+.lb-res div{padding:8px 11px;border-radius:10px;background:#f5f6fa;font-size:14px}
+.lb-res .y{background:#d6f7e7}.lb-res .n{background:#ffe1e7}
+.lb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;max-width:960px;margin:0 auto}
+.lb-tile{text-align:left;padding:18px;border:1px solid #e1e5ee;border-radius:16px;background:#fff;cursor:pointer;font:700 16px Inter,Arial,sans-serif;box-shadow:0 4px 16px #1f2a440f}
+.lb-tile:hover{border-color:var(--lb-accent)}
+.lb-tile small{display:block;margin-top:6px;color:#7a849c;font-weight:500}
+@media(max-width:640px){.lb-page{padding:18px}.lb-heading h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const DATA = {"type":"doc","doc":{"id":"bmx90akt3ufzwe","title":"F1 Grand Prix · Spotlight 6 Unit 4 (Styled + Art)","kind":"board","layout":"scroll","accent":"#4262ff","askName":false,"resultsUrl":"","updated":1796393507074,"blocks":[{"id":"bmx90akt3ubd5f","type":"shape","x":20,"y":15,"color":"#111827","w":870,"h":70,"page":0,"locked":true},{"id":"bmx90akt36qrv0","type":"heading","x":40,"y":32,"text":"🏁 LAP 1 · F1 TV BROADCAST & VOCABULARY","level":2,"color":"#ffffff","align":"left","w":830,"page":0,"locked":true},{"id":"bmx90akt3jypqp","type":"matching","x":25,"y":113,"title":"№ 1","pairs":[{"left":"When they meet","right":"up they talk about news"},{"left":"They always find","right":"out what happened"},{"left":"In the morning they","right":"put on uniforms"},{"left":"In the evening","right":"they take off clothes"}],"image":"","w":480,"page":0,"locked":true},{"id":"bmx90akt39ny4f","type":"image","x":530,"y":97,"src":"https://f-1world.ru/uploads/posts/2026-12/9d18f94f81_bezymjannyj.webp","caption":"F1 Live Broadcast · Circuit TV","fit":"contain","w":350,"h":270,"page":0,"locked":true},{"id":"bmx90akt3amgms","type":"shape","x":20,"y":15,"color":"#e10600","w":870,"h":70,"page":1,"locked":true},{"id":"bmx90akt365hzo","type":"heading","x":40,"y":32,"text":"🎙️ LAP 2 · PADDOCK INTERVIEW (DIALOGUE)","level":2,"color":"#ffffff","align":"left","w":830,"page":1,"locked":true},{"id":"bmx90akt39zw3e","type":"dialogue","x":30,"y":105,"title":"№ 1","reveal":true,"lines":[{"who":"Reporter","text":"Hi, Max! Are you free after the race tonight?"},{"who":"Max","text":"{I think so. Why?|Yes, he does.|I brush my teeth.}"},{"who":"Reporter","text":"How about driving on the road together?"},{"who":"Max","text":"Wonderful [idea] d e a i . After the race, if we win, I always [stand] t a s n d on the car."},{"who":"Reporter","text":"That sounds great! What do you do [after] t e r a f ?"},{"who":"Max","text":"{I go to the garage|I have an interview.| I look at the road.}"},{"who":"Reporter","text":"{Do you put on a uniform?| Do you worry on clothes?| Do you meet in there?}"},{"who":"Max","text":"Yes, I do!"}],"w":530,"page":1},{"id":"bmx90akt3hfg45","type":"image","x":580,"y":105,"src":"https://cdn-storage-media.tass.ru/resize/1312x868/tass_media/2025/04/12/m/1744478574233053_mhpUE3W8.jpg","caption":"Press Zone · Pit-Lane","fit":"contain","w":300,"h":195,"page":1,"locked":true},{"id":"bmx90akt31t1w1","type":"shape","x":20,"y":15,"color":"#1e293b","w":870,"h":70,"page":2,"locked":true},{"id":"bmx90akt3s7v2r","type":"heading","x":40,"y":32,"text":"⏱️ LAP 3 · DRIVER'S DAILY ROUTINE (PRESENT SIMPLE)","level":2,"color":"#38bdf8","align":"left","w":830,"page":2,"locked":true},{"id":"bmx90akt3n5nxf","type":"gapfill","x":30,"y":105,"title":"3. Complete Charles's race-day schedule","text":"Charles worries about his race [2] . First he {feels|feel|don't feel} really terrible, and he has a healthy lunch with his friend [2] . They {doesn't|don't|isn't} eat much food before a race. In winter, they have hiking in the mountains with the team [3] .\nThey {drive|drives|ride} on the cold road in the afternoon.","image":"","w":530,"page":2},{"id":"bmx90akt3czzfi","type":"shape","x":20,"y":15,"color":"#0f172a","w":870,"h":70,"page":3,"locked":true},{"id":"bmx90akt30ztum","type":"heading","x":40,"y":32,"text":"🚦 LAP 4 · PIT-STOP WORD SORTING","level":2,"color":"#facc15","align":"left","w":830,"page":3,"locked":true},{"id":"bmx90akt3xwpdu","type":"sorting","x":30,"y":105,"title":"4. Sort the words into two pit-lane boxes","groups":["Wonderful ideas","Team hates it"],"items":[{"text":"eat breakfast","group":"Wonderful ideas"},{"text":"be careful","group":"Wonderful ideas"},{"text":"help around the garage","group":"Wonderful ideas"},{"text":"sitcoms","group":"Team hates it"},{"text":"take off the helmet in the car","group":"Team hates it"},{"text":"forget about the unifrom","group":"Team hates it"}],"image":"","w":560,"page":3},{"id":"bmx90akt35t4ez","type":"image","x":610,"y":105,"src":"https://www.zrkuban.ru/media/GT9XFzhD.jpeg","caption":"Pit-Lane Lights · Ready!","fit":"contain","w":270,"h":260,"page":3,"locked":true},{"id":"bmx90akt3reihu","type":"shape","x":20,"y":15,"color":"#991b1b","w":870,"h":70,"page":4,"locked":true},{"id":"bmx90akt3mowpn","type":"heading","x":40,"y":32,"text":"⚡ LAP 5 · SPEED WORD ORDER (ADVERBS OF FREQUENCY)","level":2,"color":"#ffffff","align":"left","w":830,"page":4,"locked":true},{"id":"bmx90akt3s093u","type":"builder","x":30,"y":105,"title":"5. The sentence ","sentence":"Max puts on a helmet","image":"https://photobooth.cdn.sports.ru/preset/news/9/e7/02b9cf88b48cb8db13c08a4e99b8f.jpeg?f=webp&q=90&s=2x&w=730","w":530,"page":4},{"id":"bmx920hnhwe5vc","type":"builder","x":587,"y":103,"title":"5. The sentence ","sentence":"Max meets up with his team","image":"https://i.pinimg.com/originals/d5/66/03/d56603cf764a3a9288a628e9273a3a92.jpg","w":530,"page":4},{"id":"bmx9220kajiluh","type":"builder","x":21,"y":603,"title":"5. The sentence ","sentence":"They find out all problems with the car","image":"https://avatars.mds.yandex.net/i?id=537af1c061047ed13fb0e1427451b77e09ffee4b-4445204-images-thumbs&n=13","w":530,"page":4},{"id":"bmx9234oyz09h7","type":"builder","x":593,"y":587,"title":"5. The sentence ","sentence":"They help around the road","image":"https://mtr.rl0.ru/upload/a/d4/5c1471ab64257bc3e4b6922f6c4b0.jpeg","w":530,"page":4},{"id":"bmx90akt38076q","type":"shape","x":20,"y":15,"color":"#111827","w":870,"h":70,"page":5,"locked":true},{"id":"bmx90akt3d9r3z","type":"heading","x":40,"y":32,"text":"🏆 LAP 6 · FINAL CHECKERED FLAG!","level":2,"color":"#facc15","align":"left","w":830,"page":5,"locked":true},{"id":"bmx90akt33g8fg","type":"truefalse","x":31,"y":106,"title":"6. True or False? (Финальный техосмотр Unit 4)","statements":[{"text":"'Does he wear a helmet? — Yes, he does.'","ok":false},{"text":"He is on the news.","ok":false},{"text":"'He is watching TV now' .","ok":false},{"text":"'It's wonderful to have an interview.","ok":true}],"image":"","w":520,"page":5},{"id":"bmx90akt3om6yn","type":"image","x":570,"y":105,"src":"https://avatars.mds.yandex.net/i?id=e407f25908a8aae0c63d63520fe48d2da5c30d73-5342042-images-thumbs&n=13","caption":"P1 Podium Trophy","fit":"contain","w":310,"h":260,"page":5},{"id":"bmx90yu0i2tana","type":"matching","x":36,"y":427,"title":"№ 2","pairs":[{"left":"On Tv there","right":"is a sports channel"},{"left":"Workes do not","right":"watch comedies in the afternoon"},{"left":"Mechanics always","right":"fix terrible cars"}],"image":"","w":460,"page":0,"locked":true},{"id":"bmx90z1tmv6ud4","type":"image","x":517,"y":412,"src":"https://autosport.com.ru/files/news/2020/07/23/103755-f00b6038-d6c5-4fce-a4e5-0642e6697678.jpg","caption":"","fit":"contain","w":380,"h":260,"page":0,"locked":true},{"id":"bmx914llx21dpa","type":"image","x":565,"y":309,"src":"https://www.sports.ru/dynamic_images/news/111/572/655/6/share/8b963c_no_logo_no_text.jpg","caption":"","fit":"contain","w":380,"h":260,"page":1,"locked":true},{"id":"bmx915srykm20h","type":"image","x":558,"y":555,"src":"https://yandex-images.clstorage.net/EJi974u14/c60a7aBF/42Yusb-_3UtAMlkMn2jsi6M6Rz0M76wwO-YgfzYRhtGOi8_w0Ttds4Sp0Ix5HFi0iy7B9Y_bIcyVVXiYWC8wZEZiGzWKu-ivMDIISC_MLStiOxP82N74EaumVe_zYmAzicx8Qgd8itE2WBXovViOd1oPw2LPeMMZ4kI8mUjfp4ED5F6QjN993fADC1nuaI4LA9kCnO6OOfMMVCGaxLMhUhp9fUI1PTrBBGi3nP3p7UetLLES3rkgy_HC_-gLH8Xz8tc_o9wM7S7hoskqP7htObHZUNyfHCtADETDKncxAUCYvT_ylh8b0cQq1TytGJ-Ujk4AQPzYE1niI504CO9FEYMFfHDvHE7fMUCICx5q7ekAWlNPfJ244py1sNmFYOFB2P3cwBbO-nMkKsedTLrv5l5cAqKvWECZ8cEvejjtlfBzti3AX12fTgDzGEtc2m470cuBP18dq_PNVsCbxOHCgzudfZGWPvhgtOnUziypneZcrxGyjVmD-EGjLWj4ntZTsiZtkCycjDzyISjpDOv8KTM7I1xPvYrRLuRyanRggVCrPO6g5AxYYqRJpSxOCT3VzP3D4u5pI2mCMtxraLyUQnOkTCHtDO0tssFaeC4rzfrRS9BcnIwJwO7mY2r3IxMgG4w-89ce-5CEe5WPH0mut88OYfPNm7I4QvD8OChPNcHz1H6Q355sXsATamse2qzrYFvxDoz8uYP_hnMoNJKxg4j_f9GFPUnAJGl3rRyJzxZs3QOgLojg6_KiXHronFQCQOVuU_98f_1B4EgYnAmvadPq4NyPjetQjwcyyITg4OEpPLzj5P0qE-RKF53-2E9l_p2x4eyq8csQQs-r6a8WUVNGDeOMnE1883FqKD97jspyeMOs7u7IsD0lI0j0A7Lh2t5NcVfMaaKk66aOLlm_R7-MUWKPicFrsVEMGdn_peEj9c2STPzdPqOjCWvt6f0Ikbjwzz5s-UJeNPJ7RdMDE","caption":"","fit":"contain","w":338,"h":215,"page":1,"locked":true},{"id":"bmx91kkxr97gnm","type":"image","x":666,"y":384,"src":"https://pp.userapi.com/c845421/v845421764/1e31ef/pxFumRNJcl0.jpg","caption":"","fit":"contain","w":304,"h":233,"page":2,"locked":true},{"id":"bmx91kp8cijf06","type":"sticky","x":606,"y":282,"text":"1","color":"#fff176","w":80,"h":94,"page":2,"locked":true},{"id":"bmx91laicufi0j","type":"image","x":680,"y":138,"src":"https://s0.rbk.ru/v6_top_pics/media/img/9/28/347887813815289.png","caption":"","fit":"contain","w":291,"h":211,"page":2,"locked":true},{"id":"bmx91lt2sscsb7","type":"sticky","x":598,"y":509,"text":"2","color":"#fff176","w":80,"h":103,"page":2,"locked":true},{"id":"bmx91np2zry497","type":"sticky","x":602,"y":761,"text":"3","color":"#fff176","w":80,"h":103,"page":2,"locked":true},{"id":"bmx91mb8dup9s1","type":"image","x":676,"y":629,"src":"https://cdn-5.motorsport.com/images/mgl/YPxBlkQY/s8/f1-ferrari-driver-academy-training-2018-fun-in-the-snow.jpg","caption":"","fit":"contain","w":311,"h":218,"page":2,"locked":true}]}};
+const RT = (function LBRuntime() {
+  const h = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const norm = s => String(s == null ? "" : s).trim().replace(/\s+/g, " ").toLowerCase();
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const isImg = s => { s = String(s || "").trim(); return /^data:image\//i.test(s) || /^https?:\/\/\S+\.(png|jpe?g|gif|webp|svg|avif)(\?\S*)?$/i.test(s); };
+const TASKS = ["dialogue", "quiz", "truefalse", "gapfill", "matching", "ordering", "sorting", "builder", "open"];
+
+const MOVABLE = ["heading", "text", "image", "sticky", "shape", "dialogue", "quiz", "truefalse", "gapfill", "matching", "ordering", "sorting", "builder", "open"];
+  const FIXED_H = ["image", "video", "embed", "sticky", "shape"];
+  const TITLES = { quiz: "Choose the answer", truefalse: "True or false?", gapfill: "Fill in the gaps", matching: "Match the pairs", ordering: "Put in order", sorting: "Sort into groups", builder: "Build the sentence", open: "Your answer" };
+
+  function ytId(url) { const m = String(url || "").match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : ""; }
+
+  function rich(text) {
+    return esc(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+  }
+
+  function label(s) {
+    const n = h("span", "lb-lab");
+    if (isImg(s)) { const i = h("img"); i.src = String(s).trim(); i.alt = ""; i.draggable = false; n.appendChild(i); }
+    else n.textContent = s;
+    return n;
+  }
+
+  function btn(content, cls) {
+    const b = h("button", "lb-b" + (cls ? " " + cls : ""));
+    b.type = "button";
+    b.appendChild(label(content));
+    return b;
+  }
+
+  function mediaNode(url) {
+    const box = h("div", "lb-media");
+    const id = ytId(url);
+    if (id) {
+      const f = h("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + id;
+      f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.title = "Video";
+      box.appendChild(f);
+    } else if (/\.(mp4|webm|ogg)(\?|$)/i.test(url)) {
+      const v = h("video"); v.src = url; v.controls = true; box.appendChild(v);
+    } else {
+      const f = h("iframe"); f.src = url; f.title = "Video"; f.allowFullscreen = true; box.appendChild(f);
+    }
+    return box;
+  }
+
+  /* ---------- Render one block ---------- */
+  function renderBlock(b, mode, report) {
+    const w = h("div", "lb-block lb-" + b.type);
+    w.dataset.id = b.id;
+
+    if (b.type === "heading") {
+      const t = h("h" + (b.level || 2), "", b.text || "");
+      t.style.color = b.color || "";
+      t.style.textAlign = b.align || "left";
+      w.appendChild(t);
+    } else if (b.type === "text") {
+      const t = h("div", "lb-rich");
+      t.innerHTML = rich(b.text);
+      t.style.textAlign = b.align || "left";
+      w.appendChild(t);
+    } else if (b.type === "image") {
+      if (!b.src) w.appendChild(h("div", "lb-ph", "Image: paste a link, upload a file or press Ctrl+V"));
+      else {
+        const f = h("figure"); const i = h("img");
+        i.src = b.src; i.alt = b.caption || ""; i.draggable = false;
+        i.style.objectFit = b.fit || "contain";
+        i.onerror = () => i.replaceWith(h("div", "lb-ph", "This image could not be loaded."));
+        f.appendChild(i);
+        if (b.caption) f.appendChild(h("figcaption", "", b.caption));
+        w.appendChild(f);
+      }
+    } else if (b.type === "video") {
+      w.appendChild(b.url ? mediaNode(b.url) : h("div", "lb-ph", "Video: paste a YouTube or .mp4 link"));
+    } else if (b.type === "embed") {
+      if (!b.url) w.appendChild(h("div", "lb-ph", "Embed: paste a link from WordWall, LearningApps, Genially, Liveworksheets..."));
+      else {
+        const f = h("iframe");
+        f.src = b.url; f.title = b.title || "Embedded activity";
+        f.style.height = (b.h || 420) + "px";
+        f.allowFullscreen = true;
+        f.setAttribute("allow", "fullscreen; autoplay");
+        w.appendChild(f);
+      }
+    } else if (b.type === "sticky") {
+      const s = h("div", "lb-sticky", b.text || "");
+      s.style.background = b.color || "#fff176";
+      w.appendChild(s);
+    } else if (b.type === "shape") {
+      const s = h("div", "lb-shape-in"); s.style.background = b.color || "#dbe4ff"; w.appendChild(s);
+    } else if (b.type === "divider") {
+      w.appendChild(h("hr"));
+
+    } else if (TASKS.indexOf(b.type) >= 0) {
+      const card = h("div", "lb-card");
+      card.appendChild(h("div", "lb-card-h", b.title || TITLES[b.type]));
+      if (b.image) { const i = h("img", "lb-card-img"); i.src = b.image; i.alt = ""; i.draggable = false; i.onerror = () => i.remove(); card.appendChild(i); }
+      const body = h("div", "lb-card-b");
+      card.appendChild(body);
+      w.appendChild(card);
+      if (mode === "play") task(b, body, report || function () {});
+      else body.appendChild(h("div", "lb-muted", summary(b)));
+    }
+    return w;
+  }
+
+  function summary(b) {
+    const L = (x, n) => (x || []).length + " " + n;
+    switch (b.type) {
+        case "dialogue": return L(b.lines, "lines");
+
+      case "quiz": return (b.q || "") + "  — options: " + (b.options || []).join(" / ");
+      case "truefalse": return L(b.statements, "statements");
+      case "gapfill": return b.text || "";
+      case "matching": return L(b.pairs, "pairs");
+      case "ordering": return L(b.items, "items to order");
+      case "sorting": return L(b.items, "items") + " into " + (b.groups || []).join(" / ");
+      case "builder": return "Sentence: " + (b.sentence || "");
+      case "open": return b.q || "";
+    }
+    return "";
+  }
+
+  function dialogue(b, mode) {
+    const box = h("div", "lb-card");
+    if (b.title) box.appendChild(h("div", "lb-card-h", b.title));
+    const list = h("div", "lb-dl");
+    box.appendChild(list);
+    const colors = ["#4262ff", "#f08a24", "#16a37f", "#c2338a"];
+    const sides = {};
+    const lines = b.lines || [];
+    const nodes = lines.map(l => {
+      if (!(l.who in sides)) sides[l.who] = Object.keys(sides).length;
+      const k = sides[l.who];
+      const row = h("div", "lb-line" + (k % 2 ? " r" : ""));
+      const av = h("div", "lb-av", (l.who || "?").charAt(0).toUpperCase());
+      av.style.background = colors[k % colors.length];
+      const bub = h("div", "lb-bub");
+      bub.appendChild(h("span", "lb-who", l.who || ""));
+      bub.appendChild(document.createTextNode(l.text || ""));
+      row.append(av, bub);
+      return row;
+    });
+    if (mode === "play" && b.reveal && nodes.length) {
+      let shown = 1;
+      const more = h("button", "lb-b", "Next line");
+      more.type = "button";
+      const draw = () => {
+        list.replaceChildren(...nodes.slice(0, shown));
+        if (shown < nodes.length) list.appendChild(more);
+      };
+      more.onclick = () => { shown++; draw(); };
+      draw();
+    } else list.replaceChildren(...nodes);
+    return box;
+  }
+
+  /* ---------- Interactive tasks ---------- */
+  function task(b, body, report) {
+    const fb = h("div", "lb-fb");
+    const say = (t, g) => { fb.textContent = t; fb.className = "lb-fb" + (g === true ? " good" : g === false ? " bad" : ""); };
+    const st = { solved: false, mistakes: [] };
+    const miss = v => { st.mistakes.push(String(v)); report(b.id, { solved: false, mistakes: st.mistakes.slice() }); };
+    const done = extra => { st.solved = true; report(b.id, Object.assign({ solved: true, mistakes: st.mistakes.slice() }, extra || {})); };
+    const lock = c => c.querySelectorAll("button,input,select").forEach(x => { x.disabled = true; });
+
+    if (b.type === "quiz") {
+      body.appendChild(h("div", "lb-q", b.q || ""));
+      const row = h("div", "lb-row");
+      shuffle((b.options || []).map((t, i) => ({ t, i }))).forEach(o => {
+        const x = btn(o.t);
+        x.onclick = () => {
+          if (st.solved) return;
+          if (o.i === Number(b.answer)) { x.classList.add("ok"); lock(row); say("Correct!", true); done(); }
+          else { x.classList.add("bad"); x.disabled = true; say("Not quite. Try again.", false); miss(o.t); }
+        };
+        row.appendChild(x);
+      });
+      body.appendChild(row);
+    }
+
+    else if (b.type === "truefalse") {
+      const list = b.statements || [];
+      let ok = 0;
+      list.forEach(s => {
+        const row = h("div", "lb-tf");
+        row.appendChild(h("span", "", s.text));
+        [["True", true], ["False", false]].forEach(([t, v]) => {
+          const x = btn(t);
+          x.onclick = () => {
+            if (st.solved || x.disabled) return;
+            if (Boolean(s.ok) === v) {
+              x.classList.add("ok"); lock(row); ok++;
+              say("Correct!", true);
+              if (ok === list.length) { say("All statements checked!", true); done(); }
+            } else { x.classList.add("bad"); x.disabled = true; say("Not quite.", false); miss(s.text + " → " + t); }
+          };
+          row.appendChild(x);
+        });
+        body.appendChild(row);
+      });
+    }
+
+    else if (b.type === "gapfill") {
+      const line = h("div", "lb-gap");
+      const fields = [];
+      const re = /\[([^\]]+)\]|\{([^}]+)\}/g;
+      const text = String(b.text || "");
+      let last = 0, m;
+      while ((m = re.exec(text))) {
+        line.appendChild(document.createTextNode(text.slice(last, m.index)));
+        if (m[1] != null) {
+          const inp = h("input"); inp.autocomplete = "off"; inp.placeholder = "...";
+          fields.push({ el: inp, ok: m[1].split("|").map(norm) });
+          line.appendChild(inp);
+        } else {
+          const opts = m[2].split("|").map(s => s.trim()).filter(Boolean);
+          const sel = h("select");
+          sel.appendChild(h("option", "", "choose"));
+          sel.firstChild.value = "";
+          shuffle(opts).forEach(o => { const op = h("option", "", o); op.value = o; sel.appendChild(op); });
+          fields.push({ el: sel, ok: [norm(opts[0])] });
+          line.appendChild(sel);
+        }
+        last = re.lastIndex;
+      }
+      line.appendChild(document.createTextNode(text.slice(last)));
+      body.appendChild(line);
+      if (!fields.length) body.appendChild(h("div", "lb-muted", "Add [answer] or {right|wrong} to create gaps."));
+      else {
+        const c = h("button", "lb-b", "Check"); c.type = "button"; c.style.marginTop = "10px";
+        c.onclick = () => {
+          if (st.solved) return;
+          const bad = fields.filter(f => f.ok.indexOf(norm(f.el.value)) < 0);
+          fields.forEach(f => { f.el.style.borderColor = bad.indexOf(f) < 0 ? "#2fbf85" : "#e0657f"; });
+          if (!bad.length) { lock(body); say("Correct!", true); done(); }
+          else { say("Check the red gaps.", false); miss(bad.map(f => f.el.value || "(empty)").join(", ")); }
+        };
+        fields.forEach(f => f.el.addEventListener("keydown", e => { if (e.key === "Enter") c.click(); }));
+        body.appendChild(c);
+      }
+    }
+
+    else if (b.type === "matching") {
+      const pairs = b.pairs || [];
+      const cols = h("div", "lb-cols");
+      const L = h("div", "lb-col"), R = h("div", "lb-col");
+      cols.append(L, R); body.appendChild(cols);
+      let pick = -1, count = 0;
+      const lefts = pairs.map((p, i) => {
+        const x = btn(p.left);
+        x.onclick = () => { if (st.solved || x.disabled) return; lefts.forEach(y => y.classList.remove("sel")); pick = i; x.classList.add("sel"); say("Now choose its pair on the right.", null); };
+        L.appendChild(x); return x;
+      });
+      shuffle(pairs.map((p, i) => ({ t: p.right, i }))).forEach(o => {
+        const x = btn(o.t);
+        x.onclick = () => {
+          if (st.solved || x.disabled) return;
+          if (pick < 0) { say("Choose an item on the left first.", null); return; }
+          if (o.i === pick) {
+            lefts[pick].classList.remove("sel"); lefts[pick].classList.add("ok"); lefts[pick].disabled = true;
+            x.classList.add("ok"); x.disabled = true; pick = -1; count++;
+            say("Correct!", true);
+            if (count === pairs.length) { say("All pairs matched!", true); done(); }
+          } else {
+            x.classList.add("bad"); setTimeout(() => x.classList.remove("bad"), 450);
+            say("Not a pair. Try again.", false);
+            miss((isImg(pairs[pick].left) ? "image" : pairs[pick].left) + " → " + (isImg(o.t) ? "image" : o.t));
+          }
+        };
+        R.appendChild(x);
+      });
+    }
+
+    else if (b.type === "ordering") {
+      const items = (b.items || []).map((t, i) => ({ t, i }));
+      let order = shuffle(items);
+      for (let k = 0; k < 6 && items.length > 1 && order.every((o, i) => o.i === i); k++) order = shuffle(items);
+      const list = h("div");
+      const draw = () => {
+        list.replaceChildren();
+        order.forEach((o, pos) => {
+          const row = h("div", "lb-ord");
+          row.appendChild(h("span", "", (pos + 1) + ". " + o.t));
+          const up = h("button", "lb-b", "↑"), dn = h("button", "lb-b", "↓");
+          up.type = dn.type = "button";
+          up.disabled = st.solved || pos === 0; dn.disabled = st.solved || pos === order.length - 1;
+          up.onclick = () => { [order[pos - 1], order[pos]] = [order[pos], order[pos - 1]]; draw(); };
+          dn.onclick = () => { [order[pos + 1], order[pos]] = [order[pos], order[pos + 1]]; draw(); };
+          row.append(up, dn); list.appendChild(row);
+        });
+      };
+      draw();
+      const c = h("button", "lb-b", "Check"); c.type = "button"; c.style.marginTop = "8px";
+      c.onclick = () => {
+        if (st.solved) return;
+        if (order.every((o, i) => o.i === i)) { st.solved = true; draw(); c.disabled = true; say("Correct order!", true); done(); }
+        else { say("Not yet. Change the order and check again.", false); miss(order.map(o => o.t).join(" / ")); }
+      };
+      body.append(list, c);
+    }
+
+    else if (b.type === "sorting") {
+      const groups = (b.groups || []).filter(Boolean);
+      const items = b.items || [];
+      const placed = {};
+      let sel = -1;
+      const pool = h("div", "lb-row"), cols = h("div", "lb-cols");
+      cols.style.marginTop = "12px";
+      body.append(h("div", "lb-muted", "Choose an item, then click a group."), pool, cols);
+      const draw = () => {
+        pool.replaceChildren(); cols.replaceChildren();
+        items.forEach((it, i) => {
+          if (placed[i] != null) return;
+          const x = btn(it.text, sel === i ? "sel" : "");
+          x.onclick = () => { if (!st.solved) { sel = sel === i ? -1 : i; draw(); } };
+          pool.appendChild(x);
+        });
+        groups.forEach((g, gi) => {
+          const col = h("div", "lb-group");
+          const head = btn(g);
+          head.onclick = () => {
+            if (st.solved || sel < 0) return;
+            const it = items[sel];
+            if (norm(it.group) === norm(g)) {
+              placed[sel] = gi; sel = -1; say("Correct!", true);
+              if (Object.keys(placed).length === items.length) { say("Everything is sorted!", true); done(); }
+            } else { say("Not this group.", false); miss((isImg(it.text) ? "image" : it.text) + " → " + g); }
+            draw();
+          };
+          col.appendChild(head);
+          items.forEach((it, i) => { if (placed[i] === gi) { const c = h("div", "lb-chip"); c.appendChild(label(it.text)); col.appendChild(c); } });
+          cols.appendChild(col);
+        });
+      };
+      draw();
+    }
+
+    else if (b.type === "builder") {
+      const words = String(b.sentence || "").trim().split(/\s+/).filter(Boolean);
+      const zone = h("div", "lb-zone"), bank = h("div", "lb-row");
+      const chosen = [], btns = {};
+      const draw = () => {
+        zone.replaceChildren();
+        chosen.forEach((idx, pos) => {
+          const x = btn(words[idx], "sel");
+          x.onclick = () => { if (st.solved) return; chosen.splice(pos, 1); btns[idx].disabled = false; draw(); };
+          zone.appendChild(x);
+        });
+      };
+      const reset = () => { chosen.length = 0; Object.values(btns).forEach(x => { x.disabled = false; }); draw(); };
+      shuffle(words.map((w2, i) => ({ w2, i }))).forEach(t => {
+        const x = btn(t.w2);
+        x.onclick = () => {
+          if (st.solved || x.disabled) return;
+          chosen.push(t.i); x.disabled = true; draw();
+          if (chosen.length === words.length) {
+            const ans = chosen.map(i => words[i]).join(" ");
+            if (norm(ans) === norm(words.join(" "))) { lock(zone); lock(bank); say("Correct!", true); done(); }
+            else { say("Not quite. Try again.", false); miss(ans); setTimeout(reset, 800); }
+          }
+        };
+        btns[t.i] = x; bank.appendChild(x);
+      });
+      body.append(zone, bank);
+    }
+
+    else if (b.type === "open") {
+      body.appendChild(h("div", "lb-q", b.q || ""));
+      const ta = h("textarea", "lb-open"); ta.placeholder = "Type your answer...";
+      const s = h("button", "lb-b", "Save answer"); s.type = "button"; s.style.marginTop = "8px";
+      s.onclick = () => { if (!ta.value.trim()) return; done({ open: true, answer: ta.value.trim() }); say("Answer saved.", true); };
+      body.append(ta, s);
+    }
+    else if (b.type === "dialogue") {
+      const list = h("div", "lb-dl");
+      body.appendChild(list);
+      const colors = ["#4262ff", "#f08a24", "#16a37f", "#c2338a"];
+      const sides = {};
+      const lines = b.lines || [];
+      let step = 0, mistakesCount = 0;
+
+      function nextStep() {
+        if (step >= lines.length) {
+          say("Dialogue complete!", true);
+          done();
+          return;
+        }
+        const l = lines[step];
+        if (!(l.who in sides)) sides[l.who] = Object.keys(sides).length;
+        const k = sides[l.who];
+        const row = h("div", "lb-line" + (k % 2 ? " r" : ""));
+        const av = h("div", "lb-av", (l.who || "?").charAt(0).toUpperCase());
+        av.style.background = colors[k % colors.length];
+        const bub = h("div", "lb-bub");
+        bub.appendChild(h("span", "lb-who", l.who || ""));
+
+        const text = String(l.text || "").trim();
+        const choiceMatch = text.match(/^\{([^}]+)\}$/);
+
+        // Вариант А: Вся реплика — выбор логичного ответа {Верный|Ошибка 1|Ошибка 2}
+        if (choiceMatch) {
+          const opts = choiceMatch[1].split("|").map(s => s.trim()).filter(Boolean);
+          const correctText = opts[0];
+          const btnWrap = h("div", "lb-row");
+          btnWrap.style.marginTop = "6px";
+          shuffle(opts).forEach(opt => {
+            const x = btn(opt);
+            x.onclick = () => {
+              if (x.disabled) return;
+              if (norm(opt) === norm(correctText)) {
+                btnWrap.replaceChildren(document.createTextNode(correctText));
+                say("Great reply!", true);
+                step++;
+                setTimeout(nextStep, 350);
+              } else {
+                x.classList.add("bad");
+                x.disabled = true;
+                say("Not quite. Choose another reply.", false);
+                miss(l.who + ": " + opt);
+              }
+            };
+            btnWrap.appendChild(x);
+          });
+          bub.appendChild(btnWrap);
+          row.append(av, bub);
+          list.appendChild(row);
+        }
+        // Вариант Б: Реплика с пропущенным словом [слово]
+        else if (/\[([^\]]+)\]/.test(text)) {
+          const gapWrap = h("span", "lb-gap");
+          const fields = [];
+          const re = /\[([^\]]+)\]/g;
+          let last = 0, m;
+          while ((m = re.exec(text))) {
+            gapWrap.appendChild(document.createTextNode(text.slice(last, m.index)));
+            const inp = h("input"); inp.autocomplete = "off"; inp.placeholder = "..."; inp.style.width = "100px";
+            fields.push({ el: inp, ok: m[1].split("|").map(norm) });
+            gapWrap.appendChild(inp);
+            last = re.lastIndex;
+          }
+          gapWrap.appendChild(document.createTextNode(text.slice(last)));
+          const chk = h("button", "lb-b", "OK"); chk.type = "button"; chk.style.marginLeft = "6px"; chk.style.padding = "4px 10px";
+          chk.onclick = () => {
+            const bad = fields.filter(f => f.ok.indexOf(norm(f.el.value)) < 0);
+            fields.forEach(f => { f.el.style.borderColor = bad.indexOf(f) < 0 ? "#2fbf85" : "#e0657f"; });
+            if (!bad.length) {
+              fields.forEach(f => { f.el.disabled = true; });
+              chk.remove();
+              say("Correct!", true);
+              step++;
+              setTimeout(nextStep, 350);
+            } else {
+              say("Check the red word.", false);
+              miss(bad.map(f => f.el.value || "(empty)").join(", "));
+            }
+          };
+          fields.forEach(f => f.el.addEventListener("keydown", e => { if (e.key === "Enter") chk.click(); }));
+          bub.append(gapWrap, chk);
+          row.append(av, bub);
+          list.appendChild(row);
+        }
+        // Вариант В: Обычная реплика
+        else {
+          bub.appendChild(document.createTextNode(text));
+          row.append(av, bub);
+          list.appendChild(row);
+          step++;
+          if (b.reveal && step < lines.length && !/^\{/.test(lines[step].text.trim()) && !/\[/.test(lines[step].text)) {
+            const more = h("button", "lb-b", "Next line"); more.type = "button";
+            more.onclick = () => { more.remove(); nextStep(); };
+            list.appendChild(more);
+          } else {
+            nextStep();
+          }
+        }
+      }
+
+      if (lines.length) nextStep();
+    }
+
+    body.appendChild(fb);
+  }
+
+  /* ---------- Player ---------- */
+  function play(src, root, opts) {
+    opts = opts || {};
+    const doc = JSON.parse(JSON.stringify(src));
+    root.replaceChildren();
+    root.classList.add("lb-root");
+    root.style.setProperty("--lb-accent", doc.accent || "#4262ff");
+
+    const app = h("div", "lb-play");
+    const top = h("div", "lb-ph-top");
+    if (opts.onBack) { const bk = h("button", "lb-nav ghost", "Back"); bk.onclick = opts.onBack; top.appendChild(bk); }
+    top.appendChild(h("span", "lb-ph-title", doc.title || "Lesson"));
+    const prog = h("div", "lb-prog"); const bar = h("i"); prog.appendChild(bar);
+    top.appendChild(prog);
+    const area = h("div"); area.style.cssText = "flex:1;min-height:0;display:flex;flex-direction:column";
+    app.append(top, area);
+    root.appendChild(app);
+
+    const blocks = doc.blocks || [];
+    const tasks = blocks.filter(b => TASKS.indexOf(b.type) >= 0);
+    const graded = tasks.filter(b => b.type !== "open");
+    const results = {};
+    let student = "";
+    let cleanup = [];
+
+    const updateBar = () => {
+      const n = tasks.filter(t => results[t.id] && results[t.id].solved).length;
+      bar.style.width = (tasks.length ? n / tasks.length * 100 : 100) + "%";
+    };
+    const report = (id, info) => { results[id] = info; updateBar(); };
+
+    function finishButton() { const f = h("button", "lb-nav", "Finish"); f.onclick = finish; return f; }
+
+    function start() {
+      area.replaceChildren();
+      if (doc.kind === "board") startBoard();
+      else if (doc.layout === "steps") startSteps();
+      else startScroll();
+      updateBar();
+    }
+
+    function startScroll() {
+      const sc = h("div", "lb-scroll"), page = h("div", "lb-page");
+      blocks.forEach(b => page.appendChild(renderBlock(b, "play", report)));
+      const end = h("div"); end.style.textAlign = "center"; end.appendChild(finishButton());
+      page.appendChild(end);
+      sc.appendChild(page); area.appendChild(sc);
+      top.appendChild(finishButton());
+    }
+
+    function startSteps() {
+      const groups = []; let cur = [];
+      blocks.forEach(b => { cur.push(b); if (TASKS.indexOf(b.type) >= 0) { groups.push(cur); cur = []; } });
+      if (cur.length) groups.push(cur);
+      if (!groups.length) groups.push([]);
+      const cache = {};
+      let i = 0;
+      const sc = h("div", "lb-scroll"), page = h("div", "lb-page");
+      const nav = h("div"); nav.style.cssText = "display:flex;justify-content:space-between;gap:10px;margin-top:6px";
+      const back = h("button", "lb-nav ghost", "Back"), next = h("button", "lb-nav", "Next");
+      nav.append(back, next);
+      const counter = h("div", "lb-muted");
+      const show = () => {
+        if (!cache[i]) cache[i] = groups[i].map(b => renderBlock(b, "play", report));
+        page.replaceChildren(counter, ...cache[i], nav);
+        counter.textContent = "Step " + (i + 1) + " of " + groups.length;
+        back.disabled = i === 0;
+        next.textContent = i === groups.length - 1 ? "Finish" : "Next";
+        sc.scrollTop = 0;
+      };
+      back.onclick = () => { if (i > 0) { i--; show(); } };
+      next.onclick = () => { if (i < groups.length - 1) { i++; show(); } else finish(); };
+      sc.appendChild(page); area.appendChild(sc);
+      show();
+    }
+
+    function startBoard() {
+      const maxP = Math.max(0, ...blocks.map(b => b.page || 0));
+      let pageIdx = 0;
+      const cache = {};
+
+      const pBadge = h("span", "lb-muted");
+      pBadge.style.fontWeight = "700";
+      const back = h("button", "lb-nav ghost", "Back");
+      const next = h("button", "lb-nav", "Next");
+      top.append(pBadge, back, next);
+
+      function showBoardPage() {
+        area.replaceChildren();
+        const vp = h("div", "lb-board"), world = h("div", "lb-world");
+        vp.appendChild(world); area.appendChild(vp);
+        const cam = { x: 30, y: 30, s: 1 };
+        const apply = () => { world.style.transform = "translate(" + cam.x + "px," + cam.y + "px) scale(" + cam.s + ")"; };
+
+        if (!cache[pageIdx]) {
+          cache[pageIdx] = blocks.filter(b => (b.page || 0) === pageIdx).map(b => {
+            const n = renderBlock(b, "play", report);
+            n.style.left = (b.x || 0) + "px"; n.style.top = (b.y || 0) + "px"; n.style.width = (b.w || 360) + "px";
+            if (FIXED_H.indexOf(b.type) >= 0 && b.h) n.style.height = b.h + "px";
+            if (MOVABLE.indexOf(b.type) >= 0 && !b.locked) movable(n, b, () => cam.s);
+            return n;
+          });
+        }
+        cache[pageIdx].forEach(n => world.appendChild(n));
+
+        function movable(n, b, getScale) {
+          n.classList.add("lb-move");
+          let g = null;
+          n.addEventListener("pointerdown", e => {
+           if ((e.button !== 0 && e.pointerType === "mouse") || e.target.closest("button,input,select,textarea,.lb-card-b")) return;
+
+            e.stopPropagation(); e.preventDefault();
+            g = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x: b.x || 0, y: b.y || 0 };
+            n.setPointerCapture(e.pointerId);
+          });
+          n.addEventListener("pointermove", e => {
+            if (!g || e.pointerId !== g.id) return;
+            const s = getScale();
+            b.x = Math.round(g.x + (e.clientX - g.sx) / s); b.y = Math.round(g.y + (e.clientY - g.sy) / s);
+            n.style.left = b.x + "px"; n.style.top = b.y + "px";
+          });
+          const end = e => { if (g && e.pointerId === g.id) g = null; };
+          n.addEventListener("pointerup", end); n.addEventListener("pointercancel", end);
+        }
+
+        let pan = null;
+        vp.addEventListener("pointerdown", e => {
+          if (e.target !== vp && e.target !== world) return;
+          pan = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x: cam.x, y: cam.y };
+          vp.setPointerCapture(e.pointerId);
+        });
+        vp.addEventListener("pointermove", e => { if (pan && e.pointerId === pan.id) { cam.x = pan.x + e.clientX - pan.sx; cam.y = pan.y + e.clientY - pan.sy; apply(); } });
+        const endPan = e => { if (pan && e.pointerId === pan.id) pan = null; };
+        vp.addEventListener("pointerup", endPan); vp.addEventListener("pointercancel", endPan);
+
+        const zoom = (f, cx, cy) => {
+          const r = vp.getBoundingClientRect();
+          const x = cx == null ? r.width / 2 : cx - r.left, y = cy == null ? r.height / 2 : cy - r.top;
+          const s = Math.max(.2, Math.min(2.5, cam.s * f));
+          cam.x = x - (x - cam.x) * s / cam.s; cam.y = y - (y - cam.y) * s / cam.s; cam.s = s; apply();
+        };
+        vp.addEventListener("wheel", e => {
+          if (e.target.closest("textarea,input,select,iframe,.lb-card-b")) return;
+          e.preventDefault(); zoom(e.deltaY < 0 ? 1.1 : 1 / 1.1, e.clientX, e.clientY);
+        }, { passive: false });
+
+        const fit = () => {
+          const ns = Array.from(world.children); if (!ns.length) return;
+          let a = 1e9, bb = 1e9, c = -1e9, d = -1e9;
+          ns.forEach(n => { const x = n.offsetLeft, y = n.offsetTop; a = Math.min(a, x); bb = Math.min(bb, y); c = Math.max(c, x + n.offsetWidth); d = Math.max(d, y + n.offsetHeight); });
+          const s = Math.max(.2, Math.min(1.2, (vp.clientWidth - 60) / (c - a), (vp.clientHeight - 60) / (d - bb)));
+          cam.s = s; cam.x = (vp.clientWidth - (c - a) * s) / 2 - a * s; cam.y = (vp.clientHeight - (d - bb) * s) / 2 - bb * s; apply();
+        };
+        const zb = h("div", "lb-zoom");
+        [["-", () => zoom(1 / 1.2)], ["+", () => zoom(1.2)], ["Fit", fit]].forEach(([t, f]) => { const x = h("button", "lb-nav ghost", t); x.onclick = f; zb.appendChild(x); });
+        vp.appendChild(zb);
+
+        pBadge.textContent = "Page " + (pageIdx + 1) + "/" + (maxP + 1);
+        back.disabled = pageIdx === 0;
+        next.textContent = pageIdx === maxP ? "Finish" : "Next";
+        apply();
+        requestAnimationFrame(fit);
+      }
+
+      back.onclick = () => { if (pageIdx > 0) { pageIdx--; showBoardPage(); } };
+      next.onclick = () => {
+        if (pageIdx < maxP) { pageIdx++; showBoardPage(); }
+        else { pBadge.remove(); back.remove(); next.remove(); finish(); }
+      };
+
+      showBoardPage();
+    }
+
+
+    function finish() {
+      const clean = graded.filter(t => results[t.id] && results[t.id].solved && !results[t.id].mistakes.length).length;
+      const mistakes = [];
+      const details = tasks.map(t => {
+        const r = results[t.id] || { solved: false, mistakes: [] };
+        mistakes.push(...r.mistakes);
+        return { title: t.title || TITLES[t.type], type: t.type, solved: !!r.solved, mistakes: r.mistakes, answer: r.answer || "" };
+      });
+      const attempt = { lesson: doc.title || "Lesson", student: student, score: clean, total: graded.length, mistakes: mistakes.join(", "), details: details, date: new Date().toISOString() };
+
+      area.replaceChildren();
+      Array.from(top.querySelectorAll(".lb-nav")).forEach(x => { if (x.textContent === "Finish") x.remove(); });
+      bar.style.width = "100%";
+      const c = h("div", "lb-center"), p = h("div", "lb-panel");
+      const pct = graded.length ? Math.round(clean / graded.length * 100) : 100;
+      p.append(h("h2", "", pct >= 80 ? "Great job!" : pct >= 50 ? "Good work!" : "Keep practising!"),
+        h("div", "lb-big", clean + " / " + graded.length),
+        h("div", "lb-muted", "Correct on the first try" + (student ? " · " + student : "")));
+      const list = h("div", "lb-res");
+      details.forEach(d => list.appendChild(h("div", d.solved && !d.mistakes.length ? "y" : d.solved ? "" : "n",
+        d.title + ": " + (d.type === "open" ? (d.answer ? "answer saved" : "no answer") : !d.solved ? "not completed" : d.mistakes.length ? "solved after " + d.mistakes.length + " mistake(s)" : "correct"))));
+      const status = h("div", "lb-muted");
+      const again = h("button", "lb-nav", "Try again");
+      again.onclick = () => play(src, root, opts);
+      p.append(list, status, again);
+      c.appendChild(p); area.appendChild(c);
+
+      if (opts.onResult) opts.onResult(attempt);
+      if (opts.preview) { status.textContent = "Preview mode: results are not sent online."; return; }
+      if (!doc.resultsUrl) return;
+      const body = new URLSearchParams({ lesson: attempt.lesson, student: attempt.student, score: String(attempt.score), total: String(attempt.total), mistakes: attempt.mistakes, details: JSON.stringify(details), date: attempt.date });
+      status.textContent = "Sending results...";
+      fetch(doc.resultsUrl, { method: "POST", mode: "no-cors", body: body })
+        .then(() => { status.textContent = "Results sent to your teacher."; })
+        .catch(() => { status.textContent = "Could not send results. Check the internet connection."; });
+    }
+
+    if (doc.askName) {
+      const c = h("div", "lb-center"), p = h("div", "lb-panel");
+      const inp = h("input"); inp.placeholder = "Your name";
+      const go = h("button", "lb-nav", "Start");
+      go.onclick = () => { student = inp.value.trim(); start(); };
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") go.click(); });
+      p.append(h("h2", "", doc.title || "Lesson"), h("div", "lb-muted", "Enter your name to begin."), inp, h("br"), go);
+      c.appendChild(p); area.appendChild(c);
+    } else start();
+
+    return function destroy() { cleanup.forEach(f => f()); root.replaceChildren(); };
+  }
+
+  function playCollection(col, docs, root, opts) {
+    opts = opts || {};
+    root.replaceChildren();
+    root.classList.add("lb-root");
+    const app = h("div", "lb-play"), top = h("div", "lb-ph-top");
+    top.appendChild(h("span", "lb-ph-title", col.name || "Collection"));
+    const sc = h("div", "lb-scroll"), grid = h("div", "lb-grid");
+    docs.forEach(d => {
+      const t = h("button", "lb-tile", d.title || "Lesson");
+      t.appendChild(h("small", "", (d.kind === "board" ? "Board" : d.layout === "steps" ? "Test" : "Worksheet") + " · " + (d.blocks || []).filter(b => TASKS.indexOf(b.type) >= 0).length + " tasks"));
+      t.onclick = () => play(d, root, Object.assign({}, opts, { onBack: () => playCollection(col, docs, root, opts) }));
+      grid.appendChild(t);
+    });
+    sc.appendChild(grid); app.append(top, sc); root.appendChild(app);
+  }
+
+  return { renderBlock, play, playCollection, TASKS, FIXED_H, MOVABLE, TITLES, isImg };
+})();
+const root = document.getElementById("root");
+if (DATA.type === "collection") RT.playCollection(DATA.collection, DATA.docs, root, {});
+else RT.play(DATA.doc, root, {});
+</script>
+</body>
+</html>
