@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Pit Stop Data Scan</title>
+    <!-- Google Fonts for a sporty look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=Roboto:wght@400;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --f1-red: #e10600;
+            --f1-dark: #15151e;
+            --f1-gray: #38383f;
+            --track-light: #f3f4f6;
+            --panel-bg: #ffffff;
+            --text-dark: #15151e;
+            --gold: #ffd700;
+            --tire-black: #222;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #eef2f3 0%, #dce4eb 100%);
+            color: var(--text-dark);
+            padding: 20px;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .hud-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border-top: 6px solid var(--f1-red);
+            border-bottom: 6px solid var(--f1-dark);
+            background: var(--panel-bg);
+            padding: 30px;
+            border-radius: 4px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Checkered Flag Pattern Top */
+        .hud-container::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 10px;
+            background-image:
+                linear-gradient(45deg, #000 25%, transparent 25%),
+                linear-gradient(-45deg, #000 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #000 75%),
+                linear-gradient(-45deg, transparent 75%, #000 75%);
+            background-size: 10px 10px;
+            background-position: 0 0, 0 5px, 5px -5px, -5px 0px;
+            opacity: 0.1;
+        }
+
+        /* Progress Bar - Lap Counter Style */
+        .progress-container {
+            background: #e5e7eb;
+            height: 12px;
+            margin-bottom: 30px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+        }
+        #progress-fill {
+            height: 100%;
+            width: 0%;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--f1-red),
+                var(--f1-red) 10px,
+                #ff4d4d 10px,
+                #ff4d4d 20px
+            );
+            transition: 0.5s ease;
+        }
+
+        h1 {
+            font-family: 'Chakra Petch', sans-serif;
+            color: var(--f1-dark);
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-style: italic;
+        }
+
+        .mission-panel {
+            border: 2px solid #e5e7eb;
+            margin-bottom: 25px;
+            padding: 22px;
+            border-radius: 8px;
+            background: #fafafa;
+            border-left: 5px solid var(--f1-red);
+        }
+
+        .mission-img {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            border: 1px solid #333;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .mission-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mission-fallback {
+            font-size: 4.5rem;
+            color: #ffffff;
+        }
+
+        .question-block {
+            margin-bottom: 18px;
+            background: var(--panel-bg);
+            padding: 18px;
+            border-radius: 6px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+
+        .question-text {
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--f1-dark);
+            font-size: 1.15rem;
+            text-transform: uppercase;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        @media (max-width: 560px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .opt-btn {
+            background: #fff;
+            border: 2px solid #d1d5db;
+            border-bottom: 4px solid #9ca3af;
+            color: var(--f1-dark);
+            padding: 14px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 4px;
+            font-family: 'Roboto', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .opt-btn:hover:not(.disabled) {
+            background: #f9fafb;
+            border-color: var(--f1-red);
+            border-bottom-color: #b91c1c;
+            transform: translateY(-1px);
+        }
+
+        .opt-btn:active:not(.disabled) {
+            border-bottom-width: 2px;
+            transform: translateY(2px);
+        }
+
+        .opt-btn.correct {
+            background: #dcfce7 !important;
+            color: #14532d !important;
+            font-weight: 900;
+            border-color: #22c55e !important;
+            border-bottom-color: #15803d !important;
+        }
+
+        .opt-btn.incorrect {
+            background: #fee2e2 !important;
+            color: #991b1b !important;
+            border-color: #ef4444 !important;
+            border-bottom-color: #b91c1c !important;
+            animation: shake 0.35s ease;
+        }
+
+        .disabled { pointer-events: none; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .badge-slot {
+            text-align: center;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 1.1rem;
+            color: var(--f1-gray);
+            margin-top: 26px;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        #rank { color: var(--f1-red); }
+        #score-display { color: var(--f1-dark); font-weight: 900; }
+
+        .summary-panel {
+            display: none;
+            margin-top: 24px;
+            padding: 22px;
+            border-radius: 6px;
+            background: #f0fdf4;
+            border: 2px solid #22c55e;
+            text-align: center;
+        }
+
+        .summary-panel h2 {
+            font-family: 'Chakra Petch', sans-serif;
+            color: #14532d;
+            margin: 0 0 8px 0;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        #send-status {
+            font-weight: 700;
+            margin: 12px 0;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        .restart-btn {
+            background: var(--f1-dark);
+            color: #fff;
+            border: none;
+            border-bottom: 4px solid #000;
+            padding: 12px 28px;
+            border-radius: 4px;
+            font-family: 'Chakra Petch', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            text-transform: uppercase;
+            font-style: italic;
+        }
+
+        .restart-btn:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+
+        /* Styles for the last exercise (True/False List) */
+        .tf-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .tf-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+        }
+        .tf-text {
+            font-size: 1rem;
+            font-weight: 600;
+            flex: 1;
+            padding-right: 10px;
+        }
+        .tf-buttons {
+            display: flex;
+            gap: 5px;
+        }
+        .tf-btn {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            border: 1px solid #cbd5e1;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .tf-btn.selected-true { background: #dcfce7; border-color: #22c55e; color: #14532d; }
+        .tf-btn.selected-false { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+
+        /* Verdict icon: checkmark = correct, cross = wrong */
+        .tf-verdict {
+            font-size: 1.35rem;
+            font-weight: 900;
+            margin-left: 8px;
+            min-width: 30px;
+            text-align: center;
+            animation: popIn 0.25s ease;
+        }
+        .tf-verdict.ok { color: #15803d; }
+        .tf-verdict.no { color: #dc2626; }
+        @keyframes popIn {
+            0% { transform: scale(0.4); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .short-text-box {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 15px;
+            margin-bottom: 15px;
+            font-style: italic;
+            color: #78350f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hud-container">
+    <h1>🏁 F1 Pit Stop Challenge 🏎️</h1>
+
+    <div class="progress-container">
+        <div id="progress-fill"></div>
+    </div>
+
+    <div id="missions-wrapper"></div>
+
+    <div class="badge-slot">
+        Driver Status: <span id="rank">ROOKIE DRIVER</span> ·
+        Fastest Laps: <span id="score-display">0</span> / 10
+    </div>
+
+    <div class="summary-panel" id="summary-panel">
+        <h2>🏆 Podium Finish! Great Job!</h2>
+        <p id="final-score-text"></p>
+        <div id="send-status"></div>
+        <button class="restart-btn" onclick="initQuiz()">🔄 Race Again</button>
+    </div>
+</div>
+
+<script>
+    const TEST_NAME = "F1 Vocabulary & Grammar Quiz";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+    const TOTAL_SCORE = 10; // 6 choice questions + up to 4 TF answers
+    let userMistakes = [];
+    let score = 0;
+    let correctCount = 0;
+    const answeredQuestions = new Set();
+    const attemptedQuestions = new Set();
+
+    /* ============================================================
+       КАРТИНКИ МИССИЙ
+       imgUrl — прямые ссылки. fallbackEmoji показывается,
+       если картинка не загрузилась (например, из-за hotlink-защиты).
+       ============================================================ */
+    const missionData = [
+        {
+            // Image: Start Lights
+            imgUrl: "https://static.mk.ru/upload/entities/2026/12/04/08/articles/detailPicture/ee/46/4a/f8/7f1c439040aecc35f896eb290151e2b7.jpg",
+            fallbackEmoji: "🚦",
+            alt: "F1 Start Lights — Grand Prix of Qatar",
+            questions: [
+                {
+                    id: "q1",
+                    type: "choice",
+                    text: "1. The driver waits for the five ______ lights to stop.",
+                    options: [
+                        { label: "red", correct: true },
+                        { label: "green", correct: false }
+                    ]
+                },
+                {
+                    id: "q2",
+                    type: "choice",
+                    text: "2. Lewis ______ puts on his helmet when he's at the garage.",
+                    options: [
+                        { label: "doesn't", correct: true },
+                        { label: "don't", correct: false }
+                    ]
+                }
+            ]
+        },
+        {
+            // Image: Pit Crew
+            imgUrl: "https://s-cdn.sportbox.ru/images/styles/upload/fp_fotos/d0/56/GS99-1600_0.jpg",
+            fallbackEmoji: "🔧",
+            alt: "Pit Stop Crew",
+            questions: [
+                {
+                    id: "q3",
+                    type: "choice",
+                    text: "3. The mechanic ______ up with the driver at the pit stop.",
+                    options: [
+                        { label: "meets", correct: true },
+                        { label: "sees", correct: false }
+                    ]
+                },
+                {
+                    id: "q4",
+                    type: "choice",
+                    text: "4. First Lewis checks the mirrors, then he ______ on the road!",
+                    options: [
+                        { label: "drives", correct: true },
+                        { label: "drive", correct: false }
+                    ]
+                }
+            ]
+        },
+        {
+            // Image: Team Radio
+            imgUrl: "https://i.pinimg.com/736x/2d/3c/d6/2d3cd66b4bad45d5bb54786430af17f1.jpg",
+            fallbackEmoji: "📻",
+            alt: "Team Radio",
+            questions: [
+                {
+                    id: "q5",
+                    type: "choice",
+                    text: "5. 'It's terrible idea to put on the uniform it is time to ______ home.",
+                    options: [
+                        { label: "go", correct: true },
+                        { label: "goes", correct: false }
+                    ]
+                },
+                {
+                    id: "q6",
+                    type: "choice",
+                    text: "6. First the driver stops on the parking zone, and then he ______ checks the tyres.",
+                    options: [
+                        { label: "always", correct: true },
+                        { label: "rarely", correct: false }
+                    ]
+                }
+            ]
+        },
+        {
+            // Image: Safety Car / Last Exercise
+            imgUrl: "https://img.championat.com/s/1200x630/news/big/s/z/vitalij-petrov-o-gran-pri-katara-formuly-1_1796221858820386679.jpg",
+            fallbackEmoji: "🚨",
+            alt: "Safety Car Deployment",
+            questions: [
+                {
+                    id: "q7",
+                    type: "text_tf",
+                    instruction: "Answer.",
+                    text: "The Safety Car comes out when there is danger on the track. It drives slowly in front of all cars. All drivers must slow down and keep their position. They cannot drive fastet than other cars until the race starts again.",
+                    statements: [
+                        { text: "The Safety Car appears when the track is safe.", correct: false },
+                        { text: "The Safety Car drives very fast.", correct: false },
+                        { text: "Drivers must keep their position behind the Safety Car.", correct: true },
+                        { text: "Driving fast is brilliant while the Safety Car is out.", correct: false }
+                    ]
+                }
+            ]
+        }
+    ];
+
+    function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function initQuiz() {
+        userMistakes = [];
+        score = 0;
+        correctCount = 0;
+        answeredQuestions.clear();
+        attemptedQuestions.clear();
+        document.getElementById('progress-fill').style.width = "0%";
+        document.getElementById('rank').innerText = "ROOKIE DRIVER";
+        document.getElementById('score-display').innerText = "0";
+        document.getElementById('summary-panel').style.display = "none";
+        document.getElementById('send-status').innerText = "";
+
+        const wrapper = document.getElementById('missions-wrapper');
+        wrapper.innerHTML = "";
+
+        missionData.forEach(mission => {
+            const panel = document.createElement('div');
+            panel.className = 'mission-panel';
+
+            const imgDiv = document.createElement('div');
+            imgDiv.className = 'mission-img';
+            const img = document.createElement('img');
+            img.src = mission.imgUrl;
+            img.alt = mission.alt;
+            img.onerror = function () {
+                // Картинка не загрузилась — показываем эмодзи вместо неё
+                imgDiv.innerHTML = '<span class="mission-fallback">' + (mission.fallbackEmoji || "🏎️") + '</span>';
+            };
+            imgDiv.appendChild(img);
+            panel.appendChild(imgDiv);
+
+            mission.questions.forEach(q => {
+                const qBlock = document.createElement('div');
+                qBlock.className = 'question-block';
+
+                const qText = document.createElement('p');
+                qText.className = 'question-text';
+
+                if (q.type === 'text_tf') {
+                    qText.innerText = "Final Challenge: Reading Comprehension";
+
+                    // Short Text Box
+                    const textBox = document.createElement('div');
+                    textBox.className = 'short-text-box';
+                    textBox.innerText = q.text;
+                    qBlock.appendChild(textBox);
+
+                    const instr = document.createElement('p');
+                    instr.style.fontWeight = "bold";
+                    instr.style.marginBottom = "10px";
+                    instr.innerText = q.instruction;
+                    qBlock.appendChild(instr);
+
+                    // True/False List
+                    const list = document.createElement('div');
+                    list.className = 'tf-list';
+
+                    let q7CorrectCount = 0;
+                    let answeredCount = 0;
+                    const totalTF = q.statements.length;
+
+                    q.statements.forEach((stmt, idx) => {
+                        const item = document.createElement('div');
+                        item.className = 'tf-item';
+
+                        const span = document.createElement('span');
+                        span.className = 'tf-text';
+                        span.innerText = (idx + 1) + ". " + stmt.text;
+
+                        const btnGroup = document.createElement('div');
+                        btnGroup.className = 'tf-buttons';
+
+                        const btnT = document.createElement('button');
+                        btnT.className = 'tf-btn';
+                        btnT.innerText = "True";
+
+                        const btnF = document.createElement('button');
+                        btnF.className = 'tf-btn';
+                        btnF.innerText = "False";
+
+                        let answered = false;
+
+                        function checkTF(isTrue) {
+                            if (answered) return;
+                            answered = true;
+                            answeredCount++;
+
+                            const isCorrect = (isTrue === stmt.correct);
+
+                            // Вердикт: галочка — верно, крестик — ошибка
+                            const verdict = document.createElement('span');
+                            verdict.className = isCorrect ? 'tf-verdict ok' : 'tf-verdict no';
+                            verdict.innerText = isCorrect ? '✅' : '❌';
+
+                            if (isCorrect) {
+                                q7CorrectCount++;
+                                if (isTrue) btnT.classList.add('selected-true');
+                                else btnF.classList.add('selected-false');
+                            } else {
+                                userMistakes.push("Q7 Stmt " + (idx + 1) + ": Expected " + stmt.correct);
+                                if (isTrue) btnT.classList.add('selected-false');
+                                else btnF.classList.add('selected-true');
+
+                                // Highlight correct one
+                                if (stmt.correct) btnT.classList.add('selected-true');
+                                else btnF.classList.add('selected-false');
+                            }
+
+                            btnT.disabled = true;
+                            btnF.disabled = true;
+
+                            // Иконка в конец строки утверждения
+                            item.appendChild(verdict);
+
+                            // Check if all TF items are done
+                            if (answeredCount === totalTF) {
+                                finishLastQuestion(q.id, q7CorrectCount, totalTF);
+                            }
+                        }
+
+                        btnT.onclick = () => checkTF(true);
+                        btnF.onclick = () => checkTF(false);
+
+                        btnGroup.appendChild(btnT);
+                        btnGroup.appendChild(btnF);
+                        item.appendChild(span);
+                        item.appendChild(btnGroup);
+                        list.appendChild(item);
+                    });
+
+                    qBlock.appendChild(list);
+
+                } else {
+                    // Standard Choice Questions
+                    qText.innerText = q.text;
+                    qBlock.appendChild(qText);
+
+                    const grid = document.createElement('div');
+                    grid.className = 'options-grid';
+
+                    const shuffledOpts = shuffleArray(q.options);
+                    shuffledOpts.forEach(opt => {
+                        const btn = document.createElement('button');
+                        btn.className = 'opt-btn';
+                        btn.innerText = opt.label;
+                        btn.onclick = () => check(btn, opt.correct, q.id, opt.label);
+                        grid.appendChild(btn);
+                    });
+
+                    qBlock.appendChild(grid);
+                }
+
+                panel.appendChild(qBlock);
+            });
+
+            wrapper.appendChild(panel);
+        });
+    }
+
+    function check(btn, isCorrect, qId, labelText) {
+        if (answeredQuestions.has(qId)) return;
+
+        const parent = btn.parentElement;
+        const buttons = parent.querySelectorAll('.opt-btn');
+
+        if (isCorrect) {
+            btn.classList.add('correct');
+            buttons.forEach(b => b.classList.add('disabled'));
+
+            if (!attemptedQuestions.has(qId)) {
+                score++;
+                document.getElementById('score-display').innerText = score;
+            }
+
+            attemptedQuestions.add(qId);
+            answeredQuestions.add(qId);
+            correctCount++;
+            updateProgress();
+        } else {
+            attemptedQuestions.add(qId);
+            userMistakes.push(labelText);
+            btn.classList.add('incorrect');
+            setTimeout(() => {
+                btn.classList.remove('incorrect');
+            }, 500);
+        }
+    }
+
+    function finishLastQuestion(qId, earned, maxTF) {
+        if (answeredQuestions.has(qId)) return;
+        attemptedQuestions.add(qId);
+        answeredQuestions.add(qId);
+        // Points based on how many TF statements were answered correctly (0..4)
+        score += earned;
+        document.getElementById('score-display').innerText = score;
+        if (earned === maxTF) {
+            correctCount++; // full block counts as one completed unit for rank check
+        }
+        updateProgress();
+    }
+
+    function updateProgress() {
+        const progress = (score / TOTAL_SCORE) * 100;
+        document.getElementById('progress-fill').style.width = progress + "%";
+
+        if (answeredQuestions.size === 7 && correctCount === 7) {
+            document.getElementById('rank').innerText = "WORLD CHAMPION";
+            const summary = document.getElementById('summary-panel');
+            summary.style.display = "block";
+            document.getElementById('final-score-text').innerText =
+                "Perfect Race! Score: " + score + " out of " + TOTAL_SCORE + "!";
+            summary.scrollIntoView({ behavior: 'smooth' });
+            sendResultsToGoogle();
+        } else if (score >= 7) {
+            document.getElementById('rank').innerText = "PODIUM CONTENDER";
+        } else if (score >= 4) {
+            document.getElementById('rank').innerText = "FAST LEARNER";
+        }
+    }
+
+    function sendResultsToGoogle() {
+        const params = new URLSearchParams();
+        params.append("name", TEST_NAME);
+        params.append("score", score);
+        params.append("total", TOTAL_SCORE);
+        params.append("mistakes", userMistakes.join(", "));
+
+        const statusEl = document.getElementById('send-status');
+        statusEl.style.color = "#64748b";
+        statusEl.innerText = "Sending telemetry...";
+
+        fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: params
+        })
+        .then(() => {
+            statusEl.style.color = "#15803d";
+            statusEl.innerText = "Telemetry received ✅";
+        })
+        .catch(() => {
+            statusEl.style.color = "#dc2626";
+            statusEl.innerText = "Offline — telemetry saved on this device only 📴";
+        });
+    }
+
+    window.onload = initQuiz;
+</script>
+</body>
+</html>

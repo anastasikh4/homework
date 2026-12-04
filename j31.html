@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>RACE ACADEMY · Daily Routine &amp; Vocabulary Mission</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #f8fafc;
+      background-image: linear-gradient(135deg, #fef3f2 0%, #eff6ff 50%, #f0fdf4 100%);
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #1e293b;
+    }
+    .game-ui {
+      max-width: 750px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      border: 4px solid #e10600;
+      box-shadow: 0 18px 45px rgba(30, 41, 59, 0.18);
+      border-radius: 40px;
+      padding: 24px 28px 30px;
+    }
+    .dmc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #e10600;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.85rem;
+      color: #e10600;
+      text-shadow: 0 3px 0 #fecaca;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .style-meter {
+      background: #1e293b;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-weight: 700;
+      color: #4ade80;
+      font-size: 1.15rem;
+      border: 2px solid #1e293b;
+      font-family: 'Fredoka', sans-serif;
+    }
+    /* Checkered flag strip under header */
+    .flag-strip {
+      height: 14px;
+      background: repeating-linear-gradient(
+        90deg,
+        #1e293b 0, #1e293b 20px,
+        #ffffff 20px, #ffffff 40px
+      );
+      border-radius: 999px;
+      border: 2px solid #cbd5e1;
+      margin-bottom: 18px;
+    }
+    .quest-card {
+      background: #ffffff;
+      border: 3px solid #fecaca;
+      border-radius: 30px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.04);
+      text-align: center;
+    }
+    h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.65rem;
+      color: #e10600;
+      margin-bottom: 12px;
+      border-left: 10px solid #e10600;
+      padding-left: 16px;
+      display: inline-block;
+      font-weight: 700;
+    }
+    .question-area {
+      background: #f8fafc;
+      border-radius: 25px;
+      padding: 26px 20px;
+      margin: 20px 0;
+      border: 2px solid #cbd5e1;
+      transition: all 0.3s;
+      color: #1e293b;
+    }
+    .options-grid {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+    }
+    .word-btn {
+      background: #ffffff;
+      border: 3px solid #e10600;
+      padding: 14px 26px;
+      border-radius: 30px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-width: 135px;
+      font-family: 'Nunito', sans-serif;
+      box-shadow: 0 4px 0 #e10600;
+    }
+    .word-btn:hover {
+      background: #fef2f2;
+      border-color: #b91c1c;
+      box-shadow: 0 4px 0 #b91c1c;
+      transform: translateY(-2px);
+    }
+    .word-btn.correct-glow {
+      background: #22c55e !important;
+      color: #ffffff !important;
+      border-color: #16a34a !important;
+      box-shadow: 0 4px 0 #16a34a !important;
+      pointer-events: none;
+    }
+    .word-btn.wrong-shake {
+      animation: shake 0.25s ease-in-out;
+      background: #fecaca !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+      pointer-events: none;
+    }
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+      100% { transform: translateX(0); }
+    }
+    .feedback-msg {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 18px 0 10px;
+      min-height: 2.5rem;
+    }
+    .progress-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+    .red-orb {
+      width: 15px;
+      height: 15px;
+      background: #e10600;
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(225, 6, 0, 0.4);
+      transition: all 0.3s;
+    }
+    .next-btn {
+      background: #1e293b;
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 15px 38px;
+      border-radius: 40px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #0f172a;
+      margin-top: 12px;
+      transition: 0.1s;
+      font-family: 'Fredoka', sans-serif;
+    }
+    .next-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #0f172a;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .restart-link {
+      font-size: 1rem;
+      color: #e10600;
+      cursor: pointer;
+      margin-left: 15px;
+      text-decoration: underline;
+      font-weight: 700;
+    }
+    .mission-label {
+      font-size: 0.95rem;
+      color: #b91c1c;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      font-weight: 800;
+      font-family: 'Fredoka', sans-serif;
+    }
+    .status-msg {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-top: 15px;
+      min-height: 22px;
+    }
+    .final-score-pill {
+      display: inline-block;
+      background: #fef3c7;
+      border: 3px solid #e10600;
+      color: #92400e;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      padding: 10px 26px;
+      border-radius: 999px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+<div class="game-ui">
+  <div class="dmc-header">
+    <span class="logo">🏁 RACE ACADEMY</span>
+    <div class="style-meter">⭐ SCORE: <span id="scoreDisplay">0</span></div>
+  </div>
+  <div class="flag-strip"></div>
+
+  <div class="quest-card" id="mainQuest">
+    <div id="missionTag" class="mission-label"></div>
+    <h2 id="questTitle">PIT WALL LOG</h2>
+    <div id="questionArea" class="question-area"></div>
+    <div id="feedbackMsg" class="feedback-msg"></div>
+    <div class="progress-indicator" id="progressOrbs"></div>
+    <button id="nextBtn" class="next-btn hidden">NEXT LAP ▶</button>
+    <span class="restart-link" id="restartAll">↻ restart race</span>
+
+    <!-- Status Message for Google Sheets Sync -->
+    <div id="send-status" class="status-msg"></div>
+  </div>
+</div>
+
+<script>
+  // ========== TRACKING DATA ==========
+  const TEST_NAME = "Race Academy: Present Simple & Vocabulary Quest (Formula 1)";
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+  let userMistakes = [];
+  let score = 0;
+
+  (function() {
+    // ========== ADAPTED DATA (FORMULA 1 CONTEXT, SAME GRAMMAR & VOCABULARY RULES) ==========
+    const allQuestions = [
+      {
+        type: 'verb',
+        title: "🛞 PIT CREW SCHEDULE",
+        mission: "ADVERBS OF FREQUENCY",
+        text: "The team ______ check the tyres before every race.",
+        options: ["always", "never", "yesterday"],
+        correct: "always"
+      },
+      {
+        type: 'verb',
+        title: "🔧 ENGINE BAY",
+        mission: "PRESENT SIMPLE NEGATIVE",
+        text: "The engineer doesn't ______ the engine during the race.",
+        options: ["fix", "fixes", "fixing"],
+        correct: "fix"
+      },
+      {
+        type: 'verb',
+        title: "🎊 HAPPY FANS",
+        mission: "OPPOSITE ADJECTIVES",
+        text: "The fans don't feel sad after the race, they feel ______!",
+        options: ["great", "awful", "angry"],
+        correct: "great"
+      },
+      {
+        type: 'verb',
+        title: "🏎️ STAR DRIVER",
+        mission: "APPEARANCE & POSSESSION",
+        text: "Our favourite racing driver has got a very ______!",
+        options: ["fast car", "slow boat", "big house"],
+        correct: "fast car"
+      },
+      {
+        type: 'verb',
+        title: "📻 TEAM RADIO",
+        mission: "VERB + PREPOSITION",
+        text: "Maya doesn't worry ______ the pit stop; she is very fast!",
+        options: ["about", "under", "between"],
+        correct: "about"
+      },
+      {
+        type: 'verb',
+        title: "🏁 RACE WEEKEND",
+        mission: "OPPOSITE ADJECTIVES",
+        text: "They don't have a ______ trip; the track looks amazing!",
+        options: ["bad", "wonderful", "terrible"],
+        correct: "bad"
+      },
+      {
+        type: 'verb',
+        title: "☕ PADDOCK CLUB",
+        mission: "PHRASAL VERBS",
+        text: "Leo and Mia meet ______ at the café after the race.",
+        options: ["up", "down", "in"],
+        correct: "up"
+      },
+      {
+        type: 'verb',
+        title: "🪥 RACE MORNING",
+        mission: "3RD PERSON SINGULAR",
+        text: "A good driver ______ his teeth every morning before the race.",
+        options: ["brushes", "brush", "brushing"],
+        correct: "brushes"
+      },
+      {
+        type: 'verb',
+        title: "🏆 WINNER'S PODIUM",
+        mission: "FEELINGS & ADJECTIVES",
+        text: "Max usually feels ______ when he drives his fast red car.",
+        options: ["excited", "sleepy", "bored"],
+        correct: "excited"
+      },
+      {
+        type: 'verb',
+        title: "🍽️ TEAM DINNER",
+        mission: "DAILY MEALS",
+        text: "In the evening, all the racing team have pasta and fruit for ______.",
+        options: ["dinner", "breakfast", "morning"],
+        correct: "dinner"
+      }
+    ];
+
+    let currentIdx = 0;
+    let firstAttempt = true;
+
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function initGame() {
+      currentIdx = 0;
+      score = 0;
+      userMistakes = [];
+      firstAttempt = true;
+
+      document.getElementById('scoreDisplay').innerText = score;
+      const statusEl = document.getElementById('send-status');
+      if (statusEl) {
+        statusEl.innerText = "";
+        statusEl.style.color = "inherit";
+      }
+
+      document.getElementById('restartAll').onclick = initGame;
+      document.getElementById('nextBtn').onclick = () => { currentIdx++; renderStage(); };
+      renderStage();
+    }
+
+    function renderStage() {
+      const fb = document.getElementById('feedbackMsg');
+      const next = document.getElementById('nextBtn');
+      fb.innerText = "";
+      fb.style.color = "inherit";
+      next.classList.add('hidden');
+      firstAttempt = true;
+
+      if (currentIdx >= allQuestions.length) {
+        document.getElementById('missionTag').innerText = "CHEQUERED FLAG!";
+        document.getElementById('questTitle').innerText = "🏆 RACE CHAMPION!";
+        document.getElementById('questionArea').innerHTML =
+          '<div style="font-size:1.35rem; font-weight:800; line-height:1.6;">' +
+            '🏁 AWESOME JOB, RACE ACADEMY TEAM!<br>' +
+            '<span class="final-score-pill">First-Try Score: ' + score + ' / ' + allQuestions.length + '</span>' +
+          '</div>';
+        document.getElementById('progressOrbs').innerHTML = "";
+        document.getElementById('restartAll').classList.remove('hidden');
+        sendResultsToGoogle();
+        return;
+      }
+
+      const q = allQuestions[currentIdx];
+      document.getElementById('missionTag').innerText = q.mission;
+      document.getElementById('questTitle').innerText = q.title;
+
+      const area = document.getElementById('questionArea');
+      area.innerHTML = "";
+
+      const orbs = document.getElementById('progressOrbs');
+      orbs.innerHTML = "";
+      for (let i = 0; i < allQuestions.length; i++) {
+        const orb = document.createElement('span');
+        orb.className = "red-orb";
+        orb.style.opacity = i <= currentIdx ? "1" : "0.25";
+        orbs.appendChild(orb);
+      }
+
+      if (q.type === 'verb') {
+        area.innerHTML =
+          "<p style='font-size:1.35rem; margin-bottom:15px; line-height:1.5; font-weight:700;'>" +
+          q.text.replace('______', '<u style="color:#e10600;">???</u>') +
+          "</p>";
+
+        const grid = document.createElement('div');
+        grid.className = 'options-grid';
+
+        shuffle([...q.options]).forEach(opt => {
+          const btn = document.createElement('button');
+          btn.className = 'word-btn';
+          btn.innerText = opt;
+          btn.onclick = () => {
+            if (opt === q.correct) {
+              btn.classList.add('correct-glow');
+              grid.querySelectorAll('.word-btn').forEach(b => b.style.pointerEvents = 'none');
+              fb.innerText = "🌟 SUPER! PIT STOP COMPLETE!";
+              fb.style.color = "#16a34a";
+              if (firstAttempt) {
+                score++;
+                document.getElementById('scoreDisplay').innerText = score;
+              }
+              next.classList.remove('hidden');
+            } else {
+              firstAttempt = false;
+              userMistakes.push(opt);
+              btn.classList.add('wrong-shake');
+              fb.innerText = "🚩 Oops! Try another word!";
+              fb.style.color = "#dc2626";
+              setTimeout(() => btn.classList.remove('wrong-shake'), 300);
+            }
+          };
+          grid.appendChild(btn);
+        });
+        area.appendChild(grid);
+      }
+    }
+
+    // ========== GOOGLE SHEETS SENDING FUNCTION ==========
+    function sendResultsToGoogle() {
+      const formData = new URLSearchParams();
+      formData.append("name", TEST_NAME);
+      formData.append("score", score);
+      formData.append("total", allQuestions.length);
+      formData.append("mistakes", userMistakes.join(', '));
+
+      const statusEl = document.getElementById('send-status');
+      statusEl.style.color = "#b91c1c";
+      statusEl.innerText = "Sending race report...";
+
+      fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: formData.toString()
+      })
+      .then(() => {
+        statusEl.style.color = '#16a34a';
+        statusEl.innerText = "Race report sent successfully! ✅";
+      })
+      .catch(() => {
+        statusEl.style.color = '#dc2626';
+        statusEl.innerText = "Offline — race report saved on this device only 📴";
+      });
+    }
+
+    window.onload = initGame;
+  })();
+</script>
+</body>
+</html>

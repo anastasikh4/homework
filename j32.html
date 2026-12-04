@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Paddock Pass: Word Unscramble</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Fredoka:wght@500;700&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --f1-red: #e10600;
+            --f1-red-dark: #a10400;
+            --f1-silver: #c4c9d0;
+            --f1-silver-light: #e2e8f0;
+            --f1-black: #111827;
+            --f1-white: #ffffff;
+            --f1-gold: #facc15;
+            --f1-green: #16a34a;
+            --f1-green-light: #dcfce7;
+            --f1-wrong: #dc2626;
+            --f1-wrong-light: #fee2e2;
+            --text-dark: #1e293b;
+            --text-mid: #475569;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #334155 100%);
+            color: var(--f1-white);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(225, 6, 0, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 90%, rgba(196, 201, 208, 0.12) 0%, transparent 40%);
+        }
+        .game-container {
+            width: 100%;
+            max-width: 560px;
+            background: #1e293b;
+            border: 4px solid var(--f1-silver);
+            border-radius: 28px;
+            padding: 24px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .game-container::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 6px;
+            background: linear-gradient(90deg, var(--f1-red) 0%, var(--f1-gold) 50%, var(--f1-red) 100%);
+        }
+        .header-ui {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+            gap: 12px;
+        }
+        .rank-badge {
+            font-family: 'Rubik Mono One', sans-serif;
+            background: linear-gradient(135deg, var(--f1-red) 0%, #c41c12 100%);
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 14px;
+            font-weight: 900;
+            font-size: 13px;
+            box-shadow: 0 4px 0 var(--f1-red-dark);
+            min-width: 110px;
+            text-align: center;
+            white-space: nowrap;
+            letter-spacing: 1px;
+            border: 2px solid #000;
+        }
+        .hp-bar-outer {
+            flex-grow: 1;
+            height: 20px;
+            background-color: #334155;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #475569;
+        }
+        .hp-bar-inner {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--f1-silver) 0%, #94a3b8 100%);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+        #tracker { font-weight: 700; color: var(--f1-silver); font-size: 15px; min-width: 40px; text-align: right; }
+        h2 { font-family: 'Fredoka', sans-serif; font-size: 24px; color: var(--f1-gold); margin: 0 0 8px 0; text-align: center; font-weight: 700; letter-spacing: 0.3px; text-shadow: 1px 1px 0 #000; }
+        .instruction { font-size: 16px; color: var(--f1-silver); text-align: center; margin-bottom: 16px; font-weight: 600; }
+        .task-block { display: none; animation: fadeIn 0.3s ease-out; }
+        .task-block.active { display: block; }
+        @keyframes fadeIn { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0); } }
+        .visual-prompt {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            padding: 20px;
+            border-radius: 18px;
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 3px dashed var(--f1-gold);
+            line-height: 1.6;
+            color: #fff;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.4);
+        }
+        .visual-prompt span.scramble-clue {
+            display: inline-block;
+            background: var(--f1-gold);
+            color: #713f12;
+            padding: 2px 12px;
+            border-radius: 10px;
+            border: 2px solid #f59e0b;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin: 0 4px;
+        }
+        .choices-stack { display: grid; grid-template-columns: 1fr; gap: 12px; }
+        .choice-card {
+            background: #334155;
+            border: 2px solid #475569;
+            border-radius: 16px;
+            padding: 16px 20px;
+            font-size: 19px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 4px 0 #0f172a;
+            font-family: 'Fredoka', sans-serif;
+        }
+        .choice-card:hover:not(.disabled) {
+            border-color: var(--f1-gold);
+            background-color: #475569;
+            box-shadow: 0 4px 0 var(--f1-gold);
+            transform: translateY(-2px);
+        }
+        .choice-card.correct { background: var(--f1-green-light) !important; border-color: var(--f1-green) !important; color: #14532d !important; box-shadow: 0 4px 0 var(--f1-green) !important; }
+        .choice-card.wrong { background: var(--f1-wrong-light) !important; border-color: var(--f1-wrong) !important; color: #7f1d1d !important; box-shadow: 0 4px 0 var(--f1-wrong) !important; }
+        .choice-card.disabled { pointer-events: none; opacity: 0.75; }
+        .alert-panel { margin-top: 20px; padding: 14px 16px; border-radius: 14px; font-weight: 700; display: none; font-size: 16px; text-align: center; }
+        .alert-panel.correct { display: block; background: var(--f1-green-light); color: #14532d; border: 2px solid var(--f1-green); }
+        .alert-panel.wrong { display: block; background: var(--f1-wrong-light); color: #7f1d1d; border: 2px solid var(--f1-wrong); }
+        .trigger-btn {
+            width: 100%;
+            background: linear-gradient(180deg, var(--f1-red) 0%, var(--f1-red-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            padding: 16px;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #7c2d12;
+            margin-top: 16px;
+            transition: all 0.1s;
+            letter-spacing: 1.5px;
+            display: none;
+            font-family: 'Fredoka', sans-serif;
+            border: 2px solid #000;
+        }
+        .trigger-btn:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 6px 0 #7c2d12; }
+        .trigger-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #7c2d12; }
+        #end-view { display: none; text-align: center; padding: 20px 0; animation: fadeIn 0.5s ease-out; }
+        #end-view h2 { font-size: 25px; color: var(--f1-gold); margin-bottom: 12px; letter-spacing: 1.2px; }
+        .rank-circle {
+            width: 120px; height: 120px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--f1-red) 0%, #fb923c 100%);
+            color: white; display: flex; align-items: center; justify-content: center;
+            font-size: 48px; font-weight: 900; margin: 20px auto;
+            box-shadow: 0 10px 25px rgba(225, 6, 0, 0.4);
+            font-family: 'Rubik Mono One', sans-serif;
+            border: 4px solid #fff; position: relative;
+        }
+        .rank-circle::before { content: '🏆'; position: absolute; top: -22px; font-size: 30px; }
+        .final-score { font-size: 17px; color: var(--f1-silver); margin: 15px 0 12px; line-height: 1.6; font-weight: 600; padding: 0 10px; }
+        .sync-status { font-size: 15px; font-weight: 700; min-height: 22px; margin-bottom: 18px; color: var(--f1-silver); }
+        @media (max-width: 450px) {
+            .game-container { padding: 16px; }
+            .visual-prompt { font-size: 17px; padding: 14px; }
+            .choice-card { font-size: 16px; padding: 13px 14px; }
+            .rank-badge { font-size: 11px; padding: 6px 8px; min-width: 90px; }
+            h2 { font-size: 20px; }
+            .rank-circle { width: 100px; height: 100px; font-size: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-container" id="combat-window">
+    <div class="header-ui">
+        <div class="rank-badge" id="rank-display">P20</div>
+        <div class="hp-bar-outer"><div class="hp-bar-inner" id="hp-progress"></div></div>
+        <div id="tracker">1/8</div>
+    </div>
+
+    <!-- 8 F1-Themed Stages -->
+    <div class="task-block active" id="stage-1" data-ans="grid">
+        <h2>🏁 Formation Lap</h2>
+        <div class="visual-prompt">"The cars line up on the starting <span class="scramble-clue">n l e i</span>."</div>
+        <div class="choices-stack" id="stack-1">
+            <div class="choice-card" data-val="grid" onclick="selectOption(this)">line</div>
+            <div class="choice-card" data-val="pit" onclick="selectOption(this)">pit</div>
+            <div class="choice-card" data-val="podium" onclick="selectOption(this)">grid</div>
+        </div>
+    </div>
+
+    <div class="task-block" id="stage-2" data-ans="slicks">
+        <h2>🛞 Tyre Choice</h2>
+        <div class="visual-prompt">"It's rainy today, so we watch <span class="scramble-clue">o p s s t r</span>." channel</div> 
+        <div class="choices-stack" id="stack-2">
+            <div class="choice-card" data-val="slicks" onclick="selectOption(this)">sports</div>
+            <div class="choice-card" data-val="inters" onclick="selectOption(this)">news</div>
+            <div class="choice-card" data-val="wets" onclick="selectOption(this)">drama</div>
+        </div>
+    </div>
+
+    <div class="task-block" id="stage-3" data-ans="DRS">
+        <h2>📡 Overtake Button</h2>
+        <div class="visual-prompt">"He presses the button to open the window and have <span class="scramble-clue">u n l c h</span>."</div>
+        <div class="choices-stack" id="stack-3">
+            <div class="choice-card" data-val="DRS" onclick="selectOption(this)">lunch</div>
+            <div class="choice-card" data-val="ERS" onclick="selectOption(this)">breakfast</div>
+            <div class="choice-card" data-val="KERS" onclick="selectOption(this)">salad</div>
+        </div>
+    </div>
+
+    <div class="task-block" id="stage-4" data-ans="box">
+        <h2>🛑 Pit Wall Call</h2>
+        <div class="visual-prompt">"The engineer says: 'Come in this lap, and<span class="scramble-clue">i x f</span> the car now!'"</div>
+        <div class="choices-stack" id="stack-4">
+            <div class="choice-card" data-val="box" onclick="selectOption(this)">fix</div>
+            <div class="choice-card" data-val="stop" onclick="selectOption(this)">see</div>
+            <div class="choice-card" data-val="push" onclick="selectOption(this)">end</div>
+        </div>
+    </div>
+
+    <div class="task-block" id="stage-5" data-ans="pole">
+        <h2>⏱️ Saturday Qualifying</h2>
+        <div class="visual-prompt">"Max doesn't  <span class="scramble-clue">o r r w y</span> about his position."</div>
+        <div class="choices-stack" id="stack-5">
+            <div class="choice-card" data-val="pole" onclick="selectOption(this)">worry</div>
+            <div class="choice-card" data-val="pits" onclick="selectOption(this)">glory</div>
+            <div class="choice-card" data-val="back" onclick="selectOption(this)">back</div>
+        </div>
+    </div>
+
+    <div class="task-block" id="stage-6" data-ans="flag">
+        <h2>🟦 Blue Light</h2>
+        <div class="visual-prompt">"A worker shows the blue <span class="scramble-clue">g a l f</span> to let the first car."</div>
+        <div class="choices-stack" id="stack-6">
+            <div class="choice-card" data-val="flag" onclick="selectOption(this)">flag</div>
+            <div class="choice-card" data-val="light" onclick="selectOption(this)">light</div>
+            <div class="choice-card" data-val="board" onclick="selectOption(this)">board</div>
+        </div>
+    </div>
+
+    <div class="task-block" id="stage-7" data-ans="cool">
+        <h2>🌡️ Engine Temp</h2>
+        <div class="visual-prompt">"The radiator is blocked, the car won't drive<span class="scramble-clue">s a f t</span> today."</div>
+        <div class="choices-stack" id="stack-7">
+            <div class="choice-card" data-val="cool" onclick="selectOption(this)">fast</div>
+            <div class="choice-card" data-val="heat" onclick="selectOption(this)">heat</div>
+            <div class="choice-card" data-val="warm" onclick="selectOption(this)">warm</div>
+        </div>
+    </div>
+
+    <div class="task-block" id="stage-8" data-ans="win">
+        <h2>🏆 Chequered Finish</h2>
+        <div class="visual-prompt">"He crosses the line first to take the <span class="scramble-clue">n w i</span>!"</div>
+        <div class="choices-stack" id="stack-8">
+            <div class="choice-card" data-val="win" onclick="selectOption(this)">win</div>
+            <div class="choice-card" data-val="lose" onclick="selectOption(this)">lose</div>
+            <div class="choice-card" data-val="spin" onclick="selectOption(this)">spin</div>
+        </div>
+    </div>
+
+    <div class="alert-panel" id="feedback-box"></div>
+    <button class="trigger-btn" id="next-btn" onclick="nextStage()">Next Sector ▶</button>
+</div>
+
+<!-- END VIEW -->
+<div id="end-view">
+    <h2>🏆 F1 DRIVER EVALUATION</h2>
+    <div class="rank-circle" id="final-rank">P1</div>
+    <div class="final-score" id="final-score"></div>
+    <div class="sync-status" id="send-status"></div>
+    <button class="trigger-btn" style="display:block; max-width:260px; margin:20px auto 0;" onclick="resetTrial()">⟲ Restart Grand Prix</button>
+</div>
+
+<script>
+    const TEST_NAME = "F1 Paddock Pass: Word Unscramble Quest";
+    let userMistakes = [];
+    const totalStages = 8;
+    let currentStage = 1;
+    let correctAnswers = 0;
+    let blockActive = false;
+    const ranks = ["P20", "P15", "P10", "P6", "P3", "P2", "P1"];
+
+    function shuffleChoices(container) {
+        const cards = Array.from(container.children);
+        for (let i = cards.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [cards[i], cards[j]] = [cards[j], cards[i]];
+        }
+        cards.forEach(card => container.appendChild(card));
+    }
+
+    function shuffleAllChoices() {
+        document.querySelectorAll('.choices-stack').forEach(stack => shuffleChoices(stack));
+    }
+
+    function getRankIndex(correct) {
+        const pct = correct / totalStages;
+        if (pct >= 1.0) return 6;
+        if (pct >= 0.85) return 5;
+        if (pct >= 0.70) return 4;
+        if (pct >= 0.55) return 3;
+        if (pct >= 0.40) return 2;
+        if (pct >= 0.20) return 1;
+        return 0;
+    }
+
+    function updateUI() {
+        document.getElementById('tracker').innerText = `${currentStage}/${totalStages}`;
+        const pct = ((currentStage - 1) / totalStages) * 100;
+        document.getElementById('hp-progress').style.width = `${pct}%`;
+        const rankIndex = getRankIndex(correctAnswers);
+        document.getElementById('rank-display').innerText = ranks[rankIndex];
+    }
+
+    function selectOption(card) {
+        if (blockActive) return;
+        blockActive = true;
+        const activeBlock = document.getElementById(`stage-${currentStage}`);
+        const correctAns = activeBlock.getAttribute('data-ans');
+        const choice = card.getAttribute('data-val');
+        const feedback = document.getElementById('feedback-box');
+        const allCards = activeBlock.querySelectorAll('.choice-card');
+        allCards.forEach(c => c.classList.add('disabled'));
+
+        if (choice === correctAns) {
+            card.classList.add('correct');
+            feedback.className = 'alert-panel correct';
+            feedback.innerText = '🏎️ POLE POSITION! WORD UNLOCKED!';
+            correctAnswers++;
+        } else {
+            userMistakes.push(choice);
+            card.classList.add('wrong');
+            feedback.className = 'alert-panel wrong';
+            feedback.innerText = `🛑 SAFETY CAR! THE WORD WAS "${correctAns.toUpperCase()}".`;
+            allCards.forEach(c => { if (c.getAttribute('data-val') === correctAns) c.classList.add('correct'); });
+        }
+        updateUI();
+        document.getElementById('next-btn').style.display = 'block';
+    }
+
+    function nextStage() {
+        const feedback = document.getElementById('feedback-box');
+        feedback.style.display = 'none';
+        feedback.className = 'alert-panel';
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById(`stage-${currentStage}`).classList.remove('active');
+        currentStage++;
+        blockActive = false;
+        if (currentStage <= totalStages) {
+            document.getElementById(`stage-${currentStage}`).classList.add('active');
+            updateUI();
+        } else {
+            showResults();
+        }
+    }
+
+    function sendResultsToGoogle() {
+        const url = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+        const params = new URLSearchParams();
+        params.append("name", TEST_NAME);
+        params.append("score", correctAnswers);
+        params.append("total", totalStages);
+        params.append("mistakes", userMistakes.join(", "));
+        const statusEl = document.getElementById('send-status');
+        statusEl.style.color = "#94a3b8";
+        statusEl.innerText = "Transmitting telemetry to pit wall...";
+        fetch(url, { method: "POST", mode: "no-cors", body: params })
+        .then(() => { statusEl.style.color = "#16a34a"; statusEl.innerText = "Results sent successfully! ✅"; })
+        .catch(() => { statusEl.style.color = "#dc2626"; statusEl.innerText = "Failed to send results."; });
+    }
+
+    function showResults() {
+        document.getElementById('combat-window').style.display = 'none';
+        document.getElementById('tracker').style.display = 'none';
+        document.getElementById('hp-progress').style.width = '100%';
+        const endView = document.getElementById('end-view');
+        endView.style.display = 'block';
+        const rankIndex = getRankIndex(correctAnswers);
+        document.getElementById('final-rank').innerText = ranks[rankIndex];
+        document.getElementById('final-score').innerText = `You solved ${correctAnswers} out of ${totalStages} F1 word puzzles on the first try!`;
+        sendResultsToGoogle();
+    }
+
+    function resetTrial() {
+        currentStage = 1; correctAnswers = 0; userMistakes = []; blockActive = false;
+        document.getElementById('end-view').style.display = 'none';
+        document.getElementById('combat-window').style.display = 'block';
+        document.getElementById('tracker').style.display = 'inline';
+        document.getElementById('send-status').innerText = '';
+        for (let i = 1; i <= totalStages; i++) {
+            const stage = document.getElementById(`stage-${i}`);
+            stage.classList.remove('active');
+            stage.querySelectorAll('.choice-card').forEach(c => c.className = 'choice-card');
+        }
+        document.getElementById('stage-1').classList.add('active');
+        const feedback = document.getElementById('feedback-box');
+        feedback.style.display = 'none'; feedback.className = 'alert-panel';
+        document.getElementById('next-btn').style.display = 'none';
+        shuffleAllChoices(); updateUI();
+    }
+
+    shuffleAllChoices(); updateUI();
+</script>
+</body>
+</html>
