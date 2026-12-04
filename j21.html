@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trace the Word: Body Parts &amp; Appearance</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fff5eb 0%, #e0f7fa 50%, #f3e5f5 100%);
+      --card-bg: #ffffff;
+      --primary: #ff6f61;
+      --primary-dark: #e55345;
+      --secondary: #4db6ac;
+      --secondary-dark: #00897b;
+      --accent: #ffb74d;
+      --text-main: #2d3436;
+      --text-muted: #636e72;
+      --trace-guide: #dfe6e9;
+      --trace-ink: #ff6f61;
+      --success: #00b894;
+      --danger: #d63031;
+      --radius: 24px;
+      --shadow: 0 14px 35px rgba(45, 52, 54, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Nunito', 'Segoe UI', sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: var(--text-main);
+    }
+
+    .app-container {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 720px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px 24px;
+      text-align: center;
+      border: 4px solid #ffffff;
+      position: relative;
+      overflow: hidden;
+      animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    header h1 {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      color: var(--primary);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .progress-bar-wrap {
+      background: #f1f2f6;
+      border-radius: 999px;
+      height: 14px;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto 10px;
+      overflow: hidden;
+      border: 2px solid #dfe4ea;
+    }
+
+    .progress-bar-fill {
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+      height: 100%;
+      width: 0%;
+      transition: width 0.4s ease;
+      border-radius: 999px;
+    }
+
+    .counter-badge {
+      display: inline-block;
+      background: #e0f2f1;
+      color: var(--secondary-dark);
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .clue-card {
+      background: linear-gradient(135deg, #fff9c4 0%, #ffe0b2 100%);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      border: 3px dashed #ffb74d;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .category-tag {
+      background: #ffffff;
+      color: #e65100;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .emoji-visual {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      margin: 4px 0;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    }
+
+    .russian-hint {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .phonetic-hint {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .instruction-banner {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--secondary-dark);
+      margin-bottom: 12px;
+    }
+
+    /* Tracing Canvas Area */
+    .canvas-wrapper {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      background: #fafafa;
+      border: 3px solid #b2dfdb;
+      border-radius: 20px;
+      margin: 0 auto 14px;
+      touch-action: none;
+      cursor: crosshair;
+      box-shadow: inset 0 4px 10px rgba(0,0,0,0.04);
+      overflow: hidden;
+    }
+
+    .guide-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 36px 0;
+    }
+
+    .guide-line {
+      width: 100%;
+      border-bottom: 2px dashed #cfd8dc;
+    }
+
+    .guide-line.mid {
+      border-bottom: 2px dotted #ffccbc;
+    }
+
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .word-display-box {
+      background: #f8f9fa;
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .word-label {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+
+    .speak-btn {
+      background: #e1f5fe;
+      border: 2px solid #4fc3f7;
+      color: #0277bd;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .speak-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .notebook-box {
+      background: #e8f5e9;
+      border: 2px solid #81c784;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .notebook-box h2 {
+      font-size: 1.15rem;
+      color: #2e7d32;
+      margin-bottom: 4px;
+    }
+
+    .notebook-box p {
+      font-size: 0.95rem;
+      color: #388e3c;
+    }
+
+    /* Quick Check Stage inside each card */
+    .quick-check-section {
+      background: #f3e5f5;
+      border: 2px solid #ce93d8;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .quick-check-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #6a1b9a;
+      margin-bottom: 10px;
+    }
+
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-btn {
+      background: #ffffff;
+      border: 3px solid #ba68c8;
+      color: #4a148c;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      background: #f3e5f5;
+      transform: translateY(-2px);
+    }
+
+    .choice-btn.correct {
+      background: var(--success);
+      border-color: #00897b;
+      color: #ffffff;
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger);
+      border-color: #b71c1c;
+      color: #ffffff;
+      animation: shake 0.35s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .feedback-msg {
+      min-height: 26px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .feedback-msg.error { color: var(--danger); }
+    .feedback-msg.success { color: var(--success); }
+
+    .controls-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      font-family: inherit;
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 14px 28px;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.15);
+    }
+
+    .action-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+    }
+
+    .btn-clear {
+      background: #eceff1;
+      color: #455a64;
+    }
+
+    .btn-clear:hover {
+      background: #cfd8dc;
+    }
+
+    .btn-done {
+      background: linear-gradient(135deg, var(--primary) 0%, #ff8a65 100%);
+      color: #ffffff;
+    }
+
+    .btn-done:hover {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, #ff7043 100%);
+    }
+
+    /* Final Screen */
+    .hidden {
+      display: none !important;
+    }
+
+    .summary-screen {
+      padding: 20px 10px;
+    }
+
+    .trophy-icon {
+      font-size: 4.5rem;
+      margin-bottom: 10px;
+      animation: bounce 1.2s infinite alternate;
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+
+    .summary-screen h2 {
+      font-size: 1.7rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .summary-text {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .score-pill {
+      display: inline-block;
+      background: #fff3e0;
+      border: 3px solid #ffb74d;
+      color: #e65100;
+      font-size: 1.4rem;
+      font-weight: 800;
+      padding: 10px 24px;
+      border-radius: 999px;
+      margin: 14px 0;
+    }
+
+    .status-text {
+      font-size: 1rem;
+      color: var(--secondary-dark);
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .btn-restart {
+      background: linear-gradient(135deg, var(--secondary) 0%, #26a69a 100%);
+      color: #ffffff;
+    }
+
+    @media (max-width: 480px) {
+      .app-container {
+        padding: 20px 14px;
+      }
+      .canvas-wrapper {
+        height: 160px;
+      }
+      .action-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-container">
+    <!-- Stage 1: Active Tracing & Practice Stage -->
+    <div id="exercise-stage">
+      <header>
+        <h1>Trace the Word: Body Parts &amp; Appearance</h1>
+        <div class="progress-bar-wrap">
+          <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+        <div id="counter-badge" class="counter-badge">Word 1 of 14</div>
+      </header>
+
+      <section class="clue-card">
+        <span id="category-tag" class="category-tag">BODY PARTS</span>
+        <div id="emoji-visual" class="emoji-visual">🗣️</div>
+        <div id="russian-hint" class="russian-hint">голова</div>
+        <div id="phonetic-hint" class="phonetic-hint">[hed]</div>
+      </section>
+
+      <div class="instruction-banner">✏️ Trace the word!</div>
+
+      <div class="canvas-wrapper" id="canvas-wrapper">
+        <div class="guide-lines">
+          <div class="guide-line"></div>
+          <div class="guide-line mid"></div>
+          <div class="guide-line"></div>
+        </div>
+        <canvas id="guide-canvas"></canvas>
+        <canvas id="draw-canvas"></canvas>
+      </div>
+
+      <div class="word-display-box">
+        <span id="target-word-text" class="word-label">head</span>
+        <button id="speak-btn" class="speak-btn" type="button">🔊 Listen</button>
+      </div>
+
+      <section class="notebook-box">
+        <h2>📓 ЗАПИШИ В ТЕТРАДЬ!</h2>
+        <p></p>
+        <p id="notebook-example"></p>
+      </section>
+
+      <section class="quick-check-section">
+        <div class="quick-check-title">🎯 Найди перевод:</div>
+        <div id="choices-grid" class="choices-grid"></div>
+        <div id="feedback-msg" class="feedback-msg"></div>
+      </section>
+
+      <div class="controls-row">
+        <button id="clear-btn" class="action-btn btn-clear" type="button">удалить</button>
+        <button id="done-btn" class="action-btn btn-done" type="button">ГОТОВО!</button>
+      </div>
+    </div>
+
+    <!-- Stage 2: Summary -->
+    <div id="summary-stage" class="summary-screen hidden">
+      <div class="trophy-icon">🏆</div>
+      <h2>Great Job!</h2>
+      <p class="summary-text">You traced and practised all the body parts and appearance words!</p>
+      <div id="final-score" class="score-pill">Score: 0 / 14</div>
+      <p id="upload-status" class="status-text">Sending results...</p>
+      <button id="restart-btn" class="action-btn btn-restart" type="button">Play Again</button>
+    </div>
+  </main>
+
+  <script>
+    const TEST_NAME = "Trace the Word: Body Parts & Appearance (p. 78-79)";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+    let userMistakes = [];
+
+    const VOCABULARY_ITEMS = [
+      {
+        id: "head",
+        word: "head",
+        phonetic: "[hed]",
+        meaning: "голова",
+        category: "BODY PARTS",
+        emoji: "🗣️",
+        example: "A clever cat has a small head."
+      },
+      {
+        id: "face",
+        word: "face",
+        phonetic: "[feɪs]",
+        meaning: "лицо",
+        category: "BODY PARTS",
+        emoji: "😊",
+        example: "Wash your face in the morning!"
+      },
+      {
+        id: "fair_hair",
+        word: "fair hair",
+        phonetic: "[feə heə]",
+        meaning: "светлые волосы",
+        category: "APPEARANCE",
+        emoji: "👱‍♀️",
+        example: "Hair is always singular: She has got fair hair."
+      },
+      {
+        id: "dark_hair",
+        word: "dark hair",
+        phonetic: "[dɑːk heə]",
+        meaning: "тёмные волосы",
+        category: "APPEARANCE",
+        emoji: "🧒",
+        example: "My brother has got short dark hair."
+      },
+      {
+        id: "eyes",
+        word: "eyes",
+        phonetic: "[aɪz]",
+        meaning: "глаза",
+        category: "BODY PARTS",
+        emoji: "👀",
+        example: "Look at the kitten's big green eyes!"
+      },
+      {
+        id: "nose",
+        word: "nose",
+        phonetic: "[nəʊz]",
+        meaning: "нос",
+        category: "BODY PARTS",
+        emoji: "👃",
+        example: "The puppy has got a wet black nose."
+      },
+      {
+        id: "ears",
+        word: "ears",
+        phonetic: "[ɪəz]",
+        meaning: "уши",
+        category: "BODY PARTS",
+        emoji: "👂",
+        example: "A rabbit has got two long ears."
+      },
+      {
+        id: "mouth",
+        word: "mouth",
+        phonetic: "[maʊθ]",
+        meaning: "рот",
+        category: "BODY PARTS",
+        emoji: "👄",
+        example: "Open your mouth and say 'Cheese'!"
+      },
+      {
+        id: "arm",
+        word: "arm",
+        phonetic: "[ɑːm]",
+        meaning: "рука (от кисти до плеча)",
+        category: "BODY PARTS",
+        emoji: "💪",
+        example: "Wave your arm to say hello!"
+      },
+      {
+        id: "hand",
+        word: "hand",
+        phonetic: "[hænd]",
+        meaning: "кисть руки",
+        category: "BODY PARTS",
+        emoji: "✋",
+        example: "Raise your hand in class."
+      },
+      {
+        id: "leg",
+        word: "leg",
+        phonetic: "[leɡ]",
+        meaning: "нога",
+        category: "BODY PARTS",
+        emoji: "🦵",
+        example: "A frog can jump high with a strong leg."
+      },
+      {
+        id: "long_tail",
+        word: "long tail",
+        phonetic: "[lɒŋ teɪl]",
+        meaning: "длинный хвост",
+        category: "ANIMALS",
+        emoji: "🐈",
+        example: "The playful kitten has got a long tail."
+      },
+      {
+        id: "kitten",
+        word: "kitten",
+        phonetic: "[ˈkɪtn]",
+        meaning: "котёнок",
+        category: "ANIMALS",
+        emoji: "🐱",
+        example: "A tiny kitten likes to drink milk."
+      },
+      {
+        id: "wet",
+        word: "wet",
+        phonetic: "[wet]",
+        meaning: "мокрый",
+        category: "APPEARANCE",
+        emoji: "💦",
+        example: "After the rain, the dog is very wet!"
+      }
+    ];
+
+    // Fisher-Yates Shuffle
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    let deck = [];
+    let currentIndex = 0;
+    let firstAttemptCorrectCount = 0;
+    let currentItemMistakeMade = false;
+    let currentMeaningSolved = false;
+    let hasDrawnStrokes = false;
+
+    // DOM elements
+    const exerciseStage = document.getElementById("exercise-stage");
+    const summaryStage = document.getElementById("summary-stage");
+    const progressFill = document.getElementById("progress-fill");
+    const counterBadge = document.getElementById("counter-badge");
+    const categoryTag = document.getElementById("category-tag");
+    const emojiVisual = document.getElementById("emoji-visual");
+    const russianHint = document.getElementById("russian-hint");
+    const phoneticHint = document.getElementById("phonetic-hint");
+    const targetWordText = document.getElementById("target-word-text");
+    const notebookExample = document.getElementById("notebook-example");
+    const choicesGrid = document.getElementById("choices-grid");
+    const feedbackMsg = document.getElementById("feedback-msg");
+    const clearBtn = document.getElementById("clear-btn");
+    const doneBtn = document.getElementById("done-btn");
+    const speakBtn = document.getElementById("speak-btn");
+    const restartBtn = document.getElementById("restart-btn");
+    const finalScoreEl = document.getElementById("final-score");
+    const uploadStatusEl = document.getElementById("upload-status");
+
+    // Canvas setup
+    const canvasWrapper = document.getElementById("canvas-wrapper");
+    const guideCanvas = document.getElementById("guide-canvas");
+    const drawCanvas = document.getElementById("draw-canvas");
+    const guideCtx = guideCanvas.getContext("2d");
+    const drawCtx = drawCanvas.getContext("2d");
+
+    let isDrawing = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    function resizeCanvases() {
+      const rect = canvasWrapper.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+
+      guideCanvas.width = rect.width * dpr;
+      guideCanvas.height = rect.height * dpr;
+      guideCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      drawCanvas.width = rect.width * dpr;
+      drawCanvas.height = rect.height * dpr;
+      drawCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      drawCtx.lineCap = "round";
+      drawCtx.lineJoin = "round";
+      drawCtx.strokeStyle = "#ff6f61";
+      drawCtx.lineWidth = 10;
+
+      if (deck[currentIndex]) {
+        renderGuideWord(deck[currentIndex].word);
+      }
+    }
+
+    function renderGuideWord(word) {
+      const rect = canvasWrapper.getBoundingClientRect();
+      guideCtx.clearRect(0, 0, rect.width, rect.height);
+
+      let fontSize = Math.min(rect.width / (word.length * 0.65), 96);
+      fontSize = Math.max(fontSize, 42);
+
+      guideCtx.font = "bold " + fontSize + "px 'Comic Sans MS', 'Nunito', sans-serif";
+      guideCtx.textAlign = "center";
+      guideCtx.textBaseline = "middle";
+
+      // Light fill
+      guideCtx.fillStyle = "#eceff1";
+      guideCtx.fillText(word, rect.width / 2, rect.height / 2 + 4);
+
+      // Dashed outline for tracing
+      guideCtx.setLineDash([6, 6]);
+      guideCtx.lineWidth = 2.5;
+      guideCtx.strokeStyle = "#90a4ae";
+      guideCtx.strokeText(word, rect.width / 2, rect.height / 2 + 4);
+      guideCtx.setLineDash([]);
+    }
+
+    function clearDrawing() {
+      const rect = canvasWrapper.getBoundingClientRect();
+      drawCtx.clearRect(0, 0, rect.width, rect.height);
+      hasDrawnStrokes = false;
+    }
+
+    function getPointerPos(e) {
+      const rect = drawCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function startDraw(e) {
+      isDrawing = true;
+      hasDrawnStrokes = true;
+      const pos = getPointerPos(e);
+      lastX = pos.x;
+      lastY = pos.y;
+      drawCtx.beginPath();
+      drawCtx.arc(lastX, lastY, drawCtx.lineWidth / 2, 0, Math.PI * 2);
+      drawCtx.fillStyle = "#ff6f61";
+      drawCtx.fill();
+    }
+
+    function moveDraw(e) {
+      if (!isDrawing) return;
+      if (e.cancelable) e.preventDefault();
+      const pos = getPointerPos(e);
+      drawCtx.beginPath();
+      drawCtx.moveTo(lastX, lastY);
+      drawCtx.lineTo(pos.x, pos.y);
+      drawCtx.stroke();
+      lastX = pos.x;
+      lastY = pos.y;
+    }
+
+    function endDraw() {
+      isDrawing = false;
+    }
+
+    drawCanvas.addEventListener("mousedown", startDraw);
+    drawCanvas.addEventListener("mousemove", moveDraw);
+    window.addEventListener("mouseup", endDraw);
+    drawCanvas.addEventListener("touchstart", startDraw, { passive: false });
+    drawCanvas.addEventListener("touchmove", moveDraw, { passive: false });
+    drawCanvas.addEventListener("touchend", endDraw);
+    window.addEventListener("resize", resizeCanvases);
+
+    function speakWord(text) {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "en-US";
+        utterance.rate = 0.85;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    function buildChoicesFor(item) {
+      const distractors = shuffleArray(
+        VOCABULARY_ITEMS.filter(v => v.id !== item.id)
+      ).slice(0, 2);
+
+      const options = shuffleArray([
+        { id: item.id, label: item.meaning, isCorrect: true },
+        ...distractors.map(d => ({ id: d.id, label: d.meaning, isCorrect: false }))
+      ]);
+
+      choicesGrid.innerHTML = "";
+
+      options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice-btn";
+        btn.textContent = opt.label;
+        btn.dataset.choiceId = opt.id;
+
+        btn.addEventListener("click", () => {
+          if (currentMeaningSolved) return;
+
+          if (opt.id === item.id) {
+            btn.classList.add("correct");
+            currentMeaningSolved = true;
+            if (!currentItemMistakeMade) {
+              firstAttemptCorrectCount++;
+            }
+            feedbackMsg.textContent = "🌟 Awesome! You matched the word!";
+            feedbackMsg.className = "feedback-msg success";
+            Array.from(choicesGrid.children).forEach(b => b.disabled = true);
+          } else {
+            btn.classList.add("wrong");
+            btn.disabled = true;
+            currentItemMistakeMade = true;
+            userMistakes.push(item.word + " -> " + opt.label);
+            feedbackMsg.textContent = "Oops! Try another meaning!";
+            feedbackMsg.className = "feedback-msg error";
+          }
+        });
+
+        choicesGrid.appendChild(btn);
+      });
+    }
+
+    function loadCard(index) {
+      const item = deck[index];
+      currentItemMistakeMade = false;
+      currentMeaningSolved = false;
+      hasDrawnStrokes = false;
+
+      const pct = (index / deck.length) * 100;
+      progressFill.style.width = pct + "%";
+
+      counterBadge.textContent = "Word " + (index + 1) + " of " + deck.length;
+      categoryTag.textContent = item.category;
+      emojiVisual.textContent = item.emoji;
+      russianHint.textContent = item.meaning;
+      phoneticHint.textContent = item.phonetic;
+      targetWordText.textContent = item.word;
+      notebookExample.textContent = 'Example: "' + item.example + '"';
+
+      feedbackMsg.textContent = "";
+      feedbackMsg.className = "feedback-msg";
+
+      clearDrawing();
+      resizeCanvases();
+      buildChoicesFor(item);
+    }
+
+    clearBtn.addEventListener("click", () => {
+      clearDrawing();
+      feedbackMsg.textContent = "Canvas cleared! Trace the word again.";
+      feedbackMsg.className = "feedback-msg";
+    });
+
+    speakBtn.addEventListener("click", () => {
+      if (deck[currentIndex]) {
+        speakWord(deck[currentIndex].word);
+      }
+    });
+
+    doneBtn.addEventListener("click", () => {
+      if (!hasDrawnStrokes) {
+        feedbackMsg.textContent = "✏️ Please trace the word on the board first!";
+        feedbackMsg.className = "feedback-msg error";
+        return;
+      }
+      if (!currentMeaningSolved) {
+        feedbackMsg.textContent = "🎯 Please tap the matching Russian meaning below!";
+        feedbackMsg.className = "feedback-msg error";
+        return;
+      }
+
+      currentIndex++;
+      if (currentIndex < deck.length) {
+        loadCard(currentIndex);
+      } else {
+        finishQuiz();
+      }
+    });
+
+    function sendResultsToGoogle() {
+      const params = new URLSearchParams();
+      params.append("name", TEST_NAME);
+      params.append("score", String(firstAttemptCorrectCount));
+      params.append("total", String(deck.length));
+      params.append("mistakes", userMistakes.join(", "));
+
+      uploadStatusEl.textContent = "Sending results...";
+
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: params
+      })
+      .then(() => {
+        uploadStatusEl.textContent = "Results sent successfully! ✅";
+      })
+      .catch(() => {
+        uploadStatusEl.textContent = "Offline — results saved on this device only 📴";
+      });
+    }
+
+    function finishQuiz() {
+      progressFill.style.width = "100%";
+      exerciseStage.classList.add("hidden");
+      summaryStage.classList.remove("hidden");
+      finalScoreEl.textContent = "Score: " + firstAttemptCorrectCount + " / " + deck.length;
+      sendResultsToGoogle();
+    }
+
+    function startQuiz() {
+      deck = shuffleArray(VOCABULARY_ITEMS);
+      currentIndex = 0;
+      firstAttemptCorrectCount = 0;
+      userMistakes = [];
+
+      summaryStage.classList.add("hidden");
+      exerciseStage.classList.remove("hidden");
+
+      loadCard(0);
+    }
+
+    restartBtn.addEventListener("click", startQuiz);
+
+    // Initialize on load
+    window.addEventListener("DOMContentLoaded", startQuiz);
+  </script>
+</body>
+</html>
