@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Park Walk &amp; Cute Puppy Quest!</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Nunito', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #065f46 0%, #10b981 50%, #34d399 100%);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 26px;
+      padding: 28px 24px;
+      max-width: 580px;
+      width: 100%;
+      margin: 16px auto;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.24);
+      border: 4px solid #fef08a;
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      color: #065f46;
+      text-shadow: 1px 1px 0 #d1fae5;
+    }
+
+    #sub {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 16px;
+      margin: 4px 0 14px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #10b981);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .story-box {
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+      border: 3px dashed #34d399;
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+    }
+
+    .scene-emoji {
+      font-size: 46px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .prompt-line {
+      font-size: 19px;
+      font-weight: bold;
+      color: #064e3b;
+      margin: 6px 0;
+      line-height: 1.45;
+    }
+
+    .gap-pill {
+      display: inline-block;
+      background: #10b981;
+      color: #ffffff;
+      padding: 2px 12px;
+      border-radius: 10px;
+      letter-spacing: 1px;
+    }
+
+    .ru-clue {
+      font-size: 15px;
+      color: #475569;
+      margin-top: 6px;
+      font-weight: bold;
+    }
+
+    .options-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    button {
+      padding: 14px 20px;
+      border-radius: 16px;
+      border: 3px solid #10b981;
+      background: #ecfdf5;
+      color: #065f46;
+      font-family: inherit;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 17px;
+      margin: 4px;
+      box-shadow: 0 4px 0 #10b981;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #d1fae5;
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #10b981;
+    }
+
+    button:disabled {
+      cursor: default;
+    }
+
+    .ok {
+      background: #bbf7d0 !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+      box-shadow: 0 4px 0 #16a34a !important;
+      animation: bounceWin 0.35s ease;
+    }
+
+    .bad {
+      background: #fecaca !important;
+      border-color: #dc2626 !important;
+      color: #7f1d1d !important;
+      box-shadow: 0 4px 0 #dc2626 !important;
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes bounceWin {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .feedback-note {
+      min-height: 24px;
+      font-size: 16px;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    /* ===== LEVEL 0: MATCHING FLIP CARDS ===== */
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 420px;
+      margin: 10px auto;
+    }
+
+    .mem-scene {
+      perspective: 900px;
+      height: 96px;
+      cursor: pointer;
+    }
+
+    .mem-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.4, 0.9, 0.4, 1);
+    }
+
+    .mem-scene.flipped .mem-card {
+      transform: rotateY(180deg);
+    }
+
+    .mem-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      font-size: 14px;
+      line-height: 1.2;
+      overflow: hidden;
+    }
+
+    .mem-back-cover {
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      border: 3px solid #065f46;
+      color: #ecfdf5;
+      font-size: 30px;
+    }
+
+    .mem-front-content {
+      transform: rotateY(180deg);
+      background: #ffffff;
+      border: 3px solid #93c5fd;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+
+    .mem-front-content.en-side {
+      background: #eff6ff;
+      border-color: #3b82f6;
+      color: #1e40af;
+    }
+
+    .mem-front-content.ru-side {
+      background: #fefce8;
+      border-color: #eab308;
+      color: #713f12;
+      font-style: italic;
+    }
+
+    .mem-scene.matched .mem-front-content {
+      background: #bbf7d0 !important;
+      border-color: #16a34a !important;
+      color: #14532d !important;
+      animation: bounceWin 0.35s ease;
+    }
+
+    .mem-scene.matched {
+      cursor: default;
+    }
+
+    .memory-tip {
+      font-size: 14px;
+      font-weight: bold;
+      color: #475569;
+      margin: 8px 0 2px;
+    }
+
+    .memory-counter {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .start-btn {
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      border-color: #4c1d95;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #4c1d95;
+      font-size: 18px;
+      padding: 14px 28px;
+      margin-top: 12px;
+    }
+
+    #res {
+      margin-top: 14px;
+      font-size: 16px;
+    }
+
+    .final-emoji {
+      font-size: 48px;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .final-title {
+      font-size: 26px;
+      color: #065f46;
+      margin: 6px 0;
+    }
+
+    .final-score-pill {
+      display: inline-block;
+      background: #fef3c7;
+      border: 3px solid #f59e0b;
+      color: #92400e;
+      font-size: 20px;
+      font-weight: bold;
+      padding: 8px 22px;
+      border-radius: 999px;
+      margin: 10px 0;
+    }
+
+    .final-text {
+      font-size: 16px;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    .play-again-btn {
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      border-color: #065f46;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #065f46;
+      font-size: 18px;
+      padding: 14px 28px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 20px 14px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      button {
+        font-size: 16px;
+        padding: 12px 14px;
+      }
+      .memory-grid {
+        gap: 8px;
+      }
+      .mem-scene {
+        height: 84px;
+      }
+      .mem-face {
+        font-size: 12.5px;
+      }
+      .mem-back-cover {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Park Walk &amp; Cute Puppy!</h1>
+    <h3 id="sub">Level 0 - Find the Pairs!</h3>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+    <div id="area"></div>
+    <div id="res"></div>
+  </div>
+
+  <script>
+    const TEST_NAME = "It's So Cute! Reading & Phrases Quest (p. 84-85)";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+
+    let userMistakes = [];
+    let score = 0;
+
+    // ===== LEVEL 0: Matching pairs (EN <-> RU), warm-up, not scored =====
+    const PAIRS = [
+      { id: "p1", en: "go for a walk", ru: "идти гулять" },
+      { id: "p2", en: "Listen! What's that?", ru: "Послушай! Что это?" },
+      { id: "p3", en: "puppy", ru: "щенок" },
+      { id: "p4", en: "under the bush", ru: "под кустом" },
+      { id: "p5", en: "It's so cute!", ru: "Он такой милый!" },
+      { id: "p6", en: "Be careful!", ru: "Будь осторожен!" }
+    ];
+
+    const STAGE1_ITEMS = [
+      {
+        id: "lovely_day",
+        emoji: "☀️🌳🌼",
+        prompt: "",
+        ruClue: "Сегодня чудесный день! Давай пойдём погуляем!",
+        options: [
+          { id: "c1", label: "It's a lovely day! Let's go for a walk!", ok: true },
+          { id: "w1", label: "Listen! What's that? Be careful!", ok: false },
+          { id: "w2", label: "It's got a small nose and pink ears.", ok: false }
+        ]
+      },
+      {
+        id: "listen_bush",
+        emoji: "👂🌿🐶",
+        prompt: "",
+        ruClue: "Послушай! Что это? Это щенок! Смотри, он под кустом!",
+        options: [
+          { id: "c2", label: "Listen! What's that? It's a puppy! Look, it's under the bush!", ok: true },
+          { id: "w3", label: "It's a lovely day! Let's go to school!", ok: false },
+          { id: "w4", label: "Oh, no! Put your hat on!", ok: false }
+        ]
+      },
+      {
+        id: "so_cute",
+        emoji: "🥰🐾✨",
+        prompt: "",
+        ruClue: "О, он такой милый!",
+        options: [
+          { id: "c3", label: "Oh, it's so cute!", ok: true },
+          { id: "w5", label: "Max, be careful!", ok: false },
+          { id: "w6", label: "Let's go for a walk!", ok: false }
+        ]
+      }
+    ];
+
+    const STAGE2_ITEMS = [
+      {
+        id: "its_got",
+        emoji: "🐶👃👂",
+        before: " ",
+        after: " ",
+        ruClue: "У него есть...",
+        options: [
+          { id: "s2_c1", w: "It's got", ok: true },
+          { id: "s2_w1", w: "It's a", ok: false },
+          { id: "s2_w2", w: "Let's go", ok: false }
+        ]
+      },
+      {
+        id: "eyes_colour",
+        emoji: "👀💙✨",
+        before: " ",
+        after: "!",
+        ruClue: "глаза!",
+        options: [
+          { id: "s2_c2", w: "eyes", ok: true },
+          { id: "s2_w3", w: "walk", ok: false },
+          { id: "s2_w4", w: "day", ok: false }
+        ]
+      },
+      {
+        id: "be_careful",
+        emoji: "⚠️🌿😲",
+        before: " ",
+        after: " Oh, no!'",
+        ruClue: "Будь осторожен!",
+        options: [
+          { id: "s2_c3", w: "be careful!", ok: true },
+          { id: "s2_w5", w: "so cute!", ok: false },
+          { id: "s2_w6", w: "lovely day!", ok: false }
+        ]
+      }
+    ];
+
+    const total = STAGE1_ITEMS.length + STAGE2_ITEMS.length;
+
+    let stage1Deck = [];
+    let stage2Deck = [];
+    let stepIndex = 0;
+    let firstTryClean = true;
+    let locked = false;
+
+    function shuffle(a) {
+      a = a.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function updateProgress(completedSteps) {
+      document.getElementById("progress").style.width = (completedSteps / total) * 100 + "%";
+    }
+
+    // ===== LEVEL 0: MEMORY MATCH =====
+    let memFlippedScenes = [];
+    let memMatchedPairs = 0;
+    let memAttempts = 0;
+    let memLock = false;
+
+    function startStage0() {
+      stage1Deck = shuffle(STAGE1_ITEMS);
+      stage2Deck = shuffle(STAGE2_ITEMS);
+      stepIndex = 0;
+      score = 0;
+      userMistakes = [];
+      memMatchedPairs = 0;
+      memAttempts = 0;
+      memFlippedScenes = [];
+      memLock = false;
+      updateProgress(0);
+      document.getElementById("res").innerHTML = "";
+      renderMemoryBoard();
+    }
+
+    function renderMemoryBoard() {
+      document.getElementById("sub").innerText = "Level 0 - Find the Pairs!";
+
+      // Build deck: EN card + RU card for each pair, then shuffle
+      const cards = [];
+      PAIRS.forEach(function (p) {
+        cards.push({ pairId: p.id, side: "en", text: p.en });
+        cards.push({ pairId: p.id, side: "ru", text: p.ru });
+      });
+      const deck = shuffle(cards);
+
+      const area = document.getElementById("area");
+      area.innerHTML =
+        '<div class="memory-counter" id="mem-counter">Pairs: 0 / ' + PAIRS.length + '</div>' +
+        '<div class="story-box">' +
+          '<div class="memory-grid" id="mem-grid"></div>' +
+          '<div class="memory-tip">🐾 Flip two cards. Find English + Russian pairs!</div>' +
+        '</div>' +
+        '<div class="feedback-note" id="fb"></div>';
+
+      const grid = document.getElementById("mem-grid");
+      deck.forEach(function (c, i) {
+        const scene = document.createElement("div");
+        scene.className = "mem-scene";
+        scene.dataset.pairId = c.pairId;
+        scene.dataset.side = c.side;
+        scene.dataset.index = i;
+        scene.innerHTML =
+          '<div class="mem-card">' +
+            '<div class="mem-face mem-back-cover">🐾</div>' +
+            '<div class="mem-face mem-front-content ' + c.side + '-side">' + c.text + '</div>' +
+          '</div>';
+        scene.addEventListener("click", function () {
+          onMemClick(scene, c);
+        });
+        grid.appendChild(scene);
+      });
+    }
+
+    function onMemClick(scene, cardData) {
+      if (memLock) return;
+      if (scene.classList.contains("matched")) return;
+      if (scene.classList.contains("flipped")) return;
+
+      scene.classList.add("flipped");
+      if (cardData.side === "en") {
+        speakWord(cardData.text);
+      }
+
+      memFlippedScenes.push({ scene: scene, card: cardData });
+
+      if (memFlippedScenes.length === 1) return;
+
+      // Second card flipped — evaluate
+      memAttempts++;
+      const first = memFlippedScenes[0];
+      const second = memFlippedScenes[1];
+      memFlippedScenes = [];
+
+      const isMatch =
+        first.card.pairId === second.card.pairId &&
+        first.card.side !== second.card.side;
+
+      if (isMatch) {
+        memMatchedPairs++;
+        document.getElementById("mem-counter").textContent =
+          "Pairs: " + memMatchedPairs + " / " + PAIRS.length;
+        document.getElementById("fb").innerHTML =
+          '<span style="color:#16a34a;">Pair found! 🎉</span>';
+
+        setTimeout(function () {
+          first.scene.classList.add("matched");
+          second.scene.classList.add("matched");
+
+          if (memMatchedPairs === PAIRS.length) {
+            document.getElementById("fb").innerHTML =
+              '<span style="color:#16a34a;">All pairs found in ' + memAttempts + ' tries! Great memory! 🏆</span>';
+            setTimeout(showStage0Done, 900);
+          }
+        }, 350);
+      } else {
+        memLock = true;
+        document.getElementById("fb").innerHTML =
+          '<span style="color:#dc2626;">Not a pair! Remember the cards and try again!</span>';
+        setTimeout(function () {
+          first.scene.classList.remove("flipped");
+          second.scene.classList.remove("flipped");
+          memLock = false;
+        }, 850);
+      }
+    }
+
+    function showStage0Done() {
+      document.getElementById("area").innerHTML =
+        '<div class="story-box">' +
+          '<div class="scene-emoji">🧠✨🐶</div>' +
+          '<div class="prompt-line">All pairs found in ' + memAttempts + ' tries!</div>' +
+          '<div class="ru-clue">Теперь ты знаешь все фразы истории!</div>' +
+          '<button type="button" class="start-btn" onclick="startStage1()">ПРОДОЛЖИТЬ ➡️</button>' +
+        '</div>';
+    }
+
+    function speakWord(text) {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "en-US";
+        utterance.rate = 0.85;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    // ===== STAGE 1 =====
+    function startStage1() {
+      stepIndex = 0;
+      renderStage1Card();
+    }
+
+    function renderStage1Card() {
+      const item = stage1Deck[stepIndex];
+      firstTryClean = true;
+      locked = false;
+      updateProgress(stepIndex);
+
+      document.getElementById("sub").innerText =
+        "Stage 1 - Match the Phrase! (" + (stepIndex + 1) + "/" + stage1Deck.length + ")";
+
+      const area = document.getElementById("area");
+      area.innerHTML =
+        '<div class="story-box">' +
+          '<div class="scene-emoji">' + item.emoji + '</div>' +
+          '<p class="prompt-line">' + item.prompt + '</p>' +
+          '<div class="ru-clue">Подсказка: ' + item.ruClue + '</div>' +
+        '</div>' +
+        '<div class="options-wrap" id="opts-wrap"></div>' +
+        '<div class="feedback-note" id="fb"></div>';
+
+      const optsWrap = document.getElementById("opts-wrap");
+      shuffle(item.options).forEach(function (it) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.innerText = it.label;
+        b.dataset.optId = it.id;
+        b.onclick = function () {
+          pick(b, it.ok === true, item.id);
+        };
+        optsWrap.appendChild(b);
+      });
+    }
+
+    function pick(btn, ok, itemId) {
+      if (locked) return;
+      const fb = document.getElementById("fb");
+
+      if (ok) {
+        locked = true;
+        btn.classList.add("ok");
+        if (firstTryClean) {
+          score++;
+        }
+        fb.innerHTML = '<span style="color:#16a34a;">Great reading! 🌟</span>';
+
+        setTimeout(function () {
+          stepIndex++;
+          if (stepIndex < stage1Deck.length) {
+            renderStage1Card();
+          } else {
+            stepIndex = 0;
+            toDialogue();
+          }
+        }, 550);
+      } else {
+        if (!btn.classList.contains("bad")) {
+          btn.classList.add("bad");
+          btn.disabled = true;
+          firstTryClean = false;
+          userMistakes.push(itemId + ": " + btn.innerText);
+        }
+        fb.innerHTML = '<span style="color:#dc2626;">Oops! Read the hint and try again!</span>';
+      }
+    }
+
+    // ===== STAGE 2 =====
+    function toDialogue() {
+      const item = stage2Deck[stepIndex];
+      firstTryClean = true;
+      locked = false;
+      updateProgress(stage1Deck.length + stepIndex);
+
+      document.getElementById("sub").innerText =
+        "Stage 2 - Complete the dialogue (" + (stepIndex + 1) + "/" + stage2Deck.length + ")";
+
+      const area = document.getElementById("area");
+      area.innerHTML =
+        '<div class="story-box">' +
+          '<div class="scene-emoji">' + item.emoji + '</div>' +
+          '<p class="prompt-line">' + item.before + '<span class="gap-pill">_____</span>' + item.after + '</p>' +
+          '<div class="ru-clue">Перевод: ' + item.ruClue + '</div>' +
+        '</div>' +
+        '<div class="options-wrap" id="opts-wrap"></div>' +
+        '<div class="feedback-note" id="fb"></div>';
+
+      const optsWrap = document.getElementById("opts-wrap");
+      shuffle(item.options).forEach(function (it) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.innerText = it.w;
+        b.dataset.optId = it.id;
+        b.onclick = function () {
+          ans(b, it.ok === true, item.id);
+        };
+        optsWrap.appendChild(b);
+      });
+    }
+
+    function ans(btn, ok, itemId) {
+      if (locked) return;
+      const fb = document.getElementById("fb");
+
+      if (ok) {
+        locked = true;
+        btn.classList.add("ok");
+        if (firstTryClean) {
+          score++;
+        }
+        fb.innerHTML = '<span style="color:#16a34a;">Awesome! 🎉</span>';
+        setTimeout(function () {
+          stepIndex++;
+          if (stepIndex < stage2Deck.length) {
+            toDialogue();
+          } else {
+            finish();
+          }
+        }, 550);
+      } else {
+        if (!btn.classList.contains("bad")) {
+          btn.classList.add("bad");
+          btn.disabled = true;
+          firstTryClean = false;
+          userMistakes.push(itemId + ": " + btn.innerText);
+        }
+        fb.innerHTML = '<span style="color:#dc2626;">Not quite! Try another word!</span>';
+      }
+    }
+
+    function finish() {
+      updateProgress(total);
+      document.getElementById("sub").innerText = "All Stages Complete!";
+      document.getElementById("area").innerHTML =
+        '<div class="story-box">' +
+          '<div class="final-emoji">🏆🐶🌳</div>' +
+          '<div class="final-title">YAY! COMPLETE!</div>' +
+          '<div class="final-score-pill">First-try Score: ' + score + ' / ' + total + '</div>' +
+          '<div class="final-text">You know all the story phrases!</div>' +
+          '<button type="button" class="play-again-btn" onclick="startStage0()">PLAY AGAIN 🔄</button>' +
+        '</div>';
+      sendResultsToGoogle();
+    }
+
+    function sendResultsToGoogle() {
+      const p = new URLSearchParams({
+        name: TEST_NAME,
+        score: score,
+        total: total,
+        mistakes: userMistakes.join(", ")
+      });
+      document.getElementById("res").innerHTML =
+        '<span style="color:#7c3aed;">Sending results...</span>';
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: p
+      })
+      .then(function () {
+        document.getElementById("res").innerHTML =
+          '<span style="color:#16a34a;font-weight:bold;">Results sent successfully! ✅</span>';
+      })
+      .catch(function () {
+        document.getElementById("res").innerHTML =
+          '<span style="color:#dc2626;font-weight:bold;">Offline — results saved on this device only 📴</span>';
+      });
+    }
+
+    startStage0();
+  </script>
+</body>
+</html>

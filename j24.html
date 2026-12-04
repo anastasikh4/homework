@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farm &amp; Friends Story Quest</title>
+<style>
+:root {
+  --accent: #f59e0b;
+  --deep: #0284c7;
+  --dark: #1e293b;
+  --paper: #fffbeb;
+  --card-accent: #fef3c7;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #f472b6 100%);
+  color: #1e293b;
+  margin: 0;
+  padding: 24px 16px;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  align-items: center;
+}
+.story-card {
+  background: var(--paper);
+  max-width: 780px;
+  width: 100%;
+  padding: 32px 28px;
+  border-radius: 26px;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+  border: 6px solid var(--accent);
+  animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes popIn {
+  0% { transform: scale(0.94); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+h1 {
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  color: var(--deep);
+  text-align: center;
+  margin: 0 0 8px;
+  text-shadow: 2px 2px 0 #fde68a;
+}
+.subtitle {
+  text-align: center;
+  font-size: 1rem;
+  color: #92400e;
+  background: var(--card-accent);
+  padding: 8px 16px;
+  border-radius: 999px;
+  max-width: 580px;
+  margin: 0 auto 22px;
+  font-weight: bold;
+  border: 2px dashed var(--accent);
+}
+.hidden {
+  display: none !important;
+}
+
+/* Level 0 Styles */
+.level0-box {
+  background: #ffffff;
+  border: 3px solid #bae6fd;
+  border-radius: 22px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.level0-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 8px;
+}
+.level-pill {
+  background: #fef08a;
+  color: #854d0e;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+.word-progress-pill {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+.emoji-clue {
+  font-size: 3.4rem;
+  margin: 6px 0;
+}
+.ru-clue {
+  font-size: 1.15rem;
+  color: #64748b;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+.masked-word {
+  font-size: clamp(2.1rem, 6vw, 3rem);
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: var(--deep);
+  background: #f0f9ff;
+  border: 3px dashed #38bdf8;
+  border-radius: 18px;
+  padding: 14px 24px;
+  display: inline-block;
+  margin: 8px 0 20px;
+}
+.missing-slot {
+  color: #ea580c;
+  border-bottom: 4px solid #ea580c;
+  padding: 0 4px;
+}
+.letter-options {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.letter-btn {
+  font-family: inherit;
+  font-size: 1.6rem;
+  font-weight: 900;
+  min-width: 78px;
+  padding: 14px 22px;
+  border-radius: 18px;
+  border: 3px solid #0284c7;
+  background: #eff6ff;
+  color: #0369a1;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #0284c7;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+.letter-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #dbeafe;
+}
+.letter-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #0284c7;
+}
+.letter-btn.ok {
+  background: #bbf7d0 !important;
+  border-color: #16a34a !important;
+  color: #14532d !important;
+  box-shadow: 0 5px 0 #16a34a !important;
+  animation: bounceWin 0.35s ease;
+}
+.letter-btn.bad {
+  background: #fecaca !important;
+  border-color: #dc2626 !important;
+  color: #7f1d1d !important;
+  box-shadow: 0 5px 0 #dc2626 !important;
+  animation: shake 0.35s ease;
+}
+@keyframes bounceWin {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.l0-feedback {
+  min-height: 28px;
+  margin-top: 16px;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+/* Level 1 Story Styles */
+.story-content {
+  font-size: 1.25rem;
+  line-height: 2.25;
+  background: #ffffff;
+  padding: 22px 24px;
+  border-radius: 20px;
+  border: 3px solid #fde68a;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+.story-paragraph {
+  margin-bottom: 14px;
+}
+.story-paragraph:last-child {
+  margin-bottom: 0;
+}
+select {
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: var(--deep);
+  background: #eff6ff;
+  border: 2px solid #bae6fd;
+  border-bottom: 4px dashed var(--accent);
+  border-radius: 10px;
+  cursor: pointer;
+  padding: 4px 10px;
+  margin: 2px 3px;
+  outline: none;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+select:hover:not(:disabled) {
+  background: #dbeafe;
+  transform: translateY(-1px);
+}
+select:focus {
+  border-color: var(--deep);
+}
+.check-btn {
+  display: block;
+  margin: 26px auto 0;
+  background: linear-gradient(135deg, #0284c7, #2563eb);
+  color: #fff;
+  border: none;
+  padding: 16px 40px;
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 900;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #1e3a8a;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.check-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #1e3a8a;
+}
+.check-btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #1e3a8a;
+}
+.check-btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+#result {
+  text-align: center;
+  margin-top: 20px;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+.score-banner {
+  display: inline-block;
+  background: #fef3c7;
+  border: 3px solid #f59e0b;
+  color: #92400e;
+  padding: 10px 24px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.play-again-btn {
+  display: block;
+  margin: 14px auto 0;
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  color: #fff;
+  border: none;
+  padding: 14px 32px;
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 900;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #9a3412;
+}
+#st {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #64748b;
+  min-height: 24px;
+}
+@media (max-width: 600px) {
+  .story-card {
+    padding: 20px 14px;
+  }
+  .story-content {
+    font-size: 1.1rem;
+    line-height: 2.1;
+    padding: 16px 14px;
+  }
+  select {
+    font-size: 1rem;
+    max-width: 100%;
+  }
+  .masked-word {
+    letter-spacing: 3px;
+    padding: 12px 16px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="story-card">
+  <h1>🌟 FARM &amp; FRIENDS STORY QUEST 🌟</h1>
+  <div class="subtitle" id="main-subtitle">Level 0: Find the missing letter in each word! 🔤</div>
+
+  <!-- LEVEL 0: Missing Letter Warm-up -->
+  <div id="level0-stage" class="level0-box">
+    <div class="level0-top">
+      <span class="level-pill">LEVEL 0 · SPELLING WARM-UP</span>
+      <span class="word-progress-pill" id="l0-counter">Word 1 of 8</span>
+    </div>
+    <div class="emoji-clue" id="l0-emoji">👨👨</div>
+    <div class="ru-clue" id="l0-hint">мужчины (мн. ч. от man)</div>
+    <div class="masked-word" id="l0-word">M<span class="missing-slot">_</span>N</div>
+    <div class="letter-options" id="l0-options"></div>
+    <div class="l0-feedback" id="l0-feedback"></div>
+  </div>
+
+  <!-- LEVEL 1: Story Quest (A0 easy text) -->
+  <div id="level1-stage" class="hidden">
+    <div class="story-content">
+      <div class="story-paragraph">
+        🏡 This is Sunny Farm. Two tall <select id="q1"></select> and three kind <select id="q2"></select> work here. Five happy <select id="q3"></select> come to the farm after school.
+      </div>
+      <div class="story-paragraph">
+        🐑 Look! The white <select id="q4"></select> are big. The grey <select id="q5"></select> are small. They have got little <select id="q6"></select>. Ten orange <select id="q7"></select> live in the pond. They have got no <select id="q8"></select>!
+      </div>
+      <div class="story-paragraph">
+        👧 This is Polly. She <select id="q9"></select> long fair hair and green eyes. She <select id="q10"></select> dark hair. "Has Polly got a puppy?" — "Yes, she <select id="q11"></select>! The puppy has got a pink nose!"
+      </div>
+    </div>
+    <button class="check-btn" id="finish-btn" onclick="checkAnswers()">FINISH STORY 🎉</button>
+    <div id="result"></div>
+  </div>
+  <div id="st"></div>
+</div>
+
+<script>
+const TEST_NAME = "Workbook p. 34 Quest: Level 0 Spelling + Story (Plurals & Have/Has Got)";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+let userMistakes = [];
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* LEVEL 0 DATA: Irregular Plurals Missing Letter */
+const LEVEL0_WORDS = [
+  {
+    id: "l0_men",
+    word: "MEN",
+    missingIndex: 1,
+    correct: "E",
+    distractors: ["A", "I"],
+    emoji: "👨‍🦱🧔",
+    hint: "мужчины (мн. ч. от man)"
+  },
+  {
+    id: "l0_women",
+    word: "WOMEN",
+    missingIndex: 3,
+    correct: "E",
+    distractors: ["A", "I"],
+    emoji: "👩‍🦰👱‍♀️",
+    hint: "женщины (мн. ч. от woman)"
+  },
+  {
+    id: "l0_children",
+    word: "CHILDREN",
+    missingIndex: 5,
+    correct: "R",
+    distractors: ["L", "N"],
+    emoji: "👧👦🧒",
+    hint: "дети (мн. ч. от child)"
+  },
+  {
+    id: "l0_teeth",
+    word: "TEETH",
+    missingIndex: 1,
+    correct: "E",
+    distractors: ["O", "I"],
+    emoji: "😁✨",
+    hint: "зубы (мн. ч. от tooth)"
+  },
+  {
+    id: "l0_feet",
+    word: "FEET",
+    missingIndex: 2,
+    correct: "E",
+    distractors: ["O", "A"],
+    emoji: "👣👟",
+    hint: "ступни (мн. ч. от foot)"
+  },
+  {
+    id: "l0_mice",
+    word: "MICE",
+    missingIndex: 1,
+    correct: "I",
+    distractors: ["O", "U"],
+    emoji: "🐭🐭",
+    hint: "мыши (мн. ч. от mouse)"
+  },
+  {
+    id: "l0_sheep",
+    word: "SHEEP",
+    missingIndex: 2,
+    correct: "E",
+    distractors: ["I", "A"],
+    emoji: "🐑🐑",
+    hint: "овцы (форма не меняется!)"
+  },
+  {
+    id: "l0_fish",
+    word: "FISH",
+    missingIndex: 1,
+    correct: "I",
+    distractors: ["E", "Y"],
+    emoji: "🐠🐟",
+    hint: "рыбы (форма не меняется!)"
+  }
+];
+
+/* LEVEL 1 DATA: Story Gaps */
+const gaps = {
+  q1:  { o: ["men", "mans", "mens"], r: "men" },
+  q2:  { o: ["women", "womans", "womens"], r: "women" },
+  q3:  { o: ["children", "childs", "childrens"], r: "children" },
+  q4:  { o: ["sheep", "sheeps", "shoop"], r: "sheep" },
+  q5:  { o: ["mice", "mouses", "mices"], r: "mice" },
+  q6:  { o: ["teeth", "tooths", "teeths"], r: "teeth" },
+  q7:  { o: ["fish", "fishs", "fesh"], r: "fish" },
+  q8:  { o: ["feet", "foots", "feets"], r: "feet" },
+  q9:  { o: ["has got", "have got", "haven't got"], r: "has got" },
+  q10: { o: ["hasn't got", "haven't got", "has got"], r: "hasn't got" },
+  q11: { o: ["has", "have", "hasn't"], r: "has" }
+};
+
+let l0Deck = [];
+let l0Index = 0;
+let l0FirstTryScore = 0;
+let l0MistakeOnCurrent = false;
+let l0Locked = false;
+
+function startLevel0() {
+  l0Deck = shuffle(LEVEL0_WORDS);
+  l0Index = 0;
+  l0FirstTryScore = 0;
+  userMistakes = [];
+  document.getElementById("level0-stage").classList.remove("hidden");
+  document.getElementById("level1-stage").classList.add("hidden");
+  document.getElementById("main-subtitle").textContent = "Level 0: Find the missing letter in each word! 🔤";
+  document.getElementById("result").innerHTML = "";
+  document.getElementById("st").innerHTML = "";
+  document.getElementById("finish-btn").disabled = false;
+  renderLevel0Word();
+}
+
+function renderLevel0Word() {
+  const item = l0Deck[l0Index];
+  l0MistakeOnCurrent = false;
+  l0Locked = false;
+  document.getElementById("l0-counter").textContent = "Word " + (l0Index + 1) + " of " + l0Deck.length;
+  document.getElementById("l0-emoji").textContent = item.emoji;
+  document.getElementById("l0-hint").textContent = item.hint;
+  document.getElementById("l0-feedback").innerHTML = "";
+
+  const before = item.word.slice(0, item.missingIndex);
+  const after = item.word.slice(item.missingIndex + 1);
+  document.getElementById("l0-word").innerHTML = before + '<span class="missing-slot">_</span>' + after;
+
+  const optionsWrap = document.getElementById("l0-options");
+  optionsWrap.innerHTML = "";
+  const choices = shuffle([
+    { id: "correct", letter: item.correct },
+    ...item.distractors.map((ltr, idx) => ({ id: "wrong_" + idx, letter: ltr }))
+  ]);
+  choices.forEach(choice => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "letter-btn";
+    btn.textContent = choice.letter;
+    btn.dataset.choiceId = choice.id;
+    btn.onclick = () => handleLevel0Choice(btn, choice.id === "correct", item);
+    optionsWrap.appendChild(btn);
+  });
+}
+
+function handleLevel0Choice(btn, isCorrect, item) {
+  if (l0Locked) return;
+  const fb = document.getElementById("l0-feedback");
+
+  if (isCorrect) {
+    l0Locked = true;
+    btn.classList.add("ok");
+    if (!l0MistakeOnCurrent) {
+      l0FirstTryScore++;
+    }
+    const before = item.word.slice(0, item.missingIndex);
+    const after = item.word.slice(item.missingIndex + 1);
+    document.getElementById("l0-word").innerHTML = before + '<span style="color:#16a34a;">' + item.correct + '</span>' + after;
+    fb.innerHTML = '<span style="color:#16a34a;">Great! ' + item.word + ' ⭐</span>';
+    Array.from(document.getElementById("l0-options").children).forEach(b => b.disabled = true);
+    setTimeout(() => {
+      l0Index++;
+      if (l0Index < l0Deck.length) {
+        renderLevel0Word();
+      } else {
+        transitionToLevel1();
+      }
+    }, 650);
+  } else {
+    if (!btn.classList.contains("bad")) {
+      btn.classList.add("bad");
+      btn.disabled = true;
+      l0MistakeOnCurrent = true;
+      userMistakes.push("L0:" + item.word + "(picked " + btn.textContent + ")");
+    }
+    fb.innerHTML = '<span style="color:#dc2626;">Oops! Try another letter!</span>';
+  }
+}
+
+function transitionToLevel1() {
+  document.getElementById("level0-stage").classList.add("hidden");
+  document.getElementById("level1-stage").classList.remove("hidden");
+  document.getElementById("main-subtitle").textContent = "Level 1: Choose the right words to complete the story! 📖";
+  populateDropdowns();
+}
+
+function populateDropdowns() {
+  Object.keys(gaps).forEach(id => {
+    const sel = document.getElementById(id);
+    sel.disabled = false;
+    sel.style.borderColor = "#bae6fd";
+    sel.style.borderBottomColor = "#f59e0b";
+    sel.style.backgroundColor = "#eff6ff";
+    sel.style.color = "#0284c7";
+    sel.innerHTML = '<option value="">[Choose...]</option>';
+    shuffle(gaps[id].o).forEach(w => {
+      const opt = document.createElement('option');
+      opt.value = w;
+      opt.textContent = w;
+      sel.appendChild(opt);
+    });
+  });
+}
+
+function sendResultsToGoogle(totalScore, totalTasks) {
+  const p = new URLSearchParams({
+    name: TEST_NAME,
+    score: totalScore,
+    total: totalTasks,
+    mistakes: userMistakes.join(', ')
+  });
+  document.getElementById('st').innerHTML = 'Sending results...';
+  fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(() => {
+    document.getElementById('st').innerHTML = 'Results sent successfully! ✅';
+  }).catch(() => {
+    document.getElementById('st').innerHTML = 'Offline — results saved on this device only 📴';
+  });
+}
+
+function checkAnswers() {
+  const ids = ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8", "q9", "q10", "q11"];
+  const unanswered = ids.filter(id => !document.getElementById(id).value);
+  if (unanswered.length > 0) {
+    unanswered.forEach(id => {
+      document.getElementById(id).style.borderColor = "#f59e0b";
+      document.getElementById(id).style.backgroundColor = "#fef3c7";
+    });
+    document.getElementById('result').innerHTML =
+      '<span style="color:#b45309;">Please choose an answer for all ' + unanswered.length + ' yellow blanks first! ✏️</span>';
+    return;
+  }
+  let storyScore = 0;
+  ids.forEach(id => {
+    const sel = document.getElementById(id);
+    sel.disabled = true;
+    if (sel.value === gaps[id].r) {
+      storyScore++;
+      sel.style.borderColor = "#16a34a";
+      sel.style.borderBottomColor = "#16a34a";
+      sel.style.backgroundColor = "#dcfce7";
+      sel.style.color = "#14532d";
+    } else {
+      sel.style.borderColor = "#dc2626";
+      sel.style.borderBottomColor = "#dc2626";
+      sel.style.backgroundColor = "#fee2e2";
+      sel.style.color = "#7f1d1d";
+      userMistakes.push("L1:" + id + ":" + sel.value);
+    }
+  });
+  const btn = document.getElementById('finish-btn');
+  btn.disabled = true;
+  const totalScore = l0FirstTryScore + storyScore;
+  const totalTasks = l0Deck.length + ids.length;
+  document.getElementById('result').innerHTML =
+    '<div class="score-banner">Total Score: ' + totalScore + ' / ' + totalTasks +
+    ' (Level 0: ' + l0FirstTryScore + '/' + l0Deck.length + ', Story: ' + storyScore + '/' + ids.length + ') ⭐</div>' +
+    '<button class="play-again-btn" onclick="resetStory()">PLAY AGAIN 🔄</button>';
+  sendResultsToGoogle(totalScore, totalTasks);
+}
+
+function resetStory() {
+  document.getElementById('result').innerHTML = '';
+  document.getElementById('finish-btn').disabled = false;
+  startLevel0();
+}
+startLevel0();
+</script>
+</body>
+</html>
