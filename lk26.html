@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My New Phone &amp; Comparisons · A1</title>
+<style>
+  :root {
+    --bg-gradient: linear-gradient(135deg, #e0e7ff 0%, #fae8ff 50%, #dbeafe 100%);
+    --card-bg: #ffffff;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --accent: #ec4899;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-soft: #e2e8f0;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    padding: 20px 14px;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sheet {
+    background: var(--card-bg);
+    color: var(--text-main);
+    width: 100%;
+    max-width: 650px;
+    margin: 10px auto;
+    padding: 28px 26px;
+    border-radius: 22px;
+    box-shadow: 0 18px 40px rgba(79, 70, 229, 0.14);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    animation: slideUp 0.4s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .top-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #4f46e5, #ec4899);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 13px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    margin: 0 0 6px;
+    font-size: 1.55rem;
+    color: #1e1b4b;
+  }
+
+  .subtitle {
+    margin: 0 0 18px;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  .cheat-sheet {
+    background: #fffbeb;
+    border: 2px solid #fde68a;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: #78350f;
+    line-height: 1.8;
+  }
+
+  .cheat-sheet b {
+    background: #fef3c7;
+    padding: 1px 7px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .word-bank {
+    background: #f8fafc;
+    border: 1.5px dashed #a5b4fc;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    font-size: 0.92rem;
+    color: #312e81;
+  }
+
+  .word-bank strong {
+    display: inline-block;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    color: #4338ca;
+    padding: 2px 9px;
+    border-radius: 8px;
+    margin: 2px 3px;
+  }
+
+  .section-title {
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6366f1;
+    margin: 20px 0 10px;
+    border-bottom: 2px solid #eef2ff;
+    padding-bottom: 5px;
+  }
+
+  p {
+    background: #f8fafc;
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 12px 15px;
+    margin: 10px 0;
+    line-height: 1.75;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+
+  p.example-row {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+    color: #312e81;
+  }
+
+  .speaker {
+    font-weight: 800;
+    color: var(--primary);
+    margin-right: 4px;
+  }
+
+  select {
+    padding: 5px 10px;
+    border-radius: 9px;
+    border: 2px solid #6366f1;
+    background: #ffffff;
+    color: #312e81;
+    font-weight: 800;
+    font-size: 0.96rem;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s ease;
+  }
+
+  select:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: #fdf4ff;
+  }
+
+  select:disabled {
+    cursor: default;
+    opacity: 0.95;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+
+  button {
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #fff;
+    border: none;
+    padding: 13px 24px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 6px;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    transition: transform 0.15s ease, opacity 0.2s ease;
+  }
+
+  button:hover {
+    transform: translateY(-1px);
+    opacity: 0.95;
+  }
+
+  button.secondary {
+    background: #e2e8f0;
+    color: #1e293b;
+    box-shadow: none;
+    display: none;
+  }
+
+  #res {
+    margin-top: 18px;
+  }
+
+  .score-card {
+    background: #f5f3ff;
+    border: 2px solid #ddd6fe;
+    border-radius: 14px;
+    padding: 14px 18px;
+    color: #3b0764;
+  }
+
+  .score-card h3 {
+    margin: 0 0 6px;
+    font-size: 1.2rem;
+  }
+
+  .mistake-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 0.9rem;
+    color: #991b1b;
+  }
+
+  #st {
+    margin-top: 10px;
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 500px) {
+    .sheet { padding: 20px 16px; }
+    h2 { font-size: 1.3rem; }
+    p { font-size: 0.95rem; padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <span class="top-badge">Grammar Revision · A1</span>
+  <h2>My New Phone 📱</h2>
+  <p class="subtitle" style="background:none;border:none;padding:0;margin-bottom:14px;">
+    Choose the correct word. Then finish the sentences.
+  </p>
+
+  <div class="cheat-sheet">
+    📖 <b>Cheat sheet:</b><br>
+    <b>too + big</b> = a problem 😟 (It is too big. I don't like it.)<br>
+    <b>big + enough</b> = OK 😊 (It is big enough.)<br>
+    <b>(not) as … as</b> = the same 👯 (It is as big as a house.)
+  </div>
+
+  <div class="word-bank">
+    Word Bank: <strong>too</strong> <strong>enough</strong> <strong>as</strong> <strong>not</strong>
+  </div>
+
+  <div class="section-title">Part 1 · At the Phone Shop</div>
+  <p class="example-row"><span class="speaker">0. Mia:</span> My old phone is <b>too</b> slow. <i>(Example)</i></p>
+  <p><span class="speaker">1. Alex:</span> Look! This phone is fast <select id="q1"></select> for games.</p>
+  <p><span class="speaker">2. Mia:</span> Its screen isn't <select id="q2"></select> big as that phone.</p>
+  <p><span class="speaker">3. Alex:</span> But that one is <select id="q3"></select> expensive!</p>
+  <p><span class="speaker">4. Mia:</span> This phone is <select id="q4"></select> as cheap as that one.</p>
+  <p><span class="speaker">5. Alex:</span> Great! And it is as pretty <select id="q5"></select> that one!</p>
+
+  <div class="section-title">Part 2 · Bigger or the Biggest?</div>
+  <p><span class="speaker">6.</span> Cats are <select id="q6"></select> interesting than dogs.</p>
+  <p><span class="speaker">7.</span> My bag is <select id="q7"></select> than your bag.</p>
+  <p><span class="speaker">8.</span> This bike is <select id="q8"></select> fast bike in the shop.</p>
+  <p><span class="speaker">9.</span> Today is <select id="q9"></select> day of the year!</p>
+
+  <div class="btn-group">
+    <button id="finishBtn" onclick="check()">Check! ✔</button>
+    <button id="restartBtn" class="secondary" onclick="restartQuiz()">Try Again</button>
+  </div>
+  <div id="res"></div>
+  <div id="st"></div>
+</div>
+
+<script>
+const TEST_NAME = "Too, Enough, As...As & Comparisons (A1)";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+let userMistakes = [];
+let submitted = false;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const config = {
+  q1: { opts: ["too", "enough", "as", "not"], ans: "enough" },
+  q2: { opts: ["too", "enough", "as", "not"], ans: "as" },
+  q3: { opts: ["too", "enough", "as", "not"], ans: "too" },
+  q4: { opts: ["too", "enough", "as", "not"], ans: "not" },
+  q5: { opts: ["too", "enough", "as", "not"], ans: "as" },
+  q6: { opts: ["more", "most", "much", "very"], ans: "more" },
+  q7: { opts: ["bigger", "the biggest", "more big", "biggest"], ans: "bigger" },
+  q8: { opts: ["the most", "more", "most", "the more"], ans: "the most" },
+  q9: { opts: ["the hottest", "hotter", "more hot", "hottest"], ans: "the hottest" }
+};
+
+function fillSelect(id, opts) {
+  var sel = document.getElementById(id);
+  sel.disabled = false;
+  sel.style.borderColor = "#6366f1";
+  sel.style.background = "#ffffff";
+  sel.style.color = "#312e81";
+  sel.innerHTML = '<option value="">---</option>';
+  shuffle(opts).forEach(function(w) {
+    var o = document.createElement('option');
+    o.value = w;
+    o.textContent = w;
+    sel.appendChild(o);
+  });
+}
+
+function initAll() {
+  Object.keys(config).forEach(function(id) {
+    fillSelect(id, config[id].opts);
+  });
+}
+
+function check() {
+  if (submitted) return;
+  var ids = Object.keys(config);
+  var missing = ids.filter(function(id) {
+    return !document.getElementById(id).value;
+  });
+
+  if (missing.length > 0) {
+    document.getElementById('res').innerHTML =
+      '<span style="color:#dc2626;font-weight:bold;">Please choose a word in every gap! (' + missing.length + ' left)</span>';
+    return;
+  }
+
+  submitted = true;
+  userMistakes = [];
+  var score = 0;
+  var total = ids.length;
+
+  ids.forEach(function(id, idx) {
+    var sel = document.getElementById(id);
+    var val = sel.value;
+    sel.disabled = true;
+    if (val === config[id].ans) {
+      score++;
+      sel.style.borderColor = "#16a34a";
+      sel.style.background = "#dcfce7";
+      sel.style.color = "#15803d";
+    } else {
+      sel.style.borderColor = "#dc2626";
+      sel.style.background = "#fee2e2";
+      sel.style.color = "#b91c1c";
+      userMistakes.push("Q" + (idx + 1) + ": " + val + " (expected: " + config[id].ans + ")");
+    }
+  });
+
+  var mistakeHtml = userMistakes.length > 0
+    ? '<ul class="mistake-list">' + userMistakes.map(function(m) { return '<li>' + m + '</li>'; }).join('') + '</ul>'
+    : '<div style="color:#16a34a;font-weight:700;margin-top:4px;">Perfect! Every answer is correct. 🏆</div>';
+
+  document.getElementById('res').innerHTML =
+    '<div class="score-card"><h3>Great job! Score: ' + score + '/' + total + '</h3>' + mistakeHtml + '</div>';
+  document.getElementById('st').innerHTML = '<span style="color:#64748b;font-weight:bold">Sending results...</span>';
+  document.getElementById('finishBtn').style.display = 'none';
+  document.getElementById('restartBtn').style.display = 'inline-block';
+
+  sendResultsToGoogle(score, total);
+}
+
+function sendResultsToGoogle(score, total) {
+  var p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: total,
+    mistakes: userMistakes.join(', ')
+  });
+  fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(function() {
+    document.getElementById('st').innerHTML = '<span style="color:#16a34a;font-weight:bold">Results sent successfully! ✅</span>';
+  }).catch(function() {
+    document.getElementById('st').innerHTML = '<span style="color:#dc2626;font-weight:bold">Offline — results saved on this device only 📴</span>';
+  });
+}
+
+function restartQuiz() {
+  submitted = false;
+  userMistakes = [];
+  document.getElementById('res').innerHTML = '';
+  document.getElementById('st').innerHTML = '';
+  document.getElementById('finishBtn').style.display = 'inline-block';
+  document.getElementById('restartBtn').style.display = 'none';
+  initAll();
+}
+
+initAll();
+</script>
+</body>
+</html>

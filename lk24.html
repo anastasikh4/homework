@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping &amp; Comparisons · A1 Revision</title>
+<style>
+:root { --quiz-purple:#3b1d5e; --quiz-light-purple:#7c4dff; --quiz-green:#10b981; --quiz-red:#f43f5e; --white:#ffffff; }
+* { box-sizing:border-box; }
+body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:linear-gradient(135deg,#2b124c 0%,#522b5b 50%,#854f6c 100%); color:var(--white); display:flex; justify-content:center; align-items:center; min-height:100vh; margin:0; padding:20px; }
+.quiz-container { background:var(--white); color:#1e293b; width:100%; max-width:680px; padding:28px; border-radius:22px; box-shadow:0 18px 40px rgba(0,0,0,0.35); animation:fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+.header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; gap:12px; }
+.progress-container { flex:1; background:#e2e8f0; height:12px; border-radius:10px; overflow:hidden; }
+#progress-bar { height:100%; width:0%; background:linear-gradient(90deg,#7c4dff,#ec4899); transition:width 0.4s ease; }
+.category-tag { background:linear-gradient(135deg,#7c4dff,#ec4899); color:#fff; padding:6px 14px; border-radius:20px; font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; white-space:nowrap; }
+.badge-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+.verb-badge { background:linear-gradient(135deg,#fef08a,#facc15); color:#713f12; padding:5px 14px; border-radius:20px; font-size:0.78rem; font-weight:900; }
+.vocab-badge { background:linear-gradient(135deg,#ccfbf1,#99f6e4); color:#115e59; padding:5px 14px; border-radius:20px; font-size:0.76rem; font-weight:900; }
+.question-box h2 { font-size:1.18rem; margin-bottom:14px; line-height:1.85; font-weight:600; color:#0f172a; }
+.question-box h2 .gap { display:inline-block; min-width:115px; border-bottom:2.5px solid var(--quiz-light-purple); text-align:center; color:var(--quiz-light-purple); font-weight:900; padding:0 6px; }
+.question-box h2 .clue { background:#fef9c3; color:#854d0e; padding:2px 8px; border-radius:6px; font-weight:700; }
+.hint-line { display:block; font-size:0.8rem; font-weight:700; color:#64748b; margin-top:10px; text-transform:uppercase; letter-spacing:0.04em; }
+.vocab-note { background:#f0fdf4; border-left:4px solid var(--quiz-green); border-radius:8px; padding:11px 14px; font-size:0.9rem; color:#14532d; margin-bottom:18px; line-height:1.5; }
+.options-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+.option-btn { background:#f8fafc; border:2px solid #cbd5e1; padding:14px 18px; border-radius:12px; font-size:1rem; text-align:left; cursor:pointer; font-weight:700; color:#1e293b; transition:all 0.18s ease; }
+.option-btn:hover:not(:disabled) { border-color:var(--quiz-light-purple); background:#f5f3ff; transform:translateY(-2px); }
+.option-btn:disabled { cursor:default; }
+.correct { background:var(--quiz-green) !important; border-color:var(--quiz-green) !important; color:#fff !important; }
+.wrong { background:var(--quiz-red) !important; border-color:var(--quiz-red) !important; color:#fff !important; }
+#feedback { margin-top:18px; text-align:center; font-weight:700; min-height:26px; font-size:0.98rem; }
+.footer-btn { display:none; width:100%; padding:15px; margin-top:15px; border:none; border-radius:12px; background:linear-gradient(135deg,#7c4dff,#ec4899); color:#fff; font-size:1.05rem; font-weight:800; cursor:pointer; letter-spacing:0.03em; transition:transform 0.15s ease, opacity 0.2s ease; }
+.footer-btn:hover { opacity:0.94; transform:translateY(-1px); }
+.final-screen { text-align:center; padding:26px 14px; }
+.final-screen h2 { font-size:1.75rem; color:#3b1d5e; margin-bottom:10px; }
+.score-pill { display:inline-block; background:#f5f3ff; border:2px solid #ddd6fe; color:#5b21b6; font-size:1.3rem; font-weight:900; padding:10px 24px; border-radius:16px; margin:10px 0 18px; }
+.mistakes-box { text-align:left; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:14px 18px; margin:0 auto 18px; font-size:0.88rem; max-height:220px; overflow-y:auto; color:#334155; }
+#send-status { margin:12px 0 18px; font-size:0.95rem; }
+.try-again-btn { padding:14px 34px; border:none; border-radius:12px; background:linear-gradient(135deg,#7c4dff,#ec4899); color:#fff; font-size:1.05rem; font-weight:800; cursor:pointer; letter-spacing:0.03em; }
+.try-again-btn:hover { opacity:0.94; }
+@media (max-width:520px) {
+  .quiz-container { padding:20px; }
+  .question-box h2 { font-size:1.05rem; }
+  .options-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+<div class="quiz-container" id="quiz-box">
+  <div class="header">
+    <div class="progress-container"><div id="progress-bar"></div></div>
+    <div class="category-tag" id="categoryTag">Language Revision</div>
+  </div>
+  <div id="content">
+    <div class="badge-row">
+      <span class="verb-badge" id="verbBadge">PART 1 · SHOPPING VOCAB</span>
+      <span class="vocab-badge" id="vocabBadge">VOCAB · supermarket</span>
+    </div>
+    <div class="question-box"><h2 id="question">Loading...</h2></div>
+    <div class="vocab-note" id="vocabNote">Vocabulary loading...</div>
+    <div class="options-grid" id="options"></div>
+  </div>
+  <div id="feedback"></div>
+  <button id="next-btn" class="footer-btn" onclick="handleNext()">NEXT SENTENCE</button>
+</div>
+<script>
+const TEST_NAME = "Shopping Vocabulary & Comparisons (A1)";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+let userMistakes = [];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+const questions = [
+  // Part 1: Supermarket & Shopping Vocabulary (8 items)
+  {
+    stage: "Part 1 · Shopping Vocab",
+    verb: "VOCAB · SUPERMARKET",
+    vocabTag: "shopping list",
+ 
+    hint: "1 / 15 · Choose the word",
+    q: "Mum has a shopping <span class='gap'>_____</span> with the things she wants to buy.",
+    options: ["list", "cash", "queue", "trolley"],
+    correct: "list"
+  },
+  {
+    stage: "Part 1 · Shopping Vocab",
+    verb: "VOCAB · SUPERMARKET",
+    vocabTag: "trolley",
+
+    hint: "2 / 15 · Choose the word",
+    q: "We put our shopping in the <span class='gap'>_____</span>.",
+    options: ["trolley", "cashier", "change", "list"],
+    correct: "trolley"
+  },
+  {
+    stage: "Part 1 · Shopping Vocab",
+    verb: "VOCAB · SUPERMARKET",
+    vocabTag: "queue",
+
+    hint: "3 / 15 · Choose the word",
+    q: "There are many people, so we stand in a <span class='gap'>_____</span>.",
+    options: ["queue", "list", "cash", "trolley"],
+    correct: "queue"
+  },
+  {
+    stage: "Part 1 · Shopping Vocab",
+    verb: "VOCAB · SUPERMARKET",
+    vocabTag: "cash",
+
+    hint: "4 / 15 · Choose the word",
+    q: "Mum pays for the shopping in <span class='gap'>_____</span>.",
+    options: ["cash", "queue", "receipt", "list"],
+    correct: "cash"
+  },
+  {
+    stage: "Part 1 · Shopping Vocab",
+    verb: "VOCAB · SUPERMARKET",
+    vocabTag: "cashier",
+   
+    hint: "5 / 15 · Choose the word",
+    q: "The <span class='gap'>_____</span> gives Mum the receipt.",
+    options: ["cashier", "trolley", "carry", "list"],
+    correct: "cashier"
+  },
+  {
+    stage: "Part 1 · Shopping Vocab",
+    verb: "VOCAB · SUPERMARKET",
+    vocabTag: "receipt",
+   
+    hint: "6 / 15 · Choose the word",
+    q: "The cashier gives her the <span class='gap'>_____</span>.",
+    options: ["receipt", "cash", "queue", "trolley"],
+    correct: "receipt"
+  },
+  {
+    stage: "Part 1 · Shopping Vocab",
+    verb: "VOCAB · SUPERMARKET",
+    vocabTag: "change",
+   
+    hint: "7 / 15 · Choose the word",
+    q: "Mum takes the <span class='gap'>_____</span> and puts it in her bag.",
+    options: ["change", "list", "queue", "cashier"],
+    correct: "change"
+  },
+  {
+    stage: "Part 1 · Shopping Vocab",
+    verb: "VOCAB · SUPERMARKET",
+    vocabTag: "carry",
+   
+    hint: "8 / 15 · Choose the word",
+    q: "The bags are heavy. Dad helps us <span class='gap'>_____</span> the shopping.",
+    options: ["carry", "cash", "receipt", "queue"],
+    correct: "carry"
+  },
+
+  // Part 2: Comparisons — too / enough / as ... as (7 items)
+  {
+    stage: "Part 2 · Grammar Revision",
+    verb: "GRAMMAR · TOO + ADJ",
+    vocabTag: "too = very bad",
+   
+    hint: "9 / 15 · Complete the sentence",
+    q: "These jeans are <span class='gap'>_____</span> <span class='clue'>expensive</span>. I can't buy them.",
+    options: ["too", "enough", "as", "more"],
+    correct: "too"
+  },
+  {
+    stage: "Part 2 · Grammar Revision",
+    verb: "GRAMMAR · ADJ + ENOUGH",
+    vocabTag: "enough = OK",
+    
+    hint: "10 / 15 · Complete the sentence",
+    q: "The water is warm <span class='gap'>_____</span>. Let's go swimming!",
+    options: ["enough", "too", "as", "much"],
+    correct: "enough"
+  },
+  {
+    stage: "Part 2 · Grammar Revision",
+    verb: "GRAMMAR · AS ... AS",
+    vocabTag: "as ... as = the same",
+    
+    hint: "11 / 15 · Complete the sentence",
+    q: "Luke isn't <span class='gap'>_____</span> tall as Simon.",
+    options: ["as", "too", "enough", "so"],
+    correct: "as"
+  },
+  {
+    stage: "Part 2 · Grammar Revision",
+    verb: "GRAMMAR · TOO + ADJ",
+    vocabTag: "too = a problem",
+    
+    hint: "12 / 15 · Complete the sentence",
+    q: "I don't like this painting. The colours are <span class='gap'>_____</span> <span class='clue'>dark</span>.",
+    options: ["too", "enough", "as", "less"],
+    correct: "too"
+  },
+  {
+    stage: "Part 2 · Grammar Revision",
+    verb: "GRAMMAR · NOT AS ... AS",
+    vocabTag: "not as ... as",
+    
+    hint: "13 / 15 · Complete the sentence",
+    q: "The apples are cheap, but they aren't <span class='gap'>_____</span> cheap as the oranges.",
+    options: ["as", "too", "enough", "than"],
+    correct: "as"
+  },
+  {
+    stage: "Part 2 · Grammar Revision",
+    verb: "GRAMMAR · NOT + ADJ + ENOUGH",
+    vocabTag: "not ... enough",
+  
+    hint: "14 / 15 · Choose the full phrase",
+    q: "I can't play basketball. I'm <span class='gap'>_____</span> tall.",
+    options: ["not tall enough", "enough not tall", "too not tall", "not enough tall"],
+    correct: "not tall enough"
+  },
+  {
+    stage: "Part 2 · Grammar Revision",
+    verb: "GRAMMAR · TOO + ADJ",
+    vocabTag: "too = a problem",
+   
+    hint: "15 / 15 · Complete the sentence",
+    q: "I don't like my town. It's <span class='gap'>_____</span> <span class='clue'>quiet</span> for me.",
+    options: ["too", "enough", "as", "very"],
+    correct: "too"
+  }
+];
+
+let currentQ = 0, score = 0;
+
+function loadQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('categoryTag').innerText = q.stage;
+  document.getElementById('verbBadge').innerText = q.verb;
+  document.getElementById('vocabBadge').innerText = "CONTEXT · " + q.vocabTag;
+  document.getElementById('question').innerHTML = q.q + '<span class="hint-line">' + q.hint + '</span>';
+  document.getElementById('vocabNote').innerHTML = "Tip: " + q.vocabNote;
+  document.getElementById('progress-bar').style.width = (currentQ / questions.length) * 100 + "%";
+  const optionsEl = document.getElementById('options');
+  optionsEl.innerHTML = '';
+  shuffle(q.options).forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerText = opt;
+    btn.dataset.value = opt;
+    btn.onclick = () => checkAnswer(opt, btn);
+    optionsEl.appendChild(btn);
+  });
+  document.getElementById('feedback').innerText = '';
+  document.getElementById('next-btn').style.display = 'none';
+}
+
+function checkAnswer(choice, btn) {
+  const q = questions[currentQ];
+  const allBtns = document.querySelectorAll('.option-btn');
+  allBtns.forEach(b => b.disabled = true);
+  if (choice === q.correct) {
+    btn.classList.add('correct');
+    document.getElementById('feedback').innerHTML = "Great! ✅ +100 XP";
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    allBtns.forEach(b => {
+      if (b.dataset.value === q.correct) b.classList.add('correct');
+    });
+    userMistakes.push("Q" + (currentQ + 1) + ": " + choice + " (expected: " + q.correct + ")");
+    document.getElementById('feedback').innerHTML = "Not correct — look at the green button! ❌";
+  }
+  const nextBtn = document.getElementById('next-btn');
+  nextBtn.innerText = currentQ === questions.length - 1 ? "FINISH" : "NEXT SENTENCE";
+  nextBtn.style.display = 'block';
+}
+
+function handleNext() {
+  currentQ++;
+  if (currentQ < questions.length) loadQuestion();
+  else showResults();
+}
+
+function sendResultsToGoogle() {
+  const p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: questions.length,
+    mistakes: userMistakes.join(', ')
+  });
+  fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(() => {
+    document.getElementById('send-status').innerHTML = 'Results sent successfully! ✅';
+  }).catch(() => {
+    document.getElementById('send-status').innerHTML = 'Offline — results saved on this device only 📴';
+  });
+}
+
+function showResults() {
+  document.getElementById('progress-bar').style.width = "100%";
+  const mistakesHtml = userMistakes.length
+    ? '<div class="mistakes-box">Review your mistakes:<br>' + userMistakes.join('<br>') + '</div>'
+    : '<div class="mistakes-box">Perfect! Zero mistakes! 🏆</div>';
+  document.getElementById('quiz-box').innerHTML =
+    '<div class="final-screen">' +
+      '<h2>🎉 Revision Complete!</h2>' +
+      '<div class="score-pill">Score: ' + score + ' / ' + questions.length + '</div>' +
+      mistakesHtml +
+      '<div id="send-status">Sending results...</div>' +
+      '<button class="try-again-btn" onclick="restartQuiz()">TRY AGAIN</button>' +
+    '</div>';
+  sendResultsToGoogle();
+}
+
+function restartQuiz() {
+  userMistakes = [];
+  currentQ = 0;
+  score = 0;
+  document.getElementById('quiz-box').innerHTML =
+    '<div class="header">' +
+      '<div class="progress-container"><div id="progress-bar"></div></div>' +
+      '<div class="category-tag" id="categoryTag">Language Revision</div>' +
+    '</div>' +
+    '<div id="content">' +
+      '<div class="badge-row">' +
+        '<span class="verb-badge" id="verbBadge">PART 1 · SHOPPING VOCAB</span>' +
+        '<span class="vocab-badge" id="vocabBadge">VOCAB · supermarket</span>' +
+      '</div>' +
+      '<div class="question-box"><h2 id="question">Loading...</h2></div>' +
+      '<div class="vocab-note" id="vocabNote">Vocabulary loading...</div>' +
+      '<div class="options-grid" id="options"></div>' +
+    '</div>' +
+    '<div id="feedback"></div>' +
+    '<button id="next-btn" class="footer-btn" onclick="handleNext()">NEXT SENTENCE</button>';
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+</body>
+</html>

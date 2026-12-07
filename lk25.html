@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market Run &amp; Comparisons Quest · A1</title>
+<style>
+:root {
+  --accent: #f97316;
+  --deep: #7c2d12;
+  --primary: #4f46e5;
+  --dark: #1e1b4b;
+  --paper: #fffbeb;
+  --card-tint: #fef3c7;
+  --ok: #16a34a;
+  --bad: #dc2626;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at top left, #312e81, #1e1b4b 55%, #0f172a);
+  color: #1f2937;
+  margin: 0;
+  padding: 24px 16px;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  align-items: center;
+}
+.story-card {
+  background: var(--paper);
+  max-width: 780px;
+  width: 100%;
+  padding: 32px 28px;
+  border-radius: 24px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+  border: 5px solid var(--accent);
+  animation: popIn 0.4s ease;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+h1 {
+  font-size: 2rem;
+  background: linear-gradient(90deg, #ea580c, #4f46e5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  margin: 0 0 6px;
+  letter-spacing: 0.02em;
+}
+.subtitle {
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin: 0 0 22px;
+  font-weight: 600;
+}
+.section-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin: 14px 0 10px;
+}
+.story-content {
+  font-size: 1.2rem;
+  line-height: 2.15;
+  background: #ffffff;
+  border: 2px solid #fde68a;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.clue-tag {
+  display: inline-block;
+  font-size: 0.85rem;
+  background: #ffedd5;
+  color: #9a3412;
+  padding: 1px 8px;
+  border-radius: 8px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+select {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--primary);
+  background: #eef2ff;
+  border: none;
+  border-bottom: 3px dashed var(--accent);
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  padding: 4px 10px;
+  outline: none;
+  transition: all 0.2s ease;
+  max-width: 100%;
+  font-family: inherit;
+}
+select:hover:not(:disabled) {
+  background: #e0e7ff;
+  border-bottom-color: var(--primary);
+}
+select:disabled {
+  cursor: default;
+  opacity: 0.95;
+}
+.btn-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.check-btn {
+  display: inline-block;
+  margin: 0;
+  background: linear-gradient(135deg, #ea580c, #dc2626);
+  color: #fff;
+  border: none;
+  padding: 14px 34px;
+  font-size: 1.12rem;
+  font-weight: 900;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #7b241c;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  font-family: inherit;
+}
+.check-btn:hover {
+  transform: translateY(-2px);
+}
+.check-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #7b241c;
+}
+.restart-btn {
+  display: none;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  box-shadow: 0 5px 0 #312e81;
+}
+.restart-btn:active {
+  box-shadow: 0 2px 0 #312e81;
+}
+#result {
+  text-align: center;
+  margin-top: 20px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #1e1b4b;
+  min-height: 50px;
+}
+.mistake-box {
+  margin-top: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #991b1b;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  padding: 10px 14px;
+  text-align: left;
+}
+@media (max-width: 540px) {
+  .story-card { padding: 22px 16px; }
+  h1 { font-size: 1.55rem; }
+  .story-content { font-size: 1.05rem; line-height: 2; padding: 14px; }
+  select { font-size: 0.98rem; }
+}
+</style>
+</head>
+<body>
+<div class="story-card">
+  <h1>AT THE SUPERMARKET · A1</h1>
+  <p class="subtitle">Read the story. Choose the correct word. Then match the sentences.</p>
+
+  <div class="section-badge">Part 1 · At the Supermarket</div>
+  <div class="story-content">
+    Mum has a shopping <select id="q1"></select> <span class="clue-tag">📝 paper with things to buy</span>.
+    We put the shopping in the <select id="q2"></select> <span class="clue-tag">🛒 big basket on wheels</span>.
+    Then we stand in a <select id="q3"></select> <span class="clue-tag">🚶‍♀️🚶 people in a line</span>.
+    Mum pays in <select id="q4"></select> <span class="clue-tag">💵 coins and banknotes</span>.
+    The <select id="q5"></select> <span class="clue-tag">👩‍💼 person at the till</span> gives her the receipt.
+    Mum takes the <select id="q6"></select> <span class="clue-tag">🪙 money back</span>.
+    Dad helps us <select id="q7"></select> <span class="clue-tag">💪 take in hands</span> the bags.
+  </div>
+
+  <div class="section-badge">Part 2 · Bigger or the Biggest?</div>
+  <div class="story-content">
+    1. Apples are cheaper <select id="c1"></select>.<br>
+    2. This T-shirt is the <select id="c2"></select>.<br>
+    3. Football is more <select id="c3"></select>.<br>
+    4. Kate is the most <select id="c4"></select>.<br>
+    5. Today we are <select id="c5"></select>!
+  </div>
+
+  <div class="btn-row">
+    <button class="check-btn" id="finishBtn" onclick="checkAnswers()">CHECK ✔</button>
+    <button class="check-btn restart-btn" id="restartBtn" onclick="restartQuest()">PLAY AGAIN</button>
+  </div>
+  <div id="result"></div>
+</div>
+
+<script>
+const TEST_NAME = "Supermarket Vocabulary & Comparatives (A1)";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+let userMistakes = [];
+let isSubmitted = false;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Part 1 Gaps
+const gaps = {
+  q1: { o: ["list", "receipt", "trolley", "change"], r: "list" },
+  q2: { o: ["trolley", "queue", "list", "cash"], r: "trolley" },
+  q3: { o: ["queue", "trolley", "receipt", "change"], r: "queue" },
+  q4: { o: ["cash", "list", "queue", "carry"], r: "cash" },
+  q5: { o: ["cashier", "trolley", "change", "list"], r: "cashier" },
+  q6: { o: ["change", "cash", "queue", "cashier"], r: "change" },
+  q7: { o: ["carry", "cash", "queue", "list"], r: "carry" }
+};
+
+// Part 2 Gaps (Using c1-c5 to match HTML)
+const part2Gaps = {
+  c1: { o: ["than oranges", "in the shop", "more fun", "happiest kids"], r: "than oranges" },
+  c2: { o: ["cheapest T-shirt in the shop", "than oranges", "more fun than TV", "happy"], r: "cheapest T-shirt in the shop" },
+  c3: { o: ["fun than TV", "cheap", "than oranges", "happiest kids"], r: "fun than TV" },
+  c4: { o: ["beautiful girl in the class", "than oranges", "more fun than TV", "cheap"], r: "beautiful girl in the class" },
+  c5: { o: ["the happiest kids in the world", "than oranges", "more fun than TV", "beautiful girl"], r: "the happiest kids in the world" }
+};
+
+const part1Ids = ["q1", "q2", "q3", "q4", "q5", "q6", "q7"];
+const part2Ids = ["c1", "c2", "c3", "c4", "c5"];
+const allIds = part1Ids.concat(part2Ids);
+
+function initOptions() {
+  isSubmitted = false;
+  allIds.forEach(function(id) {
+    const data = gaps[id] || part2Gaps[id];
+    const sel = document.getElementById(id);
+    if (!sel) return; // Safety check
+    
+    sel.disabled = false;
+    sel.style.borderColor = "#f97316";
+    sel.style.background = "#eef2ff";
+    sel.style.color = "#4f46e5";
+    sel.innerHTML = '<option value="">[Choose...]</option>';
+    
+    shuffle(data.o).forEach(function(w) {
+      const opt = document.createElement('option');
+      opt.value = w;
+      opt.textContent = w;
+      sel.appendChild(opt);
+    });
+  });
+}
+
+function sendResultsToGoogle(score, total) {
+  const p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: total,
+    mistakes: userMistakes.join(', ')
+  });
+
+  fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(function() {
+    const st = document.getElementById('st');
+    if (st) st.innerHTML = '<span style="color:#16a34a">Results sent successfully! ✅</span>';
+  }).catch(function() {
+    const st = document.getElementById('st');
+    if (st) st.innerHTML = '<span style="color:#dc2626">Offline — results saved on this device only 📴</span>';
+  });
+}
+
+function checkAnswers() {
+  if (isSubmitted) return;
+
+  const unanswered = allIds.filter(function(id) {
+    const sel = document.getElementById(id);
+    return !sel || !sel.value;
+  });
+  
+  if (unanswered.length > 0) {
+    document.getElementById('result').innerHTML =
+      '<span style="color:#dc2626">Please choose a word in every gap first! (' + unanswered.length + ' left)</span>';
+    return;
+  }
+
+  isSubmitted = true;
+  userMistakes = [];
+  let score = 0;
+
+  allIds.forEach(function(id, idx) {
+    const data = gaps[id] || part2Gaps[id];
+    const sel = document.getElementById(id);
+    if (!sel) return;
+
+    sel.disabled = true;
+    if (sel.value === data.r) {
+      score++;
+      sel.style.borderColor = "#16a34a";
+      sel.style.background = "#dcfce7";
+      sel.style.color = "#15803d";
+    } else {
+      sel.style.borderColor = "#dc2626";
+      sel.style.background = "#fee2e2";
+      sel.style.color = "#b91c1c";
+      userMistakes.push("Gap " + (idx + 1) + ": " + sel.value + " (expected: " + data.r + ")");
+    }
+  });
+
+  const mistakeBlock = userMistakes.length > 0
+    ? '<div class="mistake-box"><strong>Check these gaps:</strong><br>' + userMistakes.join('<br>') + '</div>'
+    : '<div style="color:#16a34a;margin-top:6px;">Perfect! Every gap is correct. 🏆</div>';
+
+  document.getElementById('result').innerHTML =
+    'Score: ' + score + ' / ' + allIds.length +
+    mistakeBlock +
+    '<div id="st" style="margin-top:10px; font-size: 0.9rem;">Sending results...</div>';
+
+  document.getElementById('finishBtn').style.display = 'none';
+  document.getElementById('restartBtn').style.display = 'inline-block';
+
+  sendResultsToGoogle(score, allIds.length);
+}
+
+function restartQuest() {
+  userMistakes = [];
+  document.getElementById('result').innerHTML = '';
+  document.getElementById('finishBtn').style.display = 'inline-block';
+  document.getElementById('restartBtn').style.display = 'none';
+  initOptions();
+}
+
+initOptions();
+</script>
+</body>
+</html>
