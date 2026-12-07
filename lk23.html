@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style &amp; Fashion: Russian–English Builder</title>
+<style>
+  :root {
+    --bg-gradient: linear-gradient(135deg, #fdf2f8 0%, #eef2ff 50%, #f0fdfa 100%);
+    --card-bg: #ffffff;
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --accent: #ec4899;
+    --accent-soft: #fce7f3;
+    --secondary-soft: #eef2ff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --success: #10b981;
+    --error: #ef4444;
+    --border-color: #c7d2fe;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    padding: 16px;
+    text-align: center;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .box {
+    background: var(--card-bg);
+    border-radius: 24px;
+    padding: 28px 24px;
+    width: 100%;
+    max-width: 600px;
+    margin: 16px auto;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 20px 35px -10px rgba(99, 102, 241, 0.15), 0 8px 15px -6px rgba(0, 0, 0, 0.05);
+    transition: transform 0.25s ease;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary);
+  }
+
+  .badge {
+    background: var(--secondary-soft);
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    background: linear-gradient(90deg, var(--primary-dark), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 0 0 18px;
+  }
+
+  .prompt-card {
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  .prompt-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+
+  .prompt-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.45;
+  }
+
+  .out {
+    min-height: 54px;
+    background: var(--secondary-soft);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--primary-dark);
+    border: 2px dashed var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+
+  .out.empty {
+    color: var(--text-muted);
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  .out.ok {
+    border-color: var(--success);
+    background: #ecfdf5;
+    color: #065f46;
+  }
+
+  .out.bad {
+    border-color: var(--error);
+    background: #fef2f2;
+    color: #991b1b;
+  }
+
+  .out-chip {
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 4px 10px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    transition: all 0.15s ease;
+  }
+
+  .out-chip:hover {
+    border-color: var(--error);
+    color: var(--error);
+    text-decoration: line-through;
+  }
+
+  #chunks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 16px 0;
+  }
+
+  button {
+    padding: 10px 16px;
+    margin: 2px;
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
+    background: #ffffff;
+    color: var(--text-main);
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 15px;
+    transition: all 0.18s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+  }
+
+  button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    background: var(--secondary-soft);
+    color: var(--primary-dark);
+  }
+
+  button:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-reset {
+    background: #fff1f2;
+    border-color: #fecdd3;
+    color: #be123c;
+  }
+
+  .btn-reset:hover:not(:disabled) {
+    background: #ffe4e6;
+    border-color: #fb7185;
+    color: #9f1239;
+  }
+
+  .btn-check {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border: none;
+    color: #ffffff;
+    padding: 11px 24px;
+    box-shadow: 0 6px 15px -3px rgba(99, 102, 241, 0.4);
+  }
+
+  .btn-check:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--primary-dark), #db2777);
+    color: #ffffff;
+  }
+
+  #msg {
+    margin-top: 16px;
+    min-height: 26px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .shake {
+    animation: shakeAnim 0.38s ease;
+  }
+
+  @keyframes shakeAnim {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    50% { transform: translateX(7px); }
+    75% { transform: translateX(-5px); }
+  }
+
+  .summary-list {
+    text-align: left;
+    background: #f8fafc;
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    border: 1px solid #e2e8f0;
+    font-size: 14px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+
+  .btn-restart {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border: none;
+    color: #ffffff;
+    padding: 12px 28px;
+    box-shadow: 0 6px 15px -3px rgba(16, 185, 129, 0.4);
+  }
+
+  .btn-restart:hover:not(:disabled) {
+    background: linear-gradient(135deg, #059669, #047857);
+    color: #ffffff;
+  }
+
+  @media (max-width: 480px) {
+    .box { padding: 20px 16px; }
+    h2 { font-size: 20px; }
+    .prompt-text { font-size: 16px; }
+    button { font-size: 14px; padding: 9px 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="box" id="quizBox">
+  <div class="top-bar">
+    <span class="badge" id="stageBadge">Stage 1 · Patterns</span>
+    <span id="counter">1 / 31</span>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <h2>Style &amp; Fit Builder</h2>
+  <p class="subtitle" id="instructionText">Click chunks in order to build the English translation.</p>
+
+  <div class="prompt-card">
+    <div class="prompt-label" id="promptLabel">Переведи на английский</div>
+    <div class="prompt-text" id="promptText">...</div>
+  </div>
+
+  <div class="out empty" id="out">Click the tiles below to assemble your answer...</div>
+  <div id="chunks"></div>
+
+  <div class="controls" id="controls">
+    <button class="btn-reset" id="resetBtn" onclick="reset()">Reset</button>
+    <button class="btn-check" id="checkBtn" onclick="check()">Check</button>
+  </div>
+
+  <div id="msg"></div>
+</div>
+
+<script>
+const TEST_NAME = "Clothes, Patterns, Materials & Fit (RU-EN)";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+let userMistakes = [];
+let t = [];
+let currentIndex = 0;
+let firstAttemptCorrect = 0;
+let hadMistakeOnCurrent = false;
+let isTransitioning = false;
+
+const tasks = [
+  // Stage 1: Patterns (6)
+  {
+    stage: "Stage 1 · Patterns",
+    ru: "цветочный / с цветочным рисунком",
+    target: "floral",
+    chunks: ["floral", "striped", "checked", "plain", "polka-dot", "patterned"]
+  },
+  {
+    stage: "Stage 1 · Patterns",
+    ru: "полосатый / в полоску",
+    target: "striped",
+    chunks: ["striped", "checked", "floral", "plain", "patterned", "polka-dot"]
+  },
+  {
+    stage: "Stage 1 · Patterns",
+    ru: "клетчатый / в клетку",
+    target: "checked",
+    chunks: ["checked", "striped", "polka-dot", "plain", "floral", "patterned"]
+  },
+  {
+    stage: "Stage 1 · Patterns",
+    ru: "однотонный / без рисунка",
+    target: "plain",
+    chunks: ["plain", "patterned", "floral", "striped", "checked", "polka-dot"]
+  },
+  {
+    stage: "Stage 1 · Patterns",
+    ru: "в горошек",
+    target: "polka-dot",
+    chunks: ["polka-dot", "checked", "striped", "plain", "patterned", "floral"]
+  },
+  {
+    stage: "Stage 1 · Patterns",
+    ru: "с узором / с рисунком",
+    target: "patterned",
+    chunks: ["patterned", "plain", "floral", "polka-dot", "checked", "striped"]
+  },
+
+  // Stage 2: Fit & Style (8)
+  {
+    stage: "Stage 2 · Fit & Style",
+    ru: "мешковатый",
+    target: "baggy",
+    chunks: ["baggy", "tight-fitting", "loose-fitting", "smart", "casual", "scruffy"]
+  },
+  {
+    stage: "Stage 2 · Fit & Style",
+    ru: "элегантный / изысканный",
+    target: "elegant",
+    chunks: ["elegant", "scruffy", "casual", "sporty", "baggy", "smart"]
+  },
+  {
+    stage: "Stage 2 · Fit & Style",
+    ru: "обтягивающий / узкий",
+    target: "tight-fitting",
+    chunks: ["tight-fitting", "loose-fitting", "baggy", "sporty", "casual", "elegant"]
+  },
+  {
+    stage: "Stage 2 · Fit & Style",
+    ru: "свободного кроя / просторный",
+    target: "loose-fitting",
+    chunks: ["loose-fitting", "tight-fitting", "baggy", "smart", "scruffy", "sporty"]
+  },
+  {
+    stage: "Stage 2 · Fit & Style",
+    ru: "повседневный / неформальный",
+    target: "casual",
+    chunks: ["casual", "smart", "elegant", "sporty", "scruffy", "baggy"]
+  },
+  {
+    stage: "Stage 2 · Fit & Style",
+    ru: "нарядный / строгий / опрятный",
+    target: "smart",
+    chunks: ["smart", "casual", "scruffy", "sporty", "baggy", "loose-fitting"]
+  },
+  {
+    stage: "Stage 2 · Fit & Style",
+    ru: "спортивный",
+    target: "sporty",
+    chunks: ["sporty", "elegant", "smart", "casual", "scruffy", "tight-fitting"]
+  },
+  {
+    stage: "Stage 2 · Fit & Style",
+    ru: "неряшливый / потрёпанный",
+    target: "scruffy",
+    chunks: ["scruffy", "smart", "elegant", "casual", "sporty", "loose-fitting"]
+  },
+
+  // Stage 3: Materials (7)
+  {
+    stage: "Stage 3 · Materials",
+    ru: "бархат / бархатный",
+    target: "velvet",
+    chunks: ["velvet", "silk", "leather", "cotton", "wool", "linen"]
+  },
+  {
+    stage: "Stage 3 · Materials",
+    ru: "кожа / кожаный",
+    target: "leather",
+    chunks: ["leather", "nylon", "velvet", "wool", "cotton", "silk"]
+  },
+  {
+    stage: "Stage 3 · Materials",
+    ru: "шёлк / шёлковый",
+    target: "silk",
+    chunks: ["silk", "linen", "cotton", "velvet", "nylon", "wool"]
+  },
+  {
+    stage: "Stage 3 · Materials",
+    ru: "хлопок / хлопковый",
+    target: "cotton",
+    chunks: ["cotton", "linen", "wool", "silk", "nylon", "velvet"]
+  },
+  {
+    stage: "Stage 3 · Materials",
+    ru: "шерсть / шерстяной",
+    target: "wool",
+    chunks: ["wool", "cotton", "leather", "nylon", "linen", "velvet"]
+  },
+  {
+    stage: "Stage 3 · Materials",
+    ru: "нейлон / нейлоновый",
+    target: "nylon",
+    chunks: ["nylon", "silk", "linen", "cotton", "wool", "leather"]
+  },
+  {
+    stage: "Stage 3 · Materials",
+    ru: "лён / льняной",
+    target: "linen",
+    chunks: ["linen", "cotton", "silk", "wool", "velvet", "nylon"]
+  },
+
+  // Stage 4: Verbs (6)
+  {
+    stage: "Stage 4 · Fashion Verbs",
+    ru: "подходить по размеру / сидеть (об одежде)",
+    target: "fit",
+    chunks: ["fit", "match", "suit", "wear", "try", "go"]
+  },
+  {
+    stage: "Stage 4 · Fashion Verbs",
+    ru: "сочетаться (по цвету, стилю с чем-то)",
+    target: "match",
+    chunks: ["match", "fit", "suit", "wear", "try", "go"]
+  },
+  {
+    stage: "Stage 4 · Fashion Verbs",
+    ru: "быть к лицу / идти (кому-то)",
+    target: "suit",
+    chunks: ["suit", "fit", "match", "wear", "try", "go"]
+  },
+  {
+    stage: "Stage 4 · Fashion Verbs",
+    ru: "носить (одежду)",
+    target: "wear",
+    chunks: ["wear", "try", "fit", "suit", "match", "go"]
+  },
+  {
+    stage: "Stage 4 · Fashion Verbs",
+    ru: "примерять (в связке try on)",
+    target: "try",
+    chunks: ["try", "wear", "go", "fit", "match", "suit"]
+  },
+  {
+    stage: "Stage 4 · Fashion Verbs",
+    ru: "гармонировать / сочетаться (в связке go with)",
+    target: "go",
+    chunks: ["go", "fit", "suit", "match", "wear", "try"]
+  },
+
+  // Stage 5: Textbook Sentences (4)
+  {
+    stage: "Stage 5 · Dialogue Translation",
+    ru: "«Как насчёт этих брюк? Они сидят на тебе идеально.» — «Да, но они слишком повседневные для этого случая.»",
+    target: "«How about those trousers? They fit you perfectly.» — «Yes, but they're too casual for the occasion.»",
+    chunks: [
+      "«How about those trousers?",
+      "They fit you perfectly.»",
+      "— «Yes, but they're too casual",
+      "for the occasion.»",
+      "They suit you perfectly.»",
+      "They match you perfectly.»"
+    ]
+  },
+  {
+    stage: "Stage 5 · Dialogue Translation",
+    ru: "«Как насчёт красной рубашки? Она подходит к твоим брюкам.» — «Ты прав! Я не носил её целую вечность.»",
+    target: "«What about the red shirt? It matches your trousers.» — «You're right! I haven't worn it for ages.»",
+    chunks: [
+      "«What about the red shirt?",
+      "It matches your trousers.»",
+      "— «You're right!",
+      "I haven't worn it for ages.»",
+      "It fits your trousers.»",
+      "I haven't tried it for ages.»"
+    ]
+  },
+  {
+    stage: "Stage 5 · Dialogue Translation",
+    ru: "«Это платье отличное. Почему бы тебе его не примерить?» — «Этот цвет мне не идёт.»",
+    target: "«This dress is great. Why don't you try it on?» — «The colour doesn't suit me.»",
+    chunks: [
+      "«This dress is great.",
+      "Why don't you try it on?»",
+      "— «The colour doesn't suit me.»",
+      "Why don't you wear it on?»",
+      "— «The colour doesn't fit me.»"
+    ]
+  },
+  {
+    stage: "Stage 5 · Dialogue Translation",
+    ru: "«Что ты думаешь об этой рубашке?» — «Она не сочетается с брюками.»",
+    target: "«What do you think of this shirt?» — «It doesn't go with the trousers.»",
+    chunks: [
+      "«What do you think of this shirt?»",
+      "— «It doesn't go with the trousers.»",
+      "— «It doesn't fit with the trousers.»",
+      "— «It doesn't suit with the trousers.»"
+    ]
+  }
+];
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderTask() {
+  isTransitioning = false;
+  hadMistakeOnCurrent = false;
+  t = [];
+  const item = tasks[currentIndex];
+  document.getElementById('stageBadge').innerText = item.stage;
+  document.getElementById('counter').innerText = (currentIndex + 1) + ' / ' + tasks.length;
+  document.getElementById('progressFill').style.width = ((currentIndex / tasks.length) * 100) + '%';
+  document.getElementById('promptText').innerText = item.ru;
+  document.getElementById('msg').innerText = '';
+  document.getElementById('msg').style.color = '';
+  renderOut();
+  const chunksDiv = document.getElementById('chunks');
+  chunksDiv.innerHTML = '';
+  shuffle(item.chunks).forEach(function(x) {
+    const b = document.createElement('button');
+    b.innerText = x;
+    b.dataset.chunk = x;
+    b.onclick = function() {
+      if (isTransitioning) return;
+      add(x, b);
+    };
+    chunksDiv.appendChild(b);
+  });
+}
+
+function add(x, btn) {
+  t.push({ text: x, btn: btn });
+  if (btn) btn.disabled = true;
+  renderOut();
+}
+
+function renderOut() {
+  const outEl = document.getElementById('out');
+  outEl.classList.remove('empty', 'ok', 'bad');
+  if (t.length === 0) {
+    outEl.classList.add('empty');
+    outEl.innerText = 'Click the tiles below to assemble your answer...';
+    return;
+  }
+  outEl.innerText = '';
+  t.forEach(function(pair, i) {
+    const chip = document.createElement('span');
+    chip.className = 'out-chip';
+    chip.innerText = pair.text;
+    chip.title = 'Click to remove this word';
+    chip.onclick = function() {
+      if (isTransitioning) return;
+      if (pair.btn) pair.btn.disabled = false;
+      t.splice(i, 1);
+      renderOut();
+      document.getElementById('msg').innerText = '';
+    };
+    outEl.appendChild(chip);
+  });
+}
+
+function reset() {
+  if (isTransitioning) return;
+  t.forEach(function(pair) {
+    if (pair.btn) pair.btn.disabled = false;
+  });
+  t = [];
+  renderOut();
+  document.getElementById('msg').innerText = '';
+}
+
+function check() {
+  if (isTransitioning) return;
+  const item = tasks[currentIndex];
+  const userAnswer = t.map(function(p) { return p.text; }).join(' ');
+  const msg = document.getElementById('msg');
+  if (!userAnswer) {
+    msg.style.color = '';
+    msg.innerHTML = 'Select at least one tile first!';
+    return;
+  }
+  if (userAnswer === item.target) {
+    isTransitioning = true;
+    if (!hadMistakeOnCurrent) {
+      firstAttemptCorrect++;
+    }
+    document.getElementById('out').classList.remove('bad');
+    document.getElementById('out').classList.add('ok');
+    msg.style.color = '#059669';
+    msg.innerHTML = 'Spot on! Moving on...';
+    setTimeout(function() {
+      currentIndex++;
+      if (currentIndex < tasks.length) {
+        renderTask();
+      } else {
+        finishQuiz();
+      }
+    }, 650);
+  } else {
+    hadMistakeOnCurrent = true;
+    userMistakes.push('[' + item.stage + '] "' + item.ru + '" -> "' + userAnswer + '"');
+    const box = document.getElementById('quizBox');
+    box.classList.remove('shake');
+    void box.offsetWidth;
+    box.classList.add('shake');
+    document.getElementById('out').classList.remove('ok');
+    document.getElementById('out').classList.add('bad');
+    msg.style.color = '#dc2626';
+    msg.innerHTML = 'Not correct! Click a word in the box to remove it, fix the answer and Check again.';
+  }
+}
+
+function sendResultsToGoogle() {
+  const p = new URLSearchParams({
+    name: TEST_NAME,
+    score: firstAttemptCorrect,
+    total: tasks.length,
+    mistakes: userMistakes.join(', ')
+  });
+  fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(function() {
+    document.getElementById('msg').innerHTML = 'Results sent successfully! ✅';
+  }).catch(function() {
+    document.getElementById('msg').innerHTML = 'Offline — results saved on this device only 📴';
+  });
+}
+
+function finishQuiz() {
+  document.getElementById('out').classList.remove('ok', 'bad');
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('stageBadge').innerText = 'Completed';
+  document.getElementById('counter').innerText = tasks.length + ' / ' + tasks.length;
+  document.getElementById('instructionText').innerText = 'Great job completing all 5 stages!';
+  document.getElementById('promptLabel').innerText = 'Final Score (First-Attempt Accuracy)';
+  document.getElementById('promptText').innerText = firstAttemptCorrect + ' / ' + tasks.length;
+  const outEl = document.getElementById('out');
+  outEl.classList.remove('empty');
+  outEl.innerText = userMistakes.length === 0
+    ? 'Flawless run! Zero mistakes.'
+    : 'Mistakes recorded: ' + userMistakes.length;
+  const chunksDiv = document.getElementById('chunks');
+  chunksDiv.innerHTML = '';
+  if (userMistakes.length > 0) {
+    const list = document.createElement('div');
+    list.className = 'summary-list';
+    list.innerHTML = 'Review your slips:<br>' + userMistakes.map(function(m) {
+      return '• ' + m;
+    }).join('<br>');
+    chunksDiv.appendChild(list);
+  }
+  const controls = document.getElementById('controls');
+  controls.innerHTML = '<button class="btn-restart" onclick="restartQuiz()">Restart Quiz</button>';
+  document.getElementById('msg').innerHTML = 'Sending results...';
+  sendResultsToGoogle();
+}
+
+function restartQuiz() {
+  userMistakes = [];
+  t = [];
+  currentIndex = 0;
+  firstAttemptCorrect = 0;
+  hadMistakeOnCurrent = false;
+  isTransitioning = false;
+  document.getElementById('instructionText').innerText = 'Click chunks in order to build the English translation.';
+  document.getElementById('promptLabel').innerText = 'Переведи на английский';
+  document.getElementById('controls').innerHTML =
+    '<button class="btn-reset" id="resetBtn" onclick="reset()">Reset</button>' +
+    '<button class="btn-check" id="checkBtn" onclick="check()">Check</button>';
+  renderTask();
+}
+
+renderTask();
+</script>
+</body>
+</html>

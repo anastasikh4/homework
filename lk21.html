@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulary & Synonyms</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-gradient: linear-gradient(135deg, #1e1b4b, #4f46e5, #ec4899);
+            --card-bg: #ffffff;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --btn-bg: #f3f4f6;
+            --btn-border: #d1d5db;
+            --btn-hover: #e5e7eb;
+            --success-bg: #dcfce7;
+            --success-border: #22c55e;
+            --success-text: #15803d;
+            --error-bg: #fee2e2;
+            --error-border: #ef4444;
+            --error-text: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            text-align: center;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 35px 30px;
+            max-width: 580px;
+            width: 100%;
+            margin: 20px auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        h3 {
+            font-size: 18px;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question-word {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin: 20px 0 30px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 2px dashed var(--btn-border);
+        }
+
+        #area {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+        }
+
+        button {
+            padding: 16px 24px;
+            border-radius: 14px;
+            border: 2px solid var(--btn-border);
+            background: var(--btn-bg);
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 17px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            font-family: inherit;
+        }
+
+        button:hover:not(:disabled) {
+            background: var(--btn-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        button:disabled {
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        .ok {
+            background: var(--success-bg) !important;
+            border-color: var(--success-border) !important;
+            color: var(--success-text) !important;
+            transform: scale(1.02) !important;
+        }
+
+        .bad {
+            background: var(--error-bg) !important;
+            border-color: var(--error-border) !important;
+            color: var(--error-text) !important;
+            animation: shake 0.4s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--btn-border);
+            border-radius: 4px;
+            margin-top: 25px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .final-screen h2 {
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .final-screen p {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .btn-play-again {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .btn-play-again:hover {
+            background: var(--primary-hover);
+        }
+
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Vocabulary & Synonyms</h1>
+    <h3 id="sub">Stage 1 - Match the English Synonym!</h3>
+    
+    <div id="area"></div>
+    <div id="res" style="margin-top: 15px; font-weight: 600;"></div>
+    
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress"></div>
+    </div>
+</div>
+
+<script>
+const TEST_NAME = "Vocabulary & Synonyms (English & Russian)";
+let userMistakes = [];
+let score = 0;
+const total = 30; // 10 questions * 3 stages
+
+const data = [
+    { en1: 'looking', en2: 'staring', ru: 'смотрящий' },
+    { en1: 'match', en2: 'fit', ru: 'соответствовать' },
+    { en1: 'well-built', en2: 'muscular', ru: 'крепкого телосложения' },
+    { en1: 'too concerned', en2: 'obsessed', ru: 'слишком обеспокоенный' },
+    { en1: 'false', en2: 'unrealistic', ru: 'ложный' },
+    { en1: 'influences', en2: 'affects', ru: 'влияет' },
+    { en1: 'concentrate', en2: 'focus', ru: 'концентрироваться' },
+    { en1: 'comments', en2: 'remarks', ru: 'комментарии' },
+    { en1: 'develops', en2: 'matures', ru: 'развивает' },
+    { en1: 'pride', en2: 'vanity', ru: 'гордость' }
+];
+
+let currentStage = 1;
+let currentIndex = 0;
+
+function shuffle(array) {
+    const arr = array.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function updateProgress() {
+    const pct = (currentIndex / total) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+}
+
+function startStage1() {
+    currentStage = 1;
+    currentIndex = 0;
+    document.getElementById('sub').innerText = 'Stage 1 - Match the English Synonym!';
+    loadQuestion();
+}
+
+function startStage2() {
+    currentStage = 2;
+    document.getElementById('sub').innerText = 'Stage 2 - English to Russian!';
+    loadQuestion();
+}
+
+function startStage3() {
+    currentStage = 3;
+    document.getElementById('sub').innerText = 'Stage 3 - Russian to English!';
+    loadQuestion();
+}
+
+function loadQuestion() {
+    if (currentIndex >= total) {
+        finish();
+        return;
+    }
+
+    updateProgress();
+    const area = document.getElementById('area');
+    area.innerHTML = '';
+
+    // Determine question data based on the stage
+    const itemIndex = currentIndex % 10;
+    const currentItem = data[itemIndex];
+    
+    let questionText = '';
+    let correctAnswer = '';
+    let options = [];
+
+    if (currentStage === 1) {
+        questionText = currentItem.en1;
+        correctAnswer = currentItem.en2;
+        options = [currentItem.en2, ...shuffle(data.filter(d => d.en1 !== currentItem.en1)).slice(0, 3).map(d => d.en2)];
+    } else if (currentStage === 2) {
+        questionText = currentItem.en1;
+        correctAnswer = currentItem.ru;
+        options = [currentItem.ru, ...shuffle(data.filter(d => d.en1 !== currentItem.en1)).slice(0, 3).map(d => d.ru)];
+    } else if (currentStage === 3) {
+        questionText = currentItem.ru;
+        correctAnswer = currentItem.en1;
+        options = [currentItem.en1, ...shuffle(data.filter(d => d.en1 !== currentItem.en1)).slice(0, 3).map(d => d.en1)];
+    }
+
+    // Render Question
+    const qWord = document.createElement('div');
+    qWord.className = 'question-word';
+    qWord.innerText = questionText;
+    area.appendChild(qWord);
+
+    // Render Options
+    const shuffledOptions = shuffle(options);
+    shuffledOptions.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.innerText = opt;
+        btn.onclick = () => pick(btn, opt === correctAnswer);
+        area.appendChild(btn);
+    });
+}
+
+function pick(btn, isCorrect) {
+    const allButtons = document.querySelectorAll('#area button');
+    
+    if (isCorrect) {
+        btn.classList.add('ok');
+        allButtons.forEach(b => b.disabled = true);
+        score++;
+        currentIndex++;
+        
+        setTimeout(() => {
+            if (currentIndex === 10) {
+                startStage2();
+            } else if (currentIndex === 20) {
+                startStage3();
+            } else {
+                loadQuestion();
+            }
+        }, 600);
+    } else {
+        btn.classList.add('bad');
+        userMistakes.push(btn.innerText);
+        setTimeout(() => btn.classList.remove('bad'), 600);
+    }
+}
+
+function finish() {
+    updateProgress();
+    const area = document.getElementById('area');
+    area.innerHTML = `
+        <div class="final-screen">
+            <h2>YAY! COMPLETE!</h2>
+            <p>Score: ${score}/${total}</p>
+            <button class="btn-play-again" onclick="location.reload()">PLAY AGAIN</button>
+        </div>
+    `;
+    document.getElementById('sub').innerText = 'Mission Accomplished';
+    sendResultsToGoogle();
+}
+
+function sendResultsToGoogle() {
+    const p = new URLSearchParams({
+        name: TEST_NAME,
+        score: score,
+        total: total,
+        mistakes: userMistakes.join(', ')
+    });
+    
+    fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec", {
+        method: "POST",
+        mode: 'no-cors',
+        body: p
+    }).then(function() {
+        document.getElementById('res').innerHTML = '<span style="color:#16a34a; font-weight:bold">Results request sent</span>';
+    }).catch(function() {
+        document.getElementById('res').innerHTML = '<span style="color:#dc2626; font-weight:bold">Failed to send results</span>';
+    });
+}
+
+startStage1();
+</script>
+</body>
+</html>
