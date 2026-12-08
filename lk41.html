@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitten & Fun Quest</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fde047 0%, #f97316 100%);
+            --box-bg: #ffffff;
+            --text-main: #1e1b4b;
+            --primary: #8b5cf6;
+            --primary-hover: #7c3aed;
+            --success: #10b981;
+            --error: #ef4444;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            text-align: center;
+            padding: 20px;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .box {
+            background: var(--box-bg);
+            border-radius: 30px;
+            padding: 30px 25px;
+            width: 100%;
+            max-width: 550px;
+            margin: 20px auto;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 5px solid #fcd34d;
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-top: 0;
+            margin-bottom: 20px;
+            background: #f3e8ff;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 900;
+        }
+
+        .question-title {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #ea580c;
+            margin: 10px 0 20px;
+            text-shadow: 2px 2px 0px #ffedd5;
+        }
+
+        .sentence-prompt {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-main);
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 15px;
+            border: 3px dashed #cbd5e1;
+            margin-bottom: 25px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #opts {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        button {
+            padding: 18px 20px;
+            border-radius: 16px;
+            border: none;
+            border-bottom: 5px solid #d1d5db;
+            background: #f3f4f6;
+            color: var(--text-main);
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.1s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        button:hover:not(:disabled) {
+            background: #e5e7eb;
+            transform: translateY(-2px);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+
+        button:disabled {
+            cursor: default;
+        }
+
+        .ok {
+            background: var(--success) !important;
+            color: white !important;
+            border-bottom-color: #047857 !important;
+            transform: scale(1.02);
+        }
+
+        .bad {
+            background: var(--error) !important;
+            color: white !important;
+            border-bottom-color: #b91c1c !important;
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        #fin h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        #fin p {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .restart-btn {
+            background: var(--primary);
+            color: white;
+            border-bottom-color: #4c1d95;
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        .restart-btn:hover {
+            background: var(--primary-hover);
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h3>Crystals: <span id="gem">0</span> | Quest: <span id="q-current">1</span>/9</h3>
+    <div class="question-title">MATCH THE DIALOGUE</div>
+    
+    <div id="game-area">
+        <div class="sentence-prompt" id="prompt-text"></div>
+        <div id="opts"></div>
+    </div>
+    
+    <div id="fin"></div>
+</div>
+
+<script>
+    const TEST_NAME = "Kitten & Fun Dialogue Matching (9 Sentences)";
+    let userMistakes = [];
+    let score = 0;
+    let currentIndex = 0;
+
+    const quizData = [
+        { left: "Look at that cute puppy!", right: "Yes, it's so small and fluffy." },
+        { left: "What a beautiful sunny day!", right: "Let's go to the park!" },
+        { left: "I can't find my shoes.", right: "Are they under the bed?" },
+        { left: "Would you like some juice?", right: "Yes, apple juice, please." },
+        { left: "Listen to that loud noise!", right: "Oh, it's just a big truck." },
+        { left: "I have a new video game.", right: "Can I play it with you?" },
+        { left: "Let's build a snowman.", right: "We need a carrot for his nose." },
+        { left: "Where are we going today?", right: "We are visiting grandma." },
+        { left: "It's raining outside.", right: "Don't forget your umbrella." }
+    ];
+
+    function shuffle(array) {
+        let a = array.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function loadQuestion() {
+        if (currentIndex >= quizData.length) {
+            win();
+            return;
+        }
+
+        document.getElementById('q-current').innerText = currentIndex + 1;
+        
+        const current = quizData[currentIndex];
+        document.getElementById('prompt-text').innerText = current.left;
+
+        // Get 2 random wrong options
+        const others = quizData.filter((q, i) => i !== currentIndex);
+        const shuffledOthers = shuffle(others).slice(0, 2);
+        
+        // Combine correct and wrong options
+        let options = [
+            { text: current.right, isCorrect: true },
+            { text: shuffledOthers[0].right, isCorrect: false },
+            { text: shuffledOthers[1].right, isCorrect: false }
+        ];
+
+        options = shuffle(options);
+
+        const optsContainer = document.getElementById('opts');
+        optsContainer.innerHTML = '';
+
+        options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.innerText = opt.text;
+            btn.onclick = () => pick(btn, opt.isCorrect);
+            optsContainer.appendChild(btn);
+        });
+    }
+
+    function pick(btn, isCorrect) {
+        if (isCorrect) {
+            btn.classList.add('ok');
+            
+            // Disable all buttons to prevent double clicking
+            document.querySelectorAll('#opts button').forEach(b => b.disabled = true);
+            
+            score++;
+            // Update gems
+            let currentGems = parseInt(document.getElementById('gem').innerText);
+            document.getElementById('gem').innerText = currentGems + 10;
+            
+            if (navigator.vibrate) navigator.vibrate(50);
+
+            setTimeout(() => {
+                currentIndex++;
+                loadQuestion();
+            }, 1000);
+
+        } else {
+            if (btn.classList.contains('bad')) return; // already clicked wrong on this one
+            btn.classList.add('bad');
+            userMistakes.push(btn.innerText);
+            
+            if (navigator.vibrate) navigator.vibrate([60, 50, 80]);
+            
+            // Let them try again, but mark this button as wrong
+            setTimeout(() => {
+                btn.classList.remove('bad');
+                btn.disabled = true; 
+            }, 800);
+        }
+    }
+
+    function win() {
+        document.getElementById('game-area').style.display = 'none';
+        
+        let finalMsg = `<h2>VICTORY! 🏆</h2>
+                        <p>You finished the quest!</p>
+                        <p style="font-size:1rem; color:#64748b;">Score: ${score}/9</p>
+                        <div id="send-status" style="font-weight:bold; margin-bottom:15px; color:#64748b;">Sending results...</div>
+                        <button class="restart-btn" onclick="location.reload()">PLAY AGAIN</button>`;
+        
+        document.getElementById('fin').innerHTML = finalMsg;
+        
+        sendResultsToGoogle();
+    }
+
+    function sendResultsToGoogle() {
+        var p = new URLSearchParams({
+            name: TEST_NAME,
+            score: score,
+            total: quizData.length,
+            mistakes: userMistakes.join(', ')
+        });
+
+        fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec", {
+            method: "POST",
+            mode: 'no-cors',
+            body: p
+        }).then(function() {
+            document.getElementById('send-status').innerHTML = '<span style="color:#10b981;">Results request sent ✅</span>';
+        }).catch(function() {
+            document.getElementById('send-status').innerHTML = '<span style="color:#ef4444;">Failed to send results ❌</span>';
+        });
+    }
+
+    // Start the game
+    loadQuestion();
+</script>
+
+</body>
+</html>

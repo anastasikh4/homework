@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Categories & Sentences</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a78bfa, #ec4899);
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .card {
+            background: #fff;
+            color: #111;
+            border-radius: 25px;
+            padding: 25px;
+            width: 100%;
+            max-width: 550px;
+            margin: 20px auto;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 4px solid #facc15;
+            animation: pop 0.4s ease-out;
+        }
+        @keyframes pop {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        h1 {
+            color: #8b5cf6;
+            margin-top: 0;
+            font-size: 28px;
+            font-weight: 900;
+            text-shadow: 1px 1px 0 #ddd6fe;
+        }
+        h3 {
+            font-size: 16px;
+            color: #64748b;
+            background: #f1f5f9;
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        h2 {
+            color: #db2777;
+            font-size: 32px;
+            margin: 20px 0;
+            letter-spacing: 1px;
+        }
+        #area {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            min-height: 120px;
+        }
+        button {
+            padding: 15px 25px;
+            border-radius: 15px;
+            border: none;
+            border-bottom: 5px solid #8b5cf6;
+            background: #f5f3ff;
+            color: #5b21b6;
+            font-weight: 900;
+            font-family: inherit;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.1s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        button:hover:not(:disabled) {
+            background: #ede9fe;
+            transform: translateY(-2px);
+        }
+        button:active:not(:disabled) {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+        button:disabled {
+            cursor: default;
+            opacity: 0.6;
+        }
+        .ok {
+            background: #bbf7d0 !important;
+            border-color: #16a34a !important;
+            color: #166534 !important;
+            transform: scale(1.05);
+        }
+        .bad {
+            background: #fecaca !important;
+            border-color: #dc2626 !important;
+            color: #991b1b !important;
+            animation: shake 0.4s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        #res {
+            font-weight: bold;
+            font-size: 18px;
+            min-height: 25px;
+            color: #16a34a;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>Word Quest 🚀</h1>
+    <h3 id="sub">Stage 1 - Match the Category!</h3>
+    <div id="area"></div>
+    <div id="res"></div>
+</div>
+
+<script>
+    const TEST_NAME = "Kid's Word Categories & Sentences";
+    let userMistakes = [];
+    let score = 0;
+    
+    // 14 words from the textbook task + 1 sentence = 15 total
+    const total = 15; 
+    let currentIndex = 0;
+
+    const wordsData = [
+        { word: 'men', cat: 'People' },
+        { word: 'fat', cat: 'Body' },
+        { word: 'dark', cat: 'Hair' },
+        { word: 'mouth', cat: 'Face' },
+        { word: 'child', cat: 'People' },
+        { word: 'slim', cat: 'Body' },
+        { word: 'short', cat: 'Hair' },
+        { word: 'nose', cat: 'Face' },
+        { word: 'women', cat: 'People' },
+        { word: 'legs', cat: 'Body' },
+        { word: 'long', cat: 'Hair' },
+        { word: 'eyes', cat: 'Face' },
+        { word: 'foot', cat: 'Body' },
+        { word: 'ears', cat: 'Face' }
+    ];
+
+    function shuffle(a) {
+        a = a.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function startStage1() {
+        if (currentIndex >= wordsData.length) {
+            toDialogue();
+            return;
+        }
+
+        document.getElementById('sub').innerText = 'Stage 1 - Match the Category!';
+        var area = document.getElementById('area');
+        area.innerHTML = `<h2>${wordsData[currentIndex].word}</h2>`;
+        
+        const options = ['People', 'Body', 'Hair', 'Face'];
+        const shuffledOptions = shuffle(options);
+
+        shuffledOptions.forEach(cat => {
+            let b = document.createElement('button');
+            b.innerText = cat;
+            b.onclick = function() { pick(b, cat === wordsData[currentIndex].cat); };
+            area.appendChild(b);
+        });
+    }
+
+    function pick(btn, ok) {
+        if (ok) {
+            btn.classList.add('ok');
+            document.querySelectorAll('#area button').forEach(b => b.disabled = true);
+            score++;
+            currentIndex++;
+            setTimeout(startStage1, 600);
+        } else {
+            btn.classList.add('bad');
+            userMistakes.push(btn.innerText);
+            btn.disabled = true;
+        }
+    }
+
+    function toDialogue() {
+        document.getElementById('sub').innerText = 'Stage 2 - Complete the sentence!';
+        var area = document.getElementById('area');
+        area.innerHTML = '<p style="font-size:22px; font-weight:bold; margin-top: 20px;">My ______ are very long.</p>';
+        
+        // Correct answer: legs, distractors: mouth, eyes
+        shuffle(['legs', 'mouth', 'eyes']).forEach(function(w) {
+            var b = document.createElement('button');
+            b.innerText = w;
+            b.onclick = function() { ans(b, w === 'legs'); };
+            area.appendChild(b);
+        });
+    }
+
+    function ans(btn, ok) {
+        if (ok) {
+            btn.classList.add('ok');
+            document.querySelectorAll('#area button').forEach(b => b.disabled = true);
+            score++;
+            setTimeout(finish, 600);
+        } else {
+            btn.classList.add('bad');
+            userMistakes.push(btn.innerText);
+            btn.disabled = true;
+        }
+    }
+
+    function finish() {
+        document.getElementById('area').innerHTML = `
+            <div style="width:100%;">
+                <h2>🏆 YAY! COMPLETE!</h2>
+                <p style="font-size:20px; font-weight:bold; color:#64748b;">Score: ${score} / ${total}</p>
+                <button onclick="location.reload()" style="background:#8b5cf6; color:white; border-bottom-color:#4c1d95; width:100%; margin-top:20px;">PLAY AGAIN</button>
+            </div>
+        `;
+        document.getElementById('sub').innerText = 'Great Job!';
+        sendResultsToGoogle();
+    }
+
+    function sendResultsToGoogle() {
+        var p = new URLSearchParams({
+            name: TEST_NAME,
+            score: score,
+            total: total,
+            mistakes: userMistakes.join(', ')
+        });
+        
+        fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec", {
+            method: "POST",
+            mode: 'no-cors',
+            body: p
+        }).then(function() {
+            document.getElementById('res').innerHTML = 'Results request sent ✅';
+        }).catch(function() {
+            document.getElementById('res').innerHTML = 'Failed to send results ❌';
+        });
+    }
+
+    // Start the game
+    startStage1();
+</script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Have Got & Has Got Builder Quest</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #fefce8;
+            color: #1f2937;
+            padding: 20px;
+            text-align: center;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .box {
+            background: #fff;
+            border-radius: 20px;
+            padding: 22px;
+            width: 100%;
+            max-width: 550px;
+            margin: 20px auto;
+            border: 3px solid #eab308;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #ca8a04;
+            margin-top: 0;
+            font-size: 26px;
+            font-weight: 900;
+            text-shadow: 1px 1px 0 #fef08a;
+        }
+        .progress {
+            font-size: 16px;
+            color: #854d0e;
+            background: #fef08a;
+            display: inline-block;
+            padding: 4px 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .instruction {
+            font-size: 16px;
+            color: #4b5563;
+            margin-bottom: 15px;
+        }
+        .target {
+            font-size: 20px;
+            color: #ca8a04;
+            background: #fef9c3;
+            padding: 5px 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: inline-block;
+            font-weight: bold;
+        }
+        .out {
+            min-height: 60px;
+            background: #fef9c3;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            font-weight: bold;
+            font-size: 18px;
+            color: #854d0e;
+            border: 2px dashed #ca8a04;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .out span {
+            background: #fff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            border-bottom: 2px solid #ca8a04;
+        }
+        #chunks {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        button {
+            padding: 12px 18px;
+            margin: 0;
+            border-radius: 10px;
+            border: 1px solid #ca8a04;
+            border-bottom: 4px solid #ca8a04;
+            background: #fef9c3;
+            color: #854d0e;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.1s;
+        }
+        button:hover:not(:disabled) {
+            background: #fde047;
+            transform: translateY(-2px);
+        }
+        button:active:not(:disabled) {
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+        }
+        button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+            background: #e5e7eb;
+            border-color: #9ca3af;
+            color: #9ca3af;
+        }
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .controls button {
+            background: #fbbf24;
+            color: #78350f;
+            border-color: #b45309;
+            padding: 12px 30px;
+            font-size: 18px;
+            min-width: 120px;
+            border-bottom-width: 5px;
+        }
+        .controls button:hover:not(:disabled) {
+            background: #f59e0b;
+        }
+        .controls button:active:not(:disabled) {
+            border-bottom-width: 2px;
+        }
+        #msg {
+            font-weight: bold;
+            font-size: 18px;
+            min-height: 25px;
+            margin-top: 20px;
+        }
+        .victory {
+            text-align: center;
+        }
+        .victory h1 { color: #ca8a04; font-size: 36px; margin-bottom: 10px; }
+        .victory p { font-size: 20px; font-weight: bold; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>Have Got / Has Got Builder</h2>
+    <div class="progress" id="progress">Sentence 1 / 10</div>
+    
+    <div id="game-area">
+        <div class="instruction">Click the chunks in the correct order to build the sentence:</div>
+        <div class="target" id="target-text"></div>
+        <div class="out" id="out">...</div>
+        <div id="chunks"></div>
+        
+        <div class="controls">
+            <button onclick="reset()">Назад</button>
+            <button onclick="check()">Проверить</button>
+        </div>
+        <div id="msg"></div>
+    </div>
+</div>
+
+<script>
+    const TEST_NAME = "Kid's Have Got / Has Got Builder (10 Exercises)";
+    let userMistakes = [];
+    let t = [];
+    let score = 0;
+    let currentIndex = 0;
+
+    // 10 sentences testing "have got" vs "has got" + plurals
+    const quizData = [
+        {
+            target: "The children have got white teeth.",
+            chunks: ["The children", "have got", "white teeth."]
+        },
+        {
+            target: "She has got a cute puppy.",
+            chunks: ["She", "has got", "a cute puppy."]
+        },
+        {
+            target: "Mosquitoes have got long legs.",
+            chunks: ["Mosquitoes", "have got", "long legs."]
+        },
+        {
+            target: "He has got a big tummy.",
+            chunks: ["He", "has got", "a big tummy."]
+        },
+        {
+            target: "My friends have got new watches.",
+            chunks: ["My friends", "have got", "new watches."]
+        },
+        {
+            target: "The man has got big feet.",
+            chunks: ["The man", "has got", "big feet."]
+        },
+        {
+            target: "Those women have got red mouths.",
+            chunks: ["Those women", "have got", "red mouths."]
+        },
+        {
+            target: "The cat has got small ears.",
+            chunks: ["The cat", "has got", "small ears."]
+        },
+        {
+            target: "The monsters have got long tails.",
+            chunks: ["The monsters", "have got", "long tails."]
+        },
+        {
+            target: "The baby has got blue eyes.",
+            chunks: ["The baby", "has got", "blue eyes."]
+        }
+    ];
+
+    function shuffle(a) {
+        a = a.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function loadQuestion() {
+        if (currentIndex >= quizData.length) {
+            finish();
+            return;
+        }
+
+        t = [];
+        document.getElementById('out').innerHTML = '...';
+        document.getElementById('msg').innerHTML = '';
+        document.getElementById('progress').innerText = `Sentence ${currentIndex + 1} / ${quizData.length}`;
+
+        const currentQ = quizData[currentIndex];
+        document.getElementById('target-text').innerText = currentQ.target;
+
+        const chunksContainer = document.getElementById('chunks');
+        chunksContainer.innerHTML = '';
+
+        const shuffledChunks = shuffle(currentQ.chunks);
+
+        shuffledChunks.forEach(function(x) {
+            let b = document.createElement('button');
+            b.innerText = x;
+            b.onclick = function() { add(x, b); };
+            chunksContainer.appendChild(b);
+        });
+    }
+
+    function add(x, btn) {
+        t.push(x);
+        btn.disabled = true;
+        
+        const out = document.getElementById('out');
+        if (t.length === 1) out.innerHTML = ''; // clear the '...'
+        
+        let span = document.createElement('span');
+        span.innerText = x;
+        out.appendChild(span);
+    }
+
+    function reset() {
+        t = [];
+        document.getElementById('out').innerHTML = '...';
+        document.getElementById('msg').innerHTML = '';
+        
+        // Re-enable all buttons
+        document.querySelectorAll('#chunks button').forEach(b => b.disabled = false);
+    }
+
+    function check() {
+        if (t.length === 0) return;
+        
+        const userAnswer = t.join(' ');
+        const correctAnswer = quizData[currentIndex].target;
+
+        if (userAnswer === correctAnswer) {
+            document.getElementById('msg').innerHTML = '<span style="color:#16a34a;">Correct! ✨</span>';
+            score++;
+            
+            // Disable all buttons
+            document.querySelectorAll('#chunks button').forEach(b => b.disabled = true);
+
+            setTimeout(() => {
+                currentIndex++;
+                loadQuestion();
+            }, 1200);
+        } else {
+            document.getElementById('msg').innerHTML = '<span style="color:#dc2626;">Try again! ❌</span>';
+            userMistakes.push(userAnswer);
+            setTimeout(reset, 1000);
+        }
+    }
+
+    function finish() {
+        document.querySelector('.box').innerHTML = `
+            <div class="victory">
+                <h1>🏆 GREAT JOB!</h1>
+                <p>You built all 10 sentences!</p>
+                <p style="color: #ca8a04; font-size: 22px;">Score: ${score} / ${quizData.length}</p>
+                <div id="send-status" style="font-size: 15px; color: #4b5563; margin-bottom: 20px;">Sending results...</div>
+                <button onclick="location.reload()" style="background: #fbbf24; color: #78350f; border-color: #b45309; width: 100%; font-size: 18px; border-bottom-width: 5px;">PLAY AGAIN</button>
+            </div>
+        `;
+        sendResultsToGoogle();
+    }
+
+    function sendResultsToGoogle() {
+        var p = new URLSearchParams({
+            name: TEST_NAME,
+            score: score,
+            total: quizData.length,
+            mistakes: userMistakes.join(' | ')
+        });
+
+        fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec", {
+            method: "POST",
+            mode: 'no-cors',
+            body: p
+        }).then(function() {
+            document.getElementById('send-status').innerHTML = '<span style="color:#16a34a; font-weight:bold;">Results request sent ✅</span>';
+        }).catch(function() {
+            document.getElementById('send-status').innerHTML = '<span style="color:#dc2626; font-weight:bold;">Failed to send results ❌</span>';
+        });
+    }
+
+    // Start the game
+    loadQuestion();
+</script>
+</body>
+</html>

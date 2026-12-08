@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plural Nouns Quest</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #7c3aed, #ec4899);
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .box {
+            background: #fff;
+            color: #111;
+            border-radius: 25px;
+            padding: 25px;
+            width: 100%;
+            max-width: 500px;
+            margin: 20px auto;
+            box-shadow: 0 15px 35px rgba(0,0,0,.3);
+            border: 4px solid #fbbf24;
+            animation: pop 0.4s ease-out;
+        }
+        @keyframes pop {
+            0% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+        h3 {
+            margin: 0 0 10px 0;
+            color: #7c3aed;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        h1 {
+            margin: 0 0 15px 0;
+            font-size: 28px;
+            color: #ec4899;
+        }
+        .question-area {
+            background: #fdf4ff;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border: 3px dashed #d8b4fe;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .question-emoji {
+            font-size: 40px;
+            margin-bottom: 5px;
+        }
+        .question-text {
+            font-size: 22px;
+            font-weight: bold;
+            color: #4c1d95;
+        }
+        .question-text span {
+            color: #db2777;
+        }
+        #opts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 18px 10px;
+            border-radius: 15px;
+            border: none;
+            border-bottom: 5px solid #7c3aed;
+            background: #f5f3ff;
+            color: #5b21b6;
+            font-weight: 900;
+            font-family: inherit;
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.1s;
+            box-shadow: 0 4px 6px rgba(0,0,0,.1);
+        }
+        button:hover:not(:disabled) {
+            background: #ede9fe;
+            transform: translateY(-2px);
+        }
+        button:active:not(:disabled) {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .ok {
+            background: #bbf7d0 !important;
+            border-color: #16a34a !important;
+            color: #166534 !important;
+            transform: scale(1.05);
+        }
+        .bad {
+            background: #fecaca !important;
+            border-color: #dc2626 !important;
+            color: #991b1b !important;
+            animation: shake 0.4s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        #msg {
+            font-weight: bold;
+            font-size: 18px;
+            min-height: 25px;
+            color: #16a34a;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 5px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #ec4899;
+            width: 0%;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h3>Round <span id="round-num">1</span> / 10</h3>
+    <h1>Plural Quest 🐾</h1>
+    
+    <div class="question-area">
+        <div class="question-emoji" id="q-emoji">🦷</div>
+        <div class="question-text" id="q-text">One tooth, two <span>?</span></div>
+    </div>
+
+    <div id="opts"></div>
+    <p id="msg"></p>
+    
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress"></div>
+    </div>
+</div>
+
+<script>
+    const TEST_NAME = "Kid's Plural Nouns Quest (10 Exercises)";
+    let userMistakes = [];
+    let score = 0;
+    let currentIndex = 0;
+
+    // 10 exercises based on the textbook's plural rules (-s, -es, -ies, irregular)
+    const quizData = [
+        { singular: "one tooth", plural: "teeth", distractors: ["tooths", "toothes", "toothies"], emoji: "🦷" },
+        { singular: "one child", plural: "children", distractors: ["childs", "childes", "childrens"], emoji: "🧒" },
+        { singular: "one puppy", plural: "puppies", distractors: ["puppys", "puppyes", "puppyies"], emoji: "🐶" },
+        { singular: "one mosquito", plural: "mosquitoes", distractors: ["mosquitos", "mosquitoy", "mosquitoies"], emoji: "🦟" },
+        { singular: "one woman", plural: "women", distractors: ["womans", "womens", "womenses"], emoji: "👩" },
+        { singular: "one body", plural: "bodies", distractors: ["bodys", "bodyes", "bodyies"], emoji: "🧍" },
+        { singular: "one foot", plural: "feet", distractors: ["foots", "footes", "feets"], emoji: "🦶" },
+        { singular: "one watch", plural: "watches", distractors: ["watchs", "watchies", "watchen"], emoji: "⌚" },
+        { singular: "one tummy", plural: "tummies", distractors: ["tummys", "tummyes", "tummyies"], emoji: "🤰" },
+        { singular: "one ear", plural: "ears", distractors: ["eares", "earies", "earz"], emoji: "👂" }
+    ];
+
+    function shuffle(a) {
+        a = a.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function loadQuestion() {
+        if (currentIndex >= quizData.length) {
+            finish();
+            return;
+        }
+
+        document.getElementById('round-num').innerText = currentIndex + 1;
+        document.getElementById('msg').innerText = "";
+        
+        const current = quizData[currentIndex];
+        
+        // Update visual question
+        document.getElementById('q-emoji').innerText = current.emoji;
+        document.getElementById('q-text').innerHTML = `${current.singular}, two <span>?</span>`;
+
+        // Update progress bar
+        document.getElementById('progress').style.width = `${(currentIndex / quizData.length) * 100}%`;
+
+        // Create options (1 correct, 3 distractors)
+        const options = shuffle([current.plural, ...current.distractors]);
+        
+        const optsContainer = document.getElementById('opts');
+        optsContainer.innerHTML = '';
+
+        options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.innerText = opt;
+            btn.onclick = () => pick(btn, opt === current.plural);
+            optsContainer.appendChild(btn);
+        });
+    }
+
+    function pick(btn, isCorrect) {
+        if (isCorrect) {
+            btn.classList.add('ok');
+            // Disable all buttons to prevent double clicking
+            document.querySelectorAll('#opts button').forEach(b => b.disabled = true);
+            
+            score++;
+            if (navigator.vibrate) navigator.vibrate(50); // Happy vibrate
+            
+            document.getElementById('msg').innerHTML = '<span style="color:#16a34a;">Awesome! 🎉</span>';
+            
+            setTimeout(() => {
+                currentIndex++;
+                loadQuestion();
+            }, 1000);
+
+        } else {
+            btn.classList.add('bad');
+            userMistakes.push(btn.innerText);
+            
+            if (navigator.vibrate) navigator.vibrate([60, 50, 80]); // Error vibrate
+            
+            document.getElementById('msg').innerHTML = '<span style="color:#dc2626;">Oops! Try again. ❌</span>';
+            
+            setTimeout(() => {
+                btn.classList.remove('bad');
+            }, 600);
+            btn.disabled = true; // Disable the wrong option so they can try again
+        }
+    }
+
+    function finish() {
+        document.querySelector('.box').innerHTML = `
+            <h1 style="font-size: 36px; color: #ec4899; margin-bottom: 10px;">🏆 YOU DID IT!</h1>
+            <p style="font-size: 20px; font-weight: bold; margin-bottom: 20px;">You are a Plural Master!</p>
+            <p style="color: #7c3aed; font-size: 24px; font-weight: 900;">Score: ${score} / 10</p>
+            <div id="msg" style="margin-top: 20px; font-weight: bold; font-size: 16px; color: #666;">Sending results...</div>
+            <button onclick="location.reload()" style="width: 100%; margin-top: 20px; background: #fbbf24; color: #78350f; border-bottom-color: #b45309;">PLAY AGAIN 🔄</button>
+        `;
+        document.getElementById('progress').style.width = '100%';
+        
+        sendResultsToGoogle();
+    }
+
+    function sendResultsToGoogle() {
+        var p = new URLSearchParams({
+            name: TEST_NAME,
+            score: score,
+            total: quizData.length,
+            mistakes: userMistakes.join(', ')
+        });
+
+        fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec", {
+            method: "POST",
+            mode: 'no-cors',
+            body: p
+        }).then(function() {
+            const msgEl = document.getElementById('msg');
+            if(msgEl) msgEl.innerHTML = '<span style="color:#16a34a; font-weight:bold;">Results request sent ✅</span>';
+        }).catch(function() {
+            const msgEl = document.getElementById('msg');
+            if(msgEl) msgEl.innerHTML = '<span style="color:#dc2626; font-weight:bold;">Failed to send results ❌</span>';
+        });
+    }
+
+    // Start the game
+    loadQuestion();
+</script>
+</body>
+</html>
