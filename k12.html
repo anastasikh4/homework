@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dialogue Mission: Cute Edition 🎀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+            --card-bg: #ffffff;
+            --text-main: #4a4a4a;
+            --pink: #ff9a9e;
+            --pink-dark: #fecfef;
+            --purple: #a18cd1;
+            --purple-dark: #8b5cf6;
+            --success: #6ee7b7;
+            --success-dark: #10b981;
+            --error: #fca5a5;
+            --error-dark: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            text-align: center;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .box {
+            background: var(--card-bg);
+            border-radius: 35px;
+            padding: 35px 25px;
+            width: 100%;
+            max-width: 550px;
+            margin: 20px auto;
+            box-shadow: 0 20px 40px rgba(161, 140, 209, 0.3);
+            border: 4px solid #fff;
+            position: relative;
+            animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .header {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--purple);
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .header span {
+            animation: sparkle 1.5s infinite alternate;
+        }
+
+        @keyframes sparkle {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.3) rotate(15deg); }
+        }
+
+        .progress {
+            font-size: 14px;
+            color: var(--purple);
+            font-weight: 900;
+            background: #f3e8ff;
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+            background: #fdf4ff;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            border: 2px dashed var(--pink);
+            line-height: 1.4;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        button {
+            font-family: 'Nunito', sans-serif;
+            background: #fff;
+            color: var(--purple);
+            border: 2px solid var(--purple);
+            border-bottom: 5px solid var(--purple);
+            padding: 15px 20px;
+            border-radius: 20px;
+            font-weight: 900;
+            cursor: pointer;
+            font-size: 17px;
+            transition: all 0.15s;
+            box-shadow: 0 4px 10px rgba(161, 140, 209, 0.1);
+        }
+
+        button:hover:not(:disabled) {
+            background: #f8f4ff;
+            transform: translateY(-2px);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+
+        button:disabled {
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        .ok {
+            background: var(--success) !important;
+            color: #065f46 !important;
+            border-color: var(--success-dark) !important;
+            border-bottom-color: #047857 !important;
+            transform: scale(1.02);
+        }
+
+        .bad {
+            background: var(--error) !important;
+            color: #7f1d1d !important;
+            border-color: var(--error-dark) !important;
+            border-bottom-color: #b91c1c !important;
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        #ok-screen h2 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--purple);
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        #ok-screen p {
+            font-size: 18px;
+            font-weight: 700;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .restart-btn {
+            background: var(--pink);
+            color: #fff;
+            border-color: #f472b6;
+            border-bottom-color: #db2777;
+            font-size: 18px;
+        }
+        
+        .restart-btn:hover {
+            background: #fca5a5;
+        }
+
+        .status-msg {
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <div class="header">
+        <span>✨</span> Dialogue Mission <span>✨</span>
+    </div>
+    <div class="progress" id="progress">Question 1 / 8</div>
+    
+    <div id="game-area">
+        <div class="question-text" id="st"></div>
+        <div id="options"></div>
+        <div id="ok-screen"></div>
+    </div>
+</div>
+
+<script>
+    const TEST_NAME = "Teen Girl A1: Dialogue Matching (8 Sentences, 3 Options)";
+    let userMistakes = [];
+    let score = 0;
+    let currentIndex = 0;
+    let wrongInCurrentStage = false;
+
+    // 8 Questions based on the textbook task. Each has exactly 3 options.
+    const quizData = [
+        {
+            q: "Mom is cooking in the kitchen. You want to help her. What do you say? 🍳",
+            options: [
+                "Can I help you with lunch, Mum?",
+                "I want to play video games.",
+                "Can you buy me a new phone?"
+            ],
+            correct: "Can I help you with lunch, Mum?"
+        },
+        {
+            q: "The dog is looking at his empty bowl. Mom says: 🐶",
+            options: [
+                "Can you feed Bobby? He's hungry.",
+                "Bobby is sleeping on the sofa.",
+                "Let's take the dog for a walk."
+            ],
+            correct: "Can you feed Bobby? He's hungry."
+        },
+        {
+            q: "Your friend shows you a message on her phone. She says: 📱",
+            options: [
+                "Anna says there's a special offer in the clothes shop!",
+                "Anna is calling me on the phone.",
+                "I want to buy a new phone today."
+            ],
+            correct: "Anna says there's a special offer in the clothes shop!"
+        },
+        {
+            q: "You are at the shop. The shop worker gives you some clothes. She says: 🛍️",
+            options: [
+                "Here you are, size 8.",
+                "Sorry, we don't have your size.",
+                "That will be 20 pounds, please."
+            ],
+            correct: "Here you are, size 8."
+        },
+        {
+            q: "You are holding a nice dress and want to see if it fits. You ask: 👗",
+            options: [
+                "Can I try these clothes on?",
+                "Can I buy these clothes?",
+                "Where are the clothes from?"
+            ],
+            correct: "Can I try these clothes on?"
+        },
+        {
+            q: "The shop worker points to a small room and says: 🚪",
+            options: [
+                "Yes, of course. The changing rooms are over there.",
+                "No, you can't try them on.",
+                "The shop is closing now, goodbye."
+            ],
+            correct: "Yes, of course. The changing rooms are over there."
+        },
+        {
+            q: "You want to buy a beautiful skirt. You ask the worker: 💸",
+            options: [
+                "How much is this skirt?",
+                "Where is the skirt?",
+                "Who made this skirt?"
+            ],
+            correct: "How much is this skirt?"
+        },
+        {
+            q: "The trousers are too small for you. You say to the worker: 👖",
+            options: [
+                "Do you have these in a bigger size?",
+                "These trousers are perfect.",
+                "I don't like the color."
+            ],
+            correct: "Do you have these in a bigger size?"
+        }
+    ];
+
+    function shuffle(a) {
+        a = a.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function loadStage() {
+        if (currentIndex >= quizData.length) {
+            finish();
+            return;
+        }
+
+        wrongInCurrentStage = false;
+        const current = quizData[currentIndex];
+        
+        document.getElementById('progress').innerText = `Question ${currentIndex + 1} / ${quizData.length}`;
+        document.getElementById('st').innerText = current.q;
+
+        const optsContainer = document.getElementById('options');
+        optsContainer.innerHTML = '';
+
+        // Shuffle the 3 options
+        shuffle(current.options).forEach(function(w) {
+            var b = document.createElement('button');
+            b.innerText = w;
+            b.onclick = function() {
+                if (w !== current.correct) {
+                    b.classList.add('bad');
+                    b.disabled = true;
+                    userMistakes.push(w);
+                    wrongInCurrentStage = true;
+                    return;
+                }
+                
+                b.classList.add('ok');
+                // Disable all buttons
+                document.querySelectorAll('#options button').forEach(btn => btn.disabled = true);
+                
+                // Only add to score if they got it right on the first try
+                if (!wrongInCurrentStage) {
+                    score++;
+                }
+                
+                setTimeout(() => {
+                    currentIndex++;
+                    loadStage();
+                }, 900);
+            };
+            optsContainer.appendChild(b);
+        });
+    }
+
+    function finish() {
+        document.getElementById('game-area').style.display = 'none';
+        
+        var p = new URLSearchParams({
+            name: TEST_NAME, 
+            score: score, 
+            total: quizData.length, 
+            mistakes: userMistakes.join(', ')
+        });
+
+        fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec", {
+            method: "POST", 
+            mode: 'no-cors', 
+            body: p
+        }).then(function() {
+            document.getElementById('ok-screen').innerHTML = `
+                <h2>Mission Complete! 🎉</h2>
+                <p>You got <b>${score}</b> out of <b>${quizData.length}</b> correct!</p>
+                <div id="send-status" class="status-msg" style="color:#10b981; margin-bottom:15px;">Results request sent ✅</div>
+                <button class="restart-btn" onclick="location.reload()">Play Again 🌸</button>
+            `;
+        }).catch(function() {
+            document.getElementById('ok-screen').innerHTML = `
+                <h2>Mission Complete! 🎉</h2>
+                <p>You got <b>${score}</b> out of <b>${quizData.length}</b> correct!</p>
+                <div id="send-status" class="status-msg" style="color:#ef4444; margin-bottom:15px;">Failed to send results ❌</div>
+                <button class="restart-btn" onclick="location.reload()">Play Again 🌸</button>
+            `;
+        });
+    }
+
+    // Start the game immediately
+    loadStage();
+</script>
+</body>
+</html>

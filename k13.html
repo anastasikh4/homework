@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shops & Places · Vocabulary in Action · A1</title>
+<style>
+:root { --quiz-purple:#2d1b4e; --quiz-light-purple:#7c3aed; --quiz-green:#10b981; --quiz-red:#ef4444; --white:#ffffff; }
+* { box-sizing: border-box; }
+body { font-family:'Segoe UI', system-ui, -apple-system, sans-serif; background: linear-gradient(135deg, #1e1b4b 0%, #3b0764 55%, #4c1d95 100%); color:var(--white); display:flex; justify-content:center; align-items:center; min-height:100vh; margin:0; padding:20px; }
+.quiz-container { background:var(--white); color:#1e293b; width:100%; max-width:660px; padding:28px; border-radius:22px; box-shadow:0 20px 45px rgba(0,0,0,0.4); animation: cardFadeIn 0.4s ease-out; }
+@keyframes cardFadeIn { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+.header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; gap:12px; }
+.progress-container { flex:1; background:#e2e8f0; height:12px; border-radius:10px; overflow:hidden; }
+#progress-bar { height:100%; width:0%; background: linear-gradient(90deg, #7c3aed, #ec4899); transition:width 0.4s ease; }
+.category-tag { background: linear-gradient(135deg, #7c3aed, #9333ea); color:#fff; padding:6px 14px; border-radius:20px; font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.4px; }
+.badge-row { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+.verb-badge { background:linear-gradient(135deg,#fef08a,#fde047); color:#713f12; padding:5px 14px; border-radius:20px; font-size:0.78rem; font-weight:900; }
+.vocab-badge { background:linear-gradient(135deg,#bbf7d0,#86efac); color:#14532d; padding:5px 14px; border-radius:20px; font-size:0.76rem; font-weight:900; }
+.question-box h2 { font-size:1.18rem; margin-bottom:14px; line-height:1.85; font-weight:600; color:#0f172a; }
+.question-box h2 .gap { display:inline-block; min-width:130px; border-bottom:3px solid var(--quiz-light-purple); text-align:center; color:var(--quiz-light-purple); font-weight:900; padding:0 6px; }
+.question-box h2 .vocab { background:#fef3c7; color:#92400e; padding:2px 8px; border-radius:6px; font-weight:700; }
+.question-box h2 .clue { background:#e0f2fe; color:#075985; padding:2px 8px; border-radius:6px; font-weight:700; }
+.options-grid { display:grid; gap:10px; }
+.option-btn { background:#f8fafc; border:2px solid #cbd5e1; padding:15px 18px; border-radius:12px; font-size:1.02rem; text-align:left; cursor:pointer; font-weight:700; color:#1e293b; transition: all 0.18s ease; }
+.option-btn:hover:not(:disabled) { background:#f3e8ff; border-color:var(--quiz-light-purple); transform:translateX(4px); }
+.correct { background:var(--quiz-green) !important; border-color:var(--quiz-green) !important; color:#fff !important; }
+.wrong { background:var(--quiz-red) !important; border-color:var(--quiz-red) !important; color:#fff !important; }
+#feedback { margin-top:18px; text-align:center; font-weight:800; font-size:1.02rem; min-height:24px; }
+.footer-btn { display:none; width:100%; padding:15px; margin-top:15px; border:none; border-radius:12px; background: linear-gradient(135deg, #7c3aed, #ec4899); color:#fff; font-size:1.05rem; font-weight:800; cursor:pointer; transition: transform 0.15s ease, opacity 0.15s ease; }
+.footer-btn:hover { transform:translateY(-2px); opacity:0.95; }
+.final-screen { text-align:center; padding:30px 16px; }
+.final-screen h2 { font-size:1.8rem; color:#4c1d95; margin-top:0; }
+.final-score { font-size:1.2rem; color:#1e293b; margin:14px 0; }
+#send-status { font-size:0.9rem; color:#64748b; margin-top:10px; min-height:20px; }
+@media (max-width: 520px) {
+  .quiz-container { padding:20px 16px; }
+  .question-box h2 { font-size:1.06rem; }
+  .option-btn { padding:13px 14px; font-size:0.96rem; }
+}
+</style>
+</head>
+<body>
+<div class="quiz-container" id="quiz-box">
+<div class="header">
+<div class="progress-container"><div id="progress-bar"></div></div>
+<div class="category-tag">Shops &amp; Places</div>
+</div>
+<div id="content">
+<div class="badge-row">
+<span class="verb-badge" id="verbBadge">LETTER · S</span>
+<span class="vocab-badge" id="vocabBadge">VOCAB · trainers &amp; balls</span>
+</div>
+<div class="question-box"><h2 id="question">Loading...</h2></div>
+<div class="options-grid" id="options"></div>
+</div>
+<div id="feedback"></div>
+<button id="next-btn" class="footer-btn" onclick="handleNext()">NEXT SENTENCE</button>
+</div>
+<script>
+const TEST_NAME = "Shops and Places Vocabulary A1";
+let userMistakes = [];
+
+function shuffle(a){
+  a = a.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const questions = [
+  {
+    verb: "LETTER · S",
+    vocabTag: "football & skateboards",
+    q: "Liam wants a new <span class='vocab'>skateboard</span>, so he goes to the <span class='clue'>s</span><span class='gap'>_____</span> in town.",
+    options: ["sports shop", "shoe shop", "bakery"],
+    correct: "sports shop"
+  },
+  {
+    verb: "LETTER · S",
+    vocabTag: "boots & sneakers",
+    q: "My old <span class='vocab'>boots</span> are broken. Let's look in that <span class='clue'>s</span><span class='gap'>_____</span> near the station.",
+    options: ["shoe shop", "sports shop", "greengrocer's"],
+    correct: "shoe shop"
+  },
+  {
+    verb: "LETTER · B",
+    vocabTag: "fresh bread & cakes",
+    q: "Every Sunday morning, Maya buys warm <span class='vocab'>croissants</span> at the <span class='clue'>b</span><span class='gap'>_____</span>.",
+    options: ["bakery", "bookshop", "greengrocer's"],
+    correct: "bakery"
+  },
+  {
+    verb: "LETTER · G",
+    vocabTag: "apples & carrots",
+    q: "We need <span class='vocab'>bananas and tomatoes</span> for dinner. Can you go to the <span class='clue'>g</span><span class='gap'>_____</span>?",
+    options: ["greengrocer's", "bakery", "shoe shop"],
+    correct: "greengrocer's"
+  },
+  {
+    verb: "LETTER · B",
+    vocabTag: "comics & novels",
+    q: "Noah loves reading <span class='vocab'>comics</span> and always visits the <span class='clue'>b</span><span class='gap'>_____</span> after school.",
+    options: ["bookshop", "bakery", "sports shop"],
+    correct: "bookshop"
+  },
+  {
+    verb: "LETTER · C",
+    vocabTag: "hoodies & jeans",
+    q: "Chloe is in the <span class='clue'>c</span><span class='gap'>_____</span> because she wants to buy a <span class='vocab'>cool hoodie</span>.",
+    options: ["clothes shop", "greengrocer's", "shoe shop"],
+    correct: "clothes shop"
+  }
+];
+
+let currentQ = 0, score = 0;
+
+function loadQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('verbBadge').innerText = q.verb;
+  document.getElementById('vocabBadge').innerText = "VOCAB · " + q.vocabTag;
+  document.getElementById('question').innerHTML = q.q;
+  document.getElementById('progress-bar').style.width = (currentQ / questions.length) * 100 + "%";
+  const optionsEl = document.getElementById('options');
+  optionsEl.innerHTML = '';
+  shuffle(q.options).forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerText = opt;
+    btn.onclick = () => checkAnswer(opt, btn);
+    optionsEl.appendChild(btn);
+  });
+  document.getElementById('feedback').innerText = '';
+  document.getElementById('next-btn').style.display = 'none';
+}
+
+function checkAnswer(choice, btn) {
+  const allBtns = document.querySelectorAll('.option-btn');
+  allBtns.forEach(b => b.disabled = true);
+  const gapEl = document.querySelector('.question-box .gap');
+  if (choice === questions[currentQ].correct) {
+    btn.classList.add('correct');
+    if (gapEl) gapEl.innerText = choice;
+    document.getElementById('feedback').innerHTML = "<span style='color:var(--quiz-green)'>Correct! +100 XP</span>";
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    allBtns.forEach(b => {
+      if (b.innerText === questions[currentQ].correct) b.classList.add('correct');
+    });
+    if (gapEl) gapEl.innerText = questions[currentQ].correct;
+    userMistakes.push(choice);
+    document.getElementById('feedback').innerHTML = "<span style='color:var(--quiz-red)'>Not quite — check the first letter and items!</span>";
+  }
+  document.getElementById('next-btn').style.display = 'block';
+}
+
+function handleNext() {
+  currentQ++;
+  if (currentQ < questions.length) loadQuestion();
+  else showResults();
+}
+
+function sendResultsToGoogle() {
+  const p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: questions.length,
+    mistakes: userMistakes.join(', ')
+  });
+  fetch("https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec", {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(() => {
+    const statusEl = document.getElementById('send-status');
+    if (statusEl) {
+      statusEl.innerHTML = 'Results request sent ✓';
+    }
+  }).catch(() => {
+    const statusEl = document.getElementById('send-status');
+    if (statusEl) {
+      statusEl.innerHTML = 'Could not send results (offline?)';
+    }
+  });
+}
+
+function showResults() {
+  document.getElementById('progress-bar').style.width = "100%";
+  const mistakesText = userMistakes.length > 0
+    ? "<p style='color:#64748b;font-size:0.95rem'>Answers to review: " + userMistakes.join(', ') + "</p>"
+    : "<p style='color:#10b981;font-size:0.95rem'>Perfect — no mistakes! 🎉</p>";
+  document.getElementById('quiz-box').innerHTML =
+    "<div class='final-screen'>" +
+      "<h2>Great Work!</h2>" +
+      "<p class='final-score'>Score: <b>" + score + " / " + questions.length + "</b></p>" +
+      mistakesText +
+      "<div id='send-status'></div>" +
+      "<button class='footer-btn' style='display:block' onclick='restartQuiz()'>TRY AGAIN</button>" +
+    "</div>";
+  sendResultsToGoogle();
+}
+
+function restartQuiz() {
+  currentQ = 0;
+  score = 0;
+  userMistakes = [];
+  location.reload();
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
