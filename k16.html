@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collocations &amp; Homonyms Studio</title>
+<style>
+:root { --hero-blue:#0f172a; --hero-purple:#4f46e5; --hero-yellow:#f59e0b; --comic-black:#1e293b; --success:#10b981; --danger:#ef4444; }
+* { box-sizing: border-box; }
+body { font-family:'Segoe UI', system-ui, -apple-system, sans-serif; background:linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%); color:var(--comic-black); margin:0; padding:16px; display:flex; justify-content:center; align-items:center; min-height:100vh; user-select:none; }
+#academy-card { background:#ffffff; width:100%; max-width:580px; padding:26px; border:4px solid var(--comic-black); border-radius:20px; box-shadow:0 20px 45px rgba(0,0,0,0.45); animation: fadeIn 0.4s ease-out; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+.header { text-align:center; border-bottom:3px solid #e2e8f0; margin-bottom:18px; padding-bottom:12px; }
+.lvl-badge { background:linear-gradient(135deg, var(--hero-purple), #7c3aed); color:#fff; padding:6px 18px; display:inline-block; border-radius:99px; font-size:0.88rem; font-weight:800; letter-spacing:0.6px; box-shadow:0 4px 10px rgba(79,70,229,0.3); }
+.memory-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.card { height:102px; cursor:pointer; perspective:1000px; position:relative; }
+.card-inner { position:absolute; width:100%; height:100%; transform-style:preserve-3d; transition:transform 0.5s; border:2.5px solid #cbd5e1; border-radius:14px; box-shadow:0 4px 8px rgba(0,0,0,0.06); }
+.flipped .card-inner { transform:rotateY(180deg); border-color:var(--hero-purple); }
+.face { position:absolute; width:100%; height:100%; backface-visibility:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; border-radius:11px; padding:8px; text-align:center; }
+.front { background:linear-gradient(135deg, #1e293b, #334155); color:var(--hero-yellow); font-size:1.5rem; font-weight:800; }
+.back { background:#f8fafc; transform:rotateY(180deg); color:#0f172a; font-weight:700; }
+.back span { font-size:0.78rem; color:var(--hero-purple); text-transform:uppercase; font-weight:800; margin-bottom:4px; letter-spacing:0.4px; }
+.back small { font-size:0.95rem; font-weight:700; color:#1e293b; }
+.prompt-box { background:#f1f5f9; border-left:4px solid var(--hero-purple); padding:14px 16px; border-radius:10px; margin-bottom:16px; font-size:1.05rem; line-height:1.55; color:#1e293b; text-align:left; font-weight:600; }
+.btn-grid { display:grid; grid-template-columns:1fr; gap:10px; }
+.hero-btn { background:#f8fafc; border:2.5px solid #cbd5e1; color:#0f172a; padding:14px 16px; font-size:1rem; cursor:pointer; font-weight:700; border-radius:12px; transition:all 0.18s ease; }
+.hero-btn:hover { background:#eef2ff; border-color:var(--hero-purple); transform:translateY(-1px); }
+.hero-btn.primary-action { background:linear-gradient(135deg, var(--hero-purple), #7c3aed); border-color:transparent; color:#fff; box-shadow:0 4px 12px rgba(79,70,229,0.3); }
+.hero-btn.primary-action:hover { opacity:0.95; transform:translateY(-2px); }
+.hero-btn.wrong-flash { background:#fee2e2; border-color:var(--danger); color:#991b1b; }
+.hero-btn.right-flash { background:#dcfce7; border-color:var(--success); color:#166534; }
+.tile-container { display:flex; gap:8px; justify-content:center; margin:16px 0; flex-wrap:wrap; }
+.tile { background:linear-gradient(135deg, var(--hero-purple), #6366f1); color:#fff; padding:11px 16px; border-radius:10px; cursor:pointer; font-size:1.25rem; font-weight:800; box-shadow:0 4px 0 #312e81; transition:transform 0.12s ease; }
+.tile:hover { transform:translateY(-2px); }
+.tile:active { transform:translateY(2px); }
+.tile.used { opacity:0.35; pointer-events:none; }
+.answer-slot { font-size:1.9rem; font-weight:800; letter-spacing:4px; border-bottom:4px dashed var(--hero-purple); min-height:46px; margin-bottom:14px; color:var(--hero-purple); text-align:center; font-family:monospace; }
+.hidden { display:none; }
+.progress-bar { height:12px; background:#e2e8f0; margin-top:20px; border-radius:99px; overflow:hidden; }
+#fill { height:100%; background:linear-gradient(90deg, var(--hero-purple), var(--success)); width:0%; transition:width 0.35s ease; }
+@media (max-width: 500px) {
+  #academy-card { padding:18px 14px; }
+  .card { height:88px; }
+  .back small { font-size:0.85rem; }
+}
+</style>
+</head>
+<body>
+<div id="academy-card">
+<div class="header"><div id="lvl-tag" class="lvl-badge">STAGE 1: COLLOCATION MEMORY</div></div>
+
+<div id="lvl0">
+  <p style="text-align:center;color:#475569;font-size:0.92rem;margin-top:0;margin-bottom:14px;font-weight:600;">Match each adjective with a logical noun collocation:</p>
+  <div id="memory-grid" class="memory-grid"></div>
+</div>
+
+<div id="lvl1" class="hidden" style="text-align:center">
+  <h3 id="l1-counter" style="margin-top:0;color:#4f46e5;">Collocation Check 1/6</h3>
+  <div id="l1-prompt" class="prompt-box"></div>
+  <div id="l1-options" class="btn-grid"></div>
+</div>
+
+<div id="lvl2" class="hidden" style="text-align:center">
+  <h3 id="l2-counter" style="margin-top:0;color:#4f46e5;">Dual-Meaning Word 1/3</h3>
+  <div id="l2-prompt" class="prompt-box"></div>
+  <div id="answer-display" class="answer-slot"></div>
+  <div id="tile-box" class="tile-container"></div>
+  <button onclick="resetUnscramble()" style="background:none;border:none;color:#64748b;font-weight:600;text-decoration:underline;cursor:pointer">Clear letters</button>
+</div>
+
+<div id="win" class="hidden" style="text-align:center;padding:12px 0;">
+  <h2 style="color:#0f172a;margin-top:0;">VOCABULARY MASTERED!</h2>
+  <p id="final-score" style="font-size:1.15rem;font-weight:700;color:#334155;"></p>
+  <div id="st" style="margin:12px 0;"></div>
+  <button class="hero-btn primary-action" onclick="restartMission()" style="width:100%;margin-top:10px">NEW SESSION</button>
+</div>
+
+<div class="progress-bar"><div id="fill"></div></div>
+</div>
+
+<script>
+const TEST_NAME = "Collocations & Dual-Meaning Words (Unit 1)";
+let userMistakes = [];
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const collocationPairs = [
+  { id: "c1", adj: "DELICIOUS", noun: "homemade pasta" },
+  { id: "c2", adj: "STRONG", noun: "espresso" },
+  { id: "c3", adj: "EXCITED", noun: "colleague" }
+];
+
+const lvl1Tasks = [
+  {
+    prompt: "Which two nouns naturally go with the adjective <b>INTERESTING</b>?",
+    options: ["article / documentary", "keyboard / suitcase", "passport / umbrella"],
+    correct: "article / documentary"
+  },
+  {
+    prompt: "Which two nouns naturally go with the adjective <b>FUNNY</b>?",
+    options: ["comedian / anecdote", "scenery / highway", "invoice / receipt"],
+    correct: "comedian / anecdote"
+  },
+  {
+    prompt: "Which two nouns naturally go with the adjective <b>LONG</b>?",
+    options: ["commute / novel", "manager / customer", "coffee / sandwich"],
+    correct: "commute / novel"
+  },
+  {
+    prompt: "Which two nouns naturally go with the adjective <b>HEAVY</b>?",
+    options: ["traffic / suitcase", "breeze / smile", "receipt / shadow"],
+    correct: "traffic / suitcase"
+  },
+  {
+    prompt: "Which two nouns naturally go with the adjective <b>QUICK</b>?",
+    options: ["glance / snack", "mountain / silence", "furniture / invoice"],
+    correct: "glance / snack"
+  },
+  {
+    prompt: "Which two nouns naturally go with the adjective <b>STRONG</b>?",
+    options: ["coffee / accent", "puddle / whisper", "crumb / eyebrow"],
+    correct: "coffee / accent"
+  }
+];
+
+const lvl2Tasks = [
+  {
+    word: "REST",
+    prompt: "You have spent the whole morning making <b>delicious homemade pasta</b> — you need to <b>_____</b> this afternoon. Then finish the report and spend the <b>_____</b> of the evening relaxing."
+  },
+  {
+    word: "MEAN",
+    prompt: "What does this financial term <b>_____</b> in plain English? Our <b>excited colleague</b> explained it kindly, but the landlord was terribly <b>_____</b> and never fixed anything."
+  },
+  {
+    word: "KIND",
+    prompt: "Thank you for making that <b>strong espresso</b> — that was very <b>_____</b> of you. What <b>_____</b> of workspace helps you concentrate best?"
+  }
+];
+
+const TOTAL_SCORED = lvl1Tasks.length + lvl2Tasks.length;
+let currentLvl = 0;
+let matches = 0;
+let flipped = [];
+let subStep = 0;
+let unscrambleAns = "";
+let firstAttemptScore = 0;
+let currentTaskHadMistake = false;
+
+function loadL0() {
+  const grid = document.getElementById('memory-grid');
+  grid.innerHTML = '';
+  matches = 0;
+  flipped = [];
+  const deck = [];
+  collocationPairs.forEach(p => {
+    deck.push({ id: p.id, label: "ADJECTIVE", text: p.adj });
+    deck.push({ id: p.id, label: "NOUN", text: p.noun });
+  });
+  shuffle(deck).forEach(cardData => {
+    const el = document.createElement('div');
+    el.className = 'card';
+    const inner = document.createElement('div');
+    inner.className = 'card-inner';
+    inner.innerHTML = '<div class="face front">?</div><div class="face back"><span>' + cardData.label + '</span><small>' + cardData.text + '</small></div>';
+    inner.onclick = () => flip(inner, cardData.id);
+    el.appendChild(inner);
+    grid.appendChild(el);
+  });
+}
+
+function flip(el, id) {
+  if (flipped.length < 2 && !el.parentElement.classList.contains('flipped')) {
+    el.parentElement.classList.add('flipped');
+    flipped.push({ el, id });
+    if (flipped.length === 2) {
+      if (flipped[0].id === flipped[1].id) {
+        matches++;
+        flipped = [];
+        if (matches === collocationPairs.length) setTimeout(nextLevel, 650);
+      } else {
+        setTimeout(() => {
+          flipped.forEach(f => f.el.parentElement.classList.remove('flipped'));
+          flipped = [];
+        }, 750);
+      }
+    }
+  }
+}
+
+function loadL1() {
+  const area = document.getElementById('l1-options');
+  area.innerHTML = '';
+  currentTaskHadMistake = false;
+  const cur = lvl1Tasks[subStep];
+  document.getElementById('l1-counter').innerText = 'Collocation Check ' + (subStep + 1) + '/' + lvl1Tasks.length;
+  document.getElementById('l1-prompt').innerHTML = cur.prompt;
+  shuffle(cur.options).forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'hero-btn';
+    b.innerText = opt;
+    b.onclick = () => {
+      if (opt === cur.correct) {
+        b.classList.add('right-flash');
+        if (!currentTaskHadMistake) firstAttemptScore++;
+        subStep++;
+        setTimeout(() => {
+          if (subStep < lvl1Tasks.length) loadL1();
+          else nextLevel();
+        }, 450);
+      } else {
+        b.classList.add('wrong-flash');
+        b.disabled = true;
+        currentTaskHadMistake = true;
+        userMistakes.push(opt);
+      }
+    };
+    area.appendChild(b);
+  });
+}
+
+function loadL2() {
+  const cur = lvl2Tasks[subStep];
+  const target = cur.word.toUpperCase();
+  unscrambleAns = "";
+  currentTaskHadMistake = false;
+  document.getElementById('l2-counter').innerText = 'Dual-Meaning Word ' + (subStep + 1) + '/' + lvl2Tasks.length;
+  document.getElementById('l2-prompt').innerHTML = cur.prompt;
+  document.getElementById('answer-display').innerText = '';
+  const box = document.getElementById('tile-box');
+  box.innerHTML = '';
+  const pool = shuffle(target.split(''));
+  let tileRefs = [];
+  pool.forEach(l => {
+    const t = document.createElement('div');
+    t.className = 'tile';
+    t.innerText = l;
+    t.onclick = () => {
+      if (t.classList.contains('used')) return;
+      t.classList.add('used');
+      unscrambleAns += l;
+      document.getElementById('answer-display').innerText = unscrambleAns;
+      if (unscrambleAns === target) {
+        if (!currentTaskHadMistake) firstAttemptScore++;
+        subStep++;
+        setTimeout(() => {
+          if (subStep < lvl2Tasks.length) loadL2();
+          else nextLevel();
+        }, 500);
+      } else if (unscrambleAns.length >= target.length) {
+        currentTaskHadMistake = true;
+        userMistakes.push(unscrambleAns);
+        setTimeout(() => {
+          tileRefs.forEach(x => x.classList.remove('used'));
+          resetUnscramble();
+        }, 450);
+      }
+    };
+    tileRefs.push(t);
+    box.appendChild(t);
+  });
+}
+
+function resetUnscramble() {
+  unscrambleAns = "";
+  document.getElementById('answer-display').innerText = "";
+  document.querySelectorAll('#tile-box .tile').forEach(t => t.classList.remove('used'));
+}
+
+function sendResultsToGoogle() {
+  const p = new URLSearchParams({
+    name: TEST_NAME,
+    score: firstAttemptScore,
+    total: TOTAL_SCORED,
+    mistakes: userMistakes.join(', ')
+  });
+  fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec", {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(() => {
+    document.getElementById('st').innerHTML = 'Results request sent ✓';
+  }).catch(() => {
+    document.getElementById('st').innerHTML = 'Could not send results (offline?)';
+  });
+}
+
+function nextLevel() {
+  document.getElementById('lvl' + currentLvl).classList.add('hidden');
+  currentLvl++;
+  subStep = 0;
+  document.getElementById('fill').style.width = (currentLvl / 3 * 100) + "%";
+  if (currentLvl === 1) {
+    document.getElementById('lvl1').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = "STAGE 2: COLLOCATIONS";
+    loadL1();
+  } else if (currentLvl === 2) {
+    document.getElementById('lvl2').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = "STAGE 3: HOMONYMS";
+    loadL2();
+  } else {
+    document.getElementById('win').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = "MISSION COMPLETE";
+    document.getElementById('final-score').innerText = "First-Attempt Score: " + firstAttemptScore + " / " + TOTAL_SCORED;
+    sendResultsToGoogle();
+  }
+}
+
+function restartMission() {
+  currentLvl = 0;
+  subStep = 0;
+  firstAttemptScore = 0;
+  userMistakes = [];
+  document.getElementById('win').classList.add('hidden');
+  document.getElementById('lvl1').classList.add('hidden');
+  document.getElementById('lvl2').classList.add('hidden');
+  document.getElementById('lvl0').classList.remove('hidden');
+  document.getElementById('lvl-tag').innerText = "STAGE 1: COLLOCATION MEMORY";
+  document.getElementById('fill').style.width = "0%";
+  document.getElementById('st').innerHTML = "";
+  loadL0();
+}
+
+loadL0();
+</script>
+</body>
+</html>

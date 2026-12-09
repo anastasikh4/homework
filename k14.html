@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>-ed &amp; -ing Adjectives Mission (12 Stages)</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0e7490 100%);
+  color: #0f172a;
+  padding: 20px;
+  text-align: center;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.box {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 32px 26px;
+  max-width: 620px;
+  width: 100%;
+  margin: 20px auto;
+  border: 3px solid #06b6d4;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  animation: fadeIn 0.4s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+h1 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1.7rem;
+  color: #0e7490;
+  letter-spacing: 0.3px;
+}
+.progress-wrap {
+  background: #e2e8f0;
+  height: 10px;
+  border-radius: 99px;
+  overflow: hidden;
+  margin: 12px 0 18px;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #06b6d4, #0891b2);
+  transition: width 0.35s ease;
+}
+#st {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: #1e293b;
+  background: #f0f9ff;
+  border-left: 4px solid #06b6d4;
+  padding: 14px 16px;
+  border-radius: 10px;
+  margin: 14px 0 22px;
+  text-align: left;
+}
+#act {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+button {
+  padding: 13px 18px;
+  margin: 0;
+  border-radius: 12px;
+  border: 2px solid #0891b2;
+  background: #0891b2;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 15.5px;
+  transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.15s ease;
+}
+button:hover:not(:disabled) {
+  background: #0e7490;
+  border-color: #0e7490;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(8, 145, 178, 0.25);
+}
+button:disabled {
+  cursor: default;
+}
+.ok {
+  background: #16a34a !important;
+  border-color: #16a34a !important;
+}
+.bad {
+  background: #ef4444 !important;
+  border-color: #ef4444 !important;
+  animation: shake 0.3s ease;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+#ok {
+  margin-top: 14px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.restart-btn {
+  margin-top: 16px;
+  background: #334155;
+  border-color: #334155;
+}
+.restart-btn:hover {
+  background: #1e293b;
+  border-color: #1e293b;
+}
+@media (max-width: 520px) {
+  .box { padding: 22px 16px; }
+  h1 { font-size: 1.4rem; }
+  #st { font-size: 1.02rem; }
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>-ed &amp; -ing Adjectives Mission (12 Stages)</h1>
+<div class="progress-wrap"><div class="progress-fill" id="prog"></div></div>
+<h3 id="st">Loading stage...</h3>
+<div id="act"></div>
+<div id="ok"></div>
+</div>
+<script>
+const TEST_NAME = "Adjectives -ed vs -ing 12-Stage Mission";
+let userMistakes = [];
+let firstAttemptCorrect = 0;
+
+const stages = [
+  {
+    title: 'Stage 1 of 12: Match the line — "David was really interested..."',
+    opts: ['in the new architecture project.', 'because he tells great travel stories.'],
+    correct: 'in the new architecture project.'
+  },
+  {
+    title: 'Stage 2 of 12: Match the line — "Elena is a very interesting colleague..."',
+    opts: ['because she has worked in four different countries.', 'in our marketing strategy meeting.'],
+    correct: 'because she has worked in four different countries.'
+  },
+  {
+    title: 'Stage 3 of 12: Complete — "We start our new job in Zurich next Monday, so we are very ___."',
+    opts: ['excited', 'exciting'],
+    correct: 'excited'
+  },
+  {
+    title: 'Stage 4 of 12: Complete — "Moving to a new city and starting a business is an ___ challenge."',
+    opts: ['exciting', 'excited'],
+    correct: 'exciting'
+  },
+  {
+    title: 'Stage 5 of 12: Complete — "I was ___ when my proposal won first place. The competition was tough!"',
+    opts: ['surprised', 'surprising'],
+    correct: 'surprised'
+  },
+  {
+    title: 'Stage 6 of 12: Complete — "It is ___ how quickly the team finished the quarterly report."',
+    opts: ['surprising', 'surprised'],
+    correct: 'surprising'
+  },
+  {
+    title: 'Stage 7 of 12: Complete — "The keynote speaker talked for two hours without a break. His lecture was so ___."',
+    opts: ['boring', 'bored'],
+    correct: 'boring'
+  },
+  {
+    title: 'Stage 8 of 12: Complete — "Half the audience looked ___ during the long financial presentation."',
+    opts: ['bored', 'boring'],
+    correct: 'bored'
+  },
+  {
+    title: 'Stage 9 of 12: Complete — "Don’t be ___ about forgetting his name. It happens to everyone."',
+    opts: ['embarrassed', 'embarrassing'],
+    correct: 'embarrassed'
+  },
+  {
+    title: 'Stage 10 of 12: Complete — "Sending the wrong email to the entire company was an ___ mistake."',
+    opts: ['embarrassing', 'embarrassed'],
+    correct: 'embarrassing'
+  },
+  {
+    title: 'Stage 11 of 12: Complete — "Thank you for the seminar. The case studies were really ___."',
+    opts: ['interesting', 'interested'],
+    correct: 'interesting'
+  },
+  {
+    title: 'Stage 12 of 12: Complete — "Our flight was delayed for five hours, so everyone felt completely ___."',
+    opts: ['exhausted', 'exhausting'],
+    correct: 'exhausted'
+  }
+];
+
+const TOTAL_STAGES = stages.length;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showStage(index) {
+  if (index >= TOTAL_STAGES) {
+    end();
+    return;
+  }
+  const item = stages[index];
+  document.getElementById('prog').style.width = ((index / TOTAL_STAGES) * 100) + '%';
+  document.getElementById('st').innerText = item.title;
+  var act = document.getElementById('act');
+  act.innerHTML = '';
+  let hadMistakeOnThisStage = false;
+
+  shuffle(item.opts).forEach(function(w) {
+    var b = document.createElement('button');
+    b.innerText = w;
+    b.onclick = function() {
+      if (w !== item.correct) {
+        b.classList.add('bad');
+        b.disabled = true;
+        userMistakes.push(w);
+        hadMistakeOnThisStage = true;
+        return;
+      }
+      if (!hadMistakeOnThisStage) {
+        firstAttemptCorrect++;
+      }
+      act.querySelectorAll('button').forEach(btn => btn.disabled = true);
+      b.classList.add('ok');
+      setTimeout(function() {
+        showStage(index + 1);
+      }, 450);
+    };
+    act.appendChild(b);
+  });
+}
+
+function sendResultsToGoogle() {
+  var p = new URLSearchParams({
+    name: TEST_NAME,
+    score: firstAttemptCorrect,
+    total: TOTAL_STAGES,
+    mistakes: userMistakes.join(', ')
+  });
+  fetch("https://google.com", {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(function() {
+    var statusEl = document.getElementById('send-status');
+    if (statusEl) {
+      statusEl.innerHTML = '<span style="color:#16a34a;font-weight:bold">Results request sent</span>';
+    }
+  }).catch(function() {
+    var statusEl = document.getElementById('send-status');
+    if (statusEl) {
+      statusEl.innerHTML = '<span style="color:#ef4444;font-weight:bold">Could not send results request</span>';
+    }
+  });
+}
+
+function restartMission() {
+  userMistakes = [];
+  firstAttemptCorrect = 0;
+  document.getElementById('ok').innerHTML = '';
+  showStage(0);
+}
+
+function end() {
+  document.getElementById('prog').style.width = '100%';
+  document.getElementById('st').innerText = 'All 12 stages completed!';
+  document.getElementById('act').innerHTML = '';
+  document.getElementById('ok').innerHTML =
+    '<h2>Mission complete!</h2>' +
+    '<p>First-attempt score: <strong>' + firstAttemptCorrect + ' / ' + TOTAL_STAGES + '</strong></p>' +
+    '<div id="send-status" style="color:#64748b">Sending results...</div>' +
+    '<button class="restart-btn" onclick="restartMission()">Restart Mission</button>';
+  sendResultsToGoogle();
+}
+
+showStage(0);
+</script>
+</body>
+</html>

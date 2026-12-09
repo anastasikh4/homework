@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Word Builder (2 Levels)</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0f766e 100%);
+  color: #1e293b;
+  padding: 20px;
+  text-align: center;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.box {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 30px 26px;
+  max-width: 640px;
+  width: 100%;
+  margin: 20px auto;
+  border: 3px solid #0d9488;
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.35);
+  animation: fadeIn 0.4s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  color: #0f766e;
+  font-size: 1.75rem;
+  letter-spacing: 0.3px;
+}
+.level-pill {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 8px;
+}
+.lvl1-badge {
+  background: #ccfbf1;
+  color: #115e59;
+  border: 1.5px solid #0d9488;
+}
+.lvl2-badge {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1.5px solid #f59e0b;
+}
+.progress-info {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+.prompt-text {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: #334155;
+  margin: 0 0 14px;
+}
+.reading-text {
+  text-align: left;
+  font-size: 1.08rem;
+  line-height: 2.1;
+  color: #0f172a;
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin: 0 0 16px;
+}
+.gap-span {
+  display: inline-block;
+  min-width: 92px;
+  border-bottom: 2.5px dashed #94a3b8;
+  text-align: center;
+  font-weight: 800;
+  padding: 0 6px;
+  margin: 0 2px;
+  color: #94a3b8;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.gap-span.active {
+  background: #fef3c7;
+  border-bottom-color: #f59e0b;
+  color: #b45309;
+}
+.gap-span.filled {
+  border-bottom: 2.5px solid transparent;
+  color: #16a34a;
+  background: #dcfce7;
+  border-radius: 6px;
+}
+.out {
+  min-height: 58px;
+  background: #f0fdfa;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 14px 0 18px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #0f172a;
+  border: 2px dashed #0d9488;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+#chunks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+}
+button {
+  padding: 10px 15px;
+  margin: 3px;
+  border-radius: 10px;
+  border: 2px solid #0d9488;
+  background: #ccfbf1;
+  color: #115e59;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 15.5px;
+  transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.14s ease;
+}
+button:hover:not(:disabled) {
+  background: #99f6e4;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(13, 148, 136, 0.2);
+}
+button:disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+}
+.action-btn {
+  background: #0f766e;
+  color: #ffffff;
+  border-color: #0f766e;
+  padding: 11px 24px;
+  font-size: 15.5px;
+}
+.action-btn:hover:not(:disabled) {
+  background: #115e59;
+  border-color: #115e59;
+}
+.reset-action {
+  background: #f1f5f9;
+  color: #334155;
+  border-color: #cbd5e1;
+}
+.reset-action:hover:not(:disabled) {
+  background: #e2e8f0;
+  border-color: #94a3b8;
+}
+.right-flash {
+  background: #16a34a !important;
+  border-color: #16a34a !important;
+  color: #ffffff !important;
+}
+.wrong-flash {
+  background: #fee2e2 !important;
+  border-color: #dc2626 !important;
+  color: #991b1b !important;
+}
+.hidden { display: none; }
+#msg {
+  margin-top: 16px;
+  font-weight: 700;
+  font-size: 1.02rem;
+  min-height: 26px;
+}
+@media (max-width: 520px) {
+  .box { padding: 22px 16px; }
+  h2 { font-size: 1.45rem; }
+  button { font-size: 14.5px; padding: 9px 12px; }
+  .reading-text { font-size: 1rem; line-height: 2; }
+}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>Business Word Builder</h2>
+  <div id="level-badge" class="level-pill lvl1-badge">Level 1: Reading &amp; Gaps</div>
+  <div class="progress-info" id="step-label">Level 1 · Gap 1 of 6 · Total progress: 0 / 12</div>
+  <p class="prompt-text" id="prompt-hint">Read the text and fill in the gaps.</p>
+
+  <div id="lvl-reading">
+    <div class="reading-text" id="passage"></div>
+    <div id="gap-options"></div>
+  </div>
+
+  <div id="lvl-builder" class="hidden">
+    <p class="prompt-text">Click one word at a time to build the sentence.</p>
+    <div class="out" id="out">...</div>
+    <div id="chunks"></div>
+  </div>
+
+  <br>
+  <div id="controls">
+    <button class="reset-action" onclick="reset()">Reset</button>
+    <button class="action-btn" onclick="check()">Check</button>
+  </div>
+  <div id="msg"></div>
+</div>
+
+<script>
+const TEST_NAME = "Business Word Builder (2 Levels - 12 Tasks)";
+let userMistakes = [];
+let t = [];
+
+// ---------- LEVEL 1: Reading text with gaps ----------
+const readingPassage = [
+  "GreenTech is a small company with big plans. Last month, technicians came to ",
+  null,
+  " the old meeting room. Now the new studio looks very ",
+  null,
+  ", and everyone loves working there. Every Friday the team ",
+  null,
+  " client feedback to improve services. Elena is ",
+  null,
+  " closing deals, and she is ",
+  null,
+  " launching the new product line. The company also donates money to local ",
+  null,
+  " shelters."
+];
+
+const readingGaps = [
+  {
+    hint: "Verb (fix broken equipment): repair",
+    options: ["repair", "repaint", "return"],
+    correct: "repair"
+  },
+  {
+    hint: "Adjective (nice, enjoyable): pleasant",
+    options: ["pleasant", "homeless", "broken"],
+    correct: "pleasant"
+  },
+  {
+    hint: "Verb (gather information), 3rd person -s: collects",
+    options: ["collects", "borrows", "trains"],
+    correct: "collects"
+  },
+  {
+    hint: "Preposition collocation: good + at",
+    options: ["good at", "angry with", "afraid of"],
+    correct: "good at"
+  },
+  {
+    hint: "Preposition collocation: excited + about",
+    options: ["excited about", "excited at", "excited of"],
+    correct: "excited about"
+  },
+  {
+    hint: "Adjective (without a home): homeless",
+    options: ["homeless", "pleasant", "useful"],
+    correct: "homeless"
+  }
+];
+
+// ---------- LEVEL 2: Word Builder sentences ----------
+const sentences = [
+  {
+    hint: "Phrase (cause someone to feel uninterested): make me bored",
+    target: "Long meetings without agendas make me bored.",
+    words: ["Long", "meetings", "without", "agendas", "make", "me", "bored."]
+  },
+  {
+    hint: "Verb pair (take temporarily vs lend): borrow",
+    target: "Could I borrow your laptop for today?",
+    words: ["Could", "I", "borrow", "your", "laptop", "for", "today?"]
+  },
+  {
+    hint: "Phrasal verb (request politely): asked for",
+    target: "Two partners asked for a full refund.",
+    words: ["Two", "partners", "asked", "for", "a", "full", "refund."]
+  },
+  {
+    hint: "Dual-meaning word (verb = teach staff): train",
+    target: "We must train new staff every month.",
+    words: ["We", "must", "train", "new", "staff", "every", "month."]
+  },
+  {
+    hint: "Dual-meaning word (noun = railway transport): train",
+    target: "They took the fast train to Berlin.",
+    words: ["They", "took", "the", "fast", "train", "to", "Berlin."]
+  },
+  {
+    hint: "Dual-meaning word (verb = signify): mean",
+    target: "What does this financial term really mean?",
+    words: ["What", "does", "this", "financial", "term", "really", "mean?"]
+  }
+];
+
+const TOTAL_TASKS = readingGaps.length + sentences.length;
+let phase = "reading";   // "reading" | "builder" | "done"
+let currentGap = 0;
+let currentIdx = 0;      // index in sentences (Level 2)
+let score = 0;
+let firstAttempt = true;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// ---------- Level 1: Reading ----------
+function renderPassage() {
+  const el = document.getElementById('passage');
+  let html = '';
+  let gapIdx = 0; // отдельный счётчик пропусков — позиции null не совпадают с номерами заданий
+  readingPassage.forEach(function(part) {
+    if (part === null) {
+      const gapNum = gapIdx;
+      gapIdx++;
+      let content = '&nbsp;';
+      let cls = 'gap-span';
+      if (gapNum < currentGap) {
+        content = readingGaps[gapNum].correct;
+        cls += ' filled';
+      } else if (gapNum === currentGap) {
+        cls += ' active';
+      }
+      html += '<span class="' + cls + '">' + content + '</span>';
+    } else {
+      html += part;
+    }
+  });
+  el.innerHTML = html;
+}
+
+function showGapOptions() {
+  const area = document.getElementById('gap-options');
+  area.innerHTML = '';
+  firstAttempt = true;
+  const gap = readingGaps[currentGap];
+  document.getElementById('step-label').innerText =
+    'Level 1 · Gap ' + (currentGap + 1) + ' of ' + readingGaps.length +
+    ' · Total progress: ' + completedCount() + ' / ' + TOTAL_TASKS;
+  document.getElementById('prompt-hint').innerHTML = 'Clue: <b>' + gap.hint + '</b>';
+  document.getElementById('msg').innerText = '';
+  shuffle(gap.options).forEach(function(opt) {
+    const b = document.createElement('button');
+    b.innerText = opt;
+    b.onclick = function() {
+      if (b.disabled) return;
+      if (opt === gap.correct) {
+        area.querySelectorAll('button').forEach(function(x) { x.disabled = true; });
+        b.classList.add('right-flash');
+        if (firstAttempt) score++;
+        currentGap++;
+        renderPassage();
+        document.getElementById('msg').innerHTML =
+          '<span style="color:#16a34a">' + (currentGap === readingGaps.length ? 'Level 1 complete! Unlocking Level 2...' : 'Correct! Next gap...') + '</span>';
+        setTimeout(function() {
+          if (currentGap < readingGaps.length) showGapOptions();
+          else startBuilder();
+        }, 750);
+      } else {
+        b.classList.add('wrong-flash');
+        b.disabled = true;
+        firstAttempt = false;
+        userMistakes.push(opt + ' (gap ' + (currentGap + 1) + ')');
+        document.getElementById('msg').innerHTML =
+          '<span style="color:#dc2626">Not this one — read the sentence again and try another word!</span>';
+      }
+    };
+    area.appendChild(b);
+  });
+}
+
+// ---------- Level 2: Word Builder ----------
+function startBuilder() {
+  phase = 'builder';
+  document.getElementById('lvl-reading').classList.add('hidden');
+  document.getElementById('lvl-builder').classList.remove('hidden');
+  document.getElementById('controls').style.display = 'block';
+  const badge = document.getElementById('level-badge');
+  badge.innerText = 'Level 2: Word Pairs & Dual Meanings';
+  badge.className = 'level-pill lvl2-badge';
+  loadSentence();
+}
+
+function completedCount() {
+  return (phase === 'reading') ? currentGap : readingGaps.length + currentIdx;
+}
+
+function loadSentence() {
+  t = [];
+  firstAttempt = true;
+  const item = sentences[currentIdx];
+  document.getElementById('step-label').innerText =
+    'Level 2 · Sentence ' + (currentIdx + 1) + ' of ' + sentences.length +
+    ' · Total progress: ' + completedCount() + ' / ' + TOTAL_TASKS;
+  document.getElementById('prompt-hint').innerHTML = 'Clue: <b>' + item.hint + '</b>';
+  document.getElementById('out').innerText = '...';
+  document.getElementById('out').style.borderColor = '#0d9488';
+  document.getElementById('out').style.backgroundColor = '#f0fdfa';
+  document.getElementById('msg').innerText = '';
+  renderChunks();
+}
+
+function renderChunks() {
+  const container = document.getElementById('chunks');
+  container.innerHTML = '';
+  shuffle(sentences[currentIdx].words).forEach(function(word) {
+    var b = document.createElement('button');
+    b.innerText = word;
+    b.onclick = function() {
+      b.disabled = true;
+      add(word);
+    };
+    container.appendChild(b);
+  });
+}
+
+function add(x) {
+  t.push(x);
+  document.getElementById('out').innerText = t.join(' ');
+}
+
+function reset() {
+  t = [];
+  document.getElementById('out').innerText = '...';
+  document.getElementById('out').style.borderColor = '#0d9488';
+  document.getElementById('out').style.backgroundColor = '#f0fdfa';
+  document.getElementById('msg').innerText = '';
+  renderChunks();
+}
+
+function sendResultsToGoogle() {
+  var p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: TOTAL_TASKS,
+    mistakes: userMistakes.join(', ')
+  });
+  fetch("https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec", {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(function() {
+    document.getElementById('msg').innerHTML =
+      '<span style="color:#16a34a;font-weight:bold">All ' + TOTAL_TASKS + ' tasks completed! Score: ' + score + ' / ' + TOTAL_TASKS + '. Results request sent ✓</span>';
+  }).catch(function() {
+    document.getElementById('msg').innerHTML =
+      '<span style="color:#dc2626;font-weight:bold">Completed! Score: ' + score + ' / ' + TOTAL_TASKS + '. Could not send results request.</span>';
+  });
+}
+
+function restartAll() {
+  phase = 'reading';
+  currentGap = 0;
+  currentIdx = 0;
+  score = 0;
+  userMistakes = [];
+  document.getElementById('controls').style.display = 'none';
+  document.getElementById('lvl-builder').classList.add('hidden');
+  document.getElementById('lvl-reading').classList.remove('hidden');
+  const badge = document.getElementById('level-badge');
+  badge.innerText = 'Level 1: Reading & Gaps';
+  badge.className = 'level-pill lvl1-badge';
+  renderPassage();
+  showGapOptions();
+}
+
+function check() {
+  if (phase !== 'builder') return;
+  const assembled = t.join(' ');
+  const target = sentences[currentIdx].target;
+  if (!assembled) {
+    document.getElementById('msg').innerHTML = 'Click the word buttons to build the sentence first.';
+    return;
+  }
+  if (assembled === target) {
+    if (firstAttempt) score++;
+    document.getElementById('out').style.borderColor = '#16a34a';
+    document.getElementById('out').style.backgroundColor = '#dcfce7';
+    if (currentIdx + 1 < sentences.length) {
+      document.getElementById('msg').innerHTML = 'Correct! Next sentence...';
+      setTimeout(function() {
+        currentIdx++;
+        loadSentence();
+      }, 750);
+    } else {
+      phase = 'done';
+      document.getElementById('chunks').innerHTML = '';
+      document.getElementById('controls').innerHTML =
+        '<button class="action-btn" onclick="restartAll()">Practice Again</button>';
+      document.getElementById('msg').innerHTML = 'Sending results...';
+      sendResultsToGoogle();
+    }
+  } else {
+    firstAttempt = false;
+    userMistakes.push(assembled);
+    document.getElementById('out').style.borderColor = '#dc2626';
+    document.getElementById('out').style.backgroundColor = '#fee2e2';
+    document.getElementById('msg').innerHTML = 'Not quite right — check the word order and try again!';
+    setTimeout(function() {
+      t = [];
+      document.getElementById('out').innerText = '...';
+      document.getElementById('out').style.borderColor = '#0d9488';
+      document.getElementById('out').style.backgroundColor = '#f0fdfa';
+      renderChunks();
+    }, 750);
+  }
+}
+
+// Start with Level 1 (Reading)
+document.getElementById('lvl-builder').classList.add('hidden');
+document.getElementById('controls').style.display = 'none';
+renderPassage();
+showGapOptions();
+</script>
+</body>
+</html>
