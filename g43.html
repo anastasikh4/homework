@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formula 1 Grand Prix · Spotlight 6 Unit 4 (6 Pages)</title>
+<style>html,body{height:100%;margin:0}body{overflow:hidden;background:#f5f6fa}#root{position:fixed;inset:0}
+.lb-root{--lb-accent:#4262ff;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#1f2a44}
+.lb-block{position:relative;box-sizing:border-box}
+.lb-block *{box-sizing:border-box}
+.lb-heading h1,.lb-heading h2,.lb-heading h3{margin:0;line-height:1.2}
+.lb-heading h1{font-size:40px}.lb-heading h2{font-size:30px}.lb-heading h3{font-size:22px}
+.lb-text .lb-rich{font-size:17px;line-height:1.6}
+.lb-image figure{margin:0;height:100%;display:flex;flex-direction:column}
+.lb-image img{display:block;width:100%;flex:1;min-height:0;border-radius:12px}
+.lb-image figcaption{font-size:14px;color:#6a7591;text-align:center;padding-top:6px}
+.lb-ph{display:grid;place-items:center;min-height:120px;height:100%;padding:14px;border:2px dashed #c3cadb;border-radius:12px;background:#fafbfd;color:#7a849c;font-size:14px;text-align:center}
+.lb-media{position:relative;width:100%;height:100%;min-height:200px;border-radius:12px;overflow:hidden;background:#000}
+.lb-media iframe,.lb-media video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lb-embed iframe{display:block;width:100%;border:0;border-radius:12px;background:#fff}
+.lb-sticky{padding:16px;border-radius:4px;box-shadow:0 6px 16px #0002;font-size:18px;font-weight:600;white-space:pre-wrap;height:100%}
+.lb-shape-in{width:100%;height:100%;border-radius:18px}
+.lb-divider hr{border:0;border-top:2px dashed #d5dbe8;margin:12px 0}
+.lb-dialogue .lb-dl{display:flex;flex-direction:column;gap:10px;padding:14px}
+.lb-line{display:flex;gap:8px;align-items:flex-end;max-width:85%}
+.lb-line.r{align-self:flex-end;flex-direction:row-reverse}
+.lb-av{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.lb-bub{padding:9px 13px;border-radius:16px;background:#eef1ff;font-size:16px;line-height:1.4}
+.lb-line.r .lb-bub{background:#fff3c4}
+.lb-who{display:block;font-size:12px;font-weight:800;color:#6a7591;margin-bottom:2px}
+.lb-card{background:#fff;border:1px solid #e1e5ee;border-radius:16px;box-shadow:0 4px 18px #1f2a4412;overflow:hidden}
+.lb-card-h{display:flex;align-items:center;gap:8px;padding:11px 14px;font-weight:800;font-size:15px;border-bottom:1px solid #eef0f5}
+.lb-card-h::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--lb-accent)}
+.lb-card-img{display:block;width:100%;max-height:220px;object-fit:contain;background:#f6f7fb}
+.lb-card-b{padding:14px}
+.lb-q{font-size:18px;font-weight:700;margin-bottom:10px;line-height:1.4}
+.lb-row{display:flex;flex-wrap:wrap;gap:8px}
+.lb-b{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border:2px solid #d9def0;border-radius:12px;background:#f7f8fe;color:#1f2a44;font:700 15px Inter,Arial,sans-serif;cursor:pointer;transition:transform .12s,background .12s}
+.lb-b:hover:not(:disabled){background:#eef1ff;transform:translateY(-1px)}
+.lb-b:disabled{cursor:default}
+.lb-b.ok{background:#d6f7e7;border-color:#2fbf85;color:#0b5e40}
+.lb-b.bad{background:#ffe1e7;border-color:#e0657f;color:#8a1d37;animation:lbShake .35s}
+.lb-b.sel{background:var(--lb-accent);border-color:var(--lb-accent);color:#fff}
+.lb-lab img{display:block;max-width:120px;max-height:80px;border-radius:8px;object-fit:contain}
+@keyframes lbShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.lb-fb{min-height:22px;margin-top:10px;font-weight:700;font-size:14px}
+.lb-fb.good{color:#0b7a52}.lb-fb.bad{color:#b0244a}
+.lb-zone{min-height:50px;border:2px dashed #c3cadb;border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;background:#fafbfd}
+.lb-cols{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.lb-col{flex:1;min-width:120px;display:flex;flex-direction:column;gap:7px}
+.lb-col .lb-b{width:100%}
+.lb-group{flex:1;min-width:120px;border:2px solid #e1e5ee;border-radius:12px;padding:7px;background:#fafbfd;display:flex;flex-direction:column;gap:6px;min-height:90px}
+.lb-chip{padding:5px 9px;border-radius:8px;background:#d6f7e7;font-weight:700;font-size:14px}
+.lb-drag-pool{display:flex;flex-wrap:wrap;gap:10px;padding:10px;background:#f7f8fe;border:2px dashed #c3cadb;border-radius:14px;margin-bottom:14px;min-height:80px;justify-content:center}
+.lb-drag-item{padding:8px 12px;background:#fff;border:2px solid #d9def0;border-radius:12px;cursor:grab;font-weight:700;box-shadow:0 3px 8px #0001;transition:transform .15s;user-select:none;touch-action:none}
+
+.lb-drag-item:active{cursor:grabbing;transform:scale(1.05)}
+.lb-drag-item.sel{border-color:var(--lb-accent);box-shadow:0 0 0 3px #c9d2ff}
+.lb-drop-list{display:flex;flex-direction:column;gap:8px}
+.lb-drop-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border:2px solid #e1e5ee;border-radius:12px;background:#fafbfd}
+.lb-drop-slot{min-width:115px;min-height:56px;border:2px dashed #94a3b8;border-radius:10px;display:grid;place-items:center;padding:4px 8px;background:#fff;font-size:13px;color:#7a849c;transition:.2s}
+.lb-drop-slot.over{border-color:var(--lb-accent);background:#eef1ff}
+.lb-drop-slot.ok{border:2px solid #2fbf85;background:#d6f7e7;color:#0b5e40;font-weight:700}
+.lb-drop-slot.bad{border-color:#e0657f;background:#ffe1e7;animation:lbShake .35s}
+
+.lb-gap{font-size:18px;line-height:2.1}
+.lb-gap input,.lb-gap select{font:700 16px Inter,Arial,sans-serif;padding:4px 7px;margin:0 4px;border:2px solid #c3cadb;border-radius:8px;background:#fff}
+.lb-gap input{width:120px}
+.lb-tf{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eef0f5}
+.lb-tf span{flex:1;font-size:16px}
+.lb-ord{display:flex;align-items:center;gap:8px;padding:7px 9px;margin:5px 0;border:2px solid #e1e5ee;border-radius:10px;background:#fafbfd;font-weight:700}
+.lb-ord span{flex:1}
+.lb-ord .lb-b{padding:4px 9px}
+.lb-open{width:100%;min-height:90px;padding:10px;border:2px solid #d9def0;border-radius:10px;font:16px Inter,Arial,sans-serif;resize:vertical}
+.lb-muted{color:#7a849c;font-size:14px;line-height:1.45}
+/* player */
+.lb-play{position:absolute;inset:0;display:flex;flex-direction:column;background:#f5f6fa}
+.lb-ph-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:#fff;box-shadow:0 1px 0 #e4e7ef}
+.lb-ph-title{font-weight:800;font-size:17px;margin-right:auto}
+.lb-prog{flex:1 1 160px;max-width:320px;height:8px;background:#e6e9f2;border-radius:6px;overflow:hidden}
+.lb-prog i{display:block;height:100%;width:0;background:var(--lb-accent);transition:width .3s}
+.lb-nav{padding:9px 15px;border:0;border-radius:10px;background:var(--lb-accent);color:#fff;font:800 14px Inter,Arial,sans-serif;cursor:pointer}
+.lb-nav.ghost{background:#eef1ff;color:#1f2a44}
+.lb-nav:disabled{opacity:.4;cursor:default}
+.lb-scroll{flex:1;min-height:0;overflow:auto;padding:28px 16px 60px}
+.lb-page{max-width:780px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:0 6px 30px #1f2a4414;padding:34px;display:flex;flex-direction:column;gap:20px}
+.lb-board{flex:1;position:relative;overflow:hidden;touch-action:none;background-color:#f5f6fa;background-image:radial-gradient(#cfd5e3 1.2px,transparent 1.2px);background-size:24px 24px}
+.lb-world{position:absolute;left:0;top:0;transform-origin:0 0}
+.lb-world>.lb-block{position:absolute}
+.lb-move{cursor:grab;touch-action:none;user-select:none}
+.lb-move:active{cursor:grabbing}
+.lb-zoom{position:absolute;right:14px;bottom:14px;display:flex;gap:6px;background:#fff;padding:6px;border-radius:12px;box-shadow:0 4px 16px #0002}
+.lb-center{flex:1;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.lb-panel{background:#fff;border-radius:20px;box-shadow:0 10px 40px #1f2a4420;padding:30px;max-width:620px;width:100%;text-align:center}
+.lb-panel h2{margin:0 0 10px;font-size:30px}
+.lb-panel input{width:100%;max-width:320px;padding:11px;border:2px solid #d9def0;border-radius:10px;font:16px Inter,Arial,sans-serif;margin:10px 0}
+.lb-big{font-size:46px;font-weight:900;color:var(--lb-accent)}
+.lb-res{text-align:left;margin:16px 0;display:flex;flex-direction:column;gap:6px}
+.lb-res div{padding:8px 11px;border-radius:10px;background:#f5f6fa;font-size:14px}
+.lb-res .y{background:#d6f7e7}.lb-res .n{background:#ffe1e7}
+.lb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;max-width:960px;margin:0 auto}
+.lb-tile{text-align:left;padding:18px;border:1px solid #e1e5ee;border-radius:16px;background:#fff;cursor:pointer;font:700 16px Inter,Arial,sans-serif;box-shadow:0 4px 16px #1f2a440f}
+.lb-tile:hover{border-color:var(--lb-accent)}
+.lb-tile small{display:block;margin-top:6px;color:#7a849c;font-weight:500}
+@media(max-width:640px){.lb-page{padding:18px}.lb-heading h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const DATA = {"type":"doc","doc":{"id":"bmxj0v39fc8x8g","title":"Formula 1 Grand Prix · Spotlight 6 Unit 4 (6 Pages)","kind":"board","layout":"scroll","accent":"#4262ff","askName":false,"resultsUrl":"https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec","updated":1797004579078,"blocks":[{"id":"bmxj0v39g2tqz1","type":"image","x":27,"y":418,"src":"https://avatars.mds.yandex.net/i?id=85d427e4e8d0fa325ec7e480b8deb97e35997852-10877238-images-thumbs&n=13","caption":"F1 Media Center · TV Guide","fit":"contain","w":320,"h":340,"page":1,"locked":true,"svg":"\u003csvg viewBox='0 0 320 340' xmlns='http://w3.org'>\u003crect width='320' height='340' rx='18' fill='#131c2e'/>\u003crect x='28' y='28' width='264' height='155' rx='12' fill='#0f172a' stroke='#38bdf8' stroke-width='3'/>\u003crect x='44' y='44' width='76' height='24' rx='5' fill='#e10600'/>\u003ctext x='82' y='60' fill='#ffffff' font-size='12' font-weight='bold' font-family='sans-serif' text-anchor='middle'>● LIVE TV\u003c/text>\u003crect x='75' y='105' width='170' height='32' rx='10' fill='#f97316'/>\u003ccircle cx='108' cy='140' r='16' fill='#020617'/>\u003ccircle cx='212' cy='140' r='16' fill='#020617'/>\u003ctext x='160' y='218' fill='#38bdf8' font-size='14' font-weight='bold' font-family='sans-serif' text-anchor='middle'>SPOTLIGHT 6 · UNIT 4a\u003c/text>\u003ctext x='160' y='246' fill='#cbd5e1' font-size='12' font-family='sans-serif' text-anchor='middle'>sports · news · documentary\u003c/text>\u003ctext x='160' y='270' fill='#cbd5e1' font-size='12' font-family='sans-serif' text-anchor='middle'>sitcom · reality show · talk show\u003c/text>\u003ctext x='160' y='294' fill='#facc15' font-size='12' font-weight='bold' font-family='sans-serif' text-anchor='middle'>exciting · interesting · boring\u003c/text>\u003c/svg>"},{"id":"bmxj0v39gn8isb","type":"image","x":625,"y":112,"src":"https://i.pinimg.com/originals/b5/bf/c2/b5bfc2742ec751e1f1f522d97ff59f4a.png","caption":"Paddock Gear & Time Prepositions","fit":"contain","w":295,"h":360,"page":2,"locked":true,"svg":"\u003csvg viewBox='0 0 300 360' xmlns='http://w3.org'>\u003crect width='300' height='360' rx='18' fill='#131c2e'/>\u003ccircle cx='150' cy='95' r='48' fill='#e10600'/>\u003cpath d='M108 95 H192 L182 115 H118 Z' fill='#38bdf8'/>\u003crect x='30' y='175' width='240' height='155' rx='12' fill='#1e293b'/>\u003ctext x='150' y='205' fill='#facc15' font-size='13' font-weight='bold' font-family='sans-serif' text-anchor='middle'>WORD BANK\u003c/text>\u003ctext x='150' y='235' fill='#f8fafc' font-size='13' font-family='sans-serif' text-anchor='middle'>up · on · off · out\u003c/text>\u003ctext x='150' y='268' fill='#38bdf8' font-size='13' font-weight='bold' font-family='sans-serif' text-anchor='middle'>PREPOSITIONS OF TIME\u003c/text>\u003ctext x='150' y='296' fill='#cbd5e1' font-size='12' font-family='sans-serif' text-anchor='middle'>at 7:00 am · on Sunday · in the evening\u003c/text>\u003c/svg>"},{"id":"bmxj0w7kns145e","type":"gapfill","x":399,"y":217,"title":"Fill in the gaps","text":"1. Millions of fans watch the Grand Prix on a {sports|cooking|music} channel.\n\n2. After the race, drivers answer questions on a live {talk show|cartoon|soap opera}.\n3. Is it enjoyable to lose the race? No, it is {terrible|fantestic|exciting}.\n4. Is it exciting for mechanics to work on the road? No, it is {nervous|funny|wonderful} and dangerous.\n","image":"","w":440,"page":1,"locked":true},{"id":"bmxj0xxq7lh8c0","type":"matching","x":375,"y":80,"title":"Match the pairs","pairs":[{"left":"When he wears uniform he drives","right":"https://i.pinimg.com/originals/1c/15/f3/1c15f3010c395e8073f55d41cbfa503a.jpg?nii=t"},{"left":"My favourite sport channel is on TV","right":"https://www.gtplanet.net/wp-content/uploads/2020/04/f1tv-free-month.jpg"},{"left":"He likes to get dressed in black","right":"https://i.pinimg.com/originals/e5/e1/6f/e5e16feb30af8271dd678056e3762f6d.jpg"},{"left":"Drivers like to help around the garage","right":"https://i.pinimg.com/736x/7e/16/9e/7e169e276d150c3cd1a126f707935af1.jpg"}],"image":"","w":493,"page":0,"locked":true},{"id":"bmxj1te4fhe1gy","type":"truefalse","x":879,"y":371,"title":"True or false?","statements":[{"text":"What about the programmes on TV? It's a soap opera on Tv","ok":false},{"text":"He gets dressed in helmet before race","ok":true},{"text":"it's boring to drive","ok":false},{"text":"To drive fast is a thing for mechanics","ok":false}],"image":"","w":440,"page":0,"locked":true},{"id":"bmxj27pl3fdzjh","type":"gapfill","x":-191,"y":467,"title":"Fill in the gaps","text":"it's sentence [1] ","image":"","w":182,"page":1,"locked":true},{"id":"bmxj2j9zm7cxhf","type":"gapfill","x":389,"y":725,"title":"Fill in the gaps","text":"it's sentence [4] ","image":"","w":182,"page":1,"locked":true},{"id":"bmxj2kj18tddna","type":"gapfill","x":390,"y":968,"title":"Fill in the gaps","text":"it's sentence [3] ","image":"","w":182,"page":1,"locked":true},{"id":"bmxj2dfdgtq4ot","type":"gapfill","x":-222,"y":185,"title":"Fill in the gaps","text":"it's sentence [2] ","image":"","w":182,"page":1,"locked":true},{"id":"bmxj2bz43hof6x","type":"image","x":-4,"y":151,"src":"https://i.ytimg.com/vi/b9M0KigVVv4/maxresdefault.jpg","caption":"","fit":"contain","w":380,"h":260,"page":1,"locked":true},{"id":"bmxj2ivuul04b2","type":"image","x":22,"y":700,"src":"https://www.team-bhp.com/forum/attachments/motor-sports/1985410d1585471080-formula-1-beginners-guide-pitstop.jpg","caption":"","fit":"contain","w":327,"h":237,"page":1,"locked":true},{"id":"bmxj2k6wa5e6np","type":"image","x":14,"y":953,"src":"https://s-cdn.sportbox.ru/images/styles/upload/fp_fotos/89/2a/81916523e1d53a7556075657c7febb0a5ca203fef0992047129728.jpg","caption":"","fit":"contain","w":335,"h":209,"page":1,"locked":true},{"id":"bmxj2lx56f4r6i","type":"gapfill","x":79,"y":111,"title":"Fill in the gaps","text":"1. On race morning, Charles gets [up] at 7:00 am and has breakfast.\n2. Before qualifying, drivers put [on] their fireproof uniforms and helmets.\n3.  Mechanics look at the car and find [out] the problems there.\n4. In the evening, drivers take [off] their heavy racing boots.\n5. Max goes to bed [at] 10:30 pm on Saturday night.","image":"","w":497,"page":2,"locked":true},{"id":"bmxj2q17o2ygfx","type":"sticky","x":-13,"y":91,"text":"off","color":"#fff176","w":82,"h":88,"page":2,"locked":true},{"id":"bmxj2qk5fkgc00","type":"sticky","x":-12,"y":200,"text":"out","color":"#fff176","w":82,"h":88,"page":2,"locked":true},{"id":"bmxj2qtpn6af8t","type":"sticky","x":-17,"y":294,"text":"up","color":"#fff176","w":82,"h":88,"page":2,"locked":true},{"id":"bmxj2qzj973etl","type":"sticky","x":-17,"y":389,"text":"on","color":"#fff176","w":82,"h":88,"page":2,"locked":true},{"id":"bmxj2r9qlsymg0","type":"sticky","x":-16,"y":470,"text":"at","color":"#fff176","w":82,"h":88,"page":2,"locked":true},{"id":"bmxj2t8324i4cy","type":"quiz","x":141,"y":-23,"title":"Choose the answer","q":"1. ____ Lewis wear exciting form? — Yes, he ____.\n","options":["do","does"],"answer":1,"image":"","w":420,"page":3,"locked":true},{"id":"bmxj35p1i9nc0f","type":"quiz","x":606,"y":-23,"title":"Choose the answer","q":"3. When mechanics aren't at home, they sleep at the_______\n","options":["dormitory","hall"],"answer":0,"image":"","w":420,"page":3,"locked":true},{"id":"bmxj385llzmgzk","type":"quiz","x":605,"y":167,"title":"Choose the answer","q":"4. Workers always help the drivers _____ the dirty road.","options":["around","over"],"answer":0,"image":"","w":420,"page":3,"locked":true},{"id":"bmxj33cpvv8xuf","type":"quiz","x":141,"y":165,"title":"Choose the answer","q":"2. Lewis______ lunch during the pit stop.\n","options":["don't","doesn't"],"answer":1,"image":"","w":420,"page":3,"locked":true},{"id":"bmxj3aa5sa70h8","type":"sorting","x":342,"y":370,"title":"Sort into groups","groups":["exciting","disgusting"],"items":[{"text":"https://mustsharenews.com/wp-content/uploads/2024/02/lewis-hamilton-pic-2.jpg","group":"exciting"},{"text":"https://sportsbase.io/images/gpfans/copy_1200x800/0ee32cd633ae0b9c7bd05b501a2c07040721efc4.jpg","group":"disgusting"},{"text":"https://i.pinimg.com/originals/1c/c1/a3/1cc1a3f456298392252bdfd196010163.jpg","group":"exciting"},{"text":"https://www.sports.ru/dynamic_images/post/239/356/6/share/661615_no_logo_no_text.jpg","group":"disgusting"}],"image":"","w":482,"page":3,"locked":true},{"id":"bmxj3xko08susq","type":"builder","x":75,"y":76,"title":"Build the sentence","sentence":"Drivers always check their helmets.","image":"","w":440,"page":4,"locked":true},{"id":"bmxj40fmck36zd","type":"builder","x":73,"y":318,"title":"Build the sentence","sentence":"Mechanics sleep in the dormitory","image":"","w":440,"page":4,"locked":true},{"id":"bmxj43258dzky3","type":"builder","x":530,"y":316,"title":"Build the sentence","sentence":"He eats after the race","image":"","w":440,"page":4,"locked":true},{"id":"bmxj3z0wjetydl","type":"builder","x":534,"y":71,"title":"Build the sentence","sentence":"My favourite sport is on TV today.","image":"","w":440,"page":4,"locked":true},{"id":"bmxj4jdtyi1zru","type":"sticky","x":438,"y":38,"text":"1","color":"#fff176","w":80,"h":72,"page":4,"locked":true},{"id":"bmxj4jws7i9rc3","type":"sticky","x":903,"y":25,"text":"2","color":"#fff176","w":80,"h":72,"page":4,"locked":true},{"id":"bmxj4k8pw8aic0","type":"sticky","x":443,"y":281,"text":"3","color":"#fff176","w":80,"h":72,"page":4,"locked":true},{"id":"bmxj4kgf61zvt7","type":"sticky","x":922,"y":278,"text":"4","color":"#fff176","w":80,"h":72,"page":4,"locked":true},{"id":"bmxj5ufrvq503s","type":"image","x":117,"y":856,"src":"https://n.cdn.cdek.shopping/images/shopping/CjFu4M5zShwdJVxf.jpg?v=1","caption":"","fit":"contain","w":380,"h":260,"page":4,"locked":true},{"id":"bmxj5vd1a4bg1e","type":"image","x":119,"y":566,"src":"https://blogassets.airtel.in/wp-content/uploads/2022/06/Sports-channel-scaled.jpg","caption":"","fit":"contain","w":380,"h":260,"page":4,"locked":true},{"id":"bmxj5w6nijip50","type":"image","x":586,"y":546,"src":"https://yandex-images.clstorage.net/1Dc0X0364/f69cabz-0W/2WOeAWfT500ByUkZ6dgaxG3wLK6IDe39_1i2pCnooZ59U7F3174-dcs2qTFSzp5NEOxGo9TkeJ69HiPJ8M3zR5cy2VgmluRJCNsABfubCslgsyC42kPpsq1StvF7gs7vCSmNXb3FQQXnLvxqDpiAVAGhfM-X5EbpxAwW5u2miRPEVKQodPinUDLCNjb-2wvnR5Ayv5p3_Kjid9yhCofA-y4sqHu55UMcyjryQie8thw_snLi-_dX__09KefRoboy23enKnvFo1APwwwT8vsnyHSJNaCFeMiI9FTkrimV--gOOrhCjd5HNc0wyFYQnLsQNp1H1treT877IDD-z5CqMshMhBF-6Y9CK9wAEtr4DuNYuQyYjFDutdds4aYYvtbrAianZZbqUybiENpNJ4yrEiW2df_05lva-zAD_vqypzPcZasNXPKLbSDRKjPvwwTGTY44k4Zm84zXU9yQIKTFxDI9h3OfxVIv7gHSagGVshgwjkL78MBYw-AzLP7xo4sB326CMHzmg3oG1z0l5s8G0XeHLK-JavSB4Hvzugyk4_sZOqh5vfVvDeY263Apvo8WG79L-tTjf9vcKj781Y6MNdVPiAxExIVzFPA9F_LGOuV0kiqesWj9jt1e264HsOvGCQmreJrYZQfzBu9vO4i2Fje-a_bT_njPyAwL49OuphD-eoI4U8K-UzXMBSbZ-AzJVI0FrJt34K3mbdi5HIXJ6QYpllmI5E0e7Q_0cjqrtiI7kEf2zeFMwd4CH9HOhboZ53OtJFHKg0c3zwMmz_8M0XySN7idUvS09HfejSKExN8SH7VGndtnDss_8HcFnI4cILtvxuXgWMDdDw3n15GkPOBVuAZ-85lTEesTBsrwOuJxpDCOiEP2qe9X06gGvMH7PB-zWqLCUz34OupTPKWANhqcdtfQ42fr4g4lwNS4szDBVKAEcuOiSQTQFjb47DXsQrwtvLd014rQU8irL5I","caption":"","fit":"contain","w":380,"h":260,"page":4,"locked":true},{"id":"bmxj5wxb6syxgl","type":"image","x":593,"y":840,"src":"https://i.pinimg.com/736x/30/2f/84/302f8499060bb878de6aec8c9420d59e.jpg","caption":"","fit":"contain","w":380,"h":260,"page":4,"locked":true},{"id":"bmxj5x2vwzbrp5","type":"gapfill","x":-130,"y":553,"title":"Fill in the gaps","text":"number [2] ","image":"","w":183,"page":4,"locked":true},{"id":"bmxj5yapcgfu43","type":"gapfill","x":-147,"y":858,"title":"Fill in the gaps","text":"number [1] ","image":"","w":183,"page":4,"locked":true},{"id":"bmxj5yl4045ya7","type":"gapfill","x":1023,"y":570,"title":"Fill in the gaps","text":"number [4] ","image":"","w":183,"page":4,"locked":true},{"id":"bmxj5z4hlova4v","type":"gapfill","x":1030,"y":842,"title":"Fill in the gaps","text":"number [3] ","image":"","w":183,"page":4,"locked":true}]}};
+const RT = (function LBRuntime() {
+  const h = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const norm = s => String(s == null ? "" : s).trim().replace(/\s+/g, " ").toLowerCase();
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const isImg = s => { s = String(s || "").trim(); return /^data:image\//i.test(s) || /^https?:\/\/\S+\.(png|jpe?g|gif|webp|svg|avif)(\?\S*)?$/i.test(s); };
+const TASKS = ["dialogue", "quiz", "truefalse", "gapfill", "matching", "ordering", "sorting", "builder", "open"];
+
+const MOVABLE = ["heading", "text", "image", "sticky", "shape", "dialogue", "quiz", "truefalse", "gapfill", "matching", "ordering", "sorting", "builder", "open"];
+  const FIXED_H = ["image", "video", "embed", "sticky", "shape"];
+  const TITLES = { quiz: "Choose the answer", truefalse: "True or false?", gapfill: "Fill in the gaps", matching: "Match the pairs", ordering: "Put in order", sorting: "Sort into groups", builder: "Build the sentence", open: "Your answer" };
+
+  function ytId(url) { const m = String(url || "").match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : ""; }
+
+  function rich(text) {
+    return esc(text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+  }
+
+  function label(s) {
+    const n = h("span", "lb-lab");
+    if (isImg(s)) { const i = h("img"); i.src = String(s).trim(); i.alt = ""; i.draggable = false; n.appendChild(i); }
+    else n.textContent = s;
+    return n;
+  }
+
+  function btn(content, cls) {
+    const b = h("button", "lb-b" + (cls ? " " + cls : ""));
+    b.type = "button";
+    b.appendChild(label(content));
+    return b;
+  }
+
+  function mediaNode(url) {
+    const box = h("div", "lb-media");
+    const id = ytId(url);
+    if (id) {
+      const f = h("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + id;
+      f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.title = "Video";
+      box.appendChild(f);
+    } else if (/\.(mp4|webm|ogg)(\?|$)/i.test(url)) {
+      const v = h("video"); v.src = url; v.controls = true; box.appendChild(v);
+    } else {
+      const f = h("iframe"); f.src = url; f.title = "Video"; f.allowFullscreen = true; box.appendChild(f);
+    }
+    return box;
+  }
+
+  /* ---------- Render one block ---------- */
+  function renderBlock(b, mode, report) {
+    const w = h("div", "lb-block lb-" + b.type);
+    w.dataset.id = b.id;
+
+    if (b.type === "heading") {
+      const t = h("h" + (b.level || 2), "", b.text || "");
+      t.style.color = b.color || "";
+      t.style.textAlign = b.align || "left";
+      w.appendChild(t);
+    } else if (b.type === "text") {
+      const t = h("div", "lb-rich");
+      t.innerHTML = rich(b.text);
+      t.style.textAlign = b.align || "left";
+      w.appendChild(t);
+    } else if (b.type === "image") {
+      if (!b.src) w.appendChild(h("div", "lb-ph", "Image: paste a link, upload a file or press Ctrl+V"));
+      else {
+        const f = h("figure"); const i = h("img");
+        i.src = b.src; i.alt = b.caption || ""; i.draggable = false;
+        i.style.objectFit = b.fit || "contain";
+        i.onerror = () => i.replaceWith(h("div", "lb-ph", "This image could not be loaded."));
+        f.appendChild(i);
+        if (b.caption) f.appendChild(h("figcaption", "", b.caption));
+        w.appendChild(f);
+      }
+    } else if (b.type === "video") {
+      w.appendChild(b.url ? mediaNode(b.url) : h("div", "lb-ph", "Video: paste a YouTube or .mp4 link"));
+    } else if (b.type === "embed") {
+      if (!b.url) w.appendChild(h("div", "lb-ph", "Embed: paste a link from WordWall, LearningApps, Genially, Liveworksheets..."));
+      else {
+        const f = h("iframe");
+        f.src = b.url; f.title = b.title || "Embedded activity";
+        f.style.height = (b.h || 420) + "px";
+        f.allowFullscreen = true;
+        f.setAttribute("allow", "fullscreen; autoplay");
+        w.appendChild(f);
+      }
+    } else if (b.type === "sticky") {
+      const s = h("div", "lb-sticky", b.text || "");
+      s.style.background = b.color || "#fff176";
+      w.appendChild(s);
+    } else if (b.type === "shape") {
+      const s = h("div", "lb-shape-in"); s.style.background = b.color || "#dbe4ff"; w.appendChild(s);
+    } else if (b.type === "divider") {
+      w.appendChild(h("hr"));
+
+    } else if (TASKS.indexOf(b.type) >= 0) {
+      const card = h("div", "lb-card");
+      card.appendChild(h("div", "lb-card-h", b.title || TITLES[b.type]));
+      if (b.image) { const i = h("img", "lb-card-img"); i.src = b.image; i.alt = ""; i.draggable = false; i.onerror = () => i.remove(); card.appendChild(i); }
+      const body = h("div", "lb-card-b");
+      card.appendChild(body);
+      w.appendChild(card);
+      if (mode === "play") task(b, body, report || function () {});
+      else body.appendChild(h("div", "lb-muted", summary(b)));
+    }
+    return w;
+  }
+
+  function summary(b) {
+    const L = (x, n) => (x || []).length + " " + n;
+    switch (b.type) {
+        case "dialogue": return L(b.lines, "lines");
+
+      case "quiz": return (b.q || "") + "  — options: " + (b.options || []).join(" / ");
+      case "truefalse": return L(b.statements, "statements");
+      case "gapfill": return b.text || "";
+      case "matching": return L(b.pairs, "pairs");
+      case "ordering": return L(b.items, "items to order");
+      case "sorting": return L(b.items, "items") + " into " + (b.groups || []).join(" / ");
+      case "builder": return "Sentence: " + (b.sentence || "");
+      case "open": return b.q || "";
+    }
+    return "";
+  }
+
+  function dialogue(b, mode) {
+    const box = h("div", "lb-card");
+    if (b.title) box.appendChild(h("div", "lb-card-h", b.title));
+    const list = h("div", "lb-dl");
+    box.appendChild(list);
+    const colors = ["#4262ff", "#f08a24", "#16a37f", "#c2338a"];
+    const sides = {};
+    const lines = b.lines || [];
+    const nodes = lines.map(l => {
+      if (!(l.who in sides)) sides[l.who] = Object.keys(sides).length;
+      const k = sides[l.who];
+      const row = h("div", "lb-line" + (k % 2 ? " r" : ""));
+      const av = h("div", "lb-av", (l.who || "?").charAt(0).toUpperCase());
+      av.style.background = colors[k % colors.length];
+      const bub = h("div", "lb-bub");
+      bub.appendChild(h("span", "lb-who", l.who || ""));
+      bub.appendChild(document.createTextNode(l.text || ""));
+      row.append(av, bub);
+      return row;
+    });
+    if (mode === "play" && b.reveal && nodes.length) {
+      let shown = 1;
+      const more = h("button", "lb-b", "Next line");
+      more.type = "button";
+      const draw = () => {
+        list.replaceChildren(...nodes.slice(0, shown));
+        if (shown < nodes.length) list.appendChild(more);
+      };
+      more.onclick = () => { shown++; draw(); };
+      draw();
+    } else list.replaceChildren(...nodes);
+    return box;
+  }
+
+  /* ---------- Interactive tasks ---------- */
+  function task(b, body, report) {
+    const fb = h("div", "lb-fb");
+    const say = (t, g) => { fb.textContent = t; fb.className = "lb-fb" + (g === true ? " good" : g === false ? " bad" : ""); };
+    const st = { solved: false, mistakes: [] };
+    const miss = v => { st.mistakes.push(String(v)); report(b.id, { solved: false, mistakes: st.mistakes.slice() }); };
+    const done = extra => { st.solved = true; report(b.id, Object.assign({ solved: true, mistakes: st.mistakes.slice() }, extra || {})); };
+    const lock = c => c.querySelectorAll("button,input,select").forEach(x => { x.disabled = true; });
+
+    if (b.type === "quiz") {
+      body.appendChild(h("div", "lb-q", b.q || ""));
+      const row = h("div", "lb-row");
+      shuffle((b.options || []).map((t, i) => ({ t, i }))).forEach(o => {
+        const x = btn(o.t);
+        x.onclick = () => {
+          if (st.solved) return;
+          if (o.i === Number(b.answer)) { x.classList.add("ok"); lock(row); say("Correct!", true); done(); }
+          else { x.classList.add("bad"); x.disabled = true; say("Not quite. Try again.", false); miss(o.t); }
+        };
+        row.appendChild(x);
+      });
+      body.appendChild(row);
+    }
+
+    else if (b.type === "truefalse") {
+      const list = b.statements || [];
+      let ok = 0;
+      list.forEach(s => {
+        const row = h("div", "lb-tf");
+        row.appendChild(h("span", "", s.text));
+        [["True", true], ["False", false]].forEach(([t, v]) => {
+          const x = btn(t);
+          x.onclick = () => {
+            if (st.solved || x.disabled) return;
+            if (Boolean(s.ok) === v) {
+              x.classList.add("ok"); lock(row); ok++;
+              say("Correct!", true);
+              if (ok === list.length) { say("All statements checked!", true); done(); }
+            } else { x.classList.add("bad"); x.disabled = true; say("Not quite.", false); miss(s.text + " → " + t); }
+          };
+          row.appendChild(x);
+        });
+        body.appendChild(row);
+      });
+    }
+
+    else if (b.type === "gapfill") {
+      const line = h("div", "lb-gap");
+      const fields = [];
+      const re = /\[([^\]]+)\]|\{([^}]+)\}/g;
+      const text = String(b.text || "");
+      let last = 0, m;
+      while ((m = re.exec(text))) {
+        line.appendChild(document.createTextNode(text.slice(last, m.index)));
+        if (m[1] != null) {
+          const inp = h("input"); inp.autocomplete = "off"; inp.placeholder = "...";
+          fields.push({ el: inp, ok: m[1].split("|").map(norm) });
+          line.appendChild(inp);
+        } else {
+          const opts = m[2].split("|").map(s => s.trim()).filter(Boolean);
+          const sel = h("select");
+          sel.appendChild(h("option", "", "choose"));
+          sel.firstChild.value = "";
+          shuffle(opts).forEach(o => { const op = h("option", "", o); op.value = o; sel.appendChild(op); });
+          fields.push({ el: sel, ok: [norm(opts[0])] });
+          line.appendChild(sel);
+        }
+        last = re.lastIndex;
+      }
+      line.appendChild(document.createTextNode(text.slice(last)));
+      body.appendChild(line);
+      if (!fields.length) body.appendChild(h("div", "lb-muted", "Add [answer] or {right|wrong} to create gaps."));
+      else {
+        const c = h("button", "lb-b", "Check"); c.type = "button"; c.style.marginTop = "10px";
+        c.onclick = () => {
+          if (st.solved) return;
+          const bad = fields.filter(f => f.ok.indexOf(norm(f.el.value)) < 0);
+          fields.forEach(f => { f.el.style.borderColor = bad.indexOf(f) < 0 ? "#2fbf85" : "#e0657f"; });
+          if (!bad.length) { lock(body); say("Correct!", true); done(); }
+          else { say("Check the red gaps.", false); miss(bad.map(f => f.el.value || "(empty)").join(", ")); }
+        };
+        fields.forEach(f => f.el.addEventListener("keydown", e => { if (e.key === "Enter") c.click(); }));
+        body.appendChild(c);
+      }
+    }
+
+       else if (b.type === "matching") {
+      const pairs = b.pairs || [];
+      const pool = h("div", "lb-drag-pool");
+      const list = h("div", "lb-drop-list");
+      body.append(h("div", "lb-muted", "Drag a picture/card to the matching phrase (or tap card, then slot):"), pool, list);
+
+      let selectedIdx = -1, count = 0;
+      const cards = {}, slots = [];
+
+      const handleDrop = (idx, targetIdx) => {
+        const slot = slots[targetIdx];
+        if (!slot || st.solved || slot.classList.contains("ok") || idx < 0) return;
+        if (idx === targetIdx) {
+          slot.textContent = "";
+          slot.appendChild(label(pairs[idx].left));
+          slot.classList.add("ok");
+          cards[idx].style.display = "none";
+          selectedIdx = -1;
+          count++;
+          say("Matched!", true);
+          if (count === pairs.length) {
+            pool.style.display = "none";
+            say("All pictures matched!", true);
+            done();
+          }
+        } else {
+          slot.classList.add("bad");
+          setTimeout(() => slot.classList.remove("bad"), 450);
+          say("Not a match. Try again!", false);
+          miss((isImg(pairs[idx].left) ? "picture" : pairs[idx].left) + " → " + pairs[targetIdx].right);
+        }
+      };
+
+      shuffle(pairs.map((p, i) => ({ item: p.left, i }))).forEach(o => {
+        const card = h("div", "lb-drag-item");
+        card.appendChild(label(o.item));
+
+        card.addEventListener("pointerdown", e => {
+          if (st.solved || card.style.display === "none") return;
+          if (e.button !== 0 && e.pointerType === "mouse") return;
+          e.preventDefault();
+          e.stopPropagation();
+
+          const startX = e.clientX, startY = e.clientY;
+          let moved = false, ghost = null, lastOver = null;
+
+          const onMove = ev => {
+            if (!moved && Math.hypot(ev.clientX - startX, ev.clientY - startY) > 6) {
+              moved = true;
+              ghost = card.cloneNode(true);
+              ghost.style.cssText = "position:fixed;z-index:9999;pointer-events:none;opacity:0.9;transform:scale(1.06);box-shadow:0 10px 25px rgba(0,0,0,0.25);margin:0;";
+              document.body.appendChild(ghost);
+              card.style.opacity = "0.35";
+            }
+            if (moved && ghost) {
+              ghost.style.left = (ev.clientX - ghost.offsetWidth / 2) + "px";
+              ghost.style.top = (ev.clientY - ghost.offsetHeight / 2) + "px";
+              const under = document.elementFromPoint(ev.clientX, ev.clientY)?.closest(".lb-drop-slot");
+              if (lastOver && lastOver !== under) lastOver.classList.remove("over");
+              if (under) under.classList.add("over");
+              lastOver = under;
+            }
+          };
+
+          const onUp = ev => {
+            window.removeEventListener("pointermove", onMove);
+            window.removeEventListener("pointerup", onUp);
+            if (lastOver) lastOver.classList.remove("over");
+            if (ghost) ghost.remove();
+            card.style.opacity = "1";
+
+            if (moved) {
+              const under = document.elementFromPoint(ev.clientX, ev.clientY)?.closest(".lb-drop-slot");
+              if (under && under.dataset.idx != null) {
+                handleDrop(o.i, Number(under.dataset.idx));
+              }
+            } else {
+              // Обычный быстрый тап / клик (работает в два нажатия)
+              Object.values(cards).forEach(c => c.classList.remove("sel"));
+              selectedIdx = (selectedIdx === o.i) ? -1 : o.i;
+              if (selectedIdx >= 0) card.classList.add("sel");
+            }
+          };
+
+          window.addEventListener("pointermove", onMove);
+          window.addEventListener("pointerup", onUp);
+        });
+
+        cards[o.i] = card;
+        pool.appendChild(card);
+      });
+
+      pairs.forEach((p, targetIdx) => {
+        const row = h("div", "lb-drop-row");
+        const phrase = h("div", "");
+        phrase.style.fontWeight = "700";
+        phrase.appendChild(label(p.right));
+
+        const slot = h("div", "lb-drop-slot", "Drop here");
+        slot.dataset.idx = String(targetIdx);
+        slot.onclick = () => handleDrop(selectedIdx, targetIdx);
+
+        slots[targetIdx] = slot;
+        row.append(phrase, slot);
+        list.appendChild(row);
+      });
+    }
+
+
+
+    else if (b.type === "ordering") {
+      const items = (b.items || []).map((t, i) => ({ t, i }));
+      let order = shuffle(items);
+      for (let k = 0; k < 6 && items.length > 1 && order.every((o, i) => o.i === i); k++) order = shuffle(items);
+      const list = h("div");
+      const draw = () => {
+        list.replaceChildren();
+        order.forEach((o, pos) => {
+          const row = h("div", "lb-ord");
+          row.appendChild(h("span", "", (pos + 1) + ". " + o.t));
+          const up = h("button", "lb-b", "↑"), dn = h("button", "lb-b", "↓");
+          up.type = dn.type = "button";
+          up.disabled = st.solved || pos === 0; dn.disabled = st.solved || pos === order.length - 1;
+          up.onclick = () => { [order[pos - 1], order[pos]] = [order[pos], order[pos - 1]]; draw(); };
+          dn.onclick = () => { [order[pos + 1], order[pos]] = [order[pos], order[pos + 1]]; draw(); };
+          row.append(up, dn); list.appendChild(row);
+        });
+      };
+      draw();
+      const c = h("button", "lb-b", "Check"); c.type = "button"; c.style.marginTop = "8px";
+      c.onclick = () => {
+        if (st.solved) return;
+        if (order.every((o, i) => o.i === i)) { st.solved = true; draw(); c.disabled = true; say("Correct order!", true); done(); }
+        else { say("Not yet. Change the order and check again.", false); miss(order.map(o => o.t).join(" / ")); }
+      };
+      body.append(list, c);
+    }
+
+    else if (b.type === "sorting") {
+      const groups = (b.groups || []).filter(Boolean);
+      const items = b.items || [];
+      const placed = {};
+      let sel = -1;
+      const pool = h("div", "lb-row"), cols = h("div", "lb-cols");
+      cols.style.marginTop = "12px";
+      body.append(h("div", "lb-muted", "Choose an item, then click a group."), pool, cols);
+      const draw = () => {
+        pool.replaceChildren(); cols.replaceChildren();
+        items.forEach((it, i) => {
+          if (placed[i] != null) return;
+          const x = btn(it.text, sel === i ? "sel" : "");
+          x.onclick = () => { if (!st.solved) { sel = sel === i ? -1 : i; draw(); } };
+          pool.appendChild(x);
+        });
+        groups.forEach((g, gi) => {
+          const col = h("div", "lb-group");
+          const head = btn(g);
+          head.onclick = () => {
+            if (st.solved || sel < 0) return;
+            const it = items[sel];
+            if (norm(it.group) === norm(g)) {
+              placed[sel] = gi; sel = -1; say("Correct!", true);
+              if (Object.keys(placed).length === items.length) { say("Everything is sorted!", true); done(); }
+            } else { say("Not this group.", false); miss((isImg(it.text) ? "image" : it.text) + " → " + g); }
+            draw();
+          };
+          col.appendChild(head);
+          items.forEach((it, i) => { if (placed[i] === gi) { const c = h("div", "lb-chip"); c.appendChild(label(it.text)); col.appendChild(c); } });
+          cols.appendChild(col);
+        });
+      };
+      draw();
+    }
+
+    else if (b.type === "builder") {
+      const words = String(b.sentence || "").trim().split(/\s+/).filter(Boolean);
+      const zone = h("div", "lb-zone"), bank = h("div", "lb-row");
+      const chosen = [], btns = {};
+      const draw = () => {
+        zone.replaceChildren();
+        chosen.forEach((idx, pos) => {
+          const x = btn(words[idx], "sel");
+          x.onclick = () => { if (st.solved) return; chosen.splice(pos, 1); btns[idx].disabled = false; draw(); };
+          zone.appendChild(x);
+        });
+      };
+      const reset = () => { chosen.length = 0; Object.values(btns).forEach(x => { x.disabled = false; }); draw(); };
+      shuffle(words.map((w2, i) => ({ w2, i }))).forEach(t => {
+        const x = btn(t.w2);
+        x.onclick = () => {
+          if (st.solved || x.disabled) return;
+          chosen.push(t.i); x.disabled = true; draw();
+          if (chosen.length === words.length) {
+            const ans = chosen.map(i => words[i]).join(" ");
+            if (norm(ans) === norm(words.join(" "))) { lock(zone); lock(bank); say("Correct!", true); done(); }
+            else { say("Not quite. Try again.", false); miss(ans); setTimeout(reset, 800); }
+          }
+        };
+        btns[t.i] = x; bank.appendChild(x);
+      });
+      body.append(zone, bank);
+    }
+
+    else if (b.type === "open") {
+      body.appendChild(h("div", "lb-q", b.q || ""));
+      const ta = h("textarea", "lb-open"); ta.placeholder = "Type your answer...";
+      const s = h("button", "lb-b", "Save answer"); s.type = "button"; s.style.marginTop = "8px";
+      s.onclick = () => { if (!ta.value.trim()) return; done({ open: true, answer: ta.value.trim() }); say("Answer saved.", true); };
+      body.append(ta, s);
+    }
+    else if (b.type === "dialogue") {
+      const list = h("div", "lb-dl");
+      body.appendChild(list);
+      const colors = ["#4262ff", "#f08a24", "#16a37f", "#c2338a"];
+      const sides = {};
+      const lines = b.lines || [];
+      let step = 0, mistakesCount = 0;
+
+      function nextStep() {
+        if (step >= lines.length) {
+          say("Dialogue complete!", true);
+          done();
+          return;
+        }
+        const l = lines[step];
+        if (!(l.who in sides)) sides[l.who] = Object.keys(sides).length;
+        const k = sides[l.who];
+        const row = h("div", "lb-line" + (k % 2 ? " r" : ""));
+        const av = h("div", "lb-av", (l.who || "?").charAt(0).toUpperCase());
+        av.style.background = colors[k % colors.length];
+        const bub = h("div", "lb-bub");
+        bub.appendChild(h("span", "lb-who", l.who || ""));
+
+        const text = String(l.text || "").trim();
+        const choiceMatch = text.match(/^\{([^}]+)\}$/);
+
+        // Вариант А: Вся реплика — выбор логичного ответа {Верный|Ошибка 1|Ошибка 2}
+        if (choiceMatch) {
+          const opts = choiceMatch[1].split("|").map(s => s.trim()).filter(Boolean);
+          const correctText = opts[0];
+          const btnWrap = h("div", "lb-row");
+          btnWrap.style.marginTop = "6px";
+          shuffle(opts).forEach(opt => {
+            const x = btn(opt);
+            x.onclick = () => {
+              if (x.disabled) return;
+              if (norm(opt) === norm(correctText)) {
+                btnWrap.replaceChildren(document.createTextNode(correctText));
+                say("Great reply!", true);
+                step++;
+                setTimeout(nextStep, 350);
+              } else {
+                x.classList.add("bad");
+                x.disabled = true;
+                say("Not quite. Choose another reply.", false);
+                miss(l.who + ": " + opt);
+              }
+            };
+            btnWrap.appendChild(x);
+          });
+          bub.appendChild(btnWrap);
+          row.append(av, bub);
+          list.appendChild(row);
+        }
+        // Вариант Б: Реплика с пропущенным словом [слово]
+        else if (/\[([^\]]+)\]/.test(text)) {
+          const gapWrap = h("span", "lb-gap");
+          const fields = [];
+          const re = /\[([^\]]+)\]/g;
+          let last = 0, m;
+          while ((m = re.exec(text))) {
+            gapWrap.appendChild(document.createTextNode(text.slice(last, m.index)));
+            const inp = h("input"); inp.autocomplete = "off"; inp.placeholder = "..."; inp.style.width = "100px";
+            fields.push({ el: inp, ok: m[1].split("|").map(norm) });
+            gapWrap.appendChild(inp);
+            last = re.lastIndex;
+          }
+          gapWrap.appendChild(document.createTextNode(text.slice(last)));
+          const chk = h("button", "lb-b", "OK"); chk.type = "button"; chk.style.marginLeft = "6px"; chk.style.padding = "4px 10px";
+          chk.onclick = () => {
+            const bad = fields.filter(f => f.ok.indexOf(norm(f.el.value)) < 0);
+            fields.forEach(f => { f.el.style.borderColor = bad.indexOf(f) < 0 ? "#2fbf85" : "#e0657f"; });
+            if (!bad.length) {
+              fields.forEach(f => { f.el.disabled = true; });
+              chk.remove();
+              say("Correct!", true);
+              step++;
+              setTimeout(nextStep, 350);
+            } else {
+              say("Check the red word.", false);
+              miss(bad.map(f => f.el.value || "(empty)").join(", "));
+            }
+          };
+          fields.forEach(f => f.el.addEventListener("keydown", e => { if (e.key === "Enter") chk.click(); }));
+          bub.append(gapWrap, chk);
+          row.append(av, bub);
+          list.appendChild(row);
+        }
+        // Вариант В: Обычная реплика
+        else {
+          bub.appendChild(document.createTextNode(text));
+          row.append(av, bub);
+          list.appendChild(row);
+          step++;
+          if (b.reveal && step < lines.length && !/^\{/.test(lines[step].text.trim()) && !/\[/.test(lines[step].text)) {
+            const more = h("button", "lb-b", "Next line"); more.type = "button";
+            more.onclick = () => { more.remove(); nextStep(); };
+            list.appendChild(more);
+          } else {
+            nextStep();
+          }
+        }
+      }
+
+      if (lines.length) nextStep();
+    }
+
+    body.appendChild(fb);
+  }
+
+  /* ---------- Player ---------- */
+  function play(src, root, opts) {
+    opts = opts || {};
+    const doc = JSON.parse(JSON.stringify(src));
+    root.replaceChildren();
+    root.classList.add("lb-root");
+    root.style.setProperty("--lb-accent", doc.accent || "#4262ff");
+
+    const app = h("div", "lb-play");
+    const top = h("div", "lb-ph-top");
+    if (opts.onBack) { const bk = h("button", "lb-nav ghost", "Back"); bk.onclick = opts.onBack; top.appendChild(bk); }
+    top.appendChild(h("span", "lb-ph-title", doc.title || "Lesson"));
+    const prog = h("div", "lb-prog"); const bar = h("i"); prog.appendChild(bar);
+    top.appendChild(prog);
+    const area = h("div"); area.style.cssText = "flex:1;min-height:0;display:flex;flex-direction:column";
+    app.append(top, area);
+    root.appendChild(app);
+
+    const blocks = doc.blocks || [];
+    const tasks = blocks.filter(b => TASKS.indexOf(b.type) >= 0);
+    const graded = tasks.filter(b => b.type !== "open");
+    const results = {};
+    let student = "";
+    let cleanup = [];
+
+    const updateBar = () => {
+      const n = tasks.filter(t => results[t.id] && results[t.id].solved).length;
+      bar.style.width = (tasks.length ? n / tasks.length * 100 : 100) + "%";
+    };
+    const report = (id, info) => { results[id] = info; updateBar(); };
+
+    function finishButton() { const f = h("button", "lb-nav", "Finish"); f.onclick = finish; return f; }
+
+    function start() {
+      area.replaceChildren();
+      if (doc.kind === "board") startBoard();
+      else if (doc.layout === "steps") startSteps();
+      else startScroll();
+      updateBar();
+    }
+
+    function startScroll() {
+      const sc = h("div", "lb-scroll"), page = h("div", "lb-page");
+      blocks.forEach(b => page.appendChild(renderBlock(b, "play", report)));
+      const end = h("div"); end.style.textAlign = "center"; end.appendChild(finishButton());
+      page.appendChild(end);
+      sc.appendChild(page); area.appendChild(sc);
+      top.appendChild(finishButton());
+    }
+
+    function startSteps() {
+      const groups = []; let cur = [];
+      blocks.forEach(b => { cur.push(b); if (TASKS.indexOf(b.type) >= 0) { groups.push(cur); cur = []; } });
+      if (cur.length) groups.push(cur);
+      if (!groups.length) groups.push([]);
+      const cache = {};
+      let i = 0;
+      const sc = h("div", "lb-scroll"), page = h("div", "lb-page");
+      const nav = h("div"); nav.style.cssText = "display:flex;justify-content:space-between;gap:10px;margin-top:6px";
+      const back = h("button", "lb-nav ghost", "Back"), next = h("button", "lb-nav", "Next");
+      nav.append(back, next);
+      const counter = h("div", "lb-muted");
+      const show = () => {
+        if (!cache[i]) cache[i] = groups[i].map(b => renderBlock(b, "play", report));
+        page.replaceChildren(counter, ...cache[i], nav);
+        counter.textContent = "Step " + (i + 1) + " of " + groups.length;
+        back.disabled = i === 0;
+        next.textContent = i === groups.length - 1 ? "Finish" : "Next";
+        sc.scrollTop = 0;
+      };
+      back.onclick = () => { if (i > 0) { i--; show(); } };
+      next.onclick = () => { if (i < groups.length - 1) { i++; show(); } else finish(); };
+      sc.appendChild(page); area.appendChild(sc);
+      show();
+    }
+
+    function startBoard() {
+      const maxP = Math.max(0, ...blocks.map(b => b.page || 0));
+      let pageIdx = 0;
+      const cache = {};
+
+      const pBadge = h("span", "lb-muted");
+      pBadge.style.fontWeight = "700";
+      const back = h("button", "lb-nav ghost", "Back");
+      const next = h("button", "lb-nav", "Next");
+      top.append(pBadge, back, next);
+
+      function showBoardPage() {
+        area.replaceChildren();
+        const vp = h("div", "lb-board"), world = h("div", "lb-world");
+        vp.appendChild(world); area.appendChild(vp);
+        const cam = { x: 30, y: 30, s: 1 };
+        const apply = () => { world.style.transform = "translate(" + cam.x + "px," + cam.y + "px) scale(" + cam.s + ")"; };
+
+        if (!cache[pageIdx]) {
+          cache[pageIdx] = blocks.filter(b => (b.page || 0) === pageIdx).map(b => {
+            const n = renderBlock(b, "play", report);
+            n.style.left = (b.x || 0) + "px"; n.style.top = (b.y || 0) + "px"; n.style.width = (b.w || 360) + "px";
+            if (FIXED_H.indexOf(b.type) >= 0 && b.h) n.style.height = b.h + "px";
+            if (MOVABLE.indexOf(b.type) >= 0 && !b.locked) movable(n, b, () => cam.s);
+            return n;
+          });
+        }
+        cache[pageIdx].forEach(n => world.appendChild(n));
+
+        function movable(n, b, getScale) {
+          n.classList.add("lb-move");
+          let g = null;
+          n.addEventListener("pointerdown", e => {
+           if ((e.button !== 0 && e.pointerType === "mouse") || e.target.closest("button,input,select,textarea,.lb-card-b")) return;
+
+            e.stopPropagation(); e.preventDefault();
+            g = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x: b.x || 0, y: b.y || 0 };
+            n.setPointerCapture(e.pointerId);
+          });
+          n.addEventListener("pointermove", e => {
+            if (!g || e.pointerId !== g.id) return;
+            const s = getScale();
+            b.x = Math.round(g.x + (e.clientX - g.sx) / s); b.y = Math.round(g.y + (e.clientY - g.sy) / s);
+            n.style.left = b.x + "px"; n.style.top = b.y + "px";
+          });
+          const end = e => { if (g && e.pointerId === g.id) g = null; };
+          n.addEventListener("pointerup", end); n.addEventListener("pointercancel", end);
+        }
+
+        let pan = null;
+        vp.addEventListener("pointerdown", e => {
+          if (e.target !== vp && e.target !== world) return;
+          pan = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x: cam.x, y: cam.y };
+          vp.setPointerCapture(e.pointerId);
+        });
+        vp.addEventListener("pointermove", e => { if (pan && e.pointerId === pan.id) { cam.x = pan.x + e.clientX - pan.sx; cam.y = pan.y + e.clientY - pan.sy; apply(); } });
+        const endPan = e => { if (pan && e.pointerId === pan.id) pan = null; };
+        vp.addEventListener("pointerup", endPan); vp.addEventListener("pointercancel", endPan);
+
+        const zoom = (f, cx, cy) => {
+          const r = vp.getBoundingClientRect();
+          const x = cx == null ? r.width / 2 : cx - r.left, y = cy == null ? r.height / 2 : cy - r.top;
+          const s = Math.max(.2, Math.min(2.5, cam.s * f));
+          cam.x = x - (x - cam.x) * s / cam.s; cam.y = y - (y - cam.y) * s / cam.s; cam.s = s; apply();
+        };
+        vp.addEventListener("wheel", e => {
+          if (e.target.closest("textarea,input,select,iframe,.lb-card-b")) return;
+          e.preventDefault(); zoom(e.deltaY < 0 ? 1.1 : 1 / 1.1, e.clientX, e.clientY);
+        }, { passive: false });
+
+        const fit = () => {
+          const ns = Array.from(world.children); if (!ns.length) return;
+          let a = 1e9, bb = 1e9, c = -1e9, d = -1e9;
+          ns.forEach(n => { const x = n.offsetLeft, y = n.offsetTop; a = Math.min(a, x); bb = Math.min(bb, y); c = Math.max(c, x + n.offsetWidth); d = Math.max(d, y + n.offsetHeight); });
+          const s = Math.max(.2, Math.min(1.2, (vp.clientWidth - 60) / (c - a), (vp.clientHeight - 60) / (d - bb)));
+          cam.s = s; cam.x = (vp.clientWidth - (c - a) * s) / 2 - a * s; cam.y = (vp.clientHeight - (d - bb) * s) / 2 - bb * s; apply();
+        };
+        const zb = h("div", "lb-zoom");
+        [["-", () => zoom(1 / 1.2)], ["+", () => zoom(1.2)], ["Fit", fit]].forEach(([t, f]) => { const x = h("button", "lb-nav ghost", t); x.onclick = f; zb.appendChild(x); });
+        vp.appendChild(zb);
+
+        pBadge.textContent = "Page " + (pageIdx + 1) + "/" + (maxP + 1);
+        back.disabled = pageIdx === 0;
+        next.textContent = pageIdx === maxP ? "Finish" : "Next";
+        apply();
+        requestAnimationFrame(fit);
+      }
+
+      back.onclick = () => { if (pageIdx > 0) { pageIdx--; showBoardPage(); } };
+      next.onclick = () => {
+        if (pageIdx < maxP) { pageIdx++; showBoardPage(); }
+        else { pBadge.remove(); back.remove(); next.remove(); finish(); }
+      };
+
+      showBoardPage();
+    }
+
+
+    function finish() {
+const clean = graded.filter(t => results[t.id] && results[t.id].solved).length;
+      const mistakes = [];
+      const details = tasks.map(t => {
+        const r = results[t.id] || { solved: false, mistakes: [] };
+        mistakes.push(...r.mistakes);
+        return { title: t.title || TITLES[t.type], type: t.type, solved: !!r.solved, mistakes: r.mistakes, answer: r.answer || "" };
+      });
+      const attempt = { lesson: doc.title || "Lesson", student: student, score: clean, total: graded.length, mistakes: mistakes.join(", "), details: details, date: new Date().toISOString() };
+
+      area.replaceChildren();
+      Array.from(top.querySelectorAll(".lb-nav")).forEach(x => { if (x.textContent === "Finish") x.remove(); });
+      bar.style.width = "100%";
+      const c = h("div", "lb-center"), p = h("div", "lb-panel");
+      const pct = graded.length ? Math.round(clean / graded.length * 100) : 100;
+      p.append(h("h2", "", pct >= 80 ? "Great job!" : pct >= 50 ? "Good work!" : "Keep practising!"),
+        h("div", "lb-big", clean + " / " + graded.length),
+        h("div", "lb-muted", "Completed tasks" + (student ? " · " + student : "")));
+      const list = h("div", "lb-res");
+      details.forEach(d => list.appendChild(h("div", d.solved && !d.mistakes.length ? "y" : d.solved ? "" : "n",
+        d.title + ": " + (d.type === "open" ? (d.answer ? "answer saved" : "no answer") : !d.solved ? "not completed" : d.mistakes.length ? "solved after " + d.mistakes.length + " mistake(s)" : "correct"))));
+      const status = h("div", "lb-muted");
+      const again = h("button", "lb-nav", "Try again");
+      again.onclick = () => play(src, root, opts);
+      p.append(list, status, again);
+      c.appendChild(p); area.appendChild(c);
+
+      if (opts.onResult) opts.onResult(attempt);
+      if (opts.preview) { status.textContent = "Preview mode: results are not sent online."; return; }
+    const targetUrl = doc.resultsUrl || "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+   const body = new URLSearchParams({
+     name: attempt.lesson,
+     lesson: attempt.lesson,
+     student: attempt.student,
+     score: String(attempt.score),
+     total: String(attempt.total),
+     mistakes: attempt.mistakes,
+     details: JSON.stringify(details),
+     date: attempt.date
+   });
+   status.textContent = "Sending results...";
+   fetch(targetUrl, { method: "POST", mode: "no-cors", body: body })
+     .then(() => {
+       status.style.color = "#0b7a52";
+       status.textContent = "Results sent successfully! ✅";
+     })
+     .catch(() => {
+       status.style.color = "#b0244a";
+       status.textContent = "Could not send results. Check the internet connection.";
+     });
+    }
+
+    if (doc.askName) {
+      const c = h("div", "lb-center"), p = h("div", "lb-panel");
+      const inp = h("input"); inp.placeholder = "Your name";
+      const go = h("button", "lb-nav", "Start");
+      go.onclick = () => { student = inp.value.trim(); start(); };
+      inp.addEventListener("keydown", e => { if (e.key === "Enter") go.click(); });
+      p.append(h("h2", "", doc.title || "Lesson"), h("div", "lb-muted", "Enter your name to begin."), inp, h("br"), go);
+      c.appendChild(p); area.appendChild(c);
+    } else start();
+
+    return function destroy() { cleanup.forEach(f => f()); root.replaceChildren(); };
+  }
+
+  function playCollection(col, docs, root, opts) {
+    opts = opts || {};
+    root.replaceChildren();
+    root.classList.add("lb-root");
+    const app = h("div", "lb-play"), top = h("div", "lb-ph-top");
+    top.appendChild(h("span", "lb-ph-title", col.name || "Collection"));
+    const sc = h("div", "lb-scroll"), grid = h("div", "lb-grid");
+    docs.forEach(d => {
+      const t = h("button", "lb-tile", d.title || "Lesson");
+      t.appendChild(h("small", "", (d.kind === "board" ? "Board" : d.layout === "steps" ? "Test" : "Worksheet") + " · " + (d.blocks || []).filter(b => TASKS.indexOf(b.type) >= 0).length + " tasks"));
+      t.onclick = () => play(d, root, Object.assign({}, opts, { onBack: () => playCollection(col, docs, root, opts) }));
+      grid.appendChild(t);
+    });
+    sc.appendChild(grid); app.append(top, sc); root.appendChild(app);
+  }
+
+  return { renderBlock, play, playCollection, TASKS, FIXED_H, MOVABLE, TITLES, isImg };
+})();
+const root = document.getElementById("root");
+if (DATA.type === "collection") RT.playCollection(DATA.collection, DATA.docs, root, {});
+else RT.play(DATA.doc, root, {});
+</script>
+</body>
+</html>
