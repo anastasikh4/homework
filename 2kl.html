@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F1 Racing Mission — English Protocol</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Space+Mono:wght@400;700&family=Black+Ops+One&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --racing-red: #E10600;
+        --racing-yellow: #FFD166;
+        --racing-green: #16A34A;
+        --racing-blue: #0F172A;
+        --racing-sky: #2563EB;
+        --racing-pink: #DC2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        background-color: #F3F5F8;
+        background-image: radial-gradient(#D1D9E6 1px, transparent 1px);
+        background-size: 16px 16px;
+        color: var(--racing-blue);
+        font-family: 'Space Mono', monospace;
+        display: flex;
+        justify-content: center;
+        padding: 28px 16px 56px;
+        min-height: 100vh;
+    }
+
+    .page-wrapper {
+        width: 100%;
+        max-width: 760px;
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+    }
+
+    /* ================================================================
+       DARK TOP BANNER (matching the protocol layout)
+       ================================================================ */
+    .lap-banner {
+        background-color: #131C2E;
+        color: #FFFFFF;
+        padding: 18px 26px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        box-shadow: 0 6px 18px rgba(19, 28, 46, 0.14);
+    }
+
+    .lap-banner-title {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+
+    .protocol-tag {
+        background: #1E293B;
+        border: 1px solid #334155;
+        color: #38BDF8;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        white-space: nowrap;
+    }
+
+    /* ================================================================
+       PROGRESS BAR
+       ================================================================ */
+    .progress-track {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 999px;
+        height: 14px;
+        overflow: hidden;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--racing-red), #FF6B6B);
+        border-radius: 999px;
+        transition: width 0.35s ease;
+    }
+
+    /* ================================================================
+       MISSION CARD
+       ================================================================ */
+    .mission {
+        display: none;
+        background: #FFFFFF;
+        border-radius: 18px;
+        padding: 24px 26px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+        animation: cardIn 0.4s ease;
+    }
+
+    .mission.active { display: block; }
+
+    @keyframes cardIn {
+        from { opacity: 0; transform: translateY(12px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .task-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 1.02rem;
+        font-weight: 700;
+        color: #0F172A;
+        margin-bottom: 4px;
+    }
+
+    .blue-square {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        background-color: var(--racing-sky);
+        flex-shrink: 0;
+    }
+
+    .status {
+        display: inline-block;
+        background: var(--racing-yellow);
+        color: #6A4B00;
+        text-transform: uppercase;
+        font-family: 'Fredoka', sans-serif;
+        font-weight: 700;
+        font-size: 12px;
+        padding: 5px 14px;
+        border-radius: 999px;
+        letter-spacing: 1.2px;
+        margin: 10px 0 12px;
+    }
+
+    /* ================================================================
+       REAL PHOTOS (hotlinked from the internet)
+       ================================================================ */
+    .cam-img {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+        border: 4px solid var(--racing-red);
+        border-radius: 14px;
+        margin-bottom: 15px;
+        box-shadow: 0 8px 20px -8px rgba(225, 6, 0, 0.35);
+        background: linear-gradient(135deg, #FFE9B0, #B5E8FF);
+    }
+
+    /* ================================================================
+       SENTENCE + OPTIONS
+       ================================================================ */
+    .mission .task-line {
+        font-size: 0.94rem;
+        color: #64748B;
+        margin-bottom: 6px;
+    }
+
+    .mission .sentence {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        color: var(--racing-red);
+        font-weight: 700;
+        margin-bottom: 14px;
+    }
+
+    .option {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin: 10px 0;
+        padding: 14px 18px;
+        border: 2px solid #E2E8F0;
+        border-radius: 12px;
+        background: #F8FAFC;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        font-family: 'Space Mono', monospace;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--racing-blue);
+        position: relative;
+    }
+
+    .option:hover {
+        background: #EFF6FF;
+        border-color: #93C5FD;
+        transform: translateX(4px);
+    }
+
+    .option.is-correct {
+        background: #DCFCE7 !important;
+        border-color: var(--racing-green);
+        color: #15803D;
+        box-shadow: 0 3px 0 #A7E5BE;
+        transform: translateX(4px);
+    }
+    .option.is-correct::after {
+        content: "★ CORRECT!";
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: var(--racing-green);
+        color: #FFF;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-family: 'Fredoka', sans-serif;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .option.is-wrong {
+        background: #FEE2E2 !important;
+        border-color: var(--racing-pink);
+        color: #B91C1C;
+        box-shadow: 0 3px 0 #FCA5A5;
+        transform: translateX(4px);
+        animation: shake 0.5s ease;
+    }
+    .option.is-wrong::after {
+        content: "✗ WRONG!";
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: var(--racing-pink);
+        color: #FFF;
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-family: 'Fredoka', sans-serif;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .option.reveal-correct {
+        background: #FEF9C3 !important;
+        border-color: var(--racing-yellow);
+        box-shadow: 0 0 0 3px rgba(255, 209, 102, 0.5);
+    }
+    .option.reveal-correct::after {
+        content: "← The right one";
+        position: absolute;
+        right: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: var(--racing-yellow);
+        color: #6A4B00;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-family: 'Fredoka', sans-serif;
+        font-weight: 700;
+        font-size: 11px;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(4px); }
+        20%      { transform: translateX(-4px); }
+        40%      { transform: translateX(6px); }
+        60%      { transform: translateX(-4px); }
+        80%      { transform: translateX(4px); }
+    }
+
+    /* ================================================================
+       NEXT BUTTON + FEEDBACK
+       ================================================================ */
+    .btn-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .next-btn {
+        display: none;
+        margin-top: 14px;
+        padding: 12px 26px;
+        background: var(--racing-red);
+        color: #FFF;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-family: 'Fredoka', sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: 1.5px;
+        box-shadow: 0 4px 0 #A30400;
+        transition: all 0.15s ease;
+    }
+    .next-btn.show { display: inline-block; }
+    .next-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #A30400; }
+    .next-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #A30400; }
+
+    .feedback-line {
+        font-size: 0.92rem;
+        font-weight: 700;
+    }
+    .feedback-line.ok { color: var(--racing-green); }
+    .feedback-line.err { color: var(--racing-pink); }
+
+    /* ================================================================
+       FINAL SCREEN
+       ================================================================ */
+    #m_final {
+        text-align: center;
+        border: 2px solid var(--racing-green);
+        background: linear-gradient(135deg, #F0FDF4, #FFFFFF);
+    }
+
+    #m_final h2 {
+        font-family: 'Black Ops One', cursive;
+        color: var(--racing-green);
+        font-size: 38px;
+        margin: 10px 0;
+    }
+
+    #m_final p {
+        font-family: 'Fredoka', sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        letter-spacing: 1px;
+        color: #475569;
+    }
+
+    @media (max-width: 560px) {
+        .lap-banner-title { font-size: 0.95rem; }
+        .cam-img { height: 160px; }
+        .option { font-size: 14px; padding: 12px 14px; }
+        .option.is-correct::after,
+        .option.is-wrong::after,
+        .option.reveal-correct::after {
+            position: static;
+            display: block;
+            transform: none;
+            margin-top: 8px;
+            text-align: center;
+        }
+        #m_final h2 { font-size: 28px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <!-- TOP BANNER -->
+    <div class="lap-banner">
+        <div class="lap-banner-title">
+            <span>🏎️</span>
+            <span>LAP 5 · PIT-LANE LEXIS PROTOCOL</span>
+        </div>
+        <div class="protocol-tag" id="statusCounter">VERIFIED: 0 / 10 MISSIONS</div>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div id="missions-container">
+        <!-- Missions will be generated by JavaScript -->
+    </div>
+
+</div>
+
+<script>
+    // --- MANDATORY CONFIGURATION & RESULTS TRACKING ---
+    const TEST_NAME = "F1 Pit-Lane Lexis and Present Simple";
+    let userMistakes = [];
+    let score = 0;
+    let solvedMissions = 0;
+
+    // Quiz Data — lexis from LAP 3 (Driver's Daily Routine) and LAP 4 (Pit-Stop Sorting)
+    // Each mission uses a real internet photo (LoremFlickr serves real Flickr images;
+    // the ?lock=N parameter pins a specific photo so it never changes between reloads)
+    const quizData = [
+        {
+            id: 'm1',
+            status: '🪖 Helmet Check',
+            img: 'https://i.pinimg.com/736x/c1/fb/c1/c1fbc114dc978e3c46537b0e153a76eb.jpg',
+            alt: 'Racing driver in a helmet and visor',
+            sentence: '"Charles puts ________ his helmet and checks the visor before practice."',
+            options: ['on', 'in'],
+            correct: 'on'
+        },
+        {
+            id: 'm2',
+            status: '🕒 Team Routine',
+            img: 'https://i.pinimg.com/originals/e8/57/bd/e857bdd95b85a4e9caff6bb33422508c.jpg?nii=t',
+            alt: 'Alarm clock early in the morning',
+            sentence: '"He always wakes ________ early at 7 o\'clock before the race weekend."',
+            options: ['up', 'off'],
+            correct: 'up'
+        },
+        {
+            id: 'm3',
+            status: '💧 Team Garage',
+            img: 'https://avatars.mds.yandex.net/i?id=5661cadd2ccec43a85ab210bcd0cab1b_l-5219173-images-thumbs&n=13',
+            alt: 'Racing driver drinking water',
+            sentence: '"He drinks fresh water in the team ________ before the session starts."',
+            options: ['garage', 'kitchen'],
+            correct: 'garage'
+        },
+        {
+            id: 'm4',
+            status: '🎮 Free Time',
+            img: 'https://i.pinimg.com/736x/cb/bd/d1/cbbdd16fce46c7de2edfedccde36e835.jpg',
+            alt: 'Teenager playing video games',
+            sentence: '"Drivers ________ play video games before qualifying."',
+            options: ['do not', 'does not'],
+            correct: 'do not'
+        },
+        {
+            id: 'm5',
+            status: '🚴‍♂️ Fitness Training',
+            img: 'https://i.pinimg.com/736x/bb/b6/b0/bbb6b0c21047c9b9e662528aff32c3e9.jpg?nii=t',
+            alt: 'Cyclist training outdoors',
+            sentence: '"In summer, the mechanics do fitness training ________ bicycles with the pit crew."',
+            options: ['on', 'at'],
+            correct: 'on'
+        },
+        {
+            id: 'm6',
+            status: '🗣️ Race Strategy',
+            img: 'https://i.ytimg.com/vi/VTDoY4btrsk/maxresdefault.jpg',
+            alt: 'Team engineers at the pit wall',
+            sentence: '"They always talk ________ race strategy in the evening."',
+            options: ['about', 'on'],
+            correct: 'about'
+        },
+        {
+            id: 'm7',
+            status: '🛞 Tyre Check',
+            img: 'https://cs19.pikabu.ru/s/2025/12/06/22/fgqexgge_s.jpg',
+            alt: 'Formula 1 car tyres at a pit stop',
+            sentence: '"The pit crew always checks the ________ before the race."',
+            options: ['tyres', 'pillows'],
+            correct: 'tyres'
+        },
+        {
+            id: 'm8',
+            status: '🧤 Pit-Stop Rules',
+            img: 'https://yandex-images.clstorage.net/1Dc0X0364/f69cabz-0W/2WOeAWfT500ByUkZ6dgaxG3wLK6IDe39_1i28HDu8Jt5X-cg2e0zeJ5j_jYJyJxDRbUWoYTjJ5qzSCairoWkRMk03E0jlPsUXI5WTeHbH8ZwrW-_lFfpoOUa6q045v-TeViNTa7NRBPmBdRDI7OBG12mVs_op331zjQxx-yRhDzLabwuXcGRThXtHzHewBPUU4wMu4hE0br8SMCXKZ_L_x0NlWiG2m8J-TTwayywuTQVmEXBxctu5NgNAPjtrYMP6nafLV_OrEoV0B4L-8wz-Hy_FbyXW96O3F7jrya82cQOLYN4v-5UDdAz-lE4h5k5GZFq9PHqR_zpCx3h9LOyH-plpA5ky4BmB_QBB_rkMNFXkyWFr1L2qOF926oujfLpDSGfZ5j1YBnDHNpDI7CJKRuCQcbYxH_o_QsN0vSGkBLrcY0heOmbYij_DC3b0QvbcoYSsaRYwLXYfeSXGLXo-iIRhEeO_E8YyhDLSwSWkDARl3nx3MBZ6-QQDv30jYE-2XKGCEXJj2o_2Qo6zdgH2WW8G6WYV8yy1UrMuDKZ6NwdOoNohN5_JegY_HIevrsNH7xI-N3kesz8LBfv9qmsOe14pwJ58a1sNsstOv_MDuVRvw6jqW_Ou9p36ZAmkvzUICqwa4X5Ui_iDcx2AayNNB-QSdjR42fL6Dgx2umvjBPIU5IITearVxbqEQLO5zDTfZ8RjJtF0ab5TNqTMYnJ9g8lkFak624H-xPFbRytrjQrnGf00f14_-YuP87bsqcPwUqbJ1Hko2oC6BIEzvE302W3Dr6PQ_Sy4F7AlQW3yPs5MaZ1u_5RLes19WkZkpkMFYdM3OHVeevnLTLc7auzEeRNvTJzy5pwFs42FO70OOVWuji5uVblsP1F4Jggk_D-HR-mc6fBSBnYBvBzPaugAj-9a8Xw4HrUzBIz9MqomgbobLwqcceKSwzbDRHexiTqWIkgpItp0pHeeuSDI7o',
+            alt: 'Racing gloves on a steering wheel',
+            sentence: '"The mechanics put ________ their gloves during every pit stop."',
+            options: ['on', 'up'],
+            correct: 'on'
+        },
+        {
+            id: 'm9',
+            status: '📻 Team Radio',
+            img: 'https://i.pinimg.com/736x/b3/6d/e9/b36de9f36effc6e60fe7197e26a232a2.jpg',
+            alt: 'Engineer with a headset on the pit wall',
+            sentence: '"The driver listens ________ the engineer on the team radio."',
+            options: ['to', 'at'],
+            correct: 'to'
+        },
+        {
+            id: 'm10',
+            status: '🔧 Pit-Lane Discipline',
+            img: 'https://lh6.googleusercontent.com/-6QVGLsKZH-E/Tqb1oophJxI/AAAAAAAAJUo/7THE-zyMUnw/s0/alonso_facepalm_stella_fp2_jap11.jpg',
+            alt: 'Mechanic toolbox with tools',
+            sentence: '"The team _____ it when mechanics leave rubbish on the track."',
+            options: ['hates', 'likes'],
+            correct: 'hates'
+        }
+    ];
+
+    const totalQuestions = quizData.length;
+    let currentIndex = 0;
+    let answered = false;
+
+    // Utility to shuffle arrays (Fisher-Yates)
+    function shuffleArray(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    // Progress bar + status counter
+    function updateProtocolStatus() {
+        document.getElementById('statusCounter').textContent =
+            `VERIFIED: ${solvedMissions} / ${totalQuestions} MISSIONS`;
+        const pct = Math.round((solvedMissions / totalQuestions) * 100);
+        document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    // Build the DOM dynamically with mixed-up options
+    function renderMissions() {
+        const container = document.getElementById('missions-container');
+
+        quizData.forEach((data, index) => {
+            const shuffledOptions = shuffleArray(data.options);
+
+            const missionDiv = document.createElement('div');
+            missionDiv.className = `mission ${index === 0 ? 'active' : ''}`;
+            missionDiv.id = data.id;
+            missionDiv.dataset.correct = data.correct;
+
+            let optionsHTML = '';
+            shuffledOptions.forEach(opt => {
+                optionsHTML += `<button class="option" data-answer="${opt}">${opt}</button>\n`;
+            });
+
+            missionDiv.innerHTML = `
+                <div class="task-heading">
+                    <span class="blue-square"></span>
+                    <span>Mission ${index + 1} / ${totalQuestions}</span>
+                </div>
+                <span class="status">${data.status}</span>
+                ${data.img ? `<img class="cam-img" src="${data.img}" alt="${data.alt || 'F1'}" loading="lazy">` : ''}
+                <p class="task-line">Complete the rule:</p>
+                <p class="sentence">${data.sentence}</p>
+                ${optionsHTML}
+                <div class="btn-row">
+                    <button class="next-btn" onclick="nextMission()">NEXT MISSION →</button>
+                    <span class="feedback-line" id="fb_${data.id}"></span>
+                </div>
+            `;
+
+            container.appendChild(missionDiv);
+        });
+
+        // Add final screen
+        const finalDiv = document.createElement('div');
+        finalDiv.className = 'mission';
+        finalDiv.id = 'm_final';
+        finalDiv.innerHTML = `
+            <h2>🏁 F1 MASTER PROTOCOL 🏁</h2>
+            <p>ALL MISSIONS COMPLETE</p>
+            <p id="score-display" style="font-size: 24px; color: var(--racing-red); margin: 10px 0;">Score: 0 / ${totalQuestions}</p>
+            <p id="result-msg" style="display: none; color: var(--racing-green); margin-top: 15px;">Results sent successfully! ✅</p>
+            <button class="next-btn show" onclick="location.reload()" style="margin-top: 20px;">REBOOT RACE 🔁</button>
+        `;
+        container.appendChild(finalDiv);
+
+        attachEventListeners();
+        updateProtocolStatus();
+    }
+
+    function attachEventListeners() {
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', (e) => {
+                const mission = e.target.closest('.mission');
+                if (!mission || answered) return;
+                answered = true;
+
+                const chosenAnswer = option.dataset.answer;
+                const correctAnswer = mission.dataset.correct;
+                const isCorrect = chosenAnswer === correctAnswer;
+                const fb = document.getElementById('fb_' + mission.id);
+
+                // Disable further clicks on this mission
+                mission.querySelectorAll('.option').forEach(btn => {
+                    btn.style.cursor = 'default';
+                    btn.style.pointerEvents = 'none';
+                });
+
+                // Mark the chosen option
+                if (isCorrect) {
+                    score++;
+                    solvedMissions++;
+                    option.classList.add('is-correct');
+                    fb.textContent = '✅ Great driving! Lap verified.';
+                    fb.className = 'feedback-line ok';
+                } else {
+                    // MANDATORY: Track wrong choice
+                    userMistakes.push(chosenAnswer);
+
+                    option.classList.add('is-wrong');
+                    fb.textContent = '❌ Pit-stop error. The right answer is highlighted below.';
+                    fb.className = 'feedback-line err';
+
+                    // Also reveal the correct option
+                    const correctBtn = mission.querySelector(`.option[data-answer="${correctAnswer}"]`);
+                    if (correctBtn) correctBtn.classList.add('reveal-correct');
+                }
+
+                // Show the Next button + update progress
+                const nextBtn = mission.querySelector('.next-btn');
+                if (nextBtn) nextBtn.classList.add('show');
+                updateProtocolStatus();
+            });
+        });
+    }
+
+    function nextMission() {
+        const missions = document.querySelectorAll('.mission');
+        missions[currentIndex].classList.remove('active');
+        currentIndex++;
+
+        if (currentIndex < missions.length) {
+            missions[currentIndex].classList.add('active');
+            answered = false;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // If we just arrived at the final screen
+            if (missions[currentIndex].id === 'm_final') {
+                document.getElementById('score-display').textContent = `Score: ${score} / ${totalQuestions}`;
+                sendResultsToGoogle();
+            }
+        }
+    }
+
+    // --- MANDATORY GOOGLE SHEETS INTEGRATION ---
+    async function sendResultsToGoogle() {
+        const url = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+
+        const params = new URLSearchParams({
+            name: TEST_NAME,
+            score: score,
+            total: totalQuestions,
+            mistakes: userMistakes.join(', ')
+        });
+
+        try {
+            await fetch(url, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: params.toString()
+            });
+
+            // Show success message on final screen
+            const msgEl = document.getElementById('result-msg');
+            if (msgEl) msgEl.style.display = 'block';
+        } catch (error) {
+            console.error("Error sending results:", error);
+        }
+    }
+
+    // Initialize the quiz on page load
+    window.onload = renderMissions;
+</script>
+
+</body>
+</html>
