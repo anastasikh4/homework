@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Singular & Plural Nouns Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --primary: #10b981;
+        --primary-dark: #059669;
+        --primary-light: #ecfdf5;
+        --bg-gradient: linear-gradient(135deg, #065f46, #10b981);
+        --card-bg: #ffffff;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --success: #16a34a;
+        --success-bg: #bbf7d0;
+        --error: #dc2626;
+        --error-bg: #fecaca;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Nunito', sans-serif;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        background: var(--bg-gradient);
+        background-attachment: fixed;
+        color: var(--text-main);
+        text-align: center;
+        padding: 20px;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        background: var(--card-bg);
+        border-radius: 24px;
+        padding: 30px;
+        width: 100%;
+        max-width: 550px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        border: 5px solid var(--primary-light);
+        animation: bounceIn 0.5s ease-out;
+    }
+
+    @keyframes bounceIn {
+        0% { transform: scale(0.9); opacity: 0; }
+        50% { transform: scale(1.02); }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+        color: var(--primary);
+        font-size: 2rem;
+        font-weight: 900;
+        margin-bottom: 10px;
+    }
+
+    h3 {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        margin-bottom: 25px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 800;
+        background: #f0fdf4;
+        display: inline-block;
+        padding: 8px 16px;
+        border-radius: 12px;
+    }
+
+    #area {
+        margin-bottom: 25px;
+        min-height: 150px;
+    }
+
+    .question-text {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--text-main);
+        margin-bottom: 25px;
+        line-height: 1.4;
+    }
+
+    button {
+        padding: 16px 32px;
+        margin: 8px;
+        border-radius: 16px;
+        border: 3px solid var(--primary);
+        border-bottom: 6px solid var(--primary-dark);
+        background: var(--primary-light);
+        font-weight: 800;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: all 0.1s ease;
+        color: var(--text-main);
+        font-family: inherit;
+        min-width: 120px;
+    }
+
+    button:hover:not(:disabled) {
+        background: #d1fae5;
+        transform: translateY(-2px);
+    }
+
+    button:active:not(:disabled) {
+        transform: translateY(4px);
+        border-bottom-width: 2px;
+    }
+
+    button:disabled {
+        cursor: default;
+    }
+
+    .ok {
+        background: var(--success-bg) !important;
+        border-color: var(--success) !important;
+        color: var(--success) !important;
+        animation: pulse 0.3s;
+    }
+
+    .bad {
+        background: var(--error-bg) !important;
+        border-color: var(--error) !important;
+        color: var(--error) !important;
+        animation: shake 0.4s;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-6px); }
+        75% { transform: translateX(6px); }
+    }
+
+    .final-screen h2 {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 15px;
+    }
+
+    .final-screen p {
+        font-size: 1.4rem;
+        font-weight: 800;
+        margin-bottom: 25px;
+    }
+
+    .play-again-btn {
+        background: var(--primary);
+        color: white;
+        border-bottom-color: var(--primary-dark);
+        font-size: 1.3rem;
+        padding: 16px 40px;
+    }
+
+    .play-again-btn:hover {
+        background: var(--primary-dark);
+    }
+
+    #res {
+        font-weight: 800;
+        font-size: 1.1rem;
+        margin-top: 15px;
+        min-height: 25px;
+    }
+
+    @media (max-width: 480px) {
+        .card { padding: 20px; }
+        button { padding: 14px 20px; font-size: 1.1rem; }
+        .question-text { font-size: 1.2rem; }
+    }
+</style>
+</head>
+<body>
+<div class="card">
+    <h1>Singular & Plural! 🐾</h1>
+    <h3 id="sub">Stage 1 - Choose the right word</h3>
+    <div id="area"></div>
+    <div id="res"></div>
+</div>
+
+<script>
+    const TEST_NAME = "A0+ Singular & Plural Nouns Quiz";
+    let userMistakes = [];
+    let score = 0;
+    const total = 10;
+
+    // Stage 1 Data (5 questions)
+    const stage1Questions = [
+        { 
+            text: "I see a tall <span style='color:#10b981'>___</span>. 🧍‍♂️", 
+            options: ["man", "men"], 
+            correct: "man" 
+        },
+        { 
+            text: "Two <span style='color:#10b981'>___</span> are here. 👩‍👩", 
+            options: ["woman", "women"], 
+            correct: "women" 
+        },
+        { 
+            text: "This <span style='color:#10b981'>___</span> is happy. 👦", 
+            options: ["child", "children"], 
+            correct: "child" 
+        },
+        { 
+            text: "Many <span style='color:#10b981'>___</span> are at school. 🏫", 
+            options: ["child", "children"], 
+            correct: "children" 
+        },
+        { 
+            text: "Look at my left <span style='color:#10b981'>___</span>. 🦶", 
+            options: ["foot", "feet"], 
+            correct: "foot" 
+        }
+    ];
+
+    // Stage 2 Data (5 questions)
+    const stage2Questions = [
+        { 
+            text: "My <span style='color:#10b981'>___</span> are cold. 🥶", 
+            options: ["foot", "feet"], 
+            correct: "feet" 
+        },
+        { 
+            text: "A <span style='color:#10b981'>___</span> is white. 🦷", 
+            options: ["tooth", "teeth"], 
+            correct: "tooth" 
+        },
+        { 
+            text: "I brush my <span style='color:#10b981'>___</span> every day. 🪥", 
+            options: ["tooth", "teeth"], 
+            correct: "teeth" 
+        },
+        { 
+            text: "She has nice, short <span style='color:#10b981'>___</span>. 💇‍♀️", 
+            options: ["hair", "head"], 
+            correct: "hair" 
+        },
+        { 
+            text: "Three <span style='color:#10b981'>___</span> are playing football. ⚽", 
+            options: ["man", "men"], 
+            correct: "men" 
+        }
+    ];
+
+    let currentStage = 1;
+    let currentIndex = 0;
+
+    function shuffle(a) {
+        a = a.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function startStage1() {
+        if (currentIndex >= stage1Questions.length) {
+            toDialogue();
+            return;
+        }
+
+        document.getElementById('sub').innerText = `Stage 1 - Question ${currentIndex + 1} of 5`;
+        const area = document.getElementById('area');
+        const q = stage1Questions[currentIndex];
+
+        area.innerHTML = `<p class="question-text">${q.text}</p>`;
+        
+        const btnContainer = document.createElement('div');
+        const shuffledOpts = shuffle(q.options);
+
+        shuffledOpts.forEach(opt => {
+            const b = document.createElement('button');
+            b.innerText = opt;
+            b.onclick = () => pick(b, opt === q.correct);
+            btnContainer.appendChild(b);
+        });
+        
+        area.appendChild(btnContainer);
+    }
+
+    function pick(btn, isCorrect) {
+        const allBtns = document.querySelectorAll('#area button');
+        allBtns.forEach(b => b.disabled = true);
+
+        if (isCorrect) {
+            btn.classList.add('ok');
+            score++;
+            setTimeout(() => {
+                currentIndex++;
+                startStage1();
+            }, 800);
+        } else {
+            btn.classList.add('bad');
+            userMistakes.push(btn.innerText);
+            
+            allBtns.forEach(b => {
+                if (b.innerText === stage1Questions[currentIndex].correct) {
+                    b.classList.add('ok');
+                }
+            });
+
+            setTimeout(() => {
+                currentIndex++;
+                startStage1();
+            }, 1500);
+        }
+    }
+
+    function toDialogue() {
+        currentStage = 2;
+        currentIndex = 0;
+        startStage2();
+    }
+
+    function startStage2() {
+        if (currentIndex >= stage2Questions.length) {
+            finish();
+            return;
+        }
+
+        document.getElementById('sub').innerText = `Stage 2 - Question ${currentIndex + 1} of 5`;
+        const area = document.getElementById('area');
+        const q = stage2Questions[currentIndex];
+
+        area.innerHTML = `<p class="question-text">${q.text}</p>`;
+        
+        const btnContainer = document.createElement('div');
+        const shuffledOpts = shuffle(q.options);
+
+        shuffledOpts.forEach(opt => {
+            const b = document.createElement('button');
+            b.innerText = opt;
+            b.onclick = () => ans(b, opt === q.correct);
+            btnContainer.appendChild(b);
+        });
+        
+        area.appendChild(btnContainer);
+    }
+
+    function ans(btn, isCorrect) {
+        const allBtns = document.querySelectorAll('#area button');
+        allBtns.forEach(b => b.disabled = true);
+
+        if (isCorrect) {
+            btn.classList.add('ok');
+            score++;
+            setTimeout(() => {
+                currentIndex++;
+                startStage2();
+            }, 800);
+        } else {
+            btn.classList.add('bad');
+            userMistakes.push(btn.innerText);
+            
+            allBtns.forEach(b => {
+                if (b.innerText === stage2Questions[currentIndex].correct) {
+                    b.classList.add('ok');
+                }
+            });
+
+            setTimeout(() => {
+                currentIndex++;
+                startStage2();
+            }, 1500);
+        }
+    }
+
+    function finish() {
+        document.getElementById('sub').innerText = "Quiz Complete!";
+        const area = document.getElementById('area');
+        area.innerHTML = `
+            <div class="final-screen">
+                <h2>🏆 GREAT JOB!</h2>
+                <p>Your Score: ${score} / ${total}</p>
+                <button class="play-again-btn" onclick="location.reload()">PLAY AGAIN</button>
+            </div>
+        `;
+        sendResultsToGoogle();
+    }
+
+    function sendResultsToGoogle() {
+        const p = new URLSearchParams({
+            name: TEST_NAME,
+            score: score,
+            total: total,
+            mistakes: userMistakes.join(', ')
+        });
+
+        document.getElementById('res').innerHTML = '<span style="color: #64748b;">Sending results...</span>';
+
+        fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec", {
+            method: "POST",
+            mode: 'no-cors',
+            body: p
+        }).then(() => {
+            document.getElementById('res').innerHTML = '<span style="color: #16a34a; font-weight: bold;">Results request sent ✅</span>';
+        }).catch(() => {
+            document.getElementById('res').innerHTML = '<span style="color: #dc2626; font-weight: bold;">Failed to send results ❌</span>';
+        });
+    }
+
+    // Start the game
+    startStage1();
+</script>
+</body>
+</html>

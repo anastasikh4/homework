@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fill in the Blank: Saying Goodbye</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #58CC02;
+            --primary-dark: #46A302;
+            --primary-light: #D7FFB8;
+            
+            --secondary: #1CB0F6;
+            --secondary-dark: #1899D6;
+            
+            --error: #FF4B4B;
+            --error-dark: #EA2B2B;
+            --error-light: #FFDFE0;
+            
+            --accent: #FFC800;
+            --accent-dark: #E6A800;
+            
+            --text-main: #1E293B;
+            --text-light: #64748B;
+            --bg-color: #F0F4F8;
+            --card-bg: #FFFFFF;
+            --border-color: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Animated Background */
+        body {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 50%, #fbc2eb 100%);
+            background-size: 200% 200%;
+            animation: gradientBG 10s ease infinite;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #app {
+            width: 100%;
+            max-width: 600px;
+            background-color: var(--card-bg);
+            border-radius: 28px;
+            padding: 28px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), 0 0 0 4px rgba(255,255,255,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            position: relative;
+            width: 100%;
+            height: 20px;
+            background-color: var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 35px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #89E219);
+            width: 0%;
+            border-radius: 10px;
+            transition: width 0.4s ease;
+            position: relative;
+        }
+
+        /* Bouncing star on progress bar */
+        .progress-star {
+            position: absolute;
+            top: -12px;
+            left: 0%;
+            font-size: 24px;
+            transition: left 0.4s ease;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+            animation: bounceStar 1s infinite alternate;
+        }
+
+        @keyframes bounceStar {
+            from { transform: translateY(0); }
+            to { transform: translateY(-4px); }
+        }
+
+        /* Screens */
+        .screen {
+            display: none;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Quiz Content */
+        .question-number {
+            font-size: 15px;
+            color: var(--text-light);
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-align: center;
+        }
+
+        .hint-text {
+            font-size: 19px;
+            color: var(--secondary);
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-align: center;
+            background: #E0F2FE;
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 12px;
+            width: 100%;
+        }
+
+        .question-text {
+            font-size: 26px;
+            font-weight: 900;
+            line-height: 1.5;
+            margin-bottom: 35px;
+            text-align: center;
+            color: var(--text-main);
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Glowing Blank */
+        .blank {
+            background: #FFF9C4;
+            color: var(--accent-dark);
+            border: 2px dashed var(--accent);
+            padding: 4px 20px;
+            margin: 0 8px;
+            min-width: 80px;
+            display: inline-block;
+            border-radius: 12px;
+            box-shadow: 0 4px 0 rgba(255, 200, 0, 0.3);
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .option-btn {
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-bottom: 5px solid var(--border-color);
+            border-radius: 18px;
+            padding: 16px 20px;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.1s ease;
+            outline: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Custom A, B, C, D badges */
+        .option-btn::before {
+            content: attr(data-label);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: var(--bg-color);
+            color: var(--text-light);
+            border-radius: 8px;
+            font-weight: 900;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background-color: #F8FAFC;
+            border-color: #CBD5E1;
+            transform: translateY(-2px);
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        /* Feedback States */
+        .option-btn.correct {
+            background-color: var(--primary-light);
+            border-color: var(--primary);
+            border-bottom-color: var(--primary-dark);
+            color: var(--primary-dark);
+            animation: pulseGreen 0.4s;
+        }
+        
+        .option-btn.correct::before {
+            background: var(--primary);
+            color: white;
+            content: "✓";
+        }
+
+        .option-btn.incorrect {
+            background-color: var(--error-light);
+            border-color: var(--error);
+            border-bottom-color: var(--error-dark);
+            color: var(--error-dark);
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        .option-btn.incorrect::before {
+            background: var(--error);
+            color: white;
+            content: "✗";
+        }
+
+        @keyframes pulseGreen {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0); }
+            20%, 80% { transform: translate3d(4px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+            40%, 60% { transform: translate3d(6px, 0, 0); }
+        }
+
+        /* Result Screen */
+        .result-screen {
+            text-align: center;
+            padding: 10px 0;
+        }
+        
+        .result-icon {
+            font-size: 90px;
+            margin-bottom: 20px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .result-title {
+            font-size: 34px;
+            font-weight: 900;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            text-shadow: 0 2px 0 #E0F2FE;
+        }
+
+        .result-score {
+            font-size: 26px;
+            color: var(--text-light);
+            font-weight: 800;
+            margin-bottom: 30px;
+            background: var(--bg-color);
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 20px;
+        }
+
+        .btn-restart {
+            background-color: var(--secondary);
+            border: none;
+            border-bottom: 5px solid var(--secondary-dark);
+            color: white;
+            padding: 18px 40px;
+            font-size: 20px;
+            font-weight: 900;
+            border-radius: 18px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.1s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 15px rgba(28, 176, 246, 0.3);
+        }
+
+        .btn-restart:active {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            z-index: 999;
+            border-radius: 2px;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            #app { padding: 20px; border-radius: 20px; }
+            .question-text { font-size: 22px; }
+            .option-btn { font-size: 16px; padding: 14px 16px; }
+            .result-title { font-size: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <!-- Progress Bar -->
+        <div class="progress-wrapper">
+            <div class="progress-bar" id="progress-bar"></div>
+            <div class="progress-star" id="progress-star">⭐</div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen active">
+            <div class="question-number" id="question-number">Question 1 of 10</div>
+            <div class="hint-text" id="hint-text">Loading...</div>
+            <div class="question-text" id="question-text"></div>
+            <div class="options-container" id="options-container"></div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <div class="result-screen">
+                <div class="result-icon" id="result-icon">🏆</div>
+                <h1 class="result-title" id="result-title">Great Job!</h1>
+                <p class="result-score" id="result-score">10 / 10</p>
+                <button class="btn-restart" onclick="startQuiz()">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data based on the provided phrases
+        const quizData = [
+            { ru: "Я буду так по тебе скучать.", en: "I will ___ you so much.", answer: "miss" },
+            { ru: "Мне было так весело с тобой.", en: "I had so much ___ with you.", answer: "fun" },
+            { ru: "Давайте поддерживать связь.", en: "Let's keep in ___.", answer: "touch" },
+            { ru: "Не могу поверить, что ты уезжаешь.", en: "I can't ___ that you're leaving.", answer: "believe" },
+            { ru: "Тусоваться у бассейна.", en: "___ out at the swimming pool.", answer: "Hanging" },
+            { ru: "Я этого не забуду.", en: "I won't ___ it.", answer: "forget" },
+            { ru: "Мы снова встретимся.", en: "We'll ___ again.", answer: "meet" },
+            { ru: "Я вернусь следующим летом.", en: "I'll come ___ next summer.", answer: "back" },
+            { ru: "Пора идти.", en: "It's ___ to go.", answer: "time" },
+            { ru: "Спасибо за всё. Берегите себя!", en: "Thanks for everything. Take ___!", answer: "care" }
+        ];
+
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let score = 0;
+        let canClick = true;
+
+        // DOM Elements
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const questionNumber = document.getElementById('question-number');
+        const hintText = document.getElementById('hint-text');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const progressBar = document.getElementById('progress-bar');
+        const progressStar = document.getElementById('progress-star');
+        const resultScore = document.getElementById('result-score');
+        const resultTitle = document.getElementById('result-title');
+        const resultIcon = document.getElementById('result-icon');
+
+        // Fisher-Yates Shuffle
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function startQuiz() {
+            // Remove confetti if restarting
+            document.querySelectorAll('.confetti').forEach(e => e.remove());
+
+            currentQuestions = shuffleArray(quizData);
+            currentIndex = 0;
+            score = 0;
+            canClick = true;
+
+            quizScreen.classList.add('active');
+            resultScreen.classList.remove('active');
+            
+            updateProgress(0);
+            loadQuestion();
+        }
+
+        function updateProgress(percent) {
+            progressBar.style.width = `${percent}%`;
+            progressStar.style.left = `${percent}%`;
+        }
+
+        function loadQuestion() {
+            if (currentIndex >= currentQuestions.length) {
+                showResults();
+                return;
+            }
+
+            // Reset animation
+            quizScreen.style.animation = 'none';
+            quizScreen.offsetHeight; 
+            quizScreen.style.animation = 'popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+
+            const currentQ = currentQuestions[currentIndex];
+            
+            // Update progress
+            const progressPercent = (currentIndex / currentQuestions.length) * 100;
+            updateProgress(progressPercent);
+            
+            // Update text
+            questionNumber.textContent = `Question ${currentIndex + 1} of ${currentQuestions.length}`;
+            hintText.textContent = currentQ.ru;
+            questionText.innerHTML = currentQ.en.replace('___', '<span class="blank">?</span>');
+            
+            // Generate 3 random wrong options
+            const wrongOptions = quizData
+                .filter(q => q.answer !== currentQ.answer)
+                .sort(() => 0.5 - Math.random())
+                .slice(0, 3)
+                .map(q => q.answer);
+            
+            // Combine and shuffle
+            const allOptions = shuffleArray([currentQ.answer, ...wrongOptions]);
+            const labels = ['A', 'B', 'C', 'D'];
+            
+            // Create buttons
+            optionsContainer.innerHTML = '';
+            allOptions.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.classList.add('option-btn');
+                btn.setAttribute('data-label', labels[index]);
+                btn.textContent = option;
+                btn.onclick = () => handleAnswer(btn, option, currentQ.answer);
+                optionsContainer.appendChild(btn);
+            });
+            
+            canClick = true;
+        }
+
+        function handleAnswer(selectedBtn, selectedOption, correctOption) {
+            if (!canClick) return;
+            canClick = false;
+
+            // Disable all buttons
+            const allButtons = optionsContainer.querySelectorAll('.option-btn');
+            allButtons.forEach(btn => btn.disabled = true);
+
+            if (selectedOption === correctOption) {
+                // Correct Answer
+                selectedBtn.classList.add('correct');
+                score++;
+                if (navigator.vibrate) navigator.vibrate(40); 
+                setTimeout(nextQuestion, 1200);
+            } else {
+                // Wrong Answer
+                selectedBtn.classList.add('incorrect');
+                if (navigator.vibrate) navigator.vibrate([60, 50, 80]);
+                
+                // Highlight correct answer
+                allButtons.forEach(btn => {
+                    if (btn.textContent === correctOption) {
+                        btn.classList.add('correct');
+                    }
+                });
+                
+                setTimeout(nextQuestion, 2200); 
+            }
+        }
+
+        function nextQuestion() {
+            currentIndex++;
+            loadQuestion();
+        }
+
+        function showResults() {
+            quizScreen.classList.remove('active');
+            resultScreen.classList.add('active');
+            updateProgress(100);
+
+            resultScore.textContent = `${score} / ${currentQuestions.length}`;
+
+            if (score === currentQuestions.length) {
+                resultTitle.textContent = "Flawless Victory!";
+                resultIcon.textContent = "🏆";
+                resultTitle.style.color = "#58CC02";
+                createConfetti();
+            } else if (score >= 7) {
+                resultTitle.textContent = "Great Job!";
+                resultIcon.textContent = "🌟";
+                resultTitle.style.color = "#1CB0F6";
+            } else {
+                resultTitle.textContent = "Keep Practicing!";
+                resultIcon.textContent = "📚";
+                resultTitle.style.color = "#FF9600";
+            }
+        }
+
+        // Confetti Effect
+        function createConfetti() {
+            const colors = ['#58CC02', '#1CB0F6', '#FFC800', '#FF4B4B', '#CE82FF'];
+            for (let i = 0; i < 60; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                
+                // Randomize properties
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = -10 + 'px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = Math.random() * 8 + 6 + 'px';
+                confetti.style.height = Math.random() * 8 + 6 + 'px';
+                confetti.style.opacity = Math.random() + 0.5;
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                document.body.appendChild(confetti);
+
+                // Animate falling
+                const fallDuration = Math.random() * 2000 + 2000;
+                const horizontalMove = (Math.random() - 0.5) * 200;
+
+                confetti.animate([
+                    { transform: `translate3d(0,0,0) rotate(0deg)`, opacity: 1 },
+                    { transform: `translate3d(${horizontalMove}px, 100vh, 0) rotate(${Math.random()*720}deg)`, opacity: 0 }
+                ], {
+                    duration: fallDuration,
+                    easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                    fill: 'forwards'
+                });
+            }
+        }
+
+        // Start
+        window.onload = startQuiz;
+    </script>
+</body>
+</html>

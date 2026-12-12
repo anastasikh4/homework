@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food & Drinks Worksheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --bg-color: #f0f4f8;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border: #cbd5e1;
+    --success: #16a34a;
+    --error: #dc2626;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
+
+  body {
+    background-color: var(--bg-color);
+    background-image: radial-gradient(#d1d9e6 1px, transparent 1px);
+    background-size: 16px 16px;
+    color: var(--text-main);
+    padding: 24px 16px 56px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .sheet {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 650px;
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    border-top: 6px solid var(--primary);
+    animation: slideUp 0.4s ease-out;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h2 {
+    font-size: 1.6rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: center;
+  }
+
+  h3 {
+    font-size: 1.2rem;
+    color: var(--text-main);
+    margin-bottom: 15px;
+    margin-top: 25px;
+    background: #e0e7ff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: inline-block;
+  }
+
+  /* --- DIALOGUE & TEXT BOXES --- */
+  .box {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 24px;
+    font-size: 1.15rem; /* Larger font for readability */
+    line-height: 2.4;
+    margin-bottom: 20px;
+  }
+  
+  .speaker {
+    font-weight: 900;
+    color: var(--primary);
+    margin-right: 8px;
+  }
+
+  /* --- SELECT DROPDOWNS --- */
+  select {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--primary);
+    background: #ffffff;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    padding: 6px 10px;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 0 4px;
+  }
+  
+  select:focus {
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+  }
+
+  select.correct {
+    border-color: var(--success);
+    background: #dcfce7;
+    color: var(--success);
+  }
+
+  select.wrong {
+    border-color: var(--error);
+    background: #fee2e2;
+    color: var(--error);
+  }
+
+  /* --- BUTTON & RESULT --- */
+  .btn-check {
+    display: block;
+    width: 100%;
+    background: var(--primary);
+    color: #ffffff;
+    border: none;
+    border-bottom: 4px solid var(--primary-hover);
+    padding: 18px;
+    font-size: 1.3rem;
+    font-weight: 900;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.1s;
+  }
+
+  .btn-check:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+  }
+
+  .result-box {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 1.4rem;
+    font-weight: 900;
+    min-height: 40px;
+  }
+
+  .status-msg {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-top: 10px;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  @media (max-width: 500px) {
+    .sheet { padding: 20px; }
+    .box { font-size: 1.05rem; padding: 16px; line-height: 2.2; }
+    select { font-size: 0.95rem; padding: 4px 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h2>🍎 Food & Drinks Review</h2>
+  
+  <h3>Part 1: At the Café ☕</h3>
+  <div class="box">
+    <div><span class="speaker">Pam:</span> That salad looks nice. Do you want some?</div>
+    <div><span class="speaker">Rob:</span> Yes, please. I love tomatoes. A ham <select id="d2"></select> for you?</div>
+    <div><span class="speaker">Pam:</span> No, thank you, but can I have some <select id="d3"></select>?</div>
+    <div><span class="speaker">Rob:</span> Of course. Do you like <select id="d4"></select>? There are some long ones in the hot dogs.</div>
+    <div><span class="speaker">Pam:</span> Not really. I prefer <select id="d5"></select>, it's my favourite meat.</div>
+    <div><span class="speaker">Rob:</span> Any drinks? Orange <select id="d6"></select> or water?</div>
+    <div><span class="speaker">Pam:</span> Nothing at the moment. I want to try those <select id="d8"></select> with lots of jam!</div>
+  </div>
+
+  <h3>Part 2: My Daily Routine 🏠</h3>
+  <div class="box">
+    I have <select id="t1"></select> at 7 a.m. I like <select id="t2"></select> so I always have an apple at school. 
+    <br><br>
+    I have <select id="t3"></select> at 2 p.m. with my mum and dad. Mum often cooks chicken because it's our favourite <select id="t4"></select>. 
+    <br><br>
+    Today mum is busy so my dad is making cheese <select id="t5"></select> for us. I sometimes have <select id="t6"></select> afterwards. I put a banana in it.
+  </div>
+
+  <button class="btn-check" onclick="checkAnswers()">Finish & Check</button>
+  
+  <div class="result-box" id="res"></div>
+  <div class="status-msg" id="st"></div>
+</div>
+
+<script>
+  const TEST_NAME = "Food & Drinks Worksheet (Simplified)";
+  let userMistakes = [];
+
+  // Easier, more distinct options
+  const gaps = {
+    // Dialogue
+    d2: { opts: ['sandwich', 'apple', 'cereal'], r: 'sandwich' },
+    d3: { opts: ['bread', 'water', 'juice'], r: 'bread' },
+    d4: { opts: ['sausages', 'pancakes', 'cheese'], r: 'sausages' },
+    d5: { opts: ['chicken', 'fish', 'eggs'], r: 'chicken' },
+    d6: { opts: ['juice', 'milk', 'soda'], r: 'juice' },
+    d8: { opts: ['pancakes', 'biscuits', 'cakes'], r: 'pancakes' },
+    
+    // Text
+    t1: { opts: ['breakfast', 'dinner'], r: 'breakfast' },
+    t2: { opts: ['fruit', 'vegetables'], r: 'fruit' },
+    t3: { opts: ['lunch', 'breakfast'], r: 'lunch' },
+    t4: { opts: ['meat', 'fish'], r: 'meat' },
+    t5: { opts: ['sandwiches', 'bread'], r: 'sandwiches' },
+    t6: { opts: ['a yoghurt', 'pasta'], r: 'a yoghurt' }
+  };
+
+  function shuffle(a) {
+    a = a.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function initDropdowns() {
+    Object.keys(gaps).forEach(id => {
+      const sel = document.getElementById(id);
+      sel.innerHTML = '<option value="">choose...</option>';
+      shuffle(gaps[id].opts).forEach(opt => {
+        const o = document.createElement('option');
+        o.value = opt;
+        o.textContent = opt;
+        sel.appendChild(o);
+      });
+    });
+  }
+
+  function checkAnswers() {
+    userMistakes = [];
+    let score = 0;
+    const total = Object.keys(gaps).length;
+
+    Object.keys(gaps).forEach(id => {
+      const sel = document.getElementById(id);
+      const val = sel.value;
+      
+      sel.classList.remove('correct', 'wrong');
+      
+      if (val === gaps[id].r) {
+        score++;
+        sel.classList.add('correct');
+      } else {
+        sel.classList.add('wrong');
+        if (val) userMistakes.push(val);
+      }
+    });
+
+    const resEl = document.getElementById('res');
+    resEl.innerHTML = `Score: ${score} / ${total}`;
+    
+    if (score === total) {
+      resEl.style.color = "var(--success)";
+      resEl.innerHTML += " 🎉 Perfect!";
+    } else {
+      resEl.style.color = "var(--primary)";
+    }
+
+    sendResultsToGoogle(score, total);
+  }
+
+  function sendResultsToGoogle(score, total) {
+    const p = new URLSearchParams({
+      name: TEST_NAME,
+      score: score,
+      total: total,
+      mistakes: userMistakes.join(', ')
+    });
+
+    const statusEl = document.getElementById('st');
+    statusEl.textContent = "Sending results...";
+    statusEl.style.color = "var(--text-muted)";
+
+    fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec", {
+      method: "POST",
+      mode: 'no-cors',
+      body: p
+    }).then(() => {
+      statusEl.style.color = "var(--success)";
+      statusEl.innerHTML = 'Results request sent ✅';
+    }).catch(() => {
+      statusEl.style.color = "var(--error)";
+      statusEl.innerHTML = 'Failed to send results ❌';
+    });
+  }
+
+  window.onload = initDropdowns;
+</script>
+</body>
+</html>

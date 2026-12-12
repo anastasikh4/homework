@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food & Drink Picnic Quiz</title>
+<style>
+:root { 
+  --accent: #f59e0b; 
+  --deep: #b45309; 
+  --dark: #1e1b4b; 
+  --paper: #fffbeb; 
+  --correct: #10b981;
+  --wrong: #ef4444;
+}
+body { 
+  font-family: 'Segoe UI', system-ui, sans-serif; 
+  background: linear-gradient(135deg, #1e1b4b, #312e81, #4c1d95); 
+  color: #333; 
+  margin: 0; 
+  padding: 24px; 
+  display: flex; 
+  justify-content: center; 
+  min-height: 100vh; 
+  align-items: center; 
+}
+.story-card { 
+  background: var(--paper); 
+  max-width: 760px; 
+  width: 100%; 
+  padding: 32px; 
+  border-radius: 24px; 
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); 
+  border: 5px solid var(--accent); 
+  animation: slideUp 0.5s ease;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+h1 { 
+  font-size: 2.2rem; 
+  color: var(--deep); 
+  text-align: center; 
+  margin-top: 0; 
+  text-shadow: 2px 2px 0px #fcd34d;
+}
+.story-content { 
+  font-size: 1.25rem; 
+  line-height: 2.4; 
+  color: #1f2937;
+  font-weight: 500;
+}
+select { 
+  font-size: 1.1rem; 
+  font-weight: bold; 
+  color: var(--deep); 
+  background: #fff; 
+  border: 2px solid #fcd34d;
+  border-radius: 8px;
+  cursor: pointer; 
+  padding: 4px 8px; 
+  outline: none; 
+  transition: 0.2s;
+}
+select:focus {
+  border-color: var(--accent);
+}
+.check-btn { 
+  display: block; 
+  margin: 32px auto 0; 
+  background: linear-gradient(135deg, #f59e0b, #ea580c); 
+  color: #fff; 
+  border: none; 
+  padding: 16px 40px; 
+  font-size: 1.2rem; 
+  font-weight: 900; 
+  border-radius: 50px; 
+  cursor: pointer; 
+  box-shadow: 0 6px 0 #7c2d12; 
+  text-transform: uppercase;
+  transition: 0.1s;
+}
+.check-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #7c2d12;
+}
+#result { 
+  text-align: center; 
+  margin-top: 24px; 
+  font-weight: bold; 
+  font-size: 1.15rem; 
+  color: var(--dark);
+}
+</style>
+</head>
+<body>
+<div class="story-card">
+<h1>🧺 THE SCHOOL PICNIC QUIZ 🍎</h1>
+<div class="story-content">
+Today is a big school picnic. Mia opens her bag and takes out a box of <select id="q1"></select> to eat with milk. Leo is thirsty, so he drinks a glass of <select id="q2"></select> made from fresh oranges.
+<br><br>
+For lunch, they share a very popular Italian dish: <select id="q3"></select>. Next to it, there is some meat used to make hot dogs, which are <select id="q4"></select>.
+<br><br>
+They also have a type of fish called <select id="q5"></select>. Finally, for dessert, Mia eats some <select id="q6"></select> with jam, and Leo eats a sweet, round fruit, an <select id="q7"></select>.
+</div>
+<button class="check-btn" onclick="checkAnswers()">FINISH QUIZ</button>
+<div id="result"></div>
+</div>
+
+<script>
+const TEST_NAME = "Food and Drink 7-Question Quiz";
+let userMistakes = [];
+
+function shuffle(a){
+  a = a.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+const gaps = {
+  q1: { o: ["cereal", "bread", "cheese", "apples"], r: "cereal" },
+  q2: { o: ["orange juice", "water", "milk", "yoghurt"], r: "orange juice" },
+  q3: { o: ["pasta", "rice", "salad", "tomatoes"], r: "pasta" },
+  q4: { o: ["sausages", "chicken", "ham", "tuna"], r: "sausages" },
+  q5: { o: ["tuna", "fish", "chicken", "meat"], r: "tuna" },
+  q6: { o: ["pancakes", "biscuits", "fruit", "bread"], r: "pancakes" },
+  q7: { o: ["apple", "orange", "tomato", "potato"], r: "apple" }
+};
+
+Object.keys(gaps).forEach(id => {
+  const sel = document.getElementById(id);
+  sel.innerHTML = '<option value="">[Choose...]</option>';
+  shuffle(gaps[id].o).forEach(w => {
+    const opt = document.createElement('option');
+    opt.value = w; 
+    opt.textContent = w;
+    sel.appendChild(opt);
+  });
+});
+
+function checkAnswers() {
+  userMistakes = [];
+  const ids = Object.keys(gaps);
+  let score = 0;
+  
+  ids.forEach(id => {
+    const sel = document.getElementById(id);
+    if (sel.value === gaps[id].r) { 
+      score++; 
+      sel.style.borderColor = "#10b981"; 
+    } else { 
+      sel.style.borderColor = "#ef4444"; 
+      if (sel.value) userMistakes.push(sel.value); 
+    }
+  });
+
+  document.getElementById('result').innerHTML = `Score: ${score} / ${ids.length}<div id="st" style="font-size:0.9rem; margin-top:10px; color:#64748b;">Sending results...</div>`;
+  
+  const p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: ids.length,
+    mistakes: userMistakes.join(', ')
+  });
+
+  fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec", {
+    method: "POST",
+    mode: 'no-cors',
+    body: p
+  }).then(() => {
+    document.getElementById('st').innerHTML = '<span style="color:#10b981; font-weight:bold;">Results request sent ✅</span>';
+  }).catch(() => {
+    document.getElementById('st').innerHTML = '<span style="color:#ef4444; font-weight:bold;">Failed to send results ❌</span>';
+  });
+}
+</script>
+</body>
+</html>

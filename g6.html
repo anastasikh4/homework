@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Word Sort: People, Body, Hair, Face</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7c3aed;
+            --primary-light: #f5f3ff;
+            --primary-hover: #6d28d9;
+            --success: #16a34a;
+            --success-bg: #bbf7d0;
+            --error: #dc2626;
+            --error-bg: #fecaca;
+            --text-main: #1e293b;
+            --text-light: #64748b;
+            --bg-gradient: linear-gradient(135deg, #a78bfa 0%, #fbc2eb 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .box {
+            background: #ffffff;
+            color: var(--text-main);
+            border-radius: 24px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 4px solid var(--primary-light);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 800;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-weight: 900;
+        }
+
+        #word-display {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--text-main);
+            margin: 20px 0;
+            text-transform: capitalize;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #opts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 20px 10px;
+            border-radius: 16px;
+            border: none;
+            border-bottom: 5px solid var(--primary-hover);
+            background: var(--primary);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            font-family: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        button .emoji {
+            font-size: 1.5rem;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-2px);
+            background: var(--primary-hover);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .ok {
+            background: var(--success) !important;
+            border-bottom-color: #14532d !important;
+            animation: pulse 0.3s;
+        }
+
+        .bad {
+            background: var(--error) !important;
+            border-bottom-color: #7f1d1d !important;
+            animation: shake 0.4s;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        #msg {
+            font-weight: 800;
+            font-size: 1.2rem;
+            min-height: 30px;
+            color: var(--text-light);
+        }
+
+        .final-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .final-screen h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .final-screen p {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .restart-btn {
+            background: var(--primary);
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: none;
+            border-bottom: 5px solid var(--primary-hover);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 900;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .restart-btn:active {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+
+        .status-msg {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h3 id="progress">Question 1 / 14</h3>
+    <h1>Sort the Word!</h1>
+    
+    <div id="word-display">Word</div>
+    
+    <div id="opts"></div>
+    
+    <p id="msg"></p>
+    
+    <div id="final-screen" class="final-screen" style="display: none;">
+        <h2>🏆 Great Job!</h2>
+        <p id="final-score">Score: 0 / 14</p>
+        <div id="status" class="status-msg"></div>
+        <button class="restart-btn" onclick="startGame()">Play Again</button>
+    </div>
+</div>
+
+<script>
+    const TEST_NAME = "Body & Appearance: Word Categorization";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+
+    let userMistakes = [];
+    let score = 0;
+    let currentIndex = 0;
+    let currentTaskHadMistake = false;
+    let currentQuestions = [];
+
+    const categories = [
+        { name: "People", emoji: "👨" },
+        { name: "Body", emoji: "💪" },
+        { name: "Hair", emoji: "💇" },
+        { name: "Face", emoji: "👁️" }
+    ];
+
+    const allWords = [
+        { word: "men", category: "People" },
+        { word: "dark", category: "Hair" },
+        { word: "short", category: "Hair" },
+        { word: "fat", category: "Body" },
+        { word: "mouth", category: "Face" },
+        { word: "child", category: "People" },
+        { word: "nose", category: "Face" },
+        { word: "slim", category: "Body" },
+        { word: "legs", category: "Body" },
+        { word: "eyes", category: "Face" },
+        { word: "women", category: "People" },
+        { word: "foot", category: "Body" },
+        { word: "ears", category: "Face" },
+        { word: "long", category: "Hair" }
+    ];
+
+    function shuffle(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    function startGame() {
+        // Reset variables
+        userMistakes = [];
+        score = 0;
+        currentIndex = 0;
+        currentQuestions = shuffle(allWords);
+
+        // Reset UI
+        document.getElementById('final-screen').style.display = 'none';
+        document.getElementById('word-display').style.display = 'flex';
+        document.getElementById('opts').style.display = 'grid';
+        document.getElementById('msg').style.display = 'block';
+        document.getElementById('progress').style.display = 'block';
+        document.getElementById('status').innerHTML = '';
+
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        if (currentIndex >= currentQuestions.length) {
+            finishGame();
+            return;
+        }
+
+        currentTaskHadMistake = false;
+        const q = currentQuestions[currentIndex];
+
+        document.getElementById('progress').innerText = `Question ${currentIndex + 1} / ${currentQuestions.length}`;
+        document.getElementById('word-display').innerText = q.word;
+        document.getElementById('msg').innerText = "";
+
+        const optsContainer = document.getElementById('opts');
+        optsContainer.innerHTML = '';
+
+        // Shuffle categories for this specific question
+        const shuffledCategories = shuffle(categories);
+
+        shuffledCategories.forEach(cat => {
+            const btn = document.createElement('button');
+            btn.innerHTML = `<span class="emoji">${cat.emoji}</span> ${cat.name}`;
+            btn.dataset.value = cat.name;
+            btn.onclick = () => handleAnswer(btn, cat.name, q.category);
+            optsContainer.appendChild(btn);
+        });
+    }
+
+    function handleAnswer(btn, selected, correct) {
+        const allBtns = document.querySelectorAll('#opts button');
+        allBtns.forEach(b => b.disabled = true);
+
+        if (selected === correct) {
+            btn.classList.add('ok');
+            if (!currentTaskHadMistake) {
+                score++;
+            }
+            document.getElementById('msg').innerText = "Correct! 🎉";
+        } else {
+            btn.classList.add('bad');
+            currentTaskHadMistake = true;
+            userMistakes.push(selected);
+            
+            // Highlight correct
+            allBtns.forEach(b => {
+                if (b.dataset.value === correct) {
+                    b.classList.add('ok');
+                }
+            });
+            document.getElementById('msg').innerText = "Oops! Look at the correct answer.";
+        }
+
+        setTimeout(() => {
+            currentIndex++;
+            loadQuestion();
+        }, 1500);
+    }
+
+    function finishGame() {
+        document.getElementById('word-display').style.display = 'none';
+        document.getElementById('opts').style.display = 'none';
+        document.getElementById('msg').style.display = 'none';
+        document.getElementById('progress').style.display = 'none';
+        
+        document.getElementById('final-screen').style.display = 'flex';
+        document.getElementById('final-score').innerText = `Score: ${score} / ${currentQuestions.length}`;
+        
+        sendResultsToGoogle();
+    }
+
+    function sendResultsToGoogle() {
+        const statusEl = document.getElementById('status');
+        statusEl.style.color = "#64748b";
+        statusEl.innerText = "Sending results...";
+
+        const p = new URLSearchParams({
+            name: TEST_NAME,
+            score: score,
+            total: allWords.length,
+            mistakes: userMistakes.join(', ')
+        });
+
+        fetch(APPS_SCRIPT_URL, {
+            method: "POST",
+            mode: 'no-cors',
+            body: p
+        }).then(() => {
+            statusEl.style.color = "#16a34a";
+            statusEl.innerText = 'Results request sent ✅';
+        }).catch(() => {
+            statusEl.style.color = "#dc2626";
+            statusEl.innerText = 'Failed to send results ❌';
+        });
+    }
+
+    // Start automatically on load
+    window.onload = startGame;
+</script>
+
+</body>
+</html>

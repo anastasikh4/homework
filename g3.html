@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food and Drink Vocabulary Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg-gradient: linear-gradient(135deg, #0f172a, #1e1b4b);
+        --primary: #10b981;
+        --primary-hover: #059669;
+        --card-bg: #ffffff;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --error: #ef4444;
+        --success: #10b981;
+        --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
+
+    body {
+        background: var(--bg-gradient);
+        color: var(--text-main);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .card {
+        background: var(--card-bg);
+        border-radius: 24px;
+        padding: 30px;
+        width: 100%;
+        max-width: 600px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        border-top: 8px solid var(--primary);
+    }
+
+    .progress-container {
+        width: 100%;
+        height: 10px;
+        background: #e2e8f0;
+        border-radius: 5px;
+        margin-bottom: 25px;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        height: 100%;
+        background: var(--primary);
+        width: 0%;
+        transition: width 0.4s ease;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: #0f172a;
+        margin-bottom: 10px;
+    }
+
+    h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    #area {
+        margin-bottom: 20px;
+        min-height: 150px;
+    }
+
+    .question-text {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: #1e293b;
+        margin-bottom: 20px;
+        line-height: 1.5;
+    }
+
+    .options-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+        width: 100%;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    button {
+        width: 100%;
+        padding: 16px 20px;
+        border-radius: 14px;
+        border: 2px solid var(--border);
+        border-bottom: 5px solid var(--border);
+        background: #f8fafc;
+        color: var(--text-main);
+        font-size: 1.1rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: all 0.1s ease;
+        outline: none;
+    }
+
+    button:hover:not(:disabled) {
+        background: #f1f5f9;
+        border-color: #94a3b8;
+        transform: translateY(-2px);
+    }
+
+    button:active:not(:disabled) {
+        transform: translateY(2px);
+        border-bottom-width: 2px;
+    }
+
+    button:disabled {
+        cursor: not-allowed;
+        opacity: 0.8;
+    }
+
+    .ok {
+        background: #dcfce7 !important;
+        border-color: #16a34a !important;
+        color: #15803d !important;
+        border-bottom-color: #15803d !important;
+    }
+
+    .bad {
+        background: #fee2e2 !important;
+        border-color: #dc2626 !important;
+        color: #b91c1c !important;
+        border-bottom-color: #b91c1c !important;
+        animation: shake 0.4s;
+    }
+
+    @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-5px); }
+        75% { transform: translateX(5px); }
+    }
+
+    #res {
+        font-weight: 800;
+        font-size: 1.2rem;
+        min-height: 30px;
+    }
+
+    .final-screen {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .final-screen h2 {
+        font-size: 2rem;
+        color: var(--primary);
+    }
+
+    .play-again-btn {
+        width: auto;
+        padding: 12px 30px;
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary-hover);
+        border-bottom-color: #047857;
+    }
+</style>
+</head>
+<body>
+<div class="card">
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <h1>🍎 Food & Drink Quiz</h1>
+    <h3 id="sub">Stage 1 - Complete the sentence</h3>
+    <div id="area"></div>
+    <div id="res"></div>
+</div>
+
+<script>
+    const TEST_NAME = "Food & Drink Vocabulary Quiz (10 Questions)";
+    let userMistakes = [];
+    let score = 0;
+    let currentStage = 1;
+    let currentIndex = 0;
+
+    // 5 Questions for Stage 1 (Sentence completion)
+    const stage1Questions = [
+        {
+            prompt: "I usually have ___ for breakfast. I like corn flakes best.",
+            options: ["cereal", "tuna", "pasta", "biscuit"],
+            correct: "cereal"
+        },
+        {
+            prompt: "Have we got any bread? I want to make a ham ___.",
+            options: ["sandwich", "fruit", "cereal", "tuna"],
+            correct: "sandwich"
+        },
+        {
+            prompt: "Let's have ___ for dinner. I hope you like spaghetti.",
+            options: ["pasta", "biscuit", "sandwich", "fruit"],
+            correct: "pasta"
+        },
+        {
+            prompt: "Can I have a chocolate ___ with my tea?",
+            options: ["biscuit", "cereal", "sandwich", "tuna"],
+            correct: "biscuit"
+        },
+        {
+            prompt: "I like ___ with a little lemon. It's my favourite fish.",
+            options: ["tuna", "fruit", "pasta", "biscuit"],
+            correct: "tuna"
+        }
+    ];
+
+    // 5 Questions for Stage 2 (Categorization)
+    const stage2Questions = [
+        {
+            prompt: "Which of these belongs to <b>'Fruit and vegetables'</b>?",
+            options: ["tomatoes", "eggs", "breakfast", "cheese"],
+            correct: "tomatoes"
+        },
+        {
+            prompt: "Which of these belongs to <b>'Food from animals'</b>?",
+            options: ["cheese", "pasta", "lunch", "apples"],
+            correct: "cheese"
+        },
+        {
+            prompt: "Which of these is a <b>'Meal'</b>?",
+            options: ["dinner", "yoghurt", "tomatoes", "sausages"],
+            correct: "dinner"
+        },
+        {
+            prompt: "Which of these belongs to <b>'Fruit and vegetables'</b>?",
+            options: ["potatoes", "chicken", "lunch", "milk"],
+            correct: "potatoes"
+        },
+        {
+            prompt: "Which of these belongs to <b>'Food from animals'</b>?",
+            options: ["sausages", "pasta", "breakfast", "oranges"],
+            correct: "sausages"
+        }
+    ];
+
+    function shuffle(array) {
+        let a = array.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    function updateProgress() {
+        const totalQ = stage1Questions.length + stage2Questions.length;
+        const completed = currentStage === 1 ? currentIndex : stage1Questions.length + currentIndex;
+        const pct = (completed / totalQ) * 100;
+        document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    function startStage1() {
+        currentStage = 1;
+        currentIndex = 0;
+        document.getElementById('sub').innerText = "Stage 1 - Complete the sentence";
+        loadQuestion();
+    }
+
+    function startStage2() {
+        currentStage = 2;
+        currentIndex = 0;
+        document.getElementById('sub').innerText = "Stage 2 - Match the Category";
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        updateProgress();
+        const area = document.getElementById('area');
+        area.innerHTML = '';
+
+        let currentQ;
+        if (currentStage === 1) {
+            currentQ = stage1Questions[currentIndex];
+        } else {
+            currentQ = stage2Questions[currentIndex];
+        }
+
+        const qText = document.createElement('div');
+        qText.className = 'question-text';
+        qText.innerHTML = currentQ.prompt;
+        area.appendChild(qText);
+
+        const grid = document.createElement('div');
+        grid.className = 'options-grid';
+
+        const shuffledOptions = shuffle(currentQ.options);
+
+        shuffledOptions.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.innerText = opt;
+            btn.onclick = () => handleAnswer(btn, opt, currentQ.correct);
+            grid.appendChild(btn);
+        });
+
+        area.appendChild(grid);
+    }
+
+    function handleAnswer(btn, selected, correct) {
+        const allBtns = document.querySelectorAll('.options-grid button');
+        allBtns.forEach(b => b.disabled = true);
+
+        if (selected === correct) {
+            btn.classList.add('ok');
+            score++;
+        } else {
+            btn.classList.add('bad');
+            userMistakes.push(selected);
+            // Highlight the correct answer
+            allBtns.forEach(b => {
+                if (b.innerText === correct) b.classList.add('ok');
+            });
+        }
+
+        setTimeout(() => {
+            currentIndex++;
+            if (currentStage === 1) {
+                if (currentIndex < stage1Questions.length) {
+                    loadQuestion();
+                } else {
+                    startStage2();
+                }
+            } else {
+                if (currentIndex < stage2Questions.length) {
+                    loadQuestion();
+                } else {
+                    finish();
+                }
+            }
+        }, 1500);
+    }
+
+    function finish() {
+        updateProgress();
+        const totalQ = stage1Questions.length + stage2Questions.length;
+        const area = document.getElementById('area');
+        area.innerHTML = `
+            <div class="final-screen">
+                <h2>🏆 Quiz Complete!</h2>
+                <p style="font-size: 1.5rem; font-weight: 900; color: var(--primary);">Score: ${score} / ${totalQ}</p>
+                <button class="play-again-btn" onclick="location.reload()">PLAY AGAIN</button>
+            </div>
+        `;
+        document.getElementById('res').innerHTML = '<span style="color: var(--text-muted);">Sending results...</span>';
+        sendResultsToGoogle(totalQ);
+    }
+
+    function sendResultsToGoogle(total) {
+        const p = new URLSearchParams({
+            name: TEST_NAME,
+            score: score,
+            total: total,
+            mistakes: userMistakes.join(', ')
+        });
+
+        fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec", {
+            method: "POST",
+            mode: 'no-cors',
+            body: p
+        }).then(() => {
+            document.getElementById('res').innerHTML = '<span style="color: var(--success); font-weight: 700;">Results request sent ✅</span>';
+        }).catch(() => {
+            document.getElementById('res').innerHTML = '<span style="color: var(--error); font-weight: 700;">Failed to send results ❌</span>';
+        });
+    }
+
+    // Initialize the quiz
+    startStage1();
+</script>
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunny Unscramble: Have got / Has got</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    font-family:'Fredoka','Trebuchet MS',system-ui,sans-serif;
+    background:
+      radial-gradient(900px 600px at 12% 8%, #ffe4f1 0%, transparent 60%),
+      radial-gradient(900px 600px at 88% 12%, #dbeafe 0%, transparent 60%),
+      radial-gradient(1000px 700px at 50% 100%, #fef9c3 0%, transparent 65%),
+      linear-gradient(160deg,#f0f9ff 0%,#fdf2f8 45%,#ecfeff 100%);
+    background-attachment:fixed;
+    color:#1e293b;
+    padding:18px;
+    margin:0;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow-x:hidden;
+  }
+
+  /* Floating confetti / bubbles */
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 12% 22%, rgba(251,113,133,.35) 0 3px, transparent 4px),
+      radial-gradient(circle at 82% 18%, rgba(56,189,248,.35) 0 3px, transparent 4px),
+      radial-gradient(circle at 30% 78%, rgba(250,204,21,.40) 0 3px, transparent 4px),
+      radial-gradient(circle at 72% 72%, rgba(167,139,250,.35) 0 3px, transparent 4px),
+      radial-gradient(circle at 50% 40%, rgba(74,222,128,.30) 0 2.5px, transparent 3.5px),
+      radial-gradient(circle at 92% 55%, rgba(244,114,182,.30) 0 2.5px, transparent 3.5px);
+    background-size:340px 340px;
+    animation:floaty 9s ease-in-out infinite alternate;
+    pointer-events:none;
+    z-index:0;
+  }
+  @keyframes floaty{
+    from{transform:translateY(0);}
+    to{transform:translateY(-14px);}
+  }
+
+  .box{
+    position:relative;
+    z-index:1;
+    background:#ffffff;
+    border-radius:30px;
+    padding:26px 22px 26px;
+    max-width:640px;
+    width:100%;
+    margin:20px auto;
+    box-shadow:
+      0 20px 50px rgba(99,102,241,.18),
+      0 6px 18px rgba(236,72,153,.10),
+      inset 0 0 0 3px #fde68a;
+    border:1px solid #fbcfe8;
+    animation:rise .5s cubic-bezier(.2,.9,.3,1.2);
+  }
+  @keyframes rise{
+    from{transform:translateY(18px) scale(.97);opacity:0;}
+    to{transform:translateY(0) scale(1);opacity:1;}
+  }
+
+  /* HUD row */
+  .hud{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+  .badge{
+    background:linear-gradient(135deg,#fef3c7,#fce7f3);
+    border:2px solid #fbcfe8;
+    color:#be185d;
+    font-size:.9rem;
+    font-weight:700;
+    letter-spacing:.6px;
+    padding:7px 14px;
+    border-radius:999px;
+    box-shadow:0 4px 10px rgba(251,113,133,.18);
+  }
+  #pts{color:#c2410c;text-shadow:0 1px 0 #fff;}
+  #progress{
+    color:#6d28d9;
+    font-weight:700;
+    font-size:.88rem;
+    letter-spacing:.5px;
+    padding:7px 14px;
+    border-radius:999px;
+    background:#ede9fe;
+    border:2px solid #ddd6fe;
+    box-shadow:0 4px 10px rgba(139,92,246,.15);
+  }
+
+  /* Progress bar */
+  .bar{
+    height:11px;
+    background:#f1f5f9;
+    border-radius:999px;
+    overflow:hidden;
+    margin:0 0 16px;
+    border:1px solid #e2e8f0;
+  }
+  #barFill{
+    height:100%;
+    width:0%;
+    border-radius:999px;
+    background:linear-gradient(90deg,#34d399,#38bdf8,#a78bfa,#f472b6);
+    box-shadow:0 0 10px rgba(167,139,250,.55);
+    transition:width .5s cubic-bezier(.2,.9,.3,1.2);
+  }
+
+  .tasklabel{
+    text-align:center;
+    color:#94a3b8;
+    font-size:.85rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin:0 0 6px;
+    font-weight:600;
+  }
+
+  #prompt{
+    text-align:center;
+    font-size:clamp(1.15rem, 3.6vw, 1.45rem);
+    font-weight:700;
+    color:#1e3a8a;
+    margin:6px 0 16px;
+    line-height:1.3;
+    min-height:2em;
+  }
+
+  /* Answer console */
+  #built{
+    min-height:62px;
+    background:#f8fafc;
+    border:3px dashed #a5b4fc;
+    border-radius:18px;
+    padding:12px;
+    margin:0 0 16px;
+    font-weight:600;
+    font-size:1.05rem;
+    color:#312e81;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:4px;
+    transition:background .25s,border-color .25s,box-shadow .25s;
+  }
+  #built.ok{
+    border-color:#22c55e;
+    background:#dcfce7;
+    box-shadow:0 0 0 4px rgba(34,197,94,.15);
+  }
+  #built.bad{
+    border-color:#ef4444;
+    background:#fee2e2;
+    box-shadow:0 0 0 4px rgba(239,68,68,.15);
+    animation:shake .35s;
+  }
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    25%{transform:translateX(-5px);}
+    75%{transform:translateX(5px);}
+  }
+
+  /* Word tiles */
+  #opts{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin:0 0 14px;
+  }
+  #opts button{
+    font-family:inherit;
+    font-size:1.02rem;
+    font-weight:600;
+    padding:13px 18px;
+    border-radius:16px;
+    cursor:pointer;
+    color:#0f172a;
+    background:#e0f2fe;
+    border:2px solid #38bdf8;
+    box-shadow:0 4px 0 #bae6fd;
+    transition:transform .15s ease, box-shadow .2s ease, opacity .2s;
+    max-width:100%;
+    white-space:normal;
+    line-height:1.25;
+  }
+  #opts button:hover:not(:disabled){transform:translateY(-3px);}
+  #opts button:active:not(:disabled){transform:translateY(2px);box-shadow:none;}
+  #opts button:disabled{cursor:default;}
+  #opts button.used{opacity:.22;transform:none;box-shadow:none;}
+
+  /* Candy tile colour rotation */
+  #opts button:nth-child(6n+1){background:#e0f2fe;border-color:#38bdf8;box-shadow:0 4px 0 #bae6fd;}
+  #opts button:nth-child(6n+2){background:#fce7f3;border-color:#f472b6;box-shadow:0 4px 0 #fbcfe8;}
+  #opts button:nth-child(6n+3){background:#fef9c3;border-color:#facc15;box-shadow:0 4px 0 #fef08a;}
+  #opts button:nth-child(6n+4){background:#dcfce7;border-color:#4ade80;box-shadow:0 4px 0 #bbf7d0;}
+  #opts button:nth-child(6n+5){background:#ffedd5;border-color:#fb923c;box-shadow:0 4px 0 #fed7aa;}
+  #opts button:nth-child(6n+6){background:#ede9fe;border-color:#a78bfa;box-shadow:0 4px 0 #ddd6fe;}
+
+  /* Controls */
+  #controls{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin:4px 0 6px;
+  }
+  #controls button{
+    font-family:inherit;
+    font-size:1.02rem;
+    font-weight:700;
+    padding:13px 26px;
+    border-radius:16px;
+    border:none;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .2s ease, opacity .2s;
+  }
+  .resetBtn{
+    background:#f1f5f9;
+    color:#475569;
+    border:2px solid #cbd5e1 !important;
+    box-shadow:0 4px 0 #e2e8f0;
+  }
+  .resetBtn:hover{background:#e2e8f0;transform:translateY(-2px);}
+  .checkBtn{
+    background:linear-gradient(135deg,#38bdf8,#a78bfa);
+    color:#fff;
+    box-shadow:0 5px 0 #6d28d9, 0 8px 18px rgba(109,40,217,.25);
+  }
+  .checkBtn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #6d28d9,0 10px 22px rgba(109,40,217,.3);}
+  .checkBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #6d28d9;}
+
+  #feedback{
+    text-align:center;
+    min-height:1.8em;
+    font-weight:700;
+    font-size:1.02rem;
+    margin:12px 0 4px;
+    line-height:1.5;
+  }
+
+  /* End screen */
+  #end{text-align:center;}
+  #end h2{
+    color:#7c3aed;
+    letter-spacing:1px;
+    margin:12px 0;
+  }
+  #end p{color:#475569;}
+  #end ul{
+    text-align:left;
+    display:inline-block;
+    margin:10px auto;
+    padding-left:0;
+    list-style:none;
+    width:100%;
+  }
+  #end li{
+    margin:9px 0;
+    font-size:1rem;
+    line-height:1.45;
+    background:#f8fafc;
+    border:2px solid #e0e7ff;
+    border-radius:14px;
+    padding:10px 14px;
+    color:#1e293b;
+  }
+  #end li strong{color:#be185d;}
+  #sendStatus{
+    display:block;
+    margin-top:14px;
+    color:#15803d;
+    font-weight:700;
+  }
+
+  /* ---------- FULL-SCREEN OVERLAY ---------- */
+  #overlay{
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(900px 600px at 15% 10%, #ffe4f1 0%, transparent 60%),
+      radial-gradient(900px 600px at 85% 90%, #dbeafe 0%, transparent 60%),
+      radial-gradient(800px 600px at 50% 50%, #fef9c3 0%, transparent 65%),
+      linear-gradient(160deg,#f0f9ff 0%,#fdf2f8 50%,#ecfeff 100%);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:50;
+    animation:fadeIn .28s ease-out;
+  }
+  #overlay::before{
+    content:'';
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(251,113,133,.35) 0 4px, transparent 5px),
+      radial-gradient(circle at 78% 22%, rgba(56,189,248,.35) 0 4px, transparent 5px),
+      radial-gradient(circle at 40% 80%, rgba(250,204,21,.45) 0 4px, transparent 5px),
+      radial-gradient(circle at 88% 68%, rgba(167,139,250,.35) 0 4px, transparent 5px),
+      radial-gradient(circle at 10% 88%, rgba(74,222,128,.35) 0 3px, transparent 4px);
+    background-size:300px 300px;
+    animation:floaty 8s ease-in-out infinite alternate;
+    pointer-events:none;
+  }
+  #overlay.show{display:flex;}
+  @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+
+  #overlay .panel{
+    position:relative;
+    background:#ffffff;
+    border-radius:32px;
+    padding:34px 26px 32px;
+    max-width:660px;
+    width:100%;
+    text-align:center;
+    box-shadow:
+      0 30px 70px rgba(99,102,241,.25),
+      inset 0 0 0 4px #fde68a;
+    border:1px solid #fbcfe8;
+    animation:pop .4s cubic-bezier(.2,.9,.3,1.3);
+  }
+  @keyframes pop{
+    from{transform:scale(.92);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+  }
+  #overlay .cheer{
+    font-size:1.2rem;
+    font-weight:700;
+    color:#15803d;
+    margin:0 0 10px;
+    letter-spacing:1px;
+  }
+  #overlay .answer{
+    font-size:clamp(1.4rem, 5vw, 2.2rem);
+    font-weight:700;
+    color:#4c1d95;
+    line-height:1.3;
+    margin:10px 0 22px;
+    word-break:break-word;
+  }
+  #overlay .copyBadge{
+    display:inline-block;
+    background:#fef9c3;
+    border:3px dashed #facc15;
+    border-radius:18px;
+    padding:13px 24px;
+    font-size:clamp(1.05rem, 4vw, 1.35rem);
+    font-weight:700;
+    color:#b45309;
+    margin-bottom:26px;
+    box-shadow:0 6px 18px rgba(250,204,21,.30);
+  }
+  #continueBtn{
+    font-family:inherit;
+    background:linear-gradient(135deg,#34d399,#22c55e);
+    color:#fff;
+    font-size:1.15rem;
+    font-weight:700;
+    padding:15px 40px;
+    border-radius:18px;
+    border:none;
+    cursor:pointer;
+    box-shadow:0 6px 0 #15803d, 0 10px 24px rgba(34,197,94,.35);
+    transition:transform .15s ease, box-shadow .2s ease;
+  }
+  #continueBtn:hover{transform:translateY(-3px);box-shadow:0 8px 0 #15803d,0 14px 28px rgba(34,197,94,.4);}
+  #continueBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #15803d;}
+
+  @media (max-width:430px){
+    .box{padding:20px 16px;}
+    #opts button{font-size:.94rem;padding:11px 14px;}
+    #controls button{font-size:.96rem;padding:12px 20px;}
+    #prompt{font-size:1.1rem;}
+    #built{font-size:.98rem;}
+  }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="hud">
+    <span class="badge">🌈 POINTS: <span id="pts">0</span></span>
+    <span id="progress">☀️ Question 1 of 8</span>
+  </div>
+  <div class="bar"><div id="barFill"></div></div>
+  <p class="tasklabel">Unscramble the answer</p>
+  <p id="prompt">Has Emma got a doll?</p>
+  <div id="built">...</div>
+  <div id="opts"></div>
+  <div id="controls"></div>
+  <div id="feedback" aria-live="polite"></div>
+  <div id="end"></div>
+</div>
+
+<!-- Full-screen overlay: correct sentence + "Запиши в тетрадь" + Продолжить -->
+<div id="overlay" role="dialog" aria-modal="true" aria-labelledby="overlayAnswer">
+  <div class="panel">
+    <p class="cheer">Отлично! ✅</p>
+    <div class="answer" id="overlayAnswer"></div>
+    <div class="copyBadge">✏️ Запиши в тетрадь</div>
+    <br>
+    <button id="continueBtn" onclick="continueFromOverlay()">Продолжить ▶</button>
+  </div>
+</div>
+
+<script>
+const TEST_NAME = "Have got / Has got — Unscramble the Answer (Sunny Edition)";
+const POST_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+
+let userMistakes = [];
+let current = 0;
+let correctFirst = 0;
+let taskWrong = false;
+let finished = false;
+let locked = false;
+let arr = [];
+
+/*
+  8 exercises. Long answers (two short sentences) are split into 3-word chunks
+  so each button stays readable. Short answers keep single-word tiles.
+  The answer string must equal chunks joined with a space.
+*/
+const tasks = [
+  {
+    question: "Has Emma got a doll?",
+    answer: "No, she hasn't. She has got a teddy bear.",
+    chunks: ["No, she hasn't.", "She has got", "a teddy bear."]
+  },
+  {
+    question: "Have the children got books?",
+    answer: "Yes, they have.",
+    chunks: ["Yes,", "they", "have."]
+  },
+  {
+    question: "Has the robot got two arms?",
+    answer: "Yes, it has.",
+    chunks: ["Yes,", "it", "has."]
+  },
+  {
+    question: "Has Jack got a computer?",
+    answer: "No, he hasn't. He has got a tablet.",
+    chunks: ["No, he hasn't.", "He has got", "a tablet."]
+  },
+  {
+    question: "Have the cats got long tails?",
+    answer: "Yes, they have.",
+    chunks: ["Yes,", "they", "have."]
+  },
+  {
+    question: "Has the baby got a bottle?",
+    answer: "No, she hasn't. She has got a cup.",
+    chunks: ["No, she hasn't.", "She has got", "a cup."]
+  },
+  {
+    question: "Has the house got a garden?",
+    answer: "Yes, it has.",
+    chunks: ["Yes,", "it", "has."]
+  },
+  {
+    question: "Have the girls got bicycles?",
+    answer: "No, they haven't. They have got scooters.",
+    chunks: ["No, they haven't.", "They have got", "scooters."]
+  }
+];
+
+function shuffle(a){
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderQuestion(){
+  if (current >= tasks.length){
+    finish();
+    return;
+  }
+
+  const task = tasks[current];
+  document.getElementById('progress').innerText = '☀️ Question ' + (current + 1) + ' of ' + tasks.length;
+  document.getElementById('barFill').style.width = (current / tasks.length * 100) + '%';
+  document.getElementById('prompt').innerText = task.question;
+  document.getElementById('feedback').innerHTML = '';
+  document.getElementById('built').innerText = '...';
+  document.getElementById('built').classList.remove('ok', 'bad');
+  document.getElementById('opts').innerHTML = '';
+  document.getElementById('controls').innerHTML = '';
+
+  taskWrong = false;
+  locked = false;
+  arr = [];
+
+  // Word / chunk tiles
+  shuffle(task.chunks).forEach(function(chunk){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerText = chunk;
+    b.onclick = function(){ addChunk(chunk, b); };
+    document.getElementById('opts').appendChild(b);
+  });
+
+  // Control buttons (separate container so candy tile colours don't affect them)
+  const resetBtn = document.createElement('button');
+  resetBtn.type = 'button';
+  resetBtn.className = 'resetBtn';
+  resetBtn.innerText = '↺ Reset';
+  resetBtn.onclick = resetWords;
+  document.getElementById('controls').appendChild(resetBtn);
+
+  const checkBtn = document.createElement('button');
+  checkBtn.type = 'button';
+  checkBtn.className = 'checkBtn';
+  checkBtn.innerText = 'Check ✓';
+  checkBtn.onclick = check;
+  document.getElementById('controls').appendChild(checkBtn);
+}
+
+function addChunk(chunk, btn){
+  if (locked || finished) return;
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.classList.add('used');
+  arr.push(chunk);
+  document.getElementById('built').innerText = arr.join(' ');
+}
+
+function resetWords(){
+  if (locked || finished) return;
+  arr = [];
+  document.getElementById('built').innerText = '...';
+  document.getElementById('built').classList.remove('ok', 'bad');
+  document.querySelectorAll('#opts button').forEach(function(b){
+    if (b.classList.contains('used')){
+      b.disabled = false;
+      b.classList.remove('used');
+    }
+  });
+}
+
+function check(){
+  if (locked || finished) return;
+
+  if (arr.length === 0){
+    document.getElementById('feedback').innerHTML =
+      '<span style="color:#b45309">Tap the word tiles first! 🙂</span>';
+    return;
+  }
+
+  const attempt = arr.join(' ');
+  const task = tasks[current];
+
+  if (attempt === task.answer){
+    if (!taskWrong){
+      correctFirst++;
+      document.getElementById('pts').innerText = correctFirst;
+    }
+
+    locked = true;
+    document.querySelectorAll('#opts button').forEach(function(b){ b.disabled = true; });
+    document.getElementById('built').classList.add('ok');
+    document.getElementById('feedback').innerHTML = '';
+
+    showOverlay(task.answer);
+  } else {
+    taskWrong = true;
+    userMistakes.push(attempt);
+    document.getElementById('built').classList.add('bad');
+    document.getElementById('feedback').innerHTML =
+      '<span style="color:#dc2626">❌ Try again!</span>';
+    resetWords();
+  }
+}
+
+/* Full-screen overlay with the correct sentence + "Запиши в тетрадь" */
+function showOverlay(answerText){
+  document.getElementById('overlayAnswer').textContent = answerText;
+  document.getElementById('overlay').classList.add('show');
+  document.getElementById('continueBtn').focus();
+}
+
+function continueFromOverlay(){
+  document.getElementById('overlay').classList.remove('show');
+  current++;
+  renderQuestion();
+}
+
+function finish(){
+  finished = true;
+  locked = true;
+
+  document.getElementById('overlay').classList.remove('show');
+  document.getElementById('progress').innerText = '🌈 All done! 🎉';
+  document.getElementById('barFill').style.width = '100%';
+  document.getElementById('prompt').innerText = 'Great work!';
+  document.getElementById('built').innerText = '🎉';
+  document.getElementById('opts').innerHTML = '';
+  document.getElementById('controls').innerHTML = '';
+  document.getElementById('feedback').innerHTML = '';
+
+  let list = '';
+  tasks.forEach(function(t){
+    list += '<li><strong>' + t.question + '</strong><br>' + t.answer + '</li>';
+  });
+
+  document.getElementById('end').innerHTML =
+    '<h2>EXERCISE COMPLETE! 🎉</h2>' +
+    '<p>Write in your notebook:</p>' +
+    '<ul>' + list + '</ul>';
+
+  sendResultsToGoogle();
+}
+
+function sendResultsToGoogle(){
+  const params = new URLSearchParams({
+    name: TEST_NAME,
+    score: correctFirst,
+    total: tasks.length,
+    mistakes: userMistakes.join(', ')
+  });
+
+  fetch(POST_URL, { method: 'POST', mode: 'no-cors', body: params })
+    .then(function(){
+      document.getElementById('end').innerHTML +=
+        '<span id="sendStatus">Results request sent</span>';
+    })
+    .catch(function(){
+      document.getElementById('end').innerHTML +=
+        '<span id="sendStatus" style="color:#dc2626">Results request could not be sent.</span>';
+    });
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
