@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog Chores — Choose the Correct Word</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{
+    font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+    margin:0;
+    padding:28px 16px 60px;
+    min-height:100vh;
+    color:#1e1b4b;
+    background:#eef2ff;
+    background-image:
+      radial-gradient(700px 500px at 8% 6%, rgba(199,210,254,.85) 0%, transparent 62%),
+      radial-gradient(700px 500px at 94% 12%, rgba(221,214,254,.85) 0%, transparent 62%),
+      radial-gradient(800px 600px at 84% 96%, rgba(165,243,252,.75) 0%, transparent 62%),
+      radial-gradient(700px 500px at 10% 94%, rgba(251,207,232,.65) 0%, transparent 62%),
+      linear-gradient(160deg,#f5f3ff 0%,#eef2ff 45%,#ecfeff 100%);
+    background-attachment:fixed;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+  }
+
+  .sheet{
+    background:#ffffff;
+    width:100%;
+    max-width:660px;
+    margin:12px auto;
+    padding:30px 28px 28px;
+    border-radius:24px;
+    border:1px solid #e0e7ff;
+    box-shadow:
+      0 22px 50px rgba(49,46,129,.16),
+      0 2px 6px rgba(49,46,129,.06);
+    animation:cardIn .55s cubic-bezier(.2,.85,.3,1.1) both;
+  }
+  @keyframes cardIn{
+    from{opacity:0;transform:translateY(22px) scale(.985);}
+    to{opacity:1;transform:translateY(0) scale(1);}
+  }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:.74rem;
+    font-weight:600;
+    letter-spacing:1.4px;
+    text-transform:uppercase;
+    color:#4f46e5;
+    background:#eef2ff;
+    border:1px solid #c7d2fe;
+    border-radius:999px;
+    padding:6px 14px;
+    margin-bottom:16px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:8px;height:8px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#6366f1,#22d3ee);
+    box-shadow:0 0 0 3px rgba(99,102,241,.18);
+  }
+
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(1.4rem,4vw,1.85rem);
+    line-height:1.22;
+    margin:0 0 8px;
+    color:#1e1b4b;
+    letter-spacing:-.3px;
+  }
+  .subtitle{
+    margin:0 0 22px;
+    font-size:.96rem;
+    font-weight:500;
+    color:#4b5563;
+    line-height:1.6;
+  }
+
+  .meta{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:24px;
+  }
+  .chip{
+    font-size:.78rem;
+    font-weight:700;
+    padding:5px 12px;
+    border-radius:8px;
+    border:1px solid;
+    letter-spacing:.3px;
+  }
+  .chip.grammar{background:#eef2ff;border-color:#c7d2fe;color:#3730a3;}
+  .chip.vocab{background:#ecfdf5;border-color:#a7f3d0;color:#065f46;}
+  .chip.level{background:#fdf4ff;border-color:#f0abfc;color:#86198f;}
+
+  .blog{
+    background:#f8fafc;
+    border:1px solid #e2e8f0;
+    border-left:5px solid #6366f1;
+    border-radius:16px;
+    padding:20px 20px 18px;
+    margin-bottom:24px;
+    font-size:1.02rem;
+    line-height:2.2;
+    color:#1e293b;
+  }
+  .blog .byline{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:.78rem;
+    font-weight:600;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    color:#64748b;
+    margin-bottom:12px;
+    line-height:1.4;
+  }
+  .byline .avatar{
+    width:28px;height:28px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#6366f1,#22d3ee);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:.8rem;
+    font-weight:700;
+    letter-spacing:0;
+    flex:0 0 28px;
+  }
+
+  select{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-size:.95rem;
+    font-weight:700;
+    color:#312e81;
+    background:#ffffff;
+    border:2px solid #c7d2fe;
+    border-radius:10px;
+    padding:4px 10px;
+    margin:0 2px;
+    cursor:pointer;
+    transition:border-color .2s ease, box-shadow .2s ease, background .2s ease, transform .15s ease;
+  }
+  select:hover{border-color:#818cf8;transform:translateY(-1px);}
+  select:focus{
+    outline:none;
+    border-color:#6366f1;
+    box-shadow:0 0 0 4px rgba(99,102,241,.18);
+  }
+  select.correct{
+    border-color:#10b981;
+    background:#ecfdf5;
+    color:#065f46;
+  }
+  select.wrong{
+    border-color:#ef4444;
+    background:#fef2f2;
+    color:#991b1b;
+  }
+  select:disabled{cursor:default;}
+
+  .progress{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:.84rem;
+    font-weight:600;
+    color:#64748b;
+    margin-bottom:18px;
+  }
+  .progress .track{
+    flex:1;
+    height:8px;
+    background:#e2e8f0;
+    border-radius:999px;
+    overflow:hidden;
+  }
+  .progress .fill{
+    height:100%;
+    width:0%;
+    border-radius:999px;
+    background:linear-gradient(90deg,#6366f1,#22d3ee);
+    transition:width .35s cubic-bezier(.2,.85,.3,1.1);
+  }
+
+  button.finish{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:1.02rem;
+    font-weight:700;
+    letter-spacing:.3px;
+    color:#ffffff;
+    background:linear-gradient(135deg,#6366f1,#8b5cf6);
+    border:none;
+    border-radius:14px;
+    padding:14px 30px;
+    cursor:pointer;
+    box-shadow:0 10px 22px rgba(99,102,241,.35), inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .15s ease, box-shadow .2s ease, opacity .2s;
+    width:100%;
+  }
+  button.finish:hover:not(:disabled){
+    transform:translateY(-2px);
+    box-shadow:0 14px 28px rgba(99,102,241,.42), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  button.finish:active:not(:disabled){transform:translateY(1px);}
+  button.finish:disabled{opacity:.55;cursor:default;box-shadow:none;}
+
+  #res{margin-top:18px;font-size:1rem;line-height:1.6;}
+  #res h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:1.2rem;
+    margin:0 0 6px;
+    color:#1e1b4b;
+    letter-spacing:-.2px;
+  }
+  #res .score{
+    display:inline-block;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:1.5rem;
+    color:#4f46e5;
+    background:#eef2ff;
+    border:1px solid #c7d2fe;
+    border-radius:12px;
+    padding:4px 16px;
+    margin:4px 0 8px;
+  }
+  #res .note{color:#4b5563;font-size:.92rem;}
+  #res ul{
+    margin:10px 0 0;
+    padding-left:20px;
+    font-size:.92rem;
+    color:#991b1b;
+  }
+
+  #st{margin-top:12px;font-size:.9rem;font-weight:700;}
+
+  @media (max-width:480px){
+    body{padding:14px 10px 40px;}
+    .sheet{padding:22px 18px 22px;border-radius:20px;}
+    .blog{padding:16px;font-size:.97rem;line-height:2.3;}
+    select{font-size:.9rem;padding:3px 7px;}
+    button.finish{padding:13px 22px;font-size:.98rem;}
+  }
+
+  @media print{
+    body{background:#fff;padding:0;}
+    .sheet{box-shadow:none;border:1px solid #ccc;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <span class="eyebrow">Blog post · Chores</span>
+  <h1>Read Riley’s blog and choose the correct word</h1>
+  <p class="subtitle">Seven gaps, three options each. Pick the word that fits the sentence — then check your score.</p>
+
+  <div class="meta">
+    <span class="chip level">A2+</span>
+    <span class="chip grammar">linking words · comparatives</span>
+    <span class="chip vocab">chore collocations</span>
+  </div>
+
+  <div class="blog">
+    <div class="byline"><span class="avatar">R</span> rileysdiary.blog &nbsp;·&nbsp; 5 min read</div>
+
+    <p style="margin:0 0 4px;">
+      Hey everyone, Riley here with a quick life update. This year, my sister, Dad
+      <select id="q1" aria-label="Gap 1"></select>
+      I have way more chores than before — no joke, it’s a whole thing now. Every evening I
+      <select id="q2" aria-label="Gap 2"></select>
+      the table before dinner, and after dinner I
+      <select id="q3" aria-label="Gap 3"></select>
+      the dishwasher. I also
+      <select id="q4" aria-label="Gap 4"></select>
+      my bed every morning before school, and on Saturdays I
+      <select id="q5" aria-label="Gap 5"></select>
+      the carpet in the living room. My mum says my routine is better
+      <select id="q6" aria-label="Gap 6"></select>
+      my sister’s, because I never forget anything. And on Sundays I’m the one who’s always hanging
+      <select id="q7" aria-label="Gap 7"></select>
+      the washing in the garden. Sound familiar?
+    </p>
+  </div>
+
+  <div class="progress">
+    <span id="count">0/7 filled</span>
+    <span class="track"><span class="fill" id="fill"></span></span>
+  </div>
+
+  <button class="finish" id="finishBtn" onclick="check()">Finish!</button>
+
+  <div id="res"></div>
+  <div id="st" aria-live="polite"></div>
+
+</div>
+
+<script>
+const TEST_NAME = "Blog Chores — 7 gaps (and / set / load / make / vacuum / than / out)";
+let userMistakes = [];
+
+/* Seven gaps — three options each */
+const ANSWERS = {
+  q1: 'and',    // my sister, Dad ___ I have more chores
+  q2: 'set',    // ___ the table before dinner
+  q3: 'load',   // ___ the dishwasher
+  q4: 'make',   // ___ my bed every morning
+  q5: 'vacuum', // ___ the carpet in the living room
+  q6: 'than',   // better ___ my sister's
+  q7: 'out'     // hanging ___ the washing
+};
+
+const OPTIONS = {
+  q1: ['and', 'but', 'so'],
+  q2: ['set', 'make', 'do'],
+  q3: ['load', 'fill', 'put'],
+  q4: ['make', 'do', 'take'],
+  q5: ['vacuum', 'wash', 'clean'],
+  q6: ['than', 'then', 'that'],
+  q7: ['out', 'off', 'up']
+};
+
+function shuffle(a){
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function fillSelect(id, opts){
+  const sel = document.getElementById(id);
+  sel.innerHTML = '<option value="">---</option>';
+  shuffle(opts).forEach(function(w){
+    const o = document.createElement('option');
+    o.value = w;
+    o.textContent = w;
+    sel.appendChild(o);
+  });
+}
+
+Object.keys(OPTIONS).forEach(function(id){
+  fillSelect(id, OPTIONS[id]);
+});
+
+function updateProgress(){
+  let filled = 0;
+  Object.keys(ANSWERS).forEach(function(id){
+    if (document.getElementById(id).value) filled++;
+  });
+  document.getElementById('count').textContent = filled + '/7 filled';
+  document.getElementById('fill').style.width = (filled / 7 * 100) + '%';
+}
+Object.keys(ANSWERS).forEach(function(id){
+  document.getElementById(id).addEventListener('change', updateProgress);
+});
+
+function check(){
+  userMistakes = [];
+  let score = 0;
+  const total = Object.keys(ANSWERS).length;
+
+  Object.keys(ANSWERS).forEach(function(id, index){
+    const sel = document.getElementById(id);
+    const value = sel.value;
+    const correct = ANSWERS[id];
+
+    sel.classList.remove('correct', 'wrong');
+    sel.disabled = true;
+
+    if (value === correct){
+      score++;
+      sel.classList.add('correct');
+    } else {
+      sel.classList.add('wrong');
+      if (value){
+        userMistakes.push((index + 1) + ': ' + value);
+      } else {
+        userMistakes.push((index + 1) + ': (empty)');
+      }
+    }
+  });
+
+  document.getElementById('finishBtn').disabled = true;
+
+  const res = document.getElementById('res');
+  let html = '<h3>Worksheet complete!</h3>';
+  html += '<span class="score">' + score + ' / ' + total + '</span>';
+  html += '<p class="note">Green boxes are correct, red boxes need another look.</p>';
+
+  if (userMistakes.length){
+    html += '<p class="note" style="margin:6px 0 0;color:#991b1b;font-weight:600;">Check these gaps:</p>';
+    html += '<ul>';
+    userMistakes.forEach(function(m){
+      html += '<li>Gap ' + m + '</li>';
+    });
+    html += '</ul>';
+  } else {
+    html += '<p class="note" style="color:#047857;font-weight:700;">Perfect — all seven gaps are right. Nice work!</p>';
+  }
+
+  res.innerHTML = html;
+  sendResultsToGoogle(score, total);
+}
+
+function sendResultsToGoogle(score, total){
+  const params = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: total,
+    mistakes: userMistakes.join(', ')
+  });
+
+  fetch(
+    "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec",
+    { method: "POST", mode: "no-cors", body: params }
+  ).then(function(){
+    document.getElementById('st').innerHTML =
+      '<span style="color:#059669">Results request sent</span>';
+  }).catch(function(){
+    document.getElementById('st').innerHTML =
+      '<span style="color:#dc2626">Results request could not be sent.</span>';
+  });
+}
+</script>
+</body>
+</html>

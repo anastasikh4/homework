@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Dialogue Hero</title>
+<style>
+  :root {
+    --hero-blue: #2563eb;
+    --hero-purple: #7c3aed;
+    --hero-yellow: #facc15;
+    --comic-black: #1e293b;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --surface: #f8fafc;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #1d4ed8 0%, #7c3aed 100%);
+    color: var(--comic-black);
+    margin: 0;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    user-select: none;
+  }
+
+  #academy-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 580px;
+    padding: 24px;
+    border: 5px solid var(--comic-black);
+    border-radius: 20px;
+    box-shadow: 10px 10px 0 var(--comic-black);
+    animation: cardPop 0.35s ease;
+  }
+
+  @keyframes cardPop {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .header {
+    text-align: center;
+    border-bottom: 4px solid var(--comic-black);
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+  }
+
+  .title-main {
+    margin: 0 0 8px;
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--comic-black);
+  }
+
+  .lvl-badge {
+    background: var(--hero-purple);
+    color: #fff;
+    padding: 6px 16px;
+    display: inline-block;
+    transform: rotate(-1.5deg);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    border: 3px solid var(--comic-black);
+    border-radius: 8px;
+  }
+
+  .stage-hint {
+    font-size: 0.92rem;
+    color: #475569;
+    text-align: center;
+    margin: 0 0 14px;
+    font-weight: 600;
+  }
+
+  /* LEVEL 0: MEMORY */
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .card {
+    height: 112px;
+    cursor: pointer;
+    perspective: 1000px;
+    position: relative;
+  }
+
+  .card-inner {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.45s ease;
+    border: 3px solid var(--comic-black);
+    border-radius: 12px;
+  }
+
+  .flipped .card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .matched .card-inner {
+    border-color: var(--success);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.25);
+  }
+
+  .face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    text-align: center;
+    border-radius: 9px;
+  }
+
+  .front {
+    background: var(--comic-black);
+    color: var(--hero-yellow);
+    font-size: 1.5rem;
+    font-weight: 900;
+  }
+
+  .back {
+    background: var(--surface);
+    transform: rotateY(180deg);
+    color: var(--comic-black);
+    gap: 4px;
+  }
+
+  .back.role-customer {
+    background: #fefce8;
+  }
+
+  .back.role-assistant {
+    background: #eff6ff;
+  }
+
+  .back span {
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--hero-purple);
+    letter-spacing: 0.5px;
+  }
+
+  .back.role-assistant span {
+    color: var(--hero-blue);
+  }
+
+  .back small {
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  /* LEVEL 1: DIALOGUE RESPONSE */
+  .dialogue-bubble {
+    background: #eff6ff;
+    border: 3px solid var(--comic-black);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    text-align: left;
+  }
+
+  .speaker-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--hero-blue);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .assistant-line {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--comic-black);
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  .btn-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .hero-btn {
+    background: var(--hero-yellow);
+    border: 3px solid var(--comic-black);
+    padding: 13px 16px;
+    font-size: 0.96rem;
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--comic-black);
+    border-radius: 12px;
+    box-shadow: 0 4px 0 var(--comic-black);
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+
+  .hero-btn:hover {
+    transform: translateY(-2px);
+    background: #fde047;
+  }
+
+  .hero-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 var(--comic-black);
+  }
+
+  .hero-btn.btn-wrong {
+    background: #fee2e2;
+    border-color: var(--danger);
+    color: var(--danger);
+    animation: shake 0.35s ease;
+  }
+
+  .hero-btn.btn-right {
+    background: #dcfce7;
+    border-color: var(--success);
+    color: #15803d;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  /* LEVEL 2: SENTENCE / QUESTION BUILDER */
+  .tile-container {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+
+  .tile {
+    background: var(--hero-purple);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 800;
+    border: 3px solid var(--comic-black);
+    box-shadow: 0 3px 0 var(--comic-black);
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+
+  .tile:hover {
+    transform: translateY(-2px);
+  }
+
+  .tile.used {
+    opacity: 0.32;
+    pointer-events: none;
+  }
+
+  .answer-slot {
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    border: 3px dashed var(--hero-purple);
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 12px;
+    min-height: 54px;
+    margin-bottom: 14px;
+    color: var(--hero-purple);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .feedback-banner {
+    min-height: 24px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    margin-top: 10px;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .progress-bar {
+    height: 14px;
+    background: #e2e8f0;
+    border: 3px solid var(--comic-black);
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  #fill {
+    height: 100%;
+    background: var(--success);
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+
+  @media (max-width: 480px) {
+    .memory-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .card {
+      height: 104px;
+    }
+  }
+</style>
+</head>
+<body>
+<div id="academy-card">
+  <div class="header">
+    <h1 class="title-main">Clothes Shop Protocol</h1>
+    <div id="lvl-tag" class="lvl-badge">LEVEL 0: DIALOGUE MEMORY</div>
+  </div>
+
+  <!-- STAGE 0: MEMORY MATCH -->
+  <div id="lvl0">
+    <p class="stage-hint">Match each Customer question with the Assistant's reply.</p>
+    <div id="memory-grid" class="memory-grid"></div>
+  </div>
+
+  <!-- STAGE 1: DIALOGUE QUESTIONS -->
+  <div id="lvl1" class="hidden" style="text-align:center">
+    <h3 id="l1-counter" style="margin:0 0 12px">Dialogue 1/4</h3>
+    <div class="dialogue-bubble">
+      <span class="speaker-label">Shop Assistant says:</span>
+      <p id="l1-prompt" class="assistant-line"></p>
+    </div>
+    <div id="l1-options" class="btn-grid"></div>
+    <div id="l1-feedback" class="feedback-banner"></div>
+  </div>
+
+  <!-- STAGE 2: BUILD THE SHOP QUESTION -->
+  <div id="lvl2" class="hidden" style="text-align:center">
+    <h3 id="l2-counter" style="margin:0 0 10px">Question Builder 1/3</h3>
+    <div class="dialogue-bubble">
+      <span class="speaker-label">Assistant's Reply:</span>
+      <p id="l2-clue" class="assistant-line"></p>
+    </div>
+    <div id="answer-display" class="answer-slot">Tap the word tiles below</div>
+    <div id="tile-box" class="tile-container"></div>
+    <button onclick="resetUnscramble()" style="background:none;border:none;color:var(--comic-black);font-weight:700;text-decoration:underline;cursor:pointer;font-size:0.9rem">Clear tiles</button>
+    <div id="l2-feedback" class="feedback-banner"></div>
+  </div>
+
+  <!-- WIN SCREEN -->
+  <div id="win" class="hidden" style="text-align:center">
+    <h2 style="margin:6px 0;font-size:1.7rem;color:var(--comic-black)">SHOPPING HERO!</h2>
+    <p id="score-summary" style="font-weight:800;font-size:1.1rem;margin:8px 0"></p>
+    <div id="st" style="margin:10px 0"></div>
+    <button class="hero-btn" onclick="restartMission()" style="width:100%;background:var(--hero-blue);color:#fff;margin-top:12px">NEW MISSION</button>
+  </div>
+
+  <div class="progress-bar"><div id="fill"></div></div>
+</div>
+
+<script>
+const TEST_NAME = "Clothes Shop Dialogue Questions (A1+)";
+const POST_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+
+let userMistakes = [];
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* Stage 0 Memory pairs: Customer Question <-> Shop Assistant Reply */
+const memoryPairs = [
+  {
+    id: "color",
+    question: "Do you have this in black?",
+    reply: "Yes, we do. Black is a great colour."
+  },
+  {
+    id: "size",
+    question: "Have you got this in size M?",
+    reply: "Yes, we do. Here you are, size M."
+  },
+  {
+    id: "try",
+    question: "Can I try them on?",
+    reply: "Of course. The changing rooms are over there."
+  }
+];
+
+/* Stage 1: 4 Dialogue Questions testing exact target functions */
+const dialogueQuestions = [
+  {
+    reply: '"Yes, we do. Navy blue is a very popular colour this season."',
+    correct: "Do you have this hoodie in navy blue?",
+    distractors: [
+      "Can I try this hoodie on?",
+      "Are these hoodies long enough?"
+    ]
+  },
+  {
+    reply: '"Yes, we do. Here you are, size 38."',
+    correct: "Have you got these trainers in size 38?",
+    distractors: [
+      "Do you have these trainers in green?",
+      "Where are the changing rooms?"
+    ]
+  },
+  {
+    reply: '"Yes, of course you can. The changing rooms are next to the mirrors."',
+    correct: "Can I try this jacket on?",
+    distractors: [
+      "Have you got this jacket in size L?",
+      "Is this jacket warm enough?"
+    ]
+  },
+  {
+    reply: '"Yes, I think they are long enough. They look great on you!"',
+    correct: "Are these jeans long enough?",
+    distractors: [
+      "Do you have these jeans in white?",
+      "Can I try these jeans on?"
+    ]
+  }
+];
+
+/* Stage 2: 3 Word-tile Question Building tasks */
+const builderTasks = [
+  {
+    clue: 'Assistant: "Yes, we do. Dark green looks awesome."',
+    words: ["Do", "you", "have", "this", "in", "dark green?"],
+    target: "Do you have this in dark green?"
+  },
+  {
+    clue: 'Assistant: "Yes, we do. Here you are, size 12."',
+    words: ["Have", "you", "got", "this", "in", "size 12?"],
+    target: "Have you got this in size 12?"
+  },
+  {
+    clue: 'Assistant: "Yes, of course you can. The changing rooms are over there."',
+    words: ["Can", "I", "try", "these", "on?"],
+    target: "Can I try these on?"
+  }
+];
+
+const TOTAL_SCORED = dialogueQuestions.length + builderTasks.length;
+
+let firstAttemptCorrect = 0;
+let currentLvl = 0;
+let matches = 0;
+let flipped = [];
+let subStep = 0;
+let selectedWords = [];
+let currentStepHadMistake = false;
+
+/* ---------------- LEVEL 0: MEMORY ---------------- */
+function loadL0() {
+  const grid = document.getElementById('memory-grid');
+  grid.innerHTML = '';
+  matches = 0;
+  flipped = [];
+
+  const deck = [];
+  memoryPairs.forEach(item => {
+    deck.push({ id: item.id, role: "role-customer",  label: "Customer",  text: item.question });
+    deck.push({ id: item.id, role: "role-assistant", label: "Assistant", text: item.reply });
+  });
+
+  shuffle(deck).forEach(cardData => {
+    const el = document.createElement('div');
+    el.className = 'card';
+
+    const inner = document.createElement('div');
+    inner.className = 'card-inner';
+    inner.innerHTML =
+      '<div class="face front">?</div>' +
+      '<div class="face back ' + cardData.role + '">' +
+        '<span>' + cardData.label + '</span>' +
+        '<small>' + cardData.text + '</small>' +
+      '</div>';
+
+    inner.onclick = () => flip(inner, cardData.id);
+    el.appendChild(inner);
+    grid.appendChild(el);
+  });
+}
+
+function flip(el, pairId) {
+  const card = el.parentElement;
+  if (flipped.length < 2 && !card.classList.contains('flipped') && !card.classList.contains('matched')) {
+    card.classList.add('flipped');
+    flipped.push({ el, pairId });
+
+    if (flipped.length === 2) {
+      if (flipped[0].pairId === flipped[1].pairId) {
+        flipped.forEach(f => f.el.parentElement.classList.add('matched'));
+        matches++;
+        flipped = [];
+        if (matches === memoryPairs.length) setTimeout(nextLevel, 750);
+      } else {
+        setTimeout(() => {
+          flipped.forEach(f => f.el.parentElement.classList.remove('flipped'));
+          flipped = [];
+        }, 950);
+      }
+    }
+  }
+}
+
+/* ---------------- LEVEL 1: DIALOGUE MATCH ---------------- */
+function loadL1() {
+  currentStepHadMistake = false;
+  const area = document.getElementById('l1-options');
+  const fb = document.getElementById('l1-feedback');
+  area.innerHTML = '';
+  fb.innerText = '';
+
+  const cur = dialogueQuestions[subStep];
+  document.getElementById('l1-counter').innerText =
+    'Dialogue ' + (subStep + 1) + '/' + dialogueQuestions.length;
+  document.getElementById('l1-prompt').innerText = cur.reply;
+
+  const choices = shuffle([cur.correct, ...cur.distractors]);
+
+  choices.forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'hero-btn';
+    b.innerText = opt;
+
+    b.onclick = () => {
+      if (opt === cur.correct) {
+        b.classList.add('btn-right');
+        if (!currentStepHadMistake) firstAttemptCorrect++;
+        fb.style.color = 'var(--success)';
+        fb.innerText = 'Spot on! Moving on...';
+        area.querySelectorAll('button').forEach(btn => btn.disabled = true);
+
+        subStep++;
+        setTimeout(() => {
+          if (subStep < dialogueQuestions.length) loadL1();
+          else nextLevel();
+        }, 650);
+      } else {
+        if (!b.classList.contains('btn-wrong')) {
+          b.classList.add('btn-wrong');
+          userMistakes.push(opt);
+          currentStepHadMistake = true;
+        }
+        fb.style.color = 'var(--danger)';
+        fb.innerText = "Check the assistant's clue and try again.";
+      }
+    };
+
+    area.appendChild(b);
+  });
+}
+
+/* ---------------- LEVEL 2: QUESTION BUILDER ---------------- */
+function loadL2() {
+  currentStepHadMistake = false;
+  const task = builderTasks[subStep];
+  selectedWords = [];
+
+  document.getElementById('l2-counter').innerText =
+    'Question Builder ' + (subStep + 1) + '/' + builderTasks.length;
+  document.getElementById('l2-clue').innerText = task.clue;
+  document.getElementById('l2-feedback').innerText = '';
+  document.getElementById('answer-display').innerText = 'Tap the word tiles below';
+
+  const box = document.getElementById('tile-box');
+  box.innerHTML = '';
+
+  shuffle(task.words).forEach((word, idx) => {
+    const t = document.createElement('div');
+    t.className = 'tile';
+    t.innerText = word;
+    t.dataset.idx = idx;
+
+    t.onclick = () => {
+      if (t.classList.contains('used')) return;
+      t.classList.add('used');
+      selectedWords.push(word);
+
+      const built = selectedWords.join(' ');
+      document.getElementById('answer-display').innerText = built;
+
+      if (selectedWords.length === task.words.length) {
+        const fb = document.getElementById('l2-feedback');
+
+        if (built === task.target) {
+          if (!currentStepHadMistake) firstAttemptCorrect++;
+          fb.style.color = 'var(--success)';
+          fb.innerText = 'Great question!';
+
+          subStep++;
+          setTimeout(() => {
+            if (subStep < builderTasks.length) loadL2();
+            else nextLevel();
+          }, 650);
+        } else {
+          userMistakes.push(built);
+          currentStepHadMistake = true;
+          fb.style.color = 'var(--danger)';
+          fb.innerText = 'Word order issue — resetting tiles...';
+          setTimeout(resetUnscramble, 700);
+        }
+      }
+    };
+
+    box.appendChild(t);
+  });
+}
+
+function resetUnscramble() {
+  selectedWords = [];
+  document.getElementById('answer-display').innerText = 'Tap the word tiles below';
+  document.getElementById('l2-feedback').innerText = '';
+  document.querySelectorAll('#tile-box .tile').forEach(t => t.classList.remove('used'));
+}
+
+/* ---------------- PROGRESSION & RESULTS ---------------- */
+function nextLevel() {
+  document.getElementById('lvl' + currentLvl).classList.add('hidden');
+  currentLvl++;
+  subStep = 0;
+  document.getElementById('fill').style.width = (currentLvl / 3 * 100) + '%';
+
+  if (currentLvl === 1) {
+    document.getElementById('lvl1').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = 'LEVEL 1: DIALOGUE MATCH';
+    loadL1();
+  } else if (currentLvl === 2) {
+    document.getElementById('lvl2').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = 'LEVEL 2: BUILD THE QUESTION';
+    loadL2();
+  } else {
+    document.getElementById('win').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = 'MISSION COMPLETE';
+    document.getElementById('score-summary').innerText =
+      'First-Attempt Score: ' + firstAttemptCorrect + ' / ' + TOTAL_SCORED;
+    sendResultsToGoogle();
+  }
+}
+
+function sendResultsToGoogle() {
+  const p = new URLSearchParams({
+    name: TEST_NAME,
+    score: firstAttemptCorrect,
+    total: TOTAL_SCORED,
+    mistakes: userMistakes.join(', ')
+  });
+
+  fetch(POST_URL, {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(() => {
+    document.getElementById('st').innerHTML =
+      '<span style="color:var(--success);font-weight:800">Results request sent</span>';
+  }).catch(() => {
+    document.getElementById('st').innerHTML =
+      '<span style="color:var(--danger);font-weight:800">Results request could not be sent.</span>';
+  });
+}
+
+function restartMission() {
+  userMistakes = [];
+  firstAttemptCorrect = 0;
+  currentLvl = 0;
+  subStep = 0;
+
+  document.getElementById('win').classList.add('hidden');
+  document.getElementById('st').innerHTML = '';
+  document.getElementById('fill').style.width = '0%';
+  document.getElementById('lvl-tag').innerText = 'LEVEL 0: DIALOGUE MEMORY';
+  document.getElementById('lvl0').classList.remove('hidden');
+
+  loadL0();
+}
+
+loadL0();
+</script>
+</body>
+</html>
