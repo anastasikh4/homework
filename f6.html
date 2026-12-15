@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper Robot Hero</title>
+<style>
+  :root{
+    --hero-blue:#38bdf8;
+    --hero-purple:#8b5cf6;
+    --hero-yellow:#fde047;
+    --hero-pink:#f9a8d4;
+    --hero-green:#4ade80;
+    --comic-black:#1e1b4b;
+    --success:#16a34a;
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    font-family:'Trebuchet MS','Comic Sans MS',system-ui,sans-serif;
+    background:linear-gradient(135deg,#bae6fd 0%,#ddd6fe 50%,#fbcfe8 100%);
+    background-attachment:fixed;
+    color:var(--comic-black);
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:18px;
+    user-select:none;
+  }
+
+  #academy-card{
+    background:#ffffff;
+    width:95%;
+    max-width:560px;
+    padding:22px;
+    border:6px solid var(--comic-black);
+    border-radius:22px;
+    box-shadow:10px 10px 0 var(--hero-purple);
+    animation:cardPop .35s ease-out;
+  }
+
+  @keyframes cardPop{
+    from{ transform:scale(.96); opacity:.5; }
+    to{ transform:scale(1); opacity:1; }
+  }
+
+  .header{
+    text-align:center;
+    border-bottom:4px solid var(--comic-black);
+    margin-bottom:16px;
+    padding-bottom:8px;
+  }
+
+  .lvl-badge{
+    background:var(--hero-purple);
+    color:#ffffff;
+    padding:6px 16px;
+    display:inline-block;
+    transform:rotate(-2deg);
+    font-size:.9rem;
+    font-weight:700;
+    border:3px solid var(--comic-black);
+    border-radius:10px;
+    letter-spacing:.5px;
+  }
+
+  .memory-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+  }
+
+  .card{
+    height:100px;
+    cursor:pointer;
+    perspective:1000px;
+    position:relative;
+  }
+
+  .card-inner{
+    position:absolute;
+    width:100%;
+    height:100%;
+    transform-style:preserve-3d;
+    transition:.5s;
+    border:3px solid var(--comic-black);
+    border-radius:12px;
+  }
+
+  .flipped .card-inner{ transform:rotateY(180deg); }
+
+  .face{
+    position:absolute;
+    width:100%;
+    height:100%;
+    backface-visibility:hidden;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    border-radius:9px;
+    padding:4px;
+    text-align:center;
+  }
+
+  .front{
+    background:var(--comic-black);
+    color:var(--hero-yellow);
+    font-size:1.5rem;
+    font-weight:900;
+  }
+
+  .back{
+    background:#ffffff;
+    transform:rotateY(180deg);
+    color:#000000;
+  }
+
+  .back .emoji{
+    font-size:1.8rem;
+    line-height:1;
+    margin-bottom:4px;
+  }
+
+  .back .word{
+    font-size:.78rem;
+    color:var(--hero-purple);
+    font-weight:700;
+    letter-spacing:.3px;
+  }
+
+  .btn-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+  }
+
+  .hero-btn{
+    background:var(--hero-yellow);
+    border:3px solid var(--comic-black);
+    padding:14px;
+    font-size:1rem;
+    cursor:pointer;
+    font-weight:700;
+    border-radius:12px;
+    box-shadow:0 4px 0 #333;
+    color:var(--comic-black);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+
+  .hero-btn:hover:not(:disabled){
+    transform:translateY(-2px);
+  }
+
+  .hero-btn:active:not(:disabled){
+    transform:translateY(2px);
+    box-shadow:none;
+  }
+
+  .hero-btn:disabled{
+    opacity:.6;
+    cursor:default;
+  }
+
+  .tile-container{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    margin:16px 0;
+    flex-wrap:wrap;
+  }
+
+  .tile{
+    background:var(--hero-purple);
+    color:#ffffff;
+    padding:10px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:1.3rem;
+    font-weight:700;
+    border:3px solid var(--comic-black);
+    transition:transform .12s ease, background .15s ease;
+  }
+
+  .tile:hover{
+    transform:translateY(-2px);
+    background:#7c3aed;
+  }
+
+  .tile.used{
+    opacity:.25;
+    pointer-events:none;
+  }
+
+  .answer-slot{
+    font-size:2rem;
+    letter-spacing:3px;
+    border-bottom:5px dashed var(--hero-purple);
+    min-height:44px;
+    margin-bottom:14px;
+    color:var(--hero-purple);
+    text-align:center;
+    font-family:monospace;
+    font-weight:700;
+  }
+
+  .hidden{ display:none; }
+
+  .progress-bar{
+    height:14px;
+    background:#e5e7eb;
+    border:2px solid #333;
+    margin-top:18px;
+    border-radius:8px;
+    overflow:hidden;
+  }
+
+  #fill{
+    height:100%;
+    background:var(--success);
+    width:0%;
+    transition:.35s;
+  }
+
+  h3{
+    margin:10px 0;
+    color:#4c1d95;
+    font-size:1.05rem;
+  }
+
+  .win-title{
+    color:#6b21a8;
+    font-size:1.6rem;
+    margin:10px 0;
+  }
+
+  /* ---------- EMOJI HINT BOX (always visible on new question) ---------- */
+  .hint-box{
+    margin:0 auto 16px;
+    padding:14px;
+    background:#fef9c3;
+    border:3px dashed #facc15;
+    border-radius:16px;
+    font-size:3.2rem;
+    line-height:1;
+    text-align:center;
+    animation:hintPop .35s ease-out;
+  }
+
+  @keyframes hintPop{
+    0%{ transform:scale(.7); opacity:0; }
+    70%{ transform:scale(1.08); opacity:1; }
+    100%{ transform:scale(1); opacity:1; }
+  }
+
+  @media (max-width:430px){
+    #academy-card{ padding:16px; box-shadow:6px 6px 0 var(--hero-purple); }
+    .btn-grid{ grid-template-columns:1fr; }
+    .card{ height:88px; }
+    .hero-btn{ font-size:.95rem; padding:12px; }
+    .tile{ font-size:1.1rem; padding:8px 11px; }
+    .hint-box{ font-size:2.6rem; }
+  }
+</style>
+</head>
+<body>
+<div id="academy-card">
+  <div class="header">
+    <div id="lvl-tag" class="lvl-badge">LEVEL 0: MATCH THE CRAFT VERBS</div>
+  </div>
+
+  <div id="lvl0">
+    <div id="memory-grid" class="memory-grid"></div>
+  </div>
+
+  <div id="lvl1" class="hidden" style="text-align:center">
+    <h3 id="l1-counter">Step 1/3</h3>
+    <div id="l1-hint" class="hint-box"></div>
+    <div id="l1-options" class="btn-grid"></div>
+  </div>
+
+  <div id="lvl2" class="hidden" style="text-align:center">
+    <h3 id="l2-counter">Spelling 1/2</h3>
+    <div id="l2-hint" class="hint-box"></div>
+    <div id="answer-display" class="answer-slot"></div>
+    <div id="tile-box" class="tile-container"></div>
+    <button onclick="resetUnscramble()" style="background:none;border:none;text-decoration:underline;cursor:pointer;color:#4c1d95;font-weight:700">Clear tiles</button>
+  </div>
+
+  <div id="win" class="hidden" style="text-align:center">
+    <h2 class="win-title">ROBOT HERO! 🤖</h2>
+    <div id="st"></div>
+    <button class="hero-btn" onclick="location.reload()" style="width:100%;background:var(--hero-blue);color:#ffffff;margin-top:10px">NEW MISSION</button>
+  </div>
+
+  <div class="progress-bar"><div id="fill"></div></div>
+</div>
+
+<script>
+const TEST_NAME = "Paper Robot Hero — Craft Instructions";
+let userMistakes = [];
+let correctFirst = 0;
+
+function shuffle(a){
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ---------- MEMORY LEVEL DATA ---------- */
+const memoryPairs = [
+  { w: "CUT OUT", e: "✂️" },
+  { w: "FOLD",    e: "📄" },
+  { w: "STICK",   e: "🧴" }
+];
+
+/* ---------- LEVEL 1 DATA ---------- */
+const stepQuestions = [
+  {
+    q: "You have paper, scissors and glue. What do you do first?",
+    hint: "✂️🤖",
+    o: ["Cut out the robot's body and head.", "Stick the arms on the body."],
+    a: "Cut out the robot's body and head."
+  },
+  {
+    q: "The four arms are cut out. What do you do next?",
+    hint: "📄💪",
+    o: ["Fold the four arms.", "Cut out the hands."],
+    a: "Fold the four arms."
+  },
+  {
+    q: "The hands are ready. Where do you stick them?",
+    hint: "🧴💪",
+    o: ["Stick them on the arms.", "Stick them on the head."],
+    a: "Stick them on the arms."
+  }
+];
+
+/* ---------- LEVEL 2 DATA ---------- */
+const spellingWords = [
+  { word: "BODY", hint: "🤖" },
+  { word: "ARMS", hint: "💪" }
+];
+
+const totalScored = stepQuestions.length + spellingWords.length; // 5
+
+let currentLvl = 0;
+let matches = 0;
+let flipped = [];
+let subStep = 0;
+let unscrambleAns = "";
+let l1FirstTry = true;
+let l2FirstTry = true;
+
+/* ============================================================
+   LEVEL 0 — MEMORY
+   ============================================================ */
+function loadL0(){
+  const grid = document.getElementById('memory-grid');
+  grid.innerHTML = '';
+
+  shuffle([...memoryPairs, ...memoryPairs]).forEach(function(c){
+    const el = document.createElement('div');
+    el.className = 'card';
+
+    const inner = document.createElement('div');
+    inner.className = 'card-inner';
+    inner.innerHTML =
+      '<div class="face front">?</div>' +
+      '<div class="face back">' +
+        '<span class="emoji">' + c.e + '</span>' +
+        '<span class="word">' + c.w + '</span>' +
+      '</div>';
+
+    inner.onclick = function(){ flip(inner, c.w); };
+    el.appendChild(inner);
+    grid.appendChild(el);
+  });
+}
+
+function flip(el, word){
+  if (flipped.length >= 2) return;
+  if (el.parentElement.classList.contains('flipped')) return;
+
+  el.parentElement.classList.add('flipped');
+  flipped.push({ el: el, word: word });
+
+  if (flipped.length === 2){
+    if (flipped[0].word === flipped[1].word){
+      matches++;
+      flipped = [];
+      if (matches === memoryPairs.length){
+        setTimeout(nextLevel, 700);
+      }
+    } else {
+      userMistakes.push('Memory: ' + flipped[0].word + ' + ' + flipped[1].word);
+      setTimeout(function(){
+        flipped.forEach(function(f){
+          f.el.parentElement.classList.remove('flipped');
+        });
+        flipped = [];
+      }, 750);
+    }
+  }
+}
+
+/* ============================================================
+   LEVEL 1 — CHOOSE THE STEP
+   ============================================================ */
+function loadL1(){
+  const area = document.getElementById('l1-options');
+  area.innerHTML = '';
+
+  const cur = stepQuestions[subStep];
+  l1FirstTry = true;
+
+  document.getElementById('l1-counter').innerText =
+    'Step ' + (subStep + 1) + '/' + stepQuestions.length;
+
+  /* SHOW THE HINT IMMEDIATELY */
+  const hintBox = document.getElementById('l1-hint');
+  hintBox.textContent = cur.hint;
+  hintBox.style.animation = 'none';
+  void hintBox.offsetWidth;            /* restart the pop animation */
+  hintBox.style.animation = '';
+
+  shuffle(cur.o).forEach(function(opt){
+    const b = document.createElement('button');
+    b.className = 'hero-btn';
+    b.innerText = opt;
+    b.onclick = function(){
+      if (opt === cur.a){
+        if (l1FirstTry) correctFirst++;
+        subStep++;
+        if (subStep < stepQuestions.length){
+          loadL1();
+        } else {
+          nextLevel();
+        }
+      } else {
+        if (l1FirstTry) l1FirstTry = false;
+        userMistakes.push(opt);
+      }
+    };
+    area.appendChild(b);
+  });
+}
+
+/* ============================================================
+   LEVEL 2 — UNSCRAMBLE
+   ============================================================ */
+function loadL2(){
+  const target = spellingWords[subStep].word;
+  unscrambleAns = "";
+  l2FirstTry = true;
+
+  document.getElementById('l2-counter').innerText =
+    'Spelling ' + (subStep + 1) + '/' + spellingWords.length;
+  document.getElementById('answer-display').innerText = '';
+
+  /* SHOW THE HINT IMMEDIATELY */
+  const hintBox = document.getElementById('l2-hint');
+  hintBox.textContent = spellingWords[subStep].hint;
+  hintBox.style.animation = 'none';
+  void hintBox.offsetWidth;
+  hintBox.style.animation = '';
+
+  const box = document.getElementById('tile-box');
+  box.innerHTML = '';
+
+  shuffle(target.split('')).forEach(function(letter){
+    const t = document.createElement('div');
+    t.className = 'tile';
+    t.innerText = letter;
+
+    t.onclick = function(){
+      if (t.classList.contains('used')) return;
+      t.classList.add('used');
+
+      unscrambleAns += letter;
+      document.getElementById('answer-display').innerText = unscrambleAns;
+
+      if (unscrambleAns === target){
+        if (l2FirstTry) correctFirst++;
+        subStep++;
+        if (subStep < spellingWords.length){
+          setTimeout(loadL2, 550);
+        } else {
+          nextLevel();
+        }
+      } else if (unscrambleAns.length >= target.length){
+        userMistakes.push(unscrambleAns);
+        if (l2FirstTry) l2FirstTry = false;
+        setTimeout(resetUnscramble, 450);
+      }
+    };
+
+    box.appendChild(t);
+  });
+}
+
+function resetUnscramble(){
+  unscrambleAns = "";
+  document.getElementById('answer-display').innerText = '';
+  document.querySelectorAll('#tile-box .tile').forEach(function(t){
+    t.classList.remove('used');
+  });
+}
+
+/* ============================================================
+   LEVEL FLOW
+   ============================================================ */
+function nextLevel(){
+  document.getElementById('lvl' + currentLvl).classList.add('hidden');
+  currentLvl++;
+  subStep = 0;
+
+  document.getElementById('fill').style.width =
+    (currentLvl / 3 * 100) + '%';
+
+  if (currentLvl === 1){
+    document.getElementById('lvl1').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = 'LEVEL 1: CHOOSE THE STEP';
+    loadL1();
+  } else if (currentLvl === 2){
+    document.getElementById('lvl2').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = 'LEVEL 2: SPELL THE WORD';
+    loadL2();
+  } else {
+    document.getElementById('win').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = 'MISSION COMPLETE';
+
+    document.getElementById('st').innerHTML =
+      'Final score: <strong>' + correctFirst + '/' + totalScored + '</strong><br>';
+
+    sendResultsToGoogle();
+  }
+}
+
+/* ============================================================
+   RESULTS
+   ============================================================ */
+function sendResultsToGoogle(){
+  const p = new URLSearchParams({
+    name: TEST_NAME,
+    score: correctFirst,
+    total: totalScored,
+    mistakes: userMistakes.join(', ')
+  });
+
+  fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec",
+    { method: "POST", mode: "no-cors", body: p }
+  ).then(function(){
+    document.getElementById('st').innerHTML +=
+      '<span style="color:#16a34a;font-weight:bold">Results request sent</span>';
+  });
+}
+
+loadL0();
+</script>
+</body>
+</html>

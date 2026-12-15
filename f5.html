@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animal Sentence Mission — 10 Missions</title>
+<style>
+  * { box-sizing: border-box; }
+
+  body{
+    font-family:'Trebuchet MS','Comic Sans MS',system-ui,sans-serif;
+    background:linear-gradient(135deg,#f97316,#fbbf24);
+    text-align:center;
+    padding:20px;
+    min-height:100vh;
+    margin:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .box{
+    background:#fff;
+    color:#1f2937;
+    border-radius:24px;
+    padding:24px;
+    max-width:560px;
+    width:100%;
+    margin:20px auto;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+    animation:pop .35s ease-out;
+  }
+
+  @keyframes pop{
+    from{ transform:scale(.95); opacity:.5; }
+    to{ transform:scale(1); opacity:1; }
+  }
+
+  h3{
+    margin:0 0 12px;
+    color:#9a3412;
+    font-size:1.1rem;
+    letter-spacing:.5px;
+  }
+
+  .badge-icon{
+    display:inline-block;
+    padding:14px 22px;
+    border-radius:18px;
+    background:#fff7ed;
+    border:2px solid #fdba74;
+    color:#ea580c;
+    font-size:1.5rem;
+    font-weight:900;
+    letter-spacing:1px;
+    margin:12px 0;
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes pulse{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.05); }
+  }
+
+  #q{
+    font-size:1.15rem;
+    font-weight:700;
+    color:#1f2937;
+    margin:14px 0 18px;
+    line-height:1.35;
+  }
+
+  button{
+    padding:12px 18px;
+    margin:6px;
+    border-radius:12px;
+    border:2px solid #f97316;
+    background:#fff7ed;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:15px;
+    color:#1f2937;
+    transition:transform .12s ease, box-shadow .12s ease, background .15s ease;
+  }
+
+  button:hover:not(:disabled){
+    transform:translateY(-2px);
+    background:#ffedd5;
+    box-shadow:0 4px 0 #fdba74;
+  }
+
+  button:active:not(:disabled){
+    transform:translateY(2px);
+    box-shadow:none;
+  }
+
+  button:disabled{
+    cursor:default;
+    opacity:.75;
+  }
+
+  .ok{
+    background:#bbf7d0;
+    border-color:#16a34a;
+    color:#14532d;
+    animation:popOk .35s ease;
+  }
+
+  @keyframes popOk{
+    0%{ transform:scale(1); }
+    50%{ transform:scale(1.08); }
+    100%{ transform:scale(1); }
+  }
+
+  .bad{
+    background:#fecaca;
+    border-color:#dc2626;
+    color:#7f1d1d;
+    animation:shake .35s ease;
+  }
+
+  @keyframes shake{
+    0%,100%{ transform:translateX(0); }
+    25%{ transform:translateX(-5px); }
+    75%{ transform:translateX(5px); }
+  }
+
+  #out{
+    margin-top:12px;
+    font-weight:bold;
+    font-size:.95rem;
+  }
+
+  @media (max-width:430px){
+    .box{ padding:18px; }
+    button{ font-size:.95rem; padding:11px 14px; }
+    #q{ font-size:1.05rem; }
+    .badge-icon{ font-size:1.3rem; padding:12px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="box">
+  <h3>Mission <span id="num">1</span> / <span id="tot"></span> | SCORE: <span id="sc">0</span></h3>
+  <div class="badge-icon" id="em"></div>
+  <p id="q"></p>
+  <div id="opts"></div>
+  <div id="out"></div>
+</div>
+
+<script>
+const TEST_NAME = "Animal Sentence Mission — 10 Missions";
+let userMistakes = [], score = 0, step = 0;
+
+function shuffle(a){
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const qs = [
+  {
+    e: "🐴 HORSE",
+    q: "A horse has got four ___.",
+    o: ["legs", "ears", "eyes"],
+    r: "legs"
+  },
+  {
+    e: "👀 EYES",
+    q: "Which sentence is correct?",
+    o: ["These are my eyes.", "This are my eyes."],
+    r: "These are my eyes."
+  },
+  {
+    e: "🐕 DOGS",
+    q: "Which sentence is correct?",
+    o: ["Dogs have a tail.", "Dogs has a tail."],
+    r: "Dogs have a tail."
+  },
+  {
+    e: "🐱 CAT",
+    q: "A cat has got one ___.",
+    o: ["tail", "tails"],
+    r: "tail"
+  },
+  {
+    e: "✋ HANDS",
+    q: "Which sentence is correct?",
+    o: ["These are my hands.", "These is my hands."],
+    r: "These are my hands."
+  },
+  {
+    e: "🦁 LION",
+    q: "A lion has got two ___.",
+    o: ["ears", "ear"],
+    r: "ears"
+  },
+  {
+    e: "🐦 BIRDS",
+    q: "Birds have got two ___.",
+    o: ["wings", "wing"],
+    r: "wings"
+  },
+  {
+    e: "🐰 RABBITS",
+    q: "Rabbits have got long ___.",
+    o: ["ears", "ear"],
+    r: "ears"
+  },
+  {
+    e: "🐻 BEAR",
+    q: "A bear has got a big ___.",
+    o: ["nose", "noses"],
+    r: "nose"
+  },
+  {
+    e: "🐟 FISH",
+    q: "Which sentence is correct?",
+    o: ["These are my fish.", "This are my fish."],
+    r: "These are my fish."
+  }
+];
+
+document.getElementById('tot').innerText = qs.length;
+
+function render(){
+  var q = qs[step];
+  document.getElementById('num').innerText = step + 1;
+  document.getElementById('em').innerText = q.e;
+  document.getElementById('q').innerText = q.q;
+
+  var box = document.getElementById('opts');
+  box.innerHTML = '';
+
+  shuffle(q.o).forEach(function(w){
+    var b = document.createElement('button');
+    b.innerText = w;
+    b.onclick = function(){ ans(w, b); };
+    box.appendChild(b);
+  });
+}
+
+function ans(w, b){
+  if (w === qs[step].r){
+    b.classList.add('ok');
+    score++;
+    document.getElementById('sc').innerText = score;
+  } else {
+    b.classList.add('bad');
+    userMistakes.push(w);
+  }
+
+  // disable all buttons after click to prevent double-click
+  document.querySelectorAll('#opts button').forEach(function(btn){
+    btn.disabled = true;
+  });
+
+  setTimeout(function(){
+    step++;
+    if (step < qs.length){
+      render();
+    } else {
+      finish();
+    }
+  }, 800);
+}
+
+function finish(){
+  document.getElementById('opts').innerHTML =
+    '<button onclick="location.reload()">Play Again</button>';
+  document.getElementById('em').innerText = 'WINNER 🏆';
+  document.getElementById('q').innerText =
+    'Great Job! Final score: ' + score + '/' + qs.length;
+
+  sendResultsToGoogle();
+}
+
+function sendResultsToGoogle(){
+  var p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: qs.length,
+    mistakes: userMistakes.join(', ')
+  });
+
+  fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec",
+    { method: "POST", mode: "no-cors", body: p }
+  ).then(function(){
+    document.getElementById('out').innerHTML =
+      '<span style="color:#16a34a">Results request sent</span>';
+  });
+}
+
+render();
+</script>
+</body>
+</html>
