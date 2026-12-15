@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Mission — 15 Exercises</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Space+Grotesk:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0891b2;
+    --teal-dark: #075985;
+    --teal-light: #cffafe;
+    --pink: #ec4899;
+    --pink-dark: #be185d;
+    --purple: #8b5cf6;
+    --purple-dark: #6d28d9;
+    --yellow: #facc15;
+    --yellow-dark: #ca8a04;
+    --green: #16a34a;
+    --green-dark: #15803d;
+    --red: #ef4444;
+    --red-dark: #b91c1c;
+    --ink: #0f172a;
+    --ink-soft: #475569;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
+    background: #e0f2fe;
+    background-image:
+      radial-gradient(700px 500px at 10% 10%, #cffafe 0%, transparent 55%),
+      radial-gradient(700px 500px at 90% 20%, #fce7f3 0%, transparent 55%),
+      radial-gradient(800px 600px at 50% 100%, #ede9fe 0%, transparent 60%),
+      linear-gradient(135deg, #ecfeff 0%, #f0f9ff 45%, #fdf2f8 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    padding: 20px 14px 60px;
+    text-align: center;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .box {
+    background: #ffffff;
+    border-radius: 26px;
+    padding: 24px 22px 30px;
+    max-width: 620px;
+    width: 100%;
+    margin: 16px auto;
+    border: 3px solid #a5f3fc;
+    box-shadow:
+      0 20px 45px rgba(8, 145, 178, 0.18),
+      0 4px 12px rgba(236, 72, 153, 0.08);
+    position: relative;
+    overflow: hidden;
+    animation: cardIn 0.5s cubic-bezier(.2, .85, .3, 1.1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(16px) scale(.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Decorative gradient bar at the top of the card */
+  .box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, #06b6d4, #8b5cf6, #ec4899, #facc15);
+    background-size: 300% 100%;
+    animation: barSlide 6s linear infinite;
+  }
+  @keyframes barSlide {
+    from { background-position: 0% 50%; }
+    to   { background-position: 300% 50%; }
+  }
+
+  h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.55rem;
+    letter-spacing: 0.4px;
+    margin: 4px 0 6px;
+    color: #0e7490;
+    text-shadow: 1px 1px 0 #fce7f3;
+  }
+
+  .stage-badge {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(135deg, #8b5cf6, #ec4899);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin: 4px 0 6px;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.35);
+  }
+
+  .counter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 10px 0 6px;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 12px;
+    background: #e0f2fe;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid #a5f3fc;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #06b6d4, #8b5cf6, #ec4899);
+    transition: width 0.45s cubic-bezier(.2, .85, .3, 1.1);
+  }
+
+  .count-text {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0e7490;
+    white-space: nowrap;
+  }
+
+  h3 {
+    margin: 14px 0 6px;
+    font-size: 1.06rem;
+    color: #334155;
+    font-weight: 800;
+    line-height: 1.5;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .prompt {
+    background: linear-gradient(135deg, #f0fdfa, #ecfeff);
+    border: 2px solid #a5f3fc;
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin: 6px 0 18px;
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.55;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .prompt .blank {
+    color: #be185d;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+  }
+
+  #act {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  button {
+    padding: 14px 22px;
+    margin: 2px;
+    border-radius: 14px;
+    border: none;
+    background: #0891b2;
+    color: #ffffff;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    font-size: 1rem;
+    box-shadow: 0 5px 0 #075985;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease;
+  }
+  button:hover:not(:disabled) { transform: translateY(-2px); }
+  button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #075985; }
+  button:disabled { cursor: default; opacity: 0.65; }
+
+  button.ok {
+    background: #16a34a;
+    box-shadow: 0 5px 0 #15803d;
+    animation: pop 0.35s ease;
+  }
+  button.bad {
+    background: #ef4444;
+    box-shadow: 0 5px 0 #b91c1c;
+    animation: shake 0.35s ease;
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  /* Color variation of buttons: 4 per row -> reuse in a decorative cycle */
+  #act button:nth-child(4n+1) { background: #0891b2; box-shadow: 0 5px 0 #075985; }
+  #act button:nth-child(4n+2) { background: #8b5cf6; box-shadow: 0 5px 0 #6d28d9; }
+  #act button:nth-child(4n+3) { background: #ec4899; box-shadow: 0 5px 0 #be185d; }
+  #act button:nth-child(4n+4) { background: #f59e0b; box-shadow: 0 5px 0 #b45309; }
+
+  #ok {
+    margin-top: 16px;
+    font-weight: 700;
+    font-size: 1rem;
+    min-height: 1.8em;
+  }
+
+  @media (max-width: 480px) {
+    .box { padding: 20px 14px 26px; }
+    h1 { font-size: 1.25rem; }
+    h3 { font-size: 0.98rem; }
+    .prompt { font-size: 1rem; padding: 12px 14px; }
+    button { font-size: 0.95rem; padding: 12px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="stage-badge" id="badge">STAGE 1</div>
+  <h1>Number Mission — 15 Exercises</h1>
+  <div class="counter">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="count-text" id="counter">1 / 15</div>
+  </div>
+  <h3 id="st"></h3>
+  <p class="prompt" id="prompt"></p>
+  <div id="act"></div>
+  <div id="ok"></div>
+</div>
+
+<script>
+const TEST_NAME = "Number Mission — Cardinal & Ordinal Numbers (15 items, A1+)";
+const POST_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+
+let userMistakes = [];
+let score = 0;
+let currentIndex = 0;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ================================================================
+   EXERCISE BANK — 15 items across 3 stages
+   Stage 1: Fill in the blank (cardinal/ordinal)
+   Stage 2: Match ordinal word
+   Stage 3: Correct the mistake
+   ================================================================ */
+const stages = [
+  {
+    badge: "STAGE 1",
+    title: "Fill in the Blank",
+    items: [
+      { prompt: 'The <span class="blank">___</span> (4) month of the year is April.',         options: ['fourth', 'four', 'forty', 'fourteen'],       correct: 'fourth' },
+      { prompt: 'I have <span class="blank">___</span> (3) apples in my basket.',              options: ['three', 'third', 'tree', 'threeth'],         correct: 'three' },
+      { prompt: 'She finished in <span class="blank">___</span> (2) place in the race.',        options: ['second', 'two', 'twoth', 'twelve'],          correct: 'second' },
+      { prompt: 'There are <span class="blank">___</span> (12) students in the classroom.',     options: ['twelve', 'twelfth', 'twelvth', 'twenty'],    correct: 'twelve' },
+      { prompt: 'My birthday is on the <span class="blank">___</span> (7) of March.',           options: ['seventh', 'seven', 'seventeen', 'seveneth'], correct: 'seventh' }
+    ]
+  },
+  {
+    badge: "STAGE 2",
+    title: "Match the Ordinal Number",
+    items: [
+      { prompt: 'Which word is <span class="blank">1st</span>?',   options: ['first', 'fiveth', 'one', 'firstly'],      correct: 'first' },
+      { prompt: 'Which word is <span class="blank">2nd</span>?',   options: ['second', 'twoth', 'two', 'secondth'],     correct: 'second' },
+      { prompt: 'Which word is <span class="blank">5th</span>?',   options: ['fifth', 'fiveth', 'five', 'fivth'],       correct: 'fifth' },
+      { prompt: 'Which word is <span class="blank">8th</span>?',   options: ['eighth', 'eightth', 'eight', 'eighteth'], correct: 'eighth' },
+      { prompt: 'Which word is <span class="blank">9th</span>?',   options: ['ninth', 'nineth', 'nine', 'ninthth'],     correct: 'ninth' }
+    ]
+  },
+  {
+    badge: "STAGE 3",
+    title: "Найди ошибку и исправь",
+    items: [
+      { prompt: 'She came in <span class="blank">thirdth</span> place. — Which word is correct?',   options: ['third', 'threeth', 'thirdst', 'thirdth'],     correct: 'third' },
+      { prompt: 'My brother’s birthday is on the <span class="blank">fiveth</span> of June.',        options: ['fifth', 'fiveth', 'fivth', 'five'],           correct: 'fifth' },
+      { prompt: 'We arrived in the <span class="blank">eight</span> place at the contest.',          options: ['eighth', 'eight', 'eightth', 'eighteth'],     correct: 'eighth' },
+      { prompt: 'I have <span class="blank">nineth</span> pencils in my pencil case.',               options: ['nine', 'nineth', 'ninthth', 'ninth'],         correct: 'nine' },
+      { prompt: 'The <span class="blank">twenty-twoeth</span> person won the lottery.',              options: ['twenty-second', 'twenty-twoeth', 'twenty-twoth', 'twenty-secondth'], correct: 'twenty-second' }
+    ]
+  }
+];
+
+/* Flatten into a single sequence of 15 questions while preserving stage order */
+const sequence = [];
+stages.forEach(function (stage, stageIndex) {
+  stage.items.forEach(function (item) {
+    sequence.push({
+      badge: stage.badge,
+      title: stage.title,
+      prompt: item.prompt,
+      options: item.options,
+      correct: item.correct,
+      stageIndex: stageIndex
+    });
+  });
+});
+
+const total = sequence.length; // 15
+
+function render() {
+  if (currentIndex >= total) {
+    end();
+    return;
+  }
+
+  const item = sequence[currentIndex];
+
+  document.getElementById('badge').innerText = item.badge;
+  document.getElementById('st').innerText = item.title;
+  document.getElementById('prompt').innerHTML = item.prompt;
+  document.getElementById('ok').innerHTML = '';
+  document.getElementById('counter').innerText = (currentIndex + 1) + ' / ' + total;
+  document.getElementById('progressFill').style.width =
+    (currentIndex / total * 100) + '%';
+
+  const act = document.getElementById('act');
+  act.innerHTML = '';
+
+  shuffle(item.options).forEach(function (w) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerText = w;
+    b.onclick = function () {
+      if (w !== item.correct) {
+        b.classList.add('bad');
+        b.disabled = true;
+        userMistakes.push(w);
+        return;
+      }
+      act.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+      b.classList.add('ok');
+      score++;
+      document.getElementById('ok').innerHTML =
+        '<span style="color:#16a34a">Correct! ✅</span>';
+      setTimeout(function () {
+        currentIndex++;
+        render();
+      }, 700);
+    };
+    act.appendChild(b);
+  });
+}
+
+function end() {
+  document.getElementById('act').innerHTML = '';
+  document.getElementById('badge').innerText = 'COMPLETE';
+  document.getElementById('st').innerText = '🎉 Mission Complete!';
+  document.getElementById('prompt').innerHTML =
+    'Final Score: <b>' + score + ' / ' + total + '</b>';
+  document.getElementById('progressFill').style.width = '100%';
+
+  const again = document.createElement('button');
+  again.innerText = 'PLAY AGAIN';
+  again.onclick = function () { location.reload(); };
+  document.getElementById('act').appendChild(again);
+
+  sendResultsToGoogle();
+}
+
+function sendResultsToGoogle() {
+  const params = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: total,
+    mistakes: userMistakes.join(', ')
+  });
+
+  fetch(POST_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    body: params
+  }).then(function () {
+    document.getElementById('ok').innerHTML =
+      '<span style="color:#16a34a;font-weight:700">Results request sent</span>';
+  }).catch(function () {
+    document.getElementById('ok').innerHTML =
+      '<span style="color:#dc2626;font-weight:700">Results request could not be sent.</span>';
+  });
+}
+
+render();
+</script>
+</body>
+</html>

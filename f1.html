@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission: There is / There are</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%);
+    color: #f8fafc;
+    text-align: center;
+    padding: 20px;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 22px;
+    padding: 26px 24px 30px;
+    max-width: 580px;
+    width: 100%;
+    margin: 20px auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    animation: cardIn 0.5s cubic-bezier(.2, .85, .3, 1.1) both;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px) scale(.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  h1 {
+    font-size: 1.5rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+    color: #fbbf24;
+    text-shadow: 0 2px 8px rgba(251, 191, 36, 0.35);
+  }
+  .xp {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: #0f172a;
+    padding: 6px 16px;
+    border-radius: 14px;
+    font-weight: 800;
+    display: inline-block;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+    transition: transform 0.2s ease;
+  }
+  .xp.bump { transform: scale(1.15); }
+  h3 {
+    margin: 20px 0 8px;
+    font-size: 1.15rem;
+    color: #93c5fd;
+    letter-spacing: 0.4px;
+  }
+  #prompt {
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    line-height: 1.55;
+    min-height: 2.4em;
+    margin: 6px 0 18px;
+  }
+  #options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  button {
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    font-size: 1rem;
+    box-shadow: 0 5px 0 #0284c7;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease;
+  }
+  button:hover:not(:disabled) { transform: translateY(-2px); }
+  button:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #0284c7;
+  }
+  button:disabled { cursor: default; opacity: 0.65; }
+  button.ok {
+    background: #22c55e;
+    color: #fff;
+    box-shadow: 0 5px 0 #15803d;
+    animation: pop 0.35s ease;
+  }
+  button.bad {
+    background: #ef4444;
+    color: #fff;
+    box-shadow: 0 5px 0 #b91c1c;
+    animation: shake 0.35s ease;
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  #status {
+    margin-top: 16px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    min-height: 1.4em;
+  }
+  #status .green { color: #4ade80; }
+  .progress {
+    margin-top: 18px;
+    height: 10px;
+    background: rgba(148, 163, 184, 0.25);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #fbbf24);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+  @media (max-width: 480px) {
+    .box { padding: 20px 16px 24px; }
+    h1 { font-size: 1.25rem; }
+    #prompt { font-size: 1rem; }
+    button { font-size: 0.95rem; padding: 12px 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Mission: There is / There are</h1>
+  <div class="xp" id="xp">XP: 0</div>
+  <h3 id="stageTitle"></h3>
+  <p id="prompt"></p>
+  <div id="options"></div>
+  <div id="status"></div>
+  <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<script>
+const TEST_NAME = "Mission: There is / There are (A1+)";
+const POST_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+
+let userMistakes = [];
+let score = 0;
+let stage = 0;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ================================================================
+   THREE STAGES — each one has several items
+   ================================================================ */
+const stages = [
+  {
+    title: "Level 1: Choose the correct words",
+    items: [
+      { prompt: "___ a big TV in the living room.",                 options: ["There's", "There are"],                     answer: "There's" },
+      { prompt: "___ four chairs in the kitchen.",                   options: ["There's", "There are"],                     answer: "There are" },
+      { prompt: "___ any windows in the classroom?",                 options: ["Is there a", "Are there any"],              answer: "Are there any" },
+      { prompt: "___ a teacher in the classroom?",                   options: ["Is there a", "Are there any"],              answer: "Is there a" },
+      { prompt: "___ any pencils on the table.",                     options: ["There isn't", "There aren't"],              answer: "There aren't" },
+      { prompt: "___ any apples in the fridge.",                       options: ["There isn't a", "There aren't any"],        answer: "There aren't any" },
+      { prompt: "___ a bookcase in the hall?",                       options: ["Is there", "Are there"],                    answer: "Is there" }
+    ]
+  },
+  {
+    title: "Level 2: Complete the questions",
+    items: [
+      { prompt: "___ a tree in this park?",                          options: ["Is there", "Are there"],                    answer: "Is there" },
+      { prompt: "___ an internet café in your city?",                options: ["Is there", "Are there"],                    answer: "Is there" },
+      { prompt: "___ any hospitals near here?",                      options: ["Is there", "Are there"],                    answer: "Are there" },
+      { prompt: "___ any buildings next to your school?",            options: ["Is there", "Are there"],                    answer: "Are there" },
+      { prompt: "___ a shop in this street?",                        options: ["Is there", "Are there"],                    answer: "Is there" },
+      { prompt: "___ any cinemas in your town?",                     options: ["Is there", "Are there"],                    answer: "Are there" },
+      { prompt: "___ any students in the school?",                   options: ["Is there", "Are there"],                    answer: "Are there" }
+    ]
+  },
+  {
+    title: "Level 3: Short answers",
+    items: [
+      { prompt: "Is there a tree in this park? -",                     options: ["Yes, there is.", "No, there isn't."],       answer: "No, there isn't." },
+      { prompt: "Is there an internet café in your city? +",           options: ["Yes, there is.", "No, there isn't."],       answer: "Yes, there is." },
+      { prompt: "Are there any hospitals near here? -",                options: ["Yes, there are.", "No, there aren't."],     answer: "No, there aren't." },
+      { prompt: "Are there any buildings next to your school? +",      options: ["Yes, there are.", "No, there aren't."],     answer: "Yes, there are." },
+      { prompt: "Is there a shop in this street? - ",                   options: ["Yes, there is.", "No, there isn't."],       answer: "No, there isn't." },
+      { prompt: "Are there any cinemas in your town? +",               options: ["Yes, there are.", "No, there aren't."],     answer: "Yes, there are." },
+      { prompt: "Are there any students in the school? - ",             options: ["Yes, there are.", "No, there aren't."],     answer: "No, there aren't." }
+    ]
+  }
+];
+
+let currentItem = 0;
+
+function totalItems() {
+  return stages.reduce((sum, s) => sum + s.items.length, 0);
+}
+
+function render() {
+  const stageData = stages[stage];
+  const item = stageData.items[currentItem];
+
+  document.getElementById('stageTitle').innerText = stageData.title;
+  document.getElementById('prompt').innerText = item.prompt;
+
+  const box = document.getElementById('options');
+  box.innerHTML = '';
+
+  shuffle(item.options).forEach(function (word) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerText = word;
+    b.onclick = function () { pick(word, b); };
+    box.appendChild(b);
+  });
+
+  /* progress bar */
+  const completed = stages.slice(0, stage).reduce((sum, s) => sum + s.items.length, 0) + currentItem;
+  document.getElementById('progressFill').style.width =
+    (completed / totalItems() * 100) + '%';
+}
+
+function pick(word, btn) {
+  const item = stages[stage].items[currentItem];
+
+  document.querySelectorAll('#options button').forEach(function (b) {
+    b.disabled = true;
+  });
+
+  if (word === item.answer) {
+    btn.classList.add('ok');
+    score++;
+    const xpEl = document.getElementById('xp');
+    xpEl.innerText = 'XP: ' + (score * 10);
+    xpEl.classList.add('bump');
+    setTimeout(() => xpEl.classList.remove('bump'), 300);
+  } else {
+    btn.classList.add('bad');
+    userMistakes.push(word);
+    document.querySelectorAll('#options button').forEach(function (b) {
+      if (b.innerText === item.answer) b.classList.add('ok');
+    });
+  }
+
+  setTimeout(function () {
+    currentItem++;
+    if (currentItem >= stages[stage].items.length) {
+      stage++;
+      currentItem = 0;
+    }
+    if (stage < stages.length) {
+      render();
+    } else {
+      finish();
+    }
+  }, 900);
+}
+
+function finish() {
+  document.getElementById('stageTitle').innerText = 'MISSION COMPLETE!';
+  document.getElementById('prompt').innerText =
+    'Final Score: ' + score + ' / ' + totalItems();
+  document.getElementById('options').innerHTML = '';
+
+  const again = document.createElement('button');
+  again.innerText = 'PLAY AGAIN';
+  again.onclick = function () { location.reload(); };
+  document.getElementById('options').appendChild(again);
+
+  document.getElementById('progressFill').style.width = '100%';
+
+  sendResultsToGoogle();
+}
+
+function sendResultsToGoogle() {
+  const params = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: totalItems(),
+    mistakes: userMistakes.join(', ')
+  });
+
+  fetch(POST_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    body: params
+  }).then(function () {
+    document.getElementById('status').innerHTML =
+      '<span class="green">Results request sent</span>';
+  }).catch(function () {
+    document.getElementById('status').innerHTML =
+      '<span style="color:#f87171">Results request could not be sent.</span>';
+  });
+}
+
+render();
+</script>
+</body>
+</html>
