@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crystal Quest — Crete Holiday Text</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing:border-box; }
+
+  body{
+    font-family:'Nunito','Segoe UI',sans-serif;
+    background:
+      radial-gradient(circle at 14% 16%, rgba(255,255,255,.20) 0 46px, transparent 47px),
+      radial-gradient(circle at 86% 12%, rgba(255,255,255,.14) 0 34px, transparent 35px),
+      radial-gradient(circle at 80% 84%, rgba(255,255,255,.14) 0 40px, transparent 41px),
+      linear-gradient(150deg, #0f172a 0%, #312e81 45%, #0f766e 100%);
+    background-attachment:fixed;
+    color:#0f172a;
+    text-align:center;
+    padding:22px 14px 60px;
+    min-height:100vh;
+    margin:0;
+  }
+
+  .box{
+    background:#ffffff;
+    color:#111827;
+    border-radius:28px;
+    padding:24px 22px 26px;
+    max-width:640px;
+    width:100%;
+    margin:20px auto;
+    box-shadow:
+      0 26px 60px rgba(0,0,0,.45),
+      0 0 0 3px rgba(255,255,255,.35);
+    border:3px solid #e9d5ff;
+    animation:cardIn .42s cubic-bezier(.22,1,.36,1);
+    overflow:hidden;
+  }
+
+  @keyframes cardIn{
+    from{ transform:translateY(18px) scale(.97); opacity:.4; }
+    to{ transform:translateY(0) scale(1); opacity:1; }
+  }
+
+  /* ---------- HUD ---------- */
+  .hud{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin:0 0 12px;
+    font-family:'Fredoka',sans-serif;
+    font-size:.95rem;
+    color:#5b21b6;
+  }
+
+  .hud .pill{
+    background:#f5f3ff;
+    border:2px solid #c4b5fd;
+    border-radius:999px;
+    padding:5px 14px;
+    box-shadow:0 3px 0 #ddd6fe;
+  }
+
+  /* ---------- TITLE ---------- */
+  .quest-title{
+    font-family:'Fredoka',sans-serif;
+    font-size:1.5rem;
+    font-weight:700;
+    color:#7e22ce;
+    margin:6px 0 16px;
+    letter-spacing:.5px;
+    animation:titlePulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes titlePulse{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.04); }
+  }
+
+  /* ---------- STORY CARD ---------- */
+  .story-card{
+    position:relative;
+    background:linear-gradient(180deg,#ffffff 0%,#f8fafc 100%);
+    border:3px solid #c4b5fd;
+    border-radius:20px;
+    padding:20px 22px 22px;
+    text-align:left;
+    font-size:1.04rem;
+    line-height:2;
+    color:#1f2937;
+    margin:0 0 20px;
+    box-shadow:0 8px 0 #ede9fe, 0 14px 26px rgba(91,33,182,.10);
+  }
+
+  .story-card::before{
+    content:'📍 CRETE HOLIDAY';
+    position:absolute;
+    top:-13px;
+    left:18px;
+    background:#7e22ce;
+    color:#ffffff;
+    font-family:'Fredoka',sans-serif;
+    font-size:.72rem;
+    letter-spacing:1.1px;
+    padding:4px 12px;
+    border-radius:999px;
+    box-shadow:0 3px 0 #581c87;
+  }
+
+  .story-card::after{
+    content:'✈️';
+    position:absolute;
+    top:-10px;
+    right:18px;
+    font-size:1.4rem;
+    transform:rotate(12deg);
+  }
+
+  /* ---------- GAP DROPDOWNS ---------- */
+  .story-card select{
+    font-family:'Nunito',sans-serif;
+    font-weight:800;
+    font-size:.95rem;
+    padding:7px 12px;
+    border-radius:12px;
+    border:2.5px solid #7e22ce;
+    background:#faf5ff;
+    color:#3b0764;
+    cursor:pointer;
+    margin:0 3px;
+    min-width:160px;
+    max-width:100%;
+    box-shadow:0 4px 0 #c4b5fd;
+    transition:transform .12s ease, box-shadow .16s ease, background .18s ease, border-color .18s ease;
+  }
+
+  .story-card select:hover{
+    transform:translateY(-2px);
+    background:#f3e8ff;
+  }
+
+  .story-card select:focus{
+    outline:none;
+    border-color:#9333ea;
+    background:#ffffff;
+    box-shadow:0 0 0 4px rgba(168,85,247,.25);
+  }
+
+  .story-card select.correct{
+    border-color:#16a34a;
+    background:#dcfce7;
+    color:#14532d;
+    box-shadow:0 4px 0 #86efac;
+  }
+
+  .story-card select.wrong{
+    border-color:#dc2626;
+    background:#fee2e2;
+    color:#7f1d1d;
+    box-shadow:0 4px 0 #fca5a5;
+    animation:shake .35s ease;
+  }
+
+  @keyframes shake{
+    0%,100%{ transform:translateX(0); }
+    25%{ transform:translateX(-5px); }
+    75%{ transform:translateX(5px); }
+  }
+
+  /* ---------- BUTTONS ---------- */
+  button{
+    padding:15px 34px;
+    margin:6px;
+    border-radius:16px;
+    border:none;
+    background:linear-gradient(135deg,#7e22ce 0%,#9333ea 100%);
+    color:#ffffff;
+    font-family:'Fredoka',sans-serif;
+    font-weight:700;
+    font-size:1.08rem;
+    letter-spacing:.3px;
+    cursor:pointer;
+    box-shadow:0 6px 0 #581c87, 0 10px 22px rgba(126,34,206,.32);
+    transition:transform .12s ease, box-shadow .16s ease, background .2s ease;
+  }
+
+  button:hover:not(:disabled){
+    transform:translateY(-2px);
+    background:linear-gradient(135deg,#6b21a8 0%,#7e22ce 100%);
+  }
+
+  button:active:not(:disabled){
+    transform:translateY(4px);
+    box-shadow:0 2px 0 #581c87;
+  }
+
+  button:disabled{
+    cursor:default;
+    opacity:.7;
+  }
+
+  /* ---------- FINAL SCREEN ---------- */
+  #fin{
+    margin-top:18px;
+    font-family:'Fredoka',sans-serif;
+    font-weight:700;
+    color:#4c1d95;
+  }
+
+  #fin h2{
+    margin:8px 0 6px;
+    font-size:1.5rem;
+    color:#166534;
+    animation:titlePulse 2s ease-in-out infinite;
+  }
+
+  #fin .score-big{
+    font-size:2.2rem;
+    color:#7e22ce;
+    line-height:1;
+    margin:6px 0 12px;
+  }
+
+  #fin .replay{
+    background:linear-gradient(135deg,#f59e0b 0%,#fbbf24 100%);
+    color:#451a03;
+    box-shadow:0 6px 0 #b45309, 0 10px 20px rgba(245,158,11,.30);
+  }
+
+  #fin .replay:hover{
+    background:linear-gradient(135deg,#d97706 0%,#f59e0b 100%);
+  }
+
+  /* ---------- PROGRESS DOTS ---------- */
+  .dots{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin:16px 0 4px;
+  }
+
+  .dot{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    background:#e9d5ff;
+    border:2px solid #c4b5fd;
+    transition:transform .25s ease, background .25s ease, border-color .25s ease;
+  }
+
+  .dot.filled{
+    background:#22c55e;
+    border-color:#16a34a;
+    transform:scale(1.15);
+  }
+
+  .dot.wrong-dot{
+    background:#ef4444;
+    border-color:#dc2626;
+  }
+
+  @media (max-width:520px){
+    body{ padding:16px 10px 46px; }
+    .box{ padding:20px 15px 22px; border-radius:22px; }
+    .quest-title{ font-size:1.25rem; }
+    .story-card{ padding:18px 14px; font-size:.96rem; line-height:1.95; }
+    .story-card select{ min-width:135px; font-size:.88rem; padding:6px 10px; }
+    button{ font-size:.98rem; padding:13px 24px; }
+    #fin .score-big{ font-size:1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <div class="hud">
+    <span class="pill">💎 Crystals: <strong id="gem">0</strong></span>
+    <span class="pill">🗺️ Quest: <strong id="quest">1</strong> / <strong id="tot">1</strong></span>
+  </div>
+
+  <div class="quest-title">CRETE HOLIDAY TEXT</div>
+
+  <div class="story-card" id="story"></div>
+
+  <div class="dots" id="dots"></div>
+
+  <button type="button" id="checkBtn" onclick="checkText()">Finish!</button>
+
+  <div id="fin"></div>
+</div>
+
+<script>
+const TEST_NAME = "Crete Holiday Text — Fill in the Gaps";
+let userMistakes = [];
+let score = 0;
+let checked = false;
+
+function shuffle(a){
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* Text with 7 gaps based on the Crete / Exam Spot task */
+const textParts = [
+  "You can ",
+  " to the beach every day, swim and go ",
+  " in the clean blue water. You can also go on a boat ",
+  " to some small islands near Crete. Do you enjoy walking? You can go ",
+  " in the mountains. Are you interested in history? You can go on a guided ",
+  " and see famous places like Knossos, or you can ",
+  " old towns like Rethymnon and Chania. And of course, you can try the local food because ",
+  "."
+];
+
+const gapAnswers = [
+  "go",
+  "snorkelling",
+  "trip",
+  "hiking",
+  "tour",
+  "explore",
+  "it is often delicious"
+];
+
+const gapOptions = [
+  ["go", "make", "do"],
+  ["snorkelling", "camping", "cycling"],
+  ["trip", "tour", "walk"],
+  ["hiking", "snorkelling", "camping"],
+  ["tour", "trip", "camp"],
+  ["explore", "sleep", "cook"],
+  ["it is often delicious", "you can see fish", "it is very cold"]
+];
+
+document.getElementById('tot').innerText = gapAnswers.length;
+
+function buildStory(){
+  const story = document.getElementById('story');
+  story.innerHTML = '';
+
+  for (let i = 0; i < gapAnswers.length; i++){
+    story.appendChild(document.createTextNode(textParts[i]));
+
+    const sel = document.createElement('select');
+    sel.id = 'gap' + i;
+    sel.className = 'gap-select';
+
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = '---';
+    sel.appendChild(placeholder);
+
+    shuffle(gapOptions[i]).forEach(function(opt){
+      const o = document.createElement('option');
+      o.value = opt;
+      o.textContent = opt;
+      sel.appendChild(o);
+    });
+
+    story.appendChild(sel);
+  }
+
+  story.appendChild(document.createTextNode(textParts[textParts.length - 1]));
+  renderDots();
+}
+
+function renderDots(){
+  const wrap = document.getElementById('dots');
+  wrap.innerHTML = '';
+
+  for (let i = 0; i < gapAnswers.length; i++){
+    const sel = document.getElementById('gap' + i);
+    const d = document.createElement('span');
+    d.className = 'dot';
+
+    if (checked && sel){
+      if (sel.value === gapAnswers[i]) d.classList.add('filled');
+      else d.classList.add('wrong-dot');
+    }
+
+    wrap.appendChild(d);
+  }
+}
+
+function checkText(){
+  if (checked) return;
+  checked = true;
+
+  score = 0;
+
+  for (let i = 0; i < gapAnswers.length; i++){
+    const sel = document.getElementById('gap' + i);
+    const val = sel.value;
+
+    sel.classList.remove('correct', 'wrong');
+
+    if (val === gapAnswers[i]){
+      score++;
+      sel.classList.add('correct');
+    } else {
+      sel.classList.add('wrong');
+      if (val) userMistakes.push(val);
+    }
+  }
+
+  document.getElementById('gem').innerText = score;
+  document.getElementById('quest').innerText = gapAnswers.length;
+
+  renderDots();
+
+  document.getElementById('checkBtn').disabled = true;
+  document.getElementById('checkBtn').style.display = 'none';
+
+  document.getElementById('fin').innerHTML =
+    '<h2>QUEST COMPLETE!</h2>' +
+    '<div class="score-big">' + score + ' / ' + gapAnswers.length + '</div>' +
+    '<p>Great job! You have finished the Crete holiday text.</p>' +
+    '<button class="replay" type="button" onclick="location.reload()">Play Again</button>';
+
+  sendResultsToGoogle();
+}
+
+function sendResultsToGoogle(){
+  var p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: gapAnswers.length,
+    mistakes: userMistakes.join(', ')
+  });
+
+  fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec",
+    { method: "POST", mode: "no-cors", body: p }
+  ).then(function(){
+    document.getElementById('fin').innerHTML +=
+      '<span style="color:#16a34a;font-weight:bold">Results request sent</span>';
+  });
+}
+
+buildStory();
+</script>
+</body>
+</html>

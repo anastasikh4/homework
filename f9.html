@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holiday Sentence Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{ box-sizing:border-box; }
+
+  body{
+    font-family:'Nunito','Segoe UI',sans-serif;
+    background:
+      radial-gradient(circle at 12% 16%, rgba(255,255,255,.35) 0 52px, transparent 53px),
+      radial-gradient(circle at 86% 12%, rgba(255,255,255,.28) 0 38px, transparent 39px),
+      radial-gradient(circle at 82% 84%, rgba(255,255,255,.28) 0 46px, transparent 47px),
+      linear-gradient(150deg, #ff6b6b 0%, #ffd93d 48%, #4ecdc4 100%);
+    background-attachment:fixed;
+    color:#1e1b4b;
+    text-align:center;
+    padding:22px 14px 60px;
+    min-height:100vh;
+    margin:0;
+  }
+
+  .card{
+    background:#ffffff;
+    color:#1f2937;
+    border-radius:26px;
+    padding:26px 22px 24px;
+    max-width:640px;
+    width:100%;
+    margin:20px auto;
+    box-shadow:0 26px 55px rgba(30,27,75,.28), 0 0 0 4px rgba(255,255,255,.55);
+    border:3px solid #ffe4e6;
+    animation:cardIn .42s cubic-bezier(.22,1,.36,1);
+  }
+
+  @keyframes cardIn{
+    from{ transform:translateY(18px) scale(.97); opacity:.4; }
+    to{ transform:translateY(0) scale(1); opacity:1; }
+  }
+
+  h2{
+    font-family:'Fredoka',sans-serif;
+    font-size:1.45rem;
+    color:#4338ca;
+    margin:0 0 12px;
+    letter-spacing:.4px;
+  }
+
+  #progress{
+    font-family:'Fredoka',sans-serif;
+    font-size:.9rem;
+    color:#be123c;
+    background:#ffe4e6;
+    border:2px solid #fda4af;
+    border-radius:999px;
+    padding:5px 16px;
+    display:inline-block;
+    margin:0 0 10px;
+    box-shadow:0 3px 0 #fecdd3;
+  }
+
+  #hint{
+    background:#fff7ed;
+    border:2px solid #fdba74;
+    border-radius:14px;
+    padding:10px 14px;
+    font-size:1rem;
+    font-weight:700;
+    color:#7c2d12;
+    margin:0 0 8px;
+    min-height:2.4em;
+  }
+
+  .slot{
+    min-height:62px;
+    background:#f5f3ff;
+    border:3px dashed #818cf8;
+    border-radius:16px;
+    padding:12px;
+    margin:14px 0;
+    font-family:'Fredoka',sans-serif;
+    font-weight:600;
+    font-size:1.12rem;
+    color:#312e81;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:6px;
+    transition:background .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+
+  .slot.good{
+    background:#dcfce7;
+    border-color:#16a34a;
+    box-shadow:0 0 0 4px rgba(22,163,74,.15);
+    animation:wiggle .4s ease;
+  }
+
+  @keyframes wiggle{
+    0%,100%{ transform:rotate(0); }
+    30%{ transform:rotate(-1.5deg); }
+    70%{ transform:rotate(1.5deg); }
+  }
+
+  .slot.bad{
+    background:#fee2e2;
+    border-color:#dc2626;
+    box-shadow:0 0 0 4px rgba(220,38,38,.15);
+    animation:shake .35s ease;
+  }
+
+  @keyframes shake{
+    0%,100%{ transform:translateX(0); }
+    25%{ transform:translateX(-6px); }
+    75%{ transform:translateX(6px); }
+  }
+
+  #words{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:10px;
+  }
+
+  #words button{
+    font-family:'Fredoka',sans-serif;
+    font-weight:600;
+    font-size:1.02rem;
+    padding:12px 18px;
+    border-radius:14px;
+    border:none;
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .16s ease, background .18s ease, opacity .18s ease;
+    max-width:100%;
+    white-space:normal;
+    line-height:1.2;
+  }
+
+  #words button:hover:not(:disabled){
+    transform:translateY(-2px);
+  }
+
+  #words button:active:not(:disabled){
+    transform:translateY(3px);
+  }
+
+  #words button.used{
+    opacity:.22;
+    transform:none;
+    box-shadow:none;
+    cursor:default;
+  }
+
+  /* colour rotation for word chunks */
+  #words button:nth-child(6n+1){ background:linear-gradient(135deg,#e0f2fe,#bae6fd); box-shadow:0 4px 0 #7dd3fc; color:#0c4a6e; }
+  #words button:nth-child(6n+2){ background:linear-gradient(135deg,#fce7f3,#fbcfe8); box-shadow:0 4px 0 #f9a8d4; color:#831843; }
+  #words button:nth-child(6n+3){ background:linear-gradient(135deg,#fef9c3,#fde68a); box-shadow:0 4px 0 #fcd34d; color:#78350f; }
+  #words button:nth-child(6n+4){ background:linear-gradient(135deg,#dcfce7,#bbf7d0); box-shadow:0 4px 0 #86efac; color:#14532d; }
+  #words button:nth-child(6n+5){ background:linear-gradient(135deg,#ffedd5,#fed7aa); box-shadow:0 4px 0 #fdba74; color:#7c2d12; }
+  #words button:nth-child(6n+6){ background:linear-gradient(135deg,#ede9fe,#ddd6fe); box-shadow:0 4px 0 #c4b5fd; color:#3b0764; }
+
+  .controls{
+    margin-top:10px;
+  }
+
+  button{
+    padding:13px 24px;
+    margin:5px;
+    border-radius:14px;
+    border:none;
+    font-family:'Fredoka',sans-serif;
+    font-weight:700;
+    font-size:1.02rem;
+    cursor:pointer;
+    background:#e2e8f0;
+    color:#334155;
+    box-shadow:0 5px 0 #cbd5e1;
+    transition:transform .12s ease, box-shadow .16s ease, background .18s ease;
+  }
+
+  button:hover:not(:disabled){
+    transform:translateY(-2px);
+  }
+
+  button:active:not(:disabled){
+    transform:translateY(3px);
+    box-shadow:0 2px 0 #94a3b8;
+  }
+
+  button.check{
+    background:linear-gradient(135deg,#16a34a 0%,#22c55e 100%);
+    color:#ffffff;
+    box-shadow:0 5px 0 #15803d, 0 8px 18px rgba(22,163,74,.30);
+  }
+
+  button.check:hover:not(:disabled){
+    background:linear-gradient(135deg,#15803d 0%,#16a34a 100%);
+  }
+
+  #res{
+    margin-top:16px;
+    font-family:'Fredoka',sans-serif;
+    font-weight:700;
+    font-size:1.02rem;
+    min-height:28px;
+    line-height:1.5;
+  }
+
+  #res .good{ color:#166534; }
+  #res .bad{ color:#b91c1c; }
+  #res .warn{ color:#b45309; }
+
+  @media (max-width:480px){
+    .card{ padding:20px 15px; border-radius:22px; }
+    h2{ font-size:1.22rem; }
+    #words button{ font-size:.94rem; padding:10px 14px; }
+    button{ font-size:.95rem; padding:12px 18px; }
+    .slot{ font-size:1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div id="progress">Sentence 1 / 8</div>
+  <h2>Build the holiday sentence</h2>
+  <p id="hint">Hint: ...</p>
+  <div class="slot" id="built">...</div>
+  <div id="words"></div>
+  <div class="controls">
+    <button type="button" onclick="resetWords()">Reset</button>
+    <button type="button" class="check" onclick="check()">Check</button>
+  </div>
+  <div id="res"></div>
+</div>
+
+<script>
+const TEST_NAME = "Holiday Sentence Builder — Going on Holiday";
+let userMistakes = [], arr = [];
+let current = 0;
+let correctFirst = 0;
+let taskWrong = false;
+let finished = false;
+let locked = false;
+
+/*
+  Every sentence is split into 2-word chunks per button.
+  The answer string must equal chunks joined with a space.
+*/
+const tasks = [
+  {
+    hint: "Я бы хотел пойти на пляж.",
+    chunks: ["I'd like", "to go", "to the", "beach."],
+    answer: "I'd like to go to the beach."
+  },
+  {
+    hint: "Я бы хотел покататься на велосипеде в лесу.",
+    chunks: ["I'd like", "to go", "cycling in", "the forest."],
+    answer: "I'd like to go cycling in the forest."
+  },
+  {
+    hint: "Я бы хотел заняться снорклингом в море с рыбками.",
+    chunks: ["I'd like", "to go", "snorkelling in", "the sea."],
+    answer: "I'd like to go snorkelling in the sea."
+  },
+  {
+    hint: "Я бы хотел отправиться в пеший поход по лесу.",
+    chunks: ["I'd like", "to go", "hiking in", "the forest."],
+    answer: "I'd like to go hiking in the forest."
+  },
+  {
+    hint: "Я бы хотел разбить лагерь на ферме.",
+    chunks: ["I'd like", "to go", "camping on", "a farm."],
+    answer: "I'd like to go camping on a farm."
+  },
+  {
+    hint: "Я бы хотел отправиться в морское путешествие на лодке.",
+    chunks: ["I'd like", "to go", "on a", "boat trip."],
+    answer: "I'd like to go on a boat trip."
+  },
+  {
+    hint: "Хорошая идея — отправиться на однодневную лодочную прогулку по озеру.",
+    chunks: ["A good", "idea is", "to go", "on a", "day boat", "trip."],
+    answer: "A good idea is to go on a day boat trip."
+  },
+  {
+    hint: "Не забудь попробовать местную еду, потому что она часто очень вкусная.",
+    chunks: ["Don't forget", "to try", "the local", "food because", "it is", "often delicious."],
+    answer: "Don't forget to try the local food because it is often delicious."
+  }
+];
+
+function shuffle(a){
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderWords(){
+  const box = document.getElementById('words');
+  box.innerHTML = '';
+
+  shuffle(tasks[current].chunks).forEach(function(w){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerText = w;
+    b.onclick = function(){ add(w, b); };
+    box.appendChild(b);
+  });
+}
+
+function add(w, btn){
+  if (locked || finished) return;
+  if (btn.disabled) return;
+
+  btn.disabled = true;
+  btn.classList.add('used');
+  arr.push(w);
+  document.getElementById('built').innerText = arr.join(' ');
+}
+
+function resetWords(){
+  if (locked || finished) return;
+
+  arr = [];
+  document.getElementById('built').innerText = '...';
+  document.getElementById('built').classList.remove('good', 'bad');
+
+  document.querySelectorAll('#words button').forEach(function(b){
+    b.disabled = false;
+    b.classList.remove('used');
+  });
+}
+
+function check(){
+  if (locked || finished) return;
+
+  const res = document.getElementById('res');
+  const built = document.getElementById('built');
+
+  if (arr.length === 0){
+    res.innerHTML = '<span class="warn">Tap the word tiles first! 🙂</span>';
+    return;
+  }
+
+  const attempt = arr.join(' ');
+
+  if (attempt === tasks[current].answer){
+    if (!taskWrong) correctFirst++;
+    built.classList.remove('bad');
+    built.classList.add('good');
+    res.innerHTML = '<span class="good">Correct! ✅</span>';
+
+    locked = true;
+    setTimeout(nextTask, 900);
+  } else {
+    taskWrong = true;
+    userMistakes.push(attempt);
+    built.classList.add('bad');
+    res.innerHTML = '<span class="bad">Not quite — try again! 💪</span>';
+    resetWords();
+  }
+}
+
+function nextTask(){
+  current++;
+
+  if (current >= tasks.length){
+    finish();
+    return;
+  }
+
+  taskWrong = false;
+  locked = false;
+  arr = [];
+
+  document.getElementById('progress').innerText = 'Sentence ' + (current + 1) + ' / ' + tasks.length;
+  document.getElementById('hint').innerText = 'Hint: ' + tasks[current].hint;
+  document.getElementById('built').innerText = '...';
+  document.getElementById('built').classList.remove('good', 'bad');
+  document.getElementById('res').innerHTML = '';
+
+  renderWords();
+}
+
+function finish(){
+  finished = true;
+  locked = true;
+
+  document.getElementById('progress').innerText = 'All done! 🎉';
+  document.getElementById('hint').innerText = 'Holiday sentence mission complete!';
+  document.getElementById('built').innerText = '🎉';
+  document.getElementById('words').innerHTML = '';
+  document.getElementById('res').innerHTML =
+    '<div class="good">You got <strong>' + correctFirst + '</strong> out of <strong>' +
+    tasks.length + '</strong> right on the first try!</div>' +
+    '<button type="button" onclick="location.reload()">Play Again</button>';
+
+  sendResultsToGoogle();
+}
+
+function sendResultsToGoogle(){
+  const params = new URLSearchParams({
+    name: TEST_NAME,
+    score: correctFirst,
+    total: tasks.length,
+    mistakes: userMistakes.join(', ')
+  });
+
+  fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec",
+    { method: "POST", mode: "no-cors", body: params }
+  ).then(function(){
+    document.getElementById('res').innerHTML +=
+      '<div style="color:#16a34a;font-weight:bold">Results request sent</span>';
+  });
+}
+
+renderWords();
+</script>
+</body>
+</html>

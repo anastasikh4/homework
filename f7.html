@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holiday Mission — Crete Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep:#0b3b60;
+    --sea:#0284c7;
+    --sky:#7dd3fc;
+    --sand:#fef3c7;
+    --sun:#fbbf24;
+    --coral:#fb7185;
+    --mint:#6ee7b7;
+    --ink:#0f172a;
+    --white:#ffffff;
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Nunito','Trebuchet MS',sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 15% 18%, rgba(255,255,255,.30) 0 46px, transparent 47px),
+      radial-gradient(circle at 84% 12%, rgba(255,255,255,.22) 0 32px, transparent 33px),
+      radial-gradient(circle at 78% 82%, rgba(255,255,255,.18) 0 38px, transparent 39px),
+      linear-gradient(155deg, #0ea5e9 0%, #38bdf8 34%, #67e8f9 62%, #bbf7d0 100%);
+    background-attachment:fixed;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:22px 14px;
+    text-align:center;
+  }
+
+  /* Subtle floating bubbles in background */
+  body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,.42) 0 5px, transparent 6px),
+      radial-gradient(circle, rgba(255,255,255,.30) 0 3px, transparent 4px);
+    background-size:150px 150px, 95px 95px;
+    background-position:20px 30px, 70px 80px;
+    animation:drift 12s ease-in-out infinite alternate;
+    opacity:.5;
+  }
+
+  @keyframes drift{
+    from{ transform:translateY(0); }
+    to{ transform:translateY(-14px); }
+  }
+
+  /* ---------- CARD ---------- */
+  .box{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:590px;
+    background:#ffffff;
+    border-radius:30px;
+    padding:0 0 24px;
+    box-shadow:
+      0 26px 55px rgba(3, 44, 74, .35),
+      0 0 0 4px rgba(255,255,255,.55);
+    overflow:hidden;
+    animation:cardIn .42s cubic-bezier(.22,1,.36,1);
+  }
+
+  @keyframes cardIn{
+    from{ transform:translateY(22px) scale(.965); opacity:.35; }
+    to{ transform:translateY(0) scale(1); opacity:1; }
+  }
+
+  /* ---------- POSTCARD HEADER ---------- */
+  .hud{
+    background:linear-gradient(135deg, var(--deep) 0%, var(--sea) 55%, #22d3ee 100%);
+    color:#ffffff;
+    padding:16px 20px 14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .hud::after{
+    content:'';
+    position:absolute;
+    inset:auto -12% -28px -12%;
+    height:52px;
+    background:
+      radial-gradient(circle at 12% 0, rgba(255,255,255,.28) 0 16px, transparent 17px),
+      radial-gradient(circle at 42% 0, rgba(255,255,255,.22) 0 20px, transparent 21px),
+      radial-gradient(circle at 74% 0, rgba(255,255,255,.26) 0 15px, transparent 16px),
+      radial-gradient(circle at 94% 0, rgba(255,255,255,.20) 0 18px, transparent 19px);
+    opacity:.8;
+  }
+
+  .hud h3{
+    margin:0;
+    font-family:'Fredoka',sans-serif;
+    font-size:1.02rem;
+    font-weight:700;
+    letter-spacing:.4px;
+    color:#e0f2fe;
+    text-shadow:0 2px 6px rgba(2, 44, 74, .35);
+  }
+
+  .score-pill{
+    font-family:'Fredoka',sans-serif;
+    font-size:.95rem;
+    font-weight:700;
+    color:#0c4a6e;
+    background:var(--sand);
+    border:2px solid var(--sun);
+    border-radius:999px;
+    padding:6px 16px;
+    box-shadow:0 3px 0 #f59e0b, 0 6px 14px rgba(0,0,0,.18);
+    white-space:nowrap;
+    transition:transform .2s ease;
+  }
+
+  .score-pill.bump{
+    animation:scoreBump .35s ease;
+  }
+
+  @keyframes scoreBump{
+    0%{ transform:scale(1); }
+    50%{ transform:scale(1.16); }
+    100%{ transform:scale(1); }
+  }
+
+  /* ---------- INNER CONTENT ---------- */
+  .inner{
+    padding:26px 22px 8px;
+  }
+
+  .step-tag{
+    display:inline-block;
+    font-family:'Fredoka',sans-serif;
+    font-size:.78rem;
+    font-weight:600;
+    letter-spacing:1.1px;
+    text-transform:uppercase;
+    color:#0369a1;
+    background:#e0f2fe;
+    border:2px solid #7dd3fc;
+    border-radius:999px;
+    padding:5px 14px;
+    margin-bottom:14px;
+  }
+
+  #q{
+    font-size:1.15rem;
+    font-weight:700;
+    line-height:1.5;
+    color:#0f172a;
+    margin:0 0 22px;
+    min-height:3.2em;
+    animation:questionFade .35s ease-out;
+  }
+
+  @keyframes questionFade{
+    from{ opacity:0; transform:translateY(8px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  /* ---------- OPTIONS ---------- */
+  #opts{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  #opts button{
+    position:relative;
+    font-family:'Fredoka',sans-serif;
+    font-size:1.06rem;
+    font-weight:600;
+    letter-spacing:.2px;
+    padding:15px 20px;
+    border-radius:18px;
+    border:2.5px solid #38bdf8;
+    background:linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+    color:#0c4a6e;
+    cursor:pointer;
+    box-shadow:0 6px 0 #bae6fd, 0 10px 18px rgba(2, 132, 199, .14);
+    transition:transform .1s ease, box-shadow .16s ease, background .2s ease, border-color .2s ease;
+  }
+
+  #opts button:hover:not(:disabled){
+    transform:translateY(-3px);
+    background:linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+    border-color:#0ea5e9;
+    box-shadow:0 9px 0 #bae6fd, 0 14px 22px rgba(2, 132, 199, .20);
+  }
+
+  #opts button:active:not(:disabled){
+    transform:translateY(4px);
+    box-shadow:0 2px 0 #bae6fd;
+  }
+
+  #opts button:disabled{
+    cursor:default;
+    opacity:.78;
+  }
+
+  /* Correct */
+  #opts button.ok{
+    background:linear-gradient(180deg, #bbf7d0 0%, #86efac 100%);
+    border-color:#16a34a;
+    color:#14532d;
+    box-shadow:0 6px 0 #4ade80, 0 10px 20px rgba(22, 163, 74, .28);
+    animation:popOk .38s ease;
+  }
+
+  @keyframes popOk{
+    0%{ transform:scale(1); }
+    45%{ transform:scale(1.06); }
+    100%{ transform:scale(1); }
+  }
+
+  /* Wrong */
+  #opts button.bad{
+    background:linear-gradient(180deg, #fecaca 0%, #fca5a5 100%);
+    border-color:#dc2626;
+    color:#7f1d1d;
+    box-shadow:0 6px 0 #f87171, 0 10px 20px rgba(220, 38, 38, .25);
+    animation:shake .38s ease;
+  }
+
+  @keyframes shake{
+    0%, 100%{ transform:translateX(0); }
+    20%{ transform:translateX(-8px); }
+    40%{ transform:translateX(8px); }
+    60%{ transform:translateX(-5px); }
+    80%{ transform:translateX(5px); }
+  }
+
+  /* ---------- FEEDBACK ---------- */
+  #out{
+    margin:18px 16px 0;
+    min-height:26px;
+    font-family:'Fredoka',sans-serif;
+    font-weight:600;
+    font-size:.98rem;
+    color:#0369a1;
+  }
+
+  #out .win{
+    color:#166534;
+    font-size:1.02rem;
+  }
+
+  #out .sent{
+    color:#0d9488;
+    font-size:.92rem;
+  }
+
+  #out button{
+    margin-top:12px;
+    font-family:'Fredoka',sans-serif;
+    font-size:1rem;
+    font-weight:700;
+    padding:13px 30px;
+    border-radius:16px;
+    border:none;
+    background:linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+    color:#451a03;
+    cursor:pointer;
+    box-shadow:0 6px 0 #d97706, 0 10px 20px rgba(245, 158, 11, .35);
+    transition:transform .12s ease, box-shadow .16s ease;
+  }
+
+  #out button:hover{
+    transform:translateY(-2px);
+  }
+
+  #out button:active{
+    transform:translateY(3px);
+    box-shadow:0 2px 0 #d97706;
+  }
+
+  /* ---------- FOOTER DOTS ---------- */
+  .dots{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    padding:20px 16px 4px;
+  }
+
+  .dot{
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    background:#dbeafe;
+    border:2px solid #93c5fd;
+    transition:transform .25s ease, background .25s ease, border-color .25s ease;
+  }
+
+  .dot.done{
+    background:#34d399;
+    border-color:#059669;
+    transform:scale(1.15);
+  }
+
+  .dot.current{
+    background:#fbbf24;
+    border-color:#d97706;
+    transform:scale(1.28);
+    box-shadow:0 0 0 4px rgba(251, 191, 36, .22);
+  }
+
+  @media (max-width: 460px){
+    .box{ border-radius:24px; }
+    .inner{ padding:22px 16px 6px; }
+    #q{ font-size:1.03rem; }
+    #opts button{ font-size:.98rem; padding:13px 16px; }
+    .hud{ padding:14px 14px 12px; }
+    .hud h3{ font-size:.92rem; }
+    .score-pill{ font-size:.86rem; padding:5px 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="hud">
+    <h3>✈️ MISSION <span id="num">1</span> / <span id="tot"></span></h3>
+    <span class="score-pill" id="scPill">⭐ <span id="sc">0</span></span>
+  </div>
+
+  <div class="inner">
+    <div class="step-tag" id="stepTag">Step 1</div>
+    <p id="q"></p>
+    <div id="opts"></div>
+  </div>
+
+  <div class="dots" id="dots"></div>
+  <div id="out"></div>
+</div>
+
+<script>
+const TEST_NAME = "Crete Holiday Mission — Going on Holiday";
+let userMistakes = [], score = 0, step = 0;
+
+function shuffle(a){
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const qs = [
+  {
+    q: "You can ___ to the beach every day, swim and relax in the clean blue water.",
+    o: ["go", "make", "do"],
+    r: "go"
+  },
+  {
+    q: "You can go ___ in the clean blue water and see fish under the surface.",
+    o: ["snorkelling", "camping", "hiking"],
+    r: "snorkelling"
+  },
+  {
+    q: "You can also go on a boat ___ to some small islands near Crete.",
+    o: ["trip", "tour", "walk"],
+    r: "trip"
+  },
+  {
+    q: "Do you enjoy walking? You can go ___ in the mountains.",
+    o: ["hiking", "snorkelling", "camping"],
+    r: "hiking"
+  },
+  {
+    q: "You can go on a guided ___ and see famous places like Knossos.",
+    o: ["tour", "trip", "camp"],
+    r: "tour"
+  },
+  {
+    q: "You can ___ old towns, like Rethymnon and Chania.",
+    o: ["explore", "sleep", "cook"],
+    r: "explore"
+  },
+  {
+    q: "When you go ___, you sleep in a tent.",
+    o: ["camping", "snorkelling", "shopping"],
+    r: "camping"
+  },
+  {
+    q: "When you go on a day ___, you leave in the morning and return in the evening.",
+    o: ["trip", "tour", "walk"],
+    r: "trip"
+  },
+  {
+    q: "When you go snorkelling, you can see what's ___ the water.",
+    o: ["under", "on", "above"],
+    r: "under"
+  },
+  {
+    q: "When you go to the beach, you often have ___ in your shoes.",
+    o: ["sand", "snow", "grass"],
+    r: "sand"
+  }
+];
+
+document.getElementById('tot').innerText = qs.length;
+
+function renderDots(){
+  const wrap = document.getElementById('dots');
+  wrap.innerHTML = '';
+  qs.forEach(function(_, i){
+    const d = document.createElement('span');
+    d.className = 'dot';
+    if (i < step) d.classList.add('done');
+    if (i === step) d.classList.add('current');
+    wrap.appendChild(d);
+  });
+}
+
+function bumpScore(){
+  const pill = document.getElementById('scPill');
+  pill.classList.remove('bump');
+  void pill.offsetWidth;
+  pill.classList.add('bump');
+}
+
+function render(){
+  var q = qs[step];
+  document.getElementById('num').innerText = step + 1;
+  document.getElementById('stepTag').innerText = 'Step ' + (step + 1) + ' of ' + qs.length;
+  document.getElementById('q').innerText = q.q;
+
+  var box = document.getElementById('opts');
+  box.innerHTML = '';
+
+  shuffle(q.o).forEach(function(w){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.innerText = w;
+    b.onclick = function(){ ans(w, b); };
+    box.appendChild(b);
+  });
+
+  renderDots();
+}
+
+function ans(w, b){
+  if (w === qs[step].r){
+    b.classList.add('ok');
+    score++;
+    document.getElementById('sc').innerText = score;
+    bumpScore();
+  } else {
+    b.classList.add('bad');
+    userMistakes.push(w);
+  }
+
+  document.querySelectorAll('#opts button').forEach(function(btn){
+    btn.disabled = true;
+  });
+
+  setTimeout(function(){
+    step++;
+    if (step < qs.length){
+      render();
+    } else {
+      finish();
+    }
+  }, 700);
+}
+
+function finish(){
+  document.getElementById('stepTag').innerText = 'Mission complete';
+  document.getElementById('q').innerText =
+    'Great job! Final score: ' + score + ' / ' + qs.length;
+
+  document.getElementById('opts').innerHTML =
+    '<button type="button" onclick="location.reload()">🔁 Play Again</button>';
+
+  renderDots();
+  sendResultsToGoogle();
+}
+
+function sendResultsToGoogle(){
+  var p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: qs.length,
+    mistakes: userMistakes.join(', ')
+  });
+
+  fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec",
+    { method: "POST", mode: "no-cors", body: p }
+  ).then(function(){
+    document.getElementById('out').innerHTML =
+      '<span class="sent">Results request sent</span>';
+  });
+}
+
+render();
+</script>
+</body>
+</html>
