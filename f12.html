@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Have Got &amp; Plurals Hero</title>
+<style>
+  :root {
+    --hero-blue: #2563eb;
+    --hero-purple: #8e44ad;
+    --hero-yellow: #facc15;
+    --comic-black: #1e293b;
+    --success: #16a34a;
+    --danger: #dc2626;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Comic Sans MS', 'Trebuchet MS', 'Arial Black', sans-serif;
+    background: radial-gradient(circle at 15% 20%, #38bdf8 0%, transparent 45%),
+                linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    color: var(--comic-black);
+    margin: 0;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    user-select: none;
+  }
+
+  #academy-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 560px;
+    padding: 24px 20px;
+    border: 6px solid var(--comic-black);
+    border-radius: 22px;
+    box-shadow: 10px 10px 0 var(--hero-yellow), 16px 16px 0 var(--comic-black);
+    animation: popIn 0.35s ease;
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .header {
+    text-align: center;
+    border-bottom: 4px solid var(--comic-black);
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+  }
+
+  .lvl-badge {
+    background: var(--hero-purple);
+    color: #fff;
+    padding: 6px 16px;
+    display: inline-block;
+    transform: rotate(-2deg);
+    font-size: 0.92rem;
+    font-weight: 900;
+    border: 3px solid var(--comic-black);
+    border-radius: 10px;
+    box-shadow: 3px 3px 0 var(--comic-black);
+  }
+
+  .stage-tip {
+    font-size: 0.92rem;
+    color: #475569;
+    text-align: center;
+    margin: 0 0 12px;
+    font-weight: 700;
+  }
+
+  /* LEVEL 0: IRREGULAR PLURALS MEMORY */
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+  }
+
+  .card {
+    height: 96px;
+    cursor: pointer;
+    perspective: 1000px;
+    position: relative;
+  }
+
+  .card-inner {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.45s ease;
+    border: 3px solid var(--comic-black);
+    border-radius: 12px;
+  }
+
+  .flipped .card-inner { transform: rotateY(180deg); }
+
+  .matched .card-inner {
+    border-color: var(--success);
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.28);
+  }
+
+  .face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    padding: 4px;
+    text-align: center;
+  }
+
+  .front {
+    background: var(--comic-black);
+    color: var(--hero-yellow);
+    font-size: 1.45rem;
+    font-weight: 900;
+  }
+
+  .back {
+    background: #fefce8;
+    transform: rotateY(180deg);
+    color: #000;
+    gap: 2px;
+  }
+
+  .back.plural-card { background: #f3e8ff; }
+
+  .back span { font-size: 1.45rem; line-height: 1.1; }
+
+  .back small {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--comic-black);
+  }
+
+  /* LEVEL 1: SHORT ANSWERS (HAVE GOT) */
+  .q-card {
+    background: #eff6ff;
+    border: 3px solid var(--comic-black);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--comic-black);
+  }
+
+  .clue-pill {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 900;
+    border: 2px solid var(--comic-black);
+  }
+
+  .clue-yes { background: #dcfce7; color: #15803d; }
+  .clue-no { background: #fee2e2; color: #b91c1c; }
+
+  .btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .hero-btn {
+    background: var(--hero-yellow);
+    border: 3px solid var(--comic-black);
+    padding: 13px 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 800;
+    border-radius: 12px;
+    box-shadow: 0 4px 0 var(--comic-black);
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+
+  .hero-btn:hover { transform: translateY(-2px); background: #fde047; }
+  .hero-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--comic-black); }
+
+  .hero-btn.wrong {
+    background: #fee2e2;
+    border-color: var(--danger);
+    color: var(--danger);
+    animation: shake 0.35s ease;
+  }
+
+  .hero-btn.right {
+    background: #dcfce7;
+    border-color: var(--success);
+    color: #15803d;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  /* LEVEL 2: SENTENCE BUILDER (HAVE GOT) */
+  .tile-container {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 14px 0;
+    flex-wrap: wrap;
+  }
+
+  .tile {
+    background: var(--hero-purple);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1.05rem;
+    font-weight: 800;
+    border: 3px solid var(--comic-black);
+    box-shadow: 0 3px 0 var(--comic-black);
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+
+  .tile:hover { transform: translateY(-2px); }
+  .tile.used { opacity: 0.3; pointer-events: none; }
+
+  .answer-slot {
+    font-size: 1.15rem;
+    font-weight: 800;
+    border: 3px dashed var(--hero-purple);
+    background: #faf5ff;
+    border-radius: 12px;
+    min-height: 52px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    color: var(--hero-purple);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .feedback-line {
+    min-height: 22px;
+    margin-top: 8px;
+    font-size: 0.92rem;
+    font-weight: 800;
+  }
+
+  .hidden { display: none; }
+
+  .progress-bar {
+    height: 14px;
+    background: #e2e8f0;
+    border: 3px solid var(--comic-black);
+    margin-top: 18px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  #fill {
+    height: 100%;
+    background: var(--success);
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+
+  @media (max-width: 460px) {
+    .memory-grid { grid-template-columns: repeat(2, 1fr); }
+    .btn-grid { grid-template-columns: 1fr; }
+    .card { height: 84px; }
+  }
+</style>
+</head>
+<body>
+<div id="academy-card">
+  <div class="header">
+    <div id="lvl-tag" class="lvl-badge">LEVEL 0: PLURALS MEMORY</div>
+  </div>
+
+  <!-- LEVEL 0: IRREGULAR PLURALS MATCH -->
+  <div id="lvl0">
+    <p class="stage-tip">Match 1 item with its plural word!</p>
+    <div id="memory-grid" class="memory-grid"></div>
+  </div>
+
+  <!-- LEVEL 1: SHORT ANSWERS WITH HAVE GOT -->
+  <div id="lvl1" class="hidden" style="text-align:center">
+    <h3 id="l1-counter" style="margin:0 0 10px">Question 1/4</h3>
+    <div id="l1-question" class="q-card"></div>
+    <div id="l1-options" class="btn-grid"></div>
+    <div id="l1-feedback" class="feedback-line"></div>
+  </div>
+
+  <!-- LEVEL 2: MAKE SENTENCES WITH HAVE GOT -->
+  <div id="lvl2" class="hidden" style="text-align:center">
+    <h3 id="l2-counter" style="margin:0 0 8px">Sentence 1/4</h3>
+    <p id="l2-hint" class="stage-tip"></p>
+    <div id="answer-display" class="answer-slot">Tap the word tiles!</div>
+    <div id="tile-box" class="tile-container"></div>
+    <button onclick="resetUnscramble()" style="background:none;border:none;font-family:inherit;font-weight:800;text-decoration:underline;cursor:pointer;color:var(--comic-black)">Clear tiles</button>
+    <div id="l2-feedback" class="feedback-line"></div>
+  </div>
+
+  <!-- WIN SCREEN -->
+  <div id="win" class="hidden" style="text-align:center">
+    <h2 style="margin:6px 0;font-size:1.65rem">GRAMMAR HERO! 🏆</h2>
+    <p id="score-text" style="font-size:1.15rem;font-weight:800;margin:8px 0"></p>
+    <div id="st"></div>
+    <button class="hero-btn" onclick="restartGame()" style="width:100%;background:var(--hero-blue);color:#fff;margin-top:12px">NEW MISSION</button>
+  </div>
+
+  <div class="progress-bar"><div id="fill"></div></div>
+</div>
+
+<script>
+const TEST_NAME = "Have Got & Irregular Plurals Hero";
+let userMistakes = [];
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Level 0: Irregular plurals
+const pluralPairs = [
+  { id: "foot", sEmoji: "🦶", sWord: "one foot", pEmoji: "🦶🦶", pWord: "two feet" },
+  { id: "tooth", sEmoji: "🦷", sWord: "one tooth", pEmoji: "🦷🦷", pWord: "white teeth" },
+  { id: "woman", sEmoji: "👩", sWord: "one woman", pEmoji: "👩‍👩", pWord: "two women" },
+  { id: "man", sEmoji: "👨", sWord: "one man", pEmoji: "👨‍👨", pWord: "two men" },
+  { id: "child", sEmoji: "🧒", sWord: "one child", pEmoji: "🧒🧒", pWord: "two children" }
+];
+
+// Level 1: Short answers
+const shortAnswerTasks = [
+  {
+    q: "Have they got a treehouse in Sochi?",
+    clue: "✓ Yes",
+    isYes: true,
+    correct: "Yes, they have.",
+    options: ["Yes, they have.", "No, they haven't.", "Yes, he has.", "No, it hasn't."]
+  },
+  {
+    q: "Have you got a green scooter?",
+    clue: "✗ No",
+    isYes: false,
+    correct: "No, I haven't.",
+    options: ["No, I haven't.", "Yes, I have.", "No, she hasn't.", "Yes, they have."]
+  },
+  {
+    q: "Has your puppy got long ears?",
+    clue: "✓ Yes",
+    isYes: true,
+    correct: "Yes, it has.",
+    options: ["Yes, it has.", "No, it hasn't.", "Yes, they have.", "No, I haven't."]
+  },
+  {
+    q: "Has Dan got a blue robot?",
+    clue: "✗ No",
+    isYes: false,
+    correct: "No, he hasn't.",
+    options: ["No, he hasn't.", "Yes, he has.", "No, they haven't.", "Yes, I have."]
+  }
+];
+
+// Level 2: Sentence builder
+const sentenceTasks = [
+  {
+    hint: "Make a statement (✗):",
+    tiles: ["She", "hasn't", "got", "curly hair."],
+    target: "She hasn't got curly hair."
+  },
+  {
+    hint: "Make a question (?):",
+    tiles: ["Have", "they", "got", "a yellow bus?"],
+    target: "Have they got a yellow bus?"
+  },
+  {
+    hint: "Make a statement (✗):",
+    tiles: ["He", "hasn't", "got", "big feet."],
+    target: "He hasn't got big feet."
+  },
+  {
+    hint: "Make a question (?):",
+    tiles: ["Has", "she", "got", "a purple kite?"],
+    target: "Has she got a purple kite?"
+  }
+];
+
+const TOTAL_SCORED = shortAnswerTasks.length + sentenceTasks.length;
+let score = 0;
+let currentLvl = 0;
+let matches = 0;
+let flipped = [];
+let subStep = 0;
+let builtTiles = [];
+let stepHadError = false;
+
+/* ---------------- LEVEL 0: MEMORY ---------------- */
+function loadL0() {
+  const grid = document.getElementById('memory-grid');
+  grid.innerHTML = '';
+  matches = 0;
+  flipped = [];
+  const cards = [];
+  pluralPairs.forEach(p => {
+    cards.push({ id: p.id, emoji: p.sEmoji, text: p.sWord, cls: '' });
+    cards.push({ id: p.id, emoji: p.pEmoji, text: p.pWord, cls: 'plural-card' });
+  });
+  shuffle(cards).forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'card';
+    const inner = document.createElement('div');
+    inner.className = 'card-inner';
+    inner.innerHTML =
+      '<div class="face front">?</div>' +
+      '<div class="face back ' + c.cls + '">' +
+        '<span>' + c.emoji + '</span>' +
+        '<small>' + c.text + '</small>' +
+      '</div>';
+    inner.onclick = () => flip(inner, c.id, c.text);
+    el.appendChild(inner);
+    grid.appendChild(el);
+  });
+}
+
+function flip(el, id, spokenText) {
+  const card = el.parentElement;
+  if (flipped.length < 2 && !card.classList.contains('flipped') && !card.classList.contains('matched')) {
+    card.classList.add('flipped');
+    flipped.push({ el, id });
+    if (flipped.length === 2) {
+      if (flipped[0].id === flipped[1].id) {
+        flipped.forEach(f => f.el.parentElement.classList.add('matched'));
+        matches++;
+        flipped = [];
+        if (matches === pluralPairs.length) setTimeout(nextLevel, 700);
+      } else {
+        setTimeout(() => {
+          flipped.forEach(f => f.el.parentElement.classList.remove('flipped'));
+          flipped = [];
+        }, 800);
+      }
+    }
+  }
+}
+
+/* ---------------- LEVEL 1: SHORT ANSWERS ---------------- */
+function loadL1() {
+  stepHadError = false;
+  const area = document.getElementById('l1-options');
+  const fb = document.getElementById('l1-feedback');
+  area.innerHTML = '';
+  fb.innerText = '';
+  const cur = shortAnswerTasks[subStep];
+  document.getElementById('l1-counter').innerText = 'Question ' + (subStep + 1) + '/' + shortAnswerTasks.length;
+  document.getElementById('l1-question').innerHTML =
+    cur.q + '<br><span class="clue-pill ' + (cur.isYes ? 'clue-yes' : 'clue-no') + '">' + cur.clue + '</span>';
+  shuffle(cur.options).forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'hero-btn';
+    b.innerText = opt;
+    b.onclick = () => {
+      if (opt === cur.correct) {
+        b.classList.add('right');
+        if (!stepHadError) score++;
+        fb.style.color = 'var(--success)';
+        fb.innerText = 'Super! ⭐';
+        area.querySelectorAll('button').forEach(btn => btn.disabled = true);
+        subStep++;
+        setTimeout(() => {
+          if (subStep < shortAnswerTasks.length) loadL1();
+          else nextLevel();
+        }, 650);
+      } else {
+        if (!b.classList.contains('wrong')) {
+          b.classList.add('wrong');
+          userMistakes.push(opt);
+          stepHadError = true;
+        }
+        fb.style.color = 'var(--danger)';
+        fb.innerText = 'Look at the ✓ / ✗ clue and try again!';
+      }
+    };
+    area.appendChild(b);
+  });
+}
+
+/* ---------------- LEVEL 2: SENTENCE BUILDER ---------------- */
+function loadL2() {
+  stepHadError = false;
+  const cur = sentenceTasks[subStep];
+  builtTiles = [];
+  document.getElementById('l2-counter').innerText = 'Sentence ' + (subStep + 1) + '/' + sentenceTasks.length;
+  document.getElementById('l2-hint').innerText = cur.hint;
+  document.getElementById('answer-display').innerText = 'Tap the word tiles!';
+  document.getElementById('l2-feedback').innerText = '';
+  const box = document.getElementById('tile-box');
+  box.innerHTML = '';
+  shuffle(cur.tiles).forEach((word, idx) => {
+    const t = document.createElement('div');
+    t.className = 'tile';
+    t.innerText = word;
+    t.dataset.idx = idx;
+    t.onclick = () => {
+      if (t.classList.contains('used')) return;
+      t.classList.add('used');
+      builtTiles.push(word);
+      const currentStr = builtTiles.join(' ');
+      document.getElementById('answer-display').innerText = currentStr;
+      if (builtTiles.length === cur.tiles.length) {
+        const fb = document.getElementById('l2-feedback');
+        if (currentStr === cur.target) {
+          if (!stepHadError) score++;
+          fb.style.color = 'var(--success)';
+          fb.innerText = 'Awesome sentence! 🌟';
+          subStep++;
+          setTimeout(() => {
+            if (subStep < sentenceTasks.length) loadL2();
+            else nextLevel();
+          }, 700);
+        } else {
+          userMistakes.push(currentStr);
+          stepHadError = true;
+          fb.style.color = 'var(--danger)';
+          fb.innerText = 'Oops! Check the word order.';
+          setTimeout(resetUnscramble, 750);
+        }
+      }
+    };
+    box.appendChild(t);
+  });
+}
+
+function resetUnscramble() {
+  builtTiles = [];
+  document.getElementById('answer-display').innerText = 'Tap the word tiles!';
+  document.getElementById('l2-feedback').innerText = '';
+  document.querySelectorAll('#tile-box .tile').forEach(t => t.classList.remove('used'));
+}
+
+/* ---------------- LEVEL NAVIGATION & RESULTS ---------------- */
+function nextLevel() {
+  document.getElementById('lvl' + currentLvl).classList.add('hidden');
+  currentLvl++;
+  subStep = 0;
+  document.getElementById('fill').style.width = (currentLvl / 3 * 100) + '%';
+  if (currentLvl === 1) {
+    document.getElementById('lvl1').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = 'LEVEL 1: YES / NO ANSWERS';
+    loadL1();
+  } else if (currentLvl === 2) {
+    document.getElementById('lvl2').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = 'LEVEL 2: MAKE SENTENCES';
+    loadL2();
+  } else {
+    document.getElementById('win').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = 'MISSION COMPLETE';
+    document.getElementById('score-text').innerText = 'First-attempt score: ' + score + ' / ' + TOTAL_SCORED;
+    sendResultsToGoogle();
+  }
+}
+
+function sendResultsToGoogle() {
+  const p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: TOTAL_SCORED,
+    mistakes: userMistakes.join(', ')
+  });
+  fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec", {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(() => {
+    document.getElementById('st').innerHTML =
+      '<span style="color:var(--success);font-weight:800">Results request sent</span>';
+  }).catch(() => {
+    document.getElementById('st').innerHTML =
+      '<span style="color:var(--success);font-weight:800">Results request sent</span>';
+  });
+}
+
+function restartGame() {
+  userMistakes = [];
+  score = 0;
+  currentLvl = 0;
+  subStep = 0;
+  document.getElementById('win').classList.add('hidden');
+  document.getElementById('st').innerHTML = '';
+  document.getElementById('fill').style.width = '0%';
+  document.getElementById('lvl-tag').innerText = 'LEVEL 0: PLURALS MEMORY';
+  document.getElementById('lvl0').classList.remove('hidden');
+  loadL0();
+}
+
+loadL0();
+</script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monster &amp; Pet Worksheet</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Comic Sans MS', 'Trebuchet MS', 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at 15% 15%, #fde047 0%, transparent 35%),
+                radial-gradient(circle at 85% 85%, #a5f3fc 0%, transparent 40%),
+                linear-gradient(135deg, #e0e7ff 0%, #f3e8ff 100%);
+    padding: 20px 14px;
+    margin: 0;
+    min-height: 100vh;
+    color: #1e293b;
+  }
+  .sheet {
+    background: #ffffff;
+    color: #1e293b;
+    max-width: 600px;
+    margin: 16px auto;
+    padding: 26px 22px;
+    border-radius: 26px;
+    border: 4px solid #6366f1;
+    box-shadow: 0 12px 0 #4f46e5, 0 18px 34px rgba(79, 70, 229, 0.16);
+    animation: popIn 0.35s ease;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  h1 {
+    text-align: center;
+    color: #4f46e5;
+    font-size: 1.65rem;
+    margin: 0 0 18px;
+  }
+  .sec-box {
+    background: #f8fafc;
+    border: 3px solid #c7d2fe;
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-bottom: 18px;
+  }
+  .sec-box.sec-comm {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+  }
+  .sec-box.sec-pet {
+    background: #fefce8;
+    border-color: #fde047;
+  }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+    color: #4338ca;
+  }
+  .sec-comm h2 { color: #15803d; }
+  .sec-pet h2 { color: #a16207; }
+  p {
+    font-size: 1.05rem;
+    line-height: 1.85;
+    margin: 8px 0;
+    font-weight: 600;
+  }
+  .story-card {
+    background: #ffffff;
+    border: 2px dashed #facc15;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    font-size: 1.04rem;
+    line-height: 1.6;
+  }
+  select {
+    padding: 7px 12px;
+    border-radius: 12px;
+    border: 3px solid #6366f1;
+    background: #eef2ff;
+    color: #1e1b4b;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  select:focus {
+    border-color: #4f46e5;
+    background: #ffffff;
+  }
+  select.is-ok {
+    background: #dcfce7 !important;
+    border-color: #16a34a !important;
+    color: #15803d !important;
+  }
+  select.is-bad {
+    background: #fee2e2 !important;
+    border-color: #dc2626 !important;
+    color: #b91c1c !important;
+  }
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 14px;
+  }
+  button {
+    background: #4f46e5;
+    color: #fff;
+    border: none;
+    padding: 14px 26px;
+    border-radius: 16px;
+    font-family: inherit;
+    font-size: 1.08rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #3730a3;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  button:hover {
+    background: #6366f1;
+    transform: translateY(-2px);
+  }
+  button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #3730a3;
+  }
+  button.btn-reset {
+    background: #f59e0b;
+    box-shadow: 0 5px 0 #b45309;
+  }
+  button.btn-reset:hover {
+    background: #fbbf24;
+  }
+  #res {
+    text-align: center;
+    margin-top: 16px;
+  }
+  #res h3 {
+    display: inline-block;
+    background: #eef2ff;
+    border: 3px solid #6366f1;
+    color: #312e81;
+    padding: 10px 20px;
+    border-radius: 16px;
+    margin: 6px 0;
+  }
+  #st {
+    text-align: center;
+    margin-top: 8px;
+    min-height: 22px;
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <h1>👾 Monster &amp; My Pet Worksheet</h1>
+
+  <!-- Level 1: Funny Monster Description (Grammar & Plurals) -->
+  <div class="sec-box">
+    <h2>Level 1: Funny Monster Description</h2>
+    <p>
+      👾 Zippy is a funny green monster! He has got a small head, one big
+      <select id="q1"></select> and three little <select id="q2"></select>.
+      He <select id="q3"></select> got very long arms and two huge <select id="q4"></select>.
+      He's awesome!
+    </p>
+  </div>
+
+  <!-- Level 2: Communication (Short Answers with Have Got) -->
+  <div class="sec-box sec-comm">
+    <h2>Level 2: Communication — Read and Answer</h2>
+    <p>1. Have you got a pet turtle? (✓) — <select id="q5"></select></p>
+    <p>2. Have you got curly blonde hair? (✗) — <select id="q6"></select></p>
+    <p>3. Have you got big blue eyes? (✓) — <select id="q7"></select></p>
+  </div>
+
+  <!-- Level 3: Reading and Writing (Pet Fact Card) -->
+  <div class="sec-box sec-pet">
+    <h2>Level 3: Reading — My Pet Card</h2>
+    <div class="story-card">
+      🐹 "I've got a cute hamster. His name is Benny. He's got a round body, a short tail and bright black eyes. He's great!"
+    </div>
+    <p><strong>My pet:</strong> hamster</p>
+    <p><strong>1. Name:</strong> <select id="q8"></select></p>
+    <p><strong>2. Has got:</strong> <select id="q9"></select>, <select id="q10"></select> and <select id="q11"></select>.</p>
+  </div>
+
+  <div class="btn-row">
+    <button id="finishBtn" onclick="check()">Finish! 🌟</button>
+    <button class="btn-reset" onclick="resetWorksheet()">Try Again 🔄</button>
+  </div>
+
+  <div id="res"></div>
+  <div id="st"></div>
+</div>
+
+<script>
+const TEST_NAME = "Monster & My Pet Worksheet";
+let userMistakes = [];
+let submitted = false;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function fillSelect(id, opts) {
+  var sel = document.getElementById(id);
+  sel.innerHTML = '<option value="">---</option>';
+  sel.classList.remove('is-ok', 'is-bad');
+  sel.disabled = false;
+  shuffle(opts).forEach(function(w) {
+    var o = document.createElement('option');
+    o.value = w;
+    o.textContent = w;
+    sel.appendChild(o);
+  });
+}
+
+const questionsConfig = [
+  // Level 1: Monster text (singular vs plural + has/have got)
+  { id: 'q1', opts: ['mouth', 'mouths'], ans: 'mouth' },
+  { id: 'q2', opts: ['ears', 'ear'], ans: 'ears' },
+  { id: 'q3', opts: ['has', 'have'], ans: 'has' },
+  { id: 'q4', opts: ['feet', 'foot'], ans: 'feet' },
+
+  // Level 2: Communication (short answers)
+  { id: 'q5', opts: ['Yes, I have.', "No, I haven't."], ans: 'Yes, I have.' },
+  { id: 'q6', opts: ["No, I haven't.", 'Yes, I have.'], ans: "No, I haven't." },
+  { id: 'q7', opts: ['Yes, I have.', "No, I haven't."], ans: 'Yes, I have.' },
+
+  // Level 3: Reading & Pet Card
+  { id: 'q8', opts: ['Benny', 'Minnie', 'Zippy'], ans: 'Benny' },
+  { id: 'q9', opts: ['a round body', 'a small body', 'long arms'], ans: 'a round body' },
+  { id: 'q10', opts: ['a short tail', 'a long tail', 'big feet'], ans: 'a short tail' },
+  { id: 'q11', opts: ['bright black eyes', 'small eyes', 'green ears'], ans: 'bright black eyes' }
+];
+
+function initWorksheet() {
+  submitted = false;
+  userMistakes = [];
+  document.getElementById('res').innerHTML = '';
+  document.getElementById('st').innerHTML = '';
+  document.getElementById('finishBtn').disabled = false;
+  questionsConfig.forEach(function(item) {
+    fillSelect(item.id, item.opts);
+  });
+}
+
+function check() {
+  if (submitted) return;
+  userMistakes = [];
+  var score = 0;
+  var total = questionsConfig.length;
+
+  questionsConfig.forEach(function(item) {
+    var sel = document.getElementById(item.id);
+    var val = sel.value;
+    sel.classList.remove('is-ok', 'is-bad');
+    if (val === item.ans) {
+      score++;
+      sel.classList.add('is-ok');
+    } else {
+      sel.classList.add('is-bad');
+      userMistakes.push(val || (item.id + ': blank'));
+    }
+    sel.disabled = true;
+  });
+
+  submitted = true;
+  document.getElementById('finishBtn').disabled = true;
+  document.getElementById('res').innerHTML =
+    '<h3>Quiz Complete! Score: ' + score + '/' + total + ' ⭐</h3>';
+  sendResultsToGoogle(score, total);
+}
+
+function sendResultsToGoogle(score, total) {
+  var p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: total,
+    mistakes: userMistakes.join(', ')
+  });
+  fetch("https://google.com", {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(function() {
+    document.getElementById('st').innerHTML =
+      '<span style="color:#16a34a;font-weight:bold">Results request sent</span>';
+  });
+}
+
+function resetWorksheet() {
+  initWorksheet();
+}
+
+initWorksheet();
+</script>
+</body>
+</html>

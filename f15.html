@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Have Got &amp; Plurals Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Fredoka+One&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Baloo 2', 'Comic Sans MS', sans-serif;
+            background: linear-gradient(180deg, #4fc3f7 0%, #81d4fa 40%, #b3e5fc 100%);
+            background-attachment: fixed;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 100px;
+            z-index: 0;
+            pointer-events: none;
+        }
+        body::before {
+            width: 180px; height: 60px;
+            top: 40px; left: -30px;
+            box-shadow: 80px 20px 0 -10px rgba(255,255,255,0.7),
+                        160px -10px 0 -15px rgba(255,255,255,0.6);
+        }
+        body::after {
+            width: 220px; height: 70px;
+            bottom: 60px; right: -50px;
+            box-shadow: -100px 30px 0 -15px rgba(255,255,255,0.7),
+                        -200px 5px 0 -20px rgba(255,255,255,0.5);
+        }
+
+        .detective-card {
+            background: #fff;
+            width: 100%;
+            max-width: 560px;
+            padding: 30px 25px 25px;
+            border-radius: 30px;
+            border: 5px solid #0d47a1;
+            box-shadow: 0 12px 0 #0d47a1, 0 20px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .detective-card::before {
+            content: '⭐';
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 46px;
+            filter: drop-shadow(0 3px 0 #b8860b);
+            animation: starSpin 3s ease-in-out infinite;
+        }
+
+        @keyframes starSpin {
+            0%, 100% { transform: translateX(-50%) rotate(-10deg) scale(1); }
+            50% { transform: translateX(-50%) rotate(10deg) scale(1.1); }
+        }
+
+        .level-tag {
+            display: inline-block;
+            background: linear-gradient(180deg, #ffeb3b, #fbc02d);
+            color: #5d4037;
+            font-family: 'Fredoka One', cursive;
+            font-weight: 800;
+            font-size: 14px;
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 3px solid #5d4037;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 0 #5d4037;
+        }
+
+        h1 {
+            color: #0d47a1;
+            font-family: 'Fredoka One', cursive;
+            font-size: 22px;
+            margin: 0 0 18px 0;
+            padding-bottom: 12px;
+            border-bottom: 4px dashed #bbdefb;
+            letter-spacing: 0.5px;
+        }
+
+        .word-display {
+            font-family: 'Fredoka One', cursive;
+            font-size: 25px;
+            font-weight: 800;
+            color: #d32f2f;
+            margin: 15px 0;
+            letter-spacing: 0.5px;
+            text-shadow: 2px 2px 0 #ffe082, 4px 4px 0 rgba(0,0,0,0.08);
+            animation: wordBounce 0.6s ease-out;
+            min-height: 60px;
+            word-wrap: break-word;
+            line-height: 1.35;
+        }
+
+        @keyframes wordBounce {
+            0% { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+            60% { transform: scale(1.1) rotate(2deg); }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+
+        .translation-hint {
+            display: inline-block;
+            font-size: 16px;
+            color: #fff;
+            background: #7e57c2;
+            font-weight: 700;
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin: 5px 0 20px;
+            border: 3px solid #4527a0;
+            box-shadow: 0 4px 0 #4527a0;
+        }
+
+        .btn-grid {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .action-btn {
+            background: linear-gradient(180deg, #42a5f5, #1976d2);
+            color: white;
+            border: 3px solid #0d47a1;
+            padding: 14px 22px;
+            font-size: 19px;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 800;
+            border-radius: 18px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #0d47a1;
+            transition: 0.12s;
+            text-shadow: 0 2px 0 rgba(0,0,0,0.2);
+            text-align: center;
+            min-width: 90px;
+        }
+
+        .action-btn:hover {
+            background: linear-gradient(180deg, #64b5f6, #2196f3);
+            transform: translateY(-2px);
+        }
+
+        .action-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #0d47a1;
+        }
+
+        .action-btn.used-tile {
+            opacity: 0.35;
+            pointer-events: none;
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #0d47a1;
+        }
+
+        .btn-grid.long-options {
+            flex-direction: column;
+        }
+        .btn-grid.long-options .action-btn {
+            font-size: 18px;
+            text-transform: none;
+        }
+
+        .clear-link {
+            display: inline-block;
+            margin-top: 12px;
+            background: #ffe082;
+            border: 2px solid #5d4037;
+            color: #5d4037;
+            padding: 5px 14px;
+            border-radius: 12px;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 800;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        #feedback {
+            font-size: 20px;
+            font-weight: 800;
+            margin-top: 22px;
+            min-height: 30px;
+            font-family: 'Fredoka One', cursive;
+            letter-spacing: 0.5px;
+        }
+
+        .feedback-correct {
+            color: #2e7d32;
+            animation: popFeedback 0.4s ease-out;
+        }
+
+        .feedback-wrong {
+            color: #c62828;
+            animation: shakeFeedback 0.4s ease-out;
+        }
+
+        @keyframes popFeedback {
+            0% { transform: scale(0.5); }
+            70% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shakeFeedback {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .victory-title {
+            color: #2e7d32;
+            font-family: 'Fredoka One', cursive;
+            font-size: 30px;
+            margin: 15px 0;
+            animation: victoryPulse 1s ease-in-out infinite;
+            text-shadow: 3px 3px 0 #c8e6c9;
+        }
+
+        @keyframes victoryPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .victory-text {
+            color: #555;
+            font-size: 17px;
+            margin: 10px 0 20px;
+            font-weight: 700;
+        }
+
+        .victory-emoji {
+            font-size: 70px;
+            display: block;
+            margin: 10px 0;
+            animation: trophyBounce 0.8s ease-in-out infinite alternate;
+        }
+
+        @keyframes trophyBounce {
+            0% { transform: translateY(0) rotate(-5deg); }
+            100% { transform: translateY(-12px) rotate(5deg); }
+        }
+
+        .replay-btn {
+            background: linear-gradient(180deg, #66bb6a, #43a047);
+            color: white;
+            border: 3px solid #1b5e20;
+            padding: 16px 36px;
+            font-size: 18px;
+            font-family: 'Fredoka One', cursive;
+            border-radius: 18px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #1b5e20;
+            font-weight: bold;
+            margin-top: 10px;
+            letter-spacing: 1px;
+            transition: 0.12s;
+        }
+
+        .replay-btn:hover { transform: translateY(-2px); }
+        .replay-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #1b5e20; }
+
+        .victory-card::before,
+        .victory-card::after {
+            content: '🎉';
+            position: absolute;
+            font-size: 40px;
+            animation: floatStar 2s ease-in-out infinite;
+        }
+        .victory-card::before { top: 20px; left: 20px; }
+        .victory-card::after { top: 20px; right: 20px; animation-delay: 0.5s; }
+
+        @keyframes floatStar {
+            0%, 100% { transform: translateY(0) rotate(-10deg); }
+            50% { transform: translateY(-10px) rotate(10deg); }
+        }
+
+        .status-msg {
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 15px;
+            min-height: 20px;
+        }
+
+        @media (max-width: 500px) {
+            .detective-card { padding: 25px 15px 20px; border-radius: 25px; }
+            .word-display { font-size: 21px; }
+            h1 { font-size: 18px; }
+            .action-btn { font-size: 16px; padding: 12px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="detective-card" id="detective-card">
+        <div class="level-tag" id="level-label">LEVEL 1</div>
+        <h1 id="task-desc">Irregular Plurals!</h1>
+        <div class="word-display" id="main-word">Loading...</div>
+        <div class="translation-hint" id="translation-hint">Hint: Loading...</div>
+        <div id="interaction-area" class="btn-grid"></div>
+        <div id="feedback"></div>
+        <div class="status-msg" id="send-status"></div>
+    </div>
+
+    <script>
+        // ========== TRACKING DATA ==========
+        const TEST_NAME = "Have Got & Irregular Plurals Academy";
+        const ENDPOINT = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+        let userMistakes = [];
+        let totalScore = 0;
+
+        function shuffle(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        // ========== LEVEL 1: IRREGULAR PLURALS (EXPANDED) ==========
+        const level1Data = [
+            { prompt: "🦶 one foot → two ___", hint: "Picture clue: 🦶🦶", correct: "feet", options: ["feet", "foots", "foot"] },
+            { prompt: "🦷 one tooth → white ___", hint: "Picture clue: 🦷🦷", correct: "teeth", options: ["teeth", "tooths", "tooth"] },
+            { prompt: "👩 one woman → two ___", hint: "Picture clue: 👩‍👩", correct: "women", options: ["women", "womans", "woman"] },
+            { prompt: "👨 one man → three ___", hint: "Picture clue: 👨‍👨‍👨", correct: "men", options: ["men", "mans", "man"] },
+            { prompt: "🧒 one child → two ___", hint: "Picture clue: 🧒🧒", correct: "children", options: ["children", "childs", "child"] },
+            { prompt: "🐭 one mouse → three ___", hint: "Picture clue: 🐭🐭🐭", correct: "mice", options: ["mice", "mouses", "mouse"] },
+            { prompt: "🐟 one fish → five ___", hint: "Picture clue: 🐟🐟🐟🐟🐟", correct: "fish", options: ["fish", "fishs", "fishes"] }
+        ];
+
+        // ========== LEVEL 2: SHORT ANSWERS WITH HAVE GOT ==========
+        const level2Data = [
+            { prompt: "Have they got a big garden in Sochi?", hint: "Clue: ✓ (Yes)", correct: "Yes, they have.", options: ["Yes, they have.", "No, they haven't.", "Yes, he has."] },
+            { prompt: "Have you got a green scooter?", hint: "Clue: ✗ (No)", correct: "No, I haven't.", options: ["No, I haven't.", "Yes, I have.", "No, she hasn't."] },
+            { prompt: "Has your puppy got long ears?", hint: "Clue: ✓ (Yes)", correct: "Yes, it has.", options: ["Yes, it has.", "No, it hasn't.", "Yes, they have."] },
+            { prompt: "Has Anna got a purple skateboard?", hint: "Clue: ✗ (No)", correct: "No, she hasn't.", options: ["No, she hasn't.", "Yes, she has.", "No, I haven't."] }
+        ];
+
+        // ========== LEVEL 3: MAKE SENTENCES WITH HAVE GOT ==========
+        const level3Data = [
+            { tiles: ["She", "hasn't", "got", "curly hair."], target: "She hasn't got curly hair.", hint: "Make a negative sentence (✗)" },
+            { tiles: ["Have", "they", "got", "a blue boat?"], target: "Have they got a blue boat?", hint: "Make a question (?)" },
+            { tiles: ["He", "hasn't", "got", "big feet."], target: "He hasn't got big feet.", hint: "Make a negative sentence (✗)" },
+            { tiles: ["Has", "she", "got", "a yellow kite?"], target: "Has she got a yellow kite?", hint: "Make a question (?)" }
+        ];
+
+        const TOTAL_TASKS = level1Data.length + level2Data.length + level3Data.length; // 15 tasks
+
+        let currentLevel = 1;
+        let currentIdx = 0;
+        let itemHadMistake = false;
+        let itemLocked = false;
+        let assembledTiles = [];
+
+        function getCurrentList() {
+            if (currentLevel === 1) return level1Data;
+            if (currentLevel === 2) return level2Data;
+            return level3Data;
+        }
+
+        function initTask() {
+            const list = getCurrentList();
+
+            if (currentIdx >= list.length) {
+                if (currentLevel < 3) {
+                    currentLevel++;
+                    currentIdx = 0;
+                    const fb = document.getElementById('feedback');
+                    fb.innerText = `🚀 ADVANCING TO LEVEL ${currentLevel}...`;
+                    fb.style.color = "#1976D2";
+                    fb.className = '';
+                    setTimeout(initTask, 1200);
+                    return;
+                } else {
+                    showVictory();
+                    return;
+                }
+            }
+
+            itemHadMistake = false;
+            itemLocked = false;
+            assembledTiles = [];
+
+            const data = list[currentIdx];
+            const area = document.getElementById('interaction-area');
+            const label = document.getElementById('level-label');
+            const desc = document.getElementById('task-desc');
+            const mainWord = document.getElementById('main-word');
+            const transHint = document.getElementById('translation-hint');
+
+            area.innerHTML = "";
+            area.className = 'btn-grid';
+
+            const fb = document.getElementById('feedback');
+            fb.innerText = "";
+            fb.className = '';
+
+            mainWord.style.animation = 'none';
+            setTimeout(() => mainWord.style.animation = '', 10);
+
+            if (currentLevel === 1) {
+                label.innerText = `👣 LEVEL 1: PLURALS (${currentIdx + 1}/${level1Data.length})`;
+                desc.innerText = "Look, read and choose the plural:";
+                mainWord.innerText = data.prompt;
+                transHint.innerText = data.hint;
+
+                shuffle(data.options).forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'action-btn';
+                    btn.innerText = opt;
+                    btn.onclick = () => {
+                        if (itemLocked) return;
+                        if (opt === data.correct) {
+                            success();
+                        } else {
+                            userMistakes.push(opt);
+                            itemHadMistake = true;
+                            error("Try another plural word! 🔍");
+                        }
+                    };
+                    area.appendChild(btn);
+                });
+            }
+            else if (currentLevel === 2) {
+                label.innerText = `💬 LEVEL 2: SHORT ANSWERS (${currentIdx + 1}/${level2Data.length})`;
+                desc.innerText = "Read the question and pick the short answer:";
+                mainWord.innerText = data.prompt;
+                transHint.innerText = data.hint;
+                area.className = 'btn-grid long-options';
+
+                shuffle(data.options).forEach(opt => {
+                    const btn = document.createElement('button');
+                    btn.className = 'action-btn';
+                    btn.innerText = opt;
+                    btn.onclick = () => {
+                        if (itemLocked) return;
+                        if (opt === data.correct) {
+                            success();
+                        } else {
+                            userMistakes.push(opt);
+                            itemHadMistake = true;
+                            error("Check the ✓ / ✗ clue! 🤔");
+                        }
+                    };
+                    area.appendChild(btn);
+                });
+            }
+            else if (currentLevel === 3) {
+                label.innerText = `🧩 LEVEL 3: MAKE SENTENCES (${currentIdx + 1}/${level3Data.length})`;
+                desc.innerText = "Tap the words in order to make a sentence:";
+                mainWord.innerText = "___";
+                transHint.innerText = data.hint;
+
+                shuffle(data.tiles).forEach(word => {
+                    const btn = document.createElement('button');
+                    btn.className = 'action-btn';
+                    btn.style.textTransform = 'none';
+                    btn.innerText = word;
+                    btn.onclick = () => {
+                        if (itemLocked || btn.classList.contains('used-tile')) return;
+                        btn.classList.add('used-tile');
+                        assembledTiles.push(word);
+                        const built = assembledTiles.join(' ');
+                        mainWord.innerText = built;
+
+                        if (assembledTiles.length === data.tiles.length) {
+                            if (built === data.target) {
+                                success();
+                            } else {
+                                userMistakes.push(built);
+                                itemHadMistake = true;
+                                error("Wrong word order! Resetting... 🔧");
+                                setTimeout(resetSentenceTiles, 800);
+                            }
+                        }
+                    };
+                    area.appendChild(btn);
+                });
+
+                const clearBtn = document.createElement('button');
+                clearBtn.type = 'button';
+                clearBtn.className = 'clear-link';
+                clearBtn.innerText = '🔄 Clear words';
+                clearBtn.onclick = resetSentenceTiles;
+                area.appendChild(clearBtn);
+            }
+        }
+
+        function resetSentenceTiles() {
+            assembledTiles = [];
+            document.getElementById('main-word').innerText = "___";
+            document.getElementById('feedback').innerText = "";
+            document.querySelectorAll('#interaction-area .action-btn').forEach(b => b.classList.remove('used-tile'));
+        }
+
+        function success() {
+            itemLocked = true;
+            const fb = document.getElementById('feedback');
+            fb.innerText = "✅ GREAT JOB!";
+            fb.className = 'feedback-correct';
+            if (!itemHadMistake) {
+                totalScore++;
+            }
+            currentIdx++;
+            setTimeout(initTask, 1000);
+        }
+
+        function error(msg = "Incorrect! Try again!") {
+            const fb = document.getElementById('feedback');
+            fb.innerText = `❌ ${msg}`;
+            fb.className = 'feedback-wrong';
+        }
+
+        function showVictory() {
+            const card = document.getElementById('detective-card');
+            card.classList.add('victory-card');
+            card.innerHTML = `
+                <div class="victory-title">MISSION COMPLETE</div>
+                <span class="victory-emoji">🏆</span>
+                <div class="victory-title">YOU WIN, HERO!</div>
+                <p class="victory-text">You mastered have got and irregular plurals! 🦸‍♂️</p>
+                <p class="victory-text">First-Attempt Score: ${totalScore} / ${TOTAL_TASKS}</p>
+                <button class="replay-btn" onclick="replayQuest()">▶️ PLAY AGAIN</button>
+                <div class="status-msg" id="send-status"></div>
+            `;
+            sendResultsToGoogle();
+        }
+
+        function replayQuest() {
+            currentLevel = 1;
+            currentIdx = 0;
+            totalScore = 0;
+            userMistakes = [];
+            const card = document.getElementById('detective-card');
+            card.classList.remove('victory-card');
+            card.innerHTML = `
+                <div class="level-tag" id="level-label">LEVEL 1</div>
+                <h1 id="task-desc">Irregular Plurals!</h1>
+                <div class="word-display" id="main-word">Loading...</div>
+                <div class="translation-hint" id="translation-hint">Hint: Loading...</div>
+                <div id="interaction-area" class="btn-grid"></div>
+                <div id="feedback"></div>
+                <div class="status-msg" id="send-status"></div>
+            `;
+            initTask();
+        }
+
+        function sendResultsToGoogle() {
+            const formData = new URLSearchParams();
+            formData.append("name", TEST_NAME);
+            formData.append("score", totalScore);
+            formData.append("total", TOTAL_TASKS);
+            formData.append("mistakes", userMistakes.join(', '));
+
+            const statusEl = document.getElementById('send-status');
+            if (statusEl) {
+                statusEl.style.color = "#555";
+                statusEl.innerText = "Sending data...";
+            }
+
+            fetch(ENDPOINT, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: formData.toString()
+            })
+            .then(() => {
+                if (statusEl) {
+                    statusEl.style.color = '#2e7d32';
+                    statusEl.innerText = "Results request sent";
+                }
+            })
+            .catch((error) => {
+                console.error("Error sending results:", error);
+                if (statusEl) {
+                    statusEl.style.color = '#c62828';
+                    statusEl.innerText = "Failed to send results ❌.";
+                }
+            });
+        }
+
+        initTask();
+    </script>
+</body>
+</html>

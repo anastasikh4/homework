@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monster Lab: Body Parts &amp; Have Got</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky-top: #38bdf8;
+      --sky-bot: #818cf8;
+      --card-bg: #ffffff;
+      --ink: #1e1b4b;
+      --accent: #f43f5e;
+      --accent-dark: #be123c;
+      --yellow: #facc15;
+      --yellow-dark: #ca8a04;
+      --teal: #06b6d4;
+      --teal-dark: #0e7490;
+      --green: #22c55e;
+      --green-dark: #15803d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Fredoka', 'Comic Sans MS', 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at 20% 20%, #fde047 0%, transparent 32%),
+                  radial-gradient(circle at 85% 80%, #f472b6 0%, transparent 35%),
+                  linear-gradient(155deg, var(--sky-top) 0%, var(--sky-bot) 100%);
+      color: var(--ink);
+      padding: 18px 14px;
+      text-align: center;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "⭐";
+      position: fixed;
+      font-size: 3.5rem;
+      opacity: 0.25;
+      pointer-events: none;
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    body::before { top: 8%; left: 7%; }
+    body::after { content: "🚀"; bottom: 10%; right: 8%; animation-delay: 2.2s; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-14px) rotate(8deg); }
+    }
+
+    .box {
+      position: relative;
+      background: var(--card-bg);
+      border-radius: 32px;
+      padding: 26px 22px 28px;
+      width: 100%;
+      max-width: 540px;
+      margin: 12px auto;
+      border: 5px solid var(--ink);
+      box-shadow: 0 12px 0 var(--ink), 0 22px 40px rgba(30, 27, 75, 0.28);
+      animation: popStage 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popStage {
+      from { opacity: 0; transform: scale(0.92) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      background: var(--yellow);
+      border: 3px solid var(--ink);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 3px 0 var(--ink);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 16px;
+      background: #e2e8f0;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #a3e635);
+      transition: width 0.35s ease;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-shadow: 2px 2px 0 #ffe4e6;
+      letter-spacing: 0.3px;
+    }
+
+    h3#st {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 4px solid var(--ink);
+      border-radius: 24px;
+      padding: 22px 16px;
+      margin: 0 0 20px;
+      box-shadow: inset 0 -5px 0 rgba(56, 189, 248, 0.25);
+      white-space: pre-line;
+    }
+
+    .emoji-prompt {
+      font-size: 5.2rem;
+      line-height: 1.05;
+      display: inline-block;
+      filter: drop-shadow(0 6px 0 rgba(30, 27, 75, 0.14));
+      animation: bounceEmoji 2.2s ease-in-out infinite;
+    }
+
+    @keyframes bounceEmoji {
+      0%, 100% { transform: scale(1) rotate(-3deg); }
+      50% { transform: scale(1.08) rotate(3deg); }
+    }
+
+    #act {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 440px) {
+      #act.three-col {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    button {
+      padding: 15px 16px;
+      margin: 0;
+      border-radius: 18px;
+      border: 3px solid var(--ink);
+      background: var(--teal);
+      color: #ffffff;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 1.2rem;
+      box-shadow: 0 6px 0 var(--ink);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    button:nth-child(2) { background: #8b5cf6; }
+    button:nth-child(3) { background: #ec4899; }
+
+    button:hover:not(.ok):not(.bad) {
+      transform: translateY(-3px);
+      filter: brightness(1.06);
+    }
+
+    button:active:not(.ok):not(.bad) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .ok {
+      background: var(--green) !important;
+      color: #ffffff !important;
+      transform: scale(1.04);
+    }
+
+    .bad {
+      background: #ef4444 !important;
+      color: #ffffff !important;
+      animation: wiggle 0.35s ease;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px) rotate(-2deg); }
+      75% { transform: translateX(7px) rotate(2deg); }
+    }
+
+    .hint-msg {
+      margin-top: 14px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      min-height: 26px;
+      color: var(--teal-dark);
+    }
+
+    #ok { margin-top: 8px; }
+
+    .score-line {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fef9c3;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 10px 18px;
+      display: inline-block;
+      margin: 8px 0 12px;
+    }
+
+    .replay-btn {
+      margin-top: 14px;
+      width: 100%;
+      background: var(--yellow) !important;
+      color: var(--ink) !important;
+      font-size: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="top-bar">
+      <div class="badge" id="stepBadge">1 / 12</div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <h1>👾 Monster Body &amp; Have Got</h1>
+    <h3 id="st"></h3>
+    <div id="act"></div>
+    <div class="hint-msg" id="feedback"></div>
+    <div id="ok"></div>
+  </div>
+
+  <script>
+    const TEST_NAME = "Body Parts & Have Got Mission (12 Questions A0+)";
+    const TOTAL_STAGES = 12;
+    const ENDPOINT = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+
+    let userMistakes = [];
+    let score = 0;
+
+    function shuffle(a) {
+      a = a.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function showStage(stepNum, content, isEmojiOnly, opts, correct, next) {
+      document.getElementById('stepBadge').innerText = stepNum + ' / ' + TOTAL_STAGES;
+      document.getElementById('progressFill').style.width = (((stepNum - 1) / TOTAL_STAGES) * 100) + '%';
+
+      var st = document.getElementById('st');
+      if (isEmojiOnly) {
+        st.innerHTML = '<span class="emoji-prompt">' + content + '</span>';
+      } else {
+        st.innerText = content;
+      }
+
+      var fb = document.getElementById('feedback');
+      fb.innerText = '';
+      var act = document.getElementById('act');
+      act.innerHTML = '';
+      act.className = 'three-col';
+
+      var hadMistake = false;
+      var completed = false;
+
+      shuffle(opts).forEach(function(w) {
+        var b = document.createElement('button');
+        b.innerText = w;
+        b.onclick = function() {
+          if (completed) return;
+          if (w !== correct) {
+            if (!b.classList.contains('bad')) {
+              b.classList.add('bad');
+              userMistakes.push(w);
+              hadMistake = true;
+            }
+            fb.style.color = '#e11d48';
+            fb.innerText = 'Oops! Try again! 🙈';
+            return;
+          }
+          completed = true;
+          if (!hadMistake) score++;
+          b.classList.add('ok');
+          fb.style.color = '#16a34a';
+          fb.innerText = 'Awesome! ⭐';
+          setTimeout(next, 450);
+        };
+        act.appendChild(b);
+      });
+    }
+
+    /* Questions 1–8: Body parts & footwear (Emoji-only A0+ prompts) */
+    function s1() {
+      showStage(1, '👃', true, ['nose', 'mouth', 'ear'], 'nose', s2);
+    }
+
+    function s2() {
+      showStage(2, '👀', true, ['eyes', 'ears', 'arms'], 'eyes', s3);
+    }
+
+    function s3() {
+      showStage(3, '👄', true, ['mouth', 'nose', 'head'], 'mouth', s4);
+    }
+
+    function s4() {
+      showStage(4, '👂', true, ['ears', 'legs', 'hands'], 'ears', s5);
+    }
+
+    function s5() {
+      showStage(5, '💇', true, ['hair', 'arm', 'shoe'], 'hair', s6);
+    }
+
+    function s6() {
+      showStage(6, '🖐️', true, ['hand', 'leg', 'nose'], 'hand', s7);
+    }
+
+    function s7() {
+      showStage(7, '💪', true, ['arm', 'eye', 'shoe'], 'arm', s8);
+    }
+
+    function s8() {
+      showStage(8, '👟', true, ['shoes', 'arms', 'ears'], 'shoes', s9);
+    }
+
+    /* Questions 9–12: Have got / has got / 've got / 's got */
+    function s9() {
+      showStage(
+        9,
+        '🛹 I ___ a blue skateboard.',
+        false,
+        ['have got', 'has got', "'s got"],
+        'have got',
+        s10
+      );
+    }
+
+    function s10() {
+      showStage(
+        10,
+        '🐶 They ___ a puppy.',
+        false,
+        ["'ve got", 'has got', "'s got"],
+        "'ve got",
+        s11
+      );
+    }
+
+    function s11() {
+      showStage(
+        11,
+        "🪁 Leo's brother ___ a red kite.",
+        false,
+        ["'s got", 'have got', "'ve got"],
+        "'s got",
+        s12
+      );
+    }
+
+    function s12() {
+      showStage(
+        12,
+        '🐱 My friend ___ two green eyes.',
+        false,
+        ['has got', 'have got', "'ve got"],
+        'has got',
+        end
+      );
+    }
+
+    function sendResultsToGoogle() {
+      var p = new URLSearchParams({
+        name: TEST_NAME,
+        score: score,
+        total: TOTAL_STAGES,
+        mistakes: userMistakes.join(', ')
+      });
+
+      fetch(ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: p
+      }).then(function() {
+        document.getElementById('ok').innerHTML =
+          '<div class="score-line">Super Hero! 🎉<br>⭐ ' + score + ' / ' + TOTAL_STAGES + '</div>' +
+          '<div style="color:#16a34a;font-weight:700;margin-bottom:8px">Results request sent</div>' +
+          '<button class="replay-btn" onclick="restartMission()">Play Again 🔄</button>';
+      }).catch(function() {
+        document.getElementById('ok').innerHTML =
+          '<div class="score-line">Super Hero! 🎉<br>⭐ ' + score + ' / ' + TOTAL_STAGES + '</div>' +
+          '<div style="color:#f59e0b;font-weight:700;margin-bottom:8px">Results request sent (offline mode)</div>' +
+          '<button class="replay-btn" onclick="restartMission()">Play Again 🔄</button>';
+      });
+    }
+
+    function end() {
+      document.getElementById('stepBadge').innerText = '12 / 12 🏆';
+      document.getElementById('progressFill').style.width = '100%';
+      document.getElementById('st').innerHTML = '🎉';
+      document.getElementById('act').innerHTML = '';
+      document.getElementById('feedback').innerText = '';
+      sendResultsToGoogle();
+    }
+
+    function restartMission() {
+      userMistakes = [];
+      score = 0;
+      document.getElementById('ok').innerHTML = '';
+      document.getElementById('st').innerHTML = '';
+      s1();
+    }
+
+    s1();
+  </script>
+</body>
+</html>

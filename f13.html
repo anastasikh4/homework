@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission: Funny Monster &amp; My Pet</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Comic Sans MS', 'Trebuchet MS', 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at 18% 18%, #38bdf8 0%, transparent 40%),
+                radial-gradient(circle at 85% 82%, #f472b6 0%, transparent 40%),
+                linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 14px;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .box {
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(10px);
+    border: 3px solid rgba(255, 255, 255, 0.35);
+    border-radius: 26px;
+    padding: 26px 22px;
+    width: 100%;
+    max-width: 580px;
+    margin: 16px auto;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.32);
+    animation: popIn 0.35s ease;
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 1.65rem;
+    letter-spacing: 0.5px;
+    color: #fef08a;
+    text-shadow: 0 3px 0 rgba(15, 23, 42, 0.35);
+  }
+  .xp {
+    background: #facc15;
+    color: #1e1b4b;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    display: inline-block;
+    box-shadow: 0 4px 0 #ca8a04;
+    margin-bottom: 12px;
+  }
+  #stageTitle {
+    font-size: 1.15rem;
+    color: #bae6fd;
+    margin: 8px 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  #prompt {
+    background: #ffffff;
+    color: #1e1b4b;
+    border-radius: 18px;
+    padding: 18px 16px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0 0 18px;
+    box-shadow: 0 6px 0 rgba(15, 23, 42, 0.22);
+    white-space: pre-line;
+  }
+  #options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  button {
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 16px;
+    font-family: inherit;
+    font-weight: 800;
+    margin: 4px;
+    cursor: pointer;
+    font-size: 1.08rem;
+    min-width: 150px;
+    box-shadow: 0 5px 0 #0284c7;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  button:hover:not(.ok):not(.bad) {
+    background: #7dd3fc;
+    transform: translateY(-2px);
+  }
+  button:active:not(.ok):not(.bad) {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #0284c7;
+  }
+  .ok {
+    background: #22c55e !important;
+    color: #ffffff !important;
+    box-shadow: 0 5px 0 #15803d !important;
+    transform: scale(1.04);
+  }
+  .bad {
+    background: #ef4444 !important;
+    color: #ffffff !important;
+    box-shadow: 0 5px 0 #b91c1c !important;
+    animation: shake 0.35s ease;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  #status {
+    margin-top: 14px;
+    min-height: 24px;
+    font-size: 1rem;
+  }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>👾 MONSTER &amp; PET MISSION</h1>
+  <div class="xp" id="xp">XP: 0 · 1 / 9</div>
+  <h3 id="stageTitle"></h3>
+  <p id="prompt"></p>
+  <div id="options"></div>
+  <div id="status"></div>
+</div>
+
+<script>
+const TEST_NAME = "Funny Monster & My Pet Mission";
+let userMistakes = [];
+let score = 0;
+let stage = 0;
+let stageAnswered = false;
+let stageHadMistake = false;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Fresh kid-friendly sentences testing the exact rules from Tasks 6, 7 & 8
+const stages = [
+  // Part 1 (Task 6 rules): Singular vs. plural body parts & has/have got in a monster description
+  {
+    t: "Level 1 · Monster Description (1/4)",
+    p: "👾 Zog is a funny monster! He has got one big ___.",
+    o: ["mouth", "mouths"],
+    r: "mouth"
+  },
+  {
+    t: "Level 1 · Monster Description (2/4)",
+    p: "👾 Zog has got three little green ___ on his head!",
+    o: ["ears", "ear"],
+    r: "ears"
+  },
+  {
+    t: "Level 1 · Monster Description (3/4)",
+    p: "👾 Look at Zog! He ___ got very long blue arms.",
+    o: ["has", "have"],
+    r: "has"
+  },
+  {
+    t: "Level 1 · Monster Description (4/4)",
+    p: "👾 Zog wears huge orange shoes because he has got big ___.",
+    o: ["feet", "foot"],
+    r: "feet"
+  },
+
+  // Part 2 (Task 7 rules): Short answers to "Have you got...?" questions
+  {
+    t: "Level 2 · Communication (1/2)",
+    p: "💬 Friend: \"Have you got a twin brother?\"\n(Clue: ✓ Yes)",
+    o: ["Yes, I have.", "No, I haven't."],
+    r: "Yes, I have."
+  },
+  {
+    t: "Level 2 · Communication (2/2)",
+    p: "💬 Friend: \"Have you got curly red hair?\"\n(Clue: ✗ No)",
+    o: ["No, I haven't.", "Yes, I have."],
+    r: "No, I haven't."
+  },
+
+  // Part 3 (Task 8 rules): Reading a short pet card & filling in missing details
+  {
+    t: "Level 3 · Pet Fact File (1/3)",
+    p: "📖 \"I've got a cute hamster. His name is Pip. He's got a round body, a short tail and bright black eyes!\"\n\n🪪 Pet's Name: ___",
+    o: ["Pip", "Minnie", "Zog"],
+    r: "Pip"
+  },
+  {
+    t: "Level 3 · Pet Fact File (2/3)",
+    p: "📖 \"I've got a cute hamster. His name is Pip. He's got a round body, a short tail and bright black eyes!\"\n\n🪪 Body: ___",
+    o: ["round body", "long tail", "black eyes"],
+    r: "round body"
+  },
+  {
+    t: "Level 3 · Pet Fact File (3/3)",
+    p: "📖 \"I've got a cute hamster. His name is Pip. He's got a round body, a short tail and bright black eyes!\"\n\n🪪 Tail: ___",
+    o: ["short tail", "round body", "big ears"],
+    r: "short tail"
+  }
+];
+
+const total = stages.length;
+
+function render() {
+  stageAnswered = false;
+  stageHadMistake = false;
+  var s = stages[stage];
+  document.getElementById('xp').innerText = 'XP: ' + (score * 10) + ' · ' + (stage + 1) + ' / ' + total;
+  document.getElementById('stageTitle').innerText = s.t;
+  document.getElementById('prompt').innerText = s.p;
+  document.getElementById('status').innerText = '';
+
+  var box = document.getElementById('options');
+  box.innerHTML = '';
+
+  if (s.sp) {
+    var lb = document.createElement('button');
+    lb.innerText = '🔊 LISTEN';
+    lb.onclick = function() {
+      speechSynthesis.speak(new SpeechSynthesisUtterance(s.sp));
+    };
+    box.appendChild(lb);
+  }
+
+  shuffle(s.o).forEach(function(w) {
+    var b = document.createElement('button');
+    b.innerText = w;
+    b.onclick = function() {
+      pick(w, b);
+    };
+    box.appendChild(b);
+  });
+}
+
+function pick(w, b) {
+  if (stageAnswered) return;
+  var s = stages[stage];
+
+  if (w === s.r) {
+    stageAnswered = true;
+    b.classList.add('ok');
+    if (!stageHadMistake) {
+      score++;
+    }
+    document.getElementById('xp').innerText = 'XP: ' + (score * 10) + ' · ' + (stage + 1) + ' / ' + total;
+    document.getElementById('status').innerHTML = '<span style="color:#86efac;font-weight:bold">Awesome! ⭐</span>';
+
+    setTimeout(function() {
+      stage++;
+      if (stage < stages.length) {
+        render();
+      } else {
+        finish();
+      }
+    }, 700);
+  } else {
+    if (!b.classList.contains('bad')) {
+      b.classList.add('bad');
+      userMistakes.push(w);
+      stageHadMistake = true;
+    }
+    document.getElementById('status').innerHTML = '<span style="color:#fca5a5;font-weight:bold">Oops! Try again!</span>';
+  }
+}
+
+function finish() {
+  document.getElementById('xp').innerText = 'XP: ' + (score * 10) + ' · DONE!';
+  document.getElementById('stageTitle').innerText = 'MISSION COMPLETE! 🏆';
+  document.getElementById('prompt').innerText = 'First-attempt score: ' + score + ' / ' + total;
+  var box = document.getElementById('options');
+  box.innerHTML = '';
+  var r = document.createElement('button');
+  r.innerText = 'PLAY AGAIN 🔄';
+  r.onclick = function() {
+    userMistakes = [];
+    score = 0;
+    stage = 0;
+    document.getElementById('status').innerHTML = '';
+    render();
+  };
+  box.appendChild(r);
+  sendResultsToGoogle();
+}
+
+function sendResultsToGoogle() {
+  var p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: total,
+    mistakes: userMistakes.join(', ')
+  });
+  fetch("https://google.com", {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(function() {
+    document.getElementById('status').innerHTML =
+      '<span style="color:#4ade80;font-weight:bold">Results request sent</span>';
+  });
+}
+
+render();
+</script>
+</body>
+</html>
