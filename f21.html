@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Paddock Revision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #1a202c;
+            --accent-green: #38a169;
+            --accent-red: #e53e3e;
+            --accent-yellow: #d69e2e;
+            --accent-blue: #3182ce;
+            --bg-light: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --border-color: #cbd5e0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-light);
+            background-image: radial-gradient(circle at 50% 0%, #ffffff 0%, #e2e8f0 100%);
+            color: var(--text-main);
+            font-family: 'Exo 2', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .tablet {
+            width: 100%;
+            max-width: 680px;
+            border: 8px solid var(--primary-dark);
+            border-radius: 16px;
+            background: var(--card-bg);
+            padding: 28px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1), 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .tablet::before {
+            content: 'F1 PADDOCK REVISION v1.0';
+            position: absolute;
+            top: -14px;
+            left: 20px;
+            background: var(--primary-dark);
+            color: #fff;
+            padding: 2px 14px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            border-radius: 4px;
+        }
+
+        h1 {
+            font-family: 'Exo 2', sans-serif;
+            font-weight: 800;
+            color: var(--primary-dark);
+            text-align: center;
+            margin-bottom: 24px;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .header-stats {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            background: #fff;
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-container {
+            flex-grow: 1;
+            background: #e2e8f0;
+            height: 14px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #cbd5e0;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background: var(--accent-green);
+            transition: width 0.4s ease;
+            border-radius: 10px;
+        }
+
+        .stat-item {
+            font-weight: 800;
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+
+        .stat-hp { color: var(--accent-red); }
+        .stat-xp { color: var(--accent-yellow); }
+
+        .quest-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 26px;
+            border: 2px solid var(--border-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            0%   { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 22px;
+            line-height: 1.5;
+            color: var(--text-main);
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 18px;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option-btn {
+            background: #ffffff;
+            color: var(--text-main);
+            border: 2px solid var(--border-color);
+            padding: 16px 20px;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: #ebf8ff;
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+            opacity: 0.7;
+        }
+
+        .correct {
+            background: #f0fff4 !important;
+            border-color: var(--accent-green) !important;
+            color: #22543d !important;
+            box-shadow: 0 0 0 3px rgba(56, 161, 105, 0.2) !important;
+        }
+
+        .wrong {
+            background: #fff5f5 !important;
+            border-color: var(--accent-red) !important;
+            color: #742a2a !important;
+            box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.2) !important;
+        }
+
+        #feedback {
+            height: 24px;
+            margin-top: 20px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 500px) {
+            .tablet { padding: 18px; }
+            h1 { font-size: 1.3rem; }
+            .question-text { font-size: 1rem; }
+            .option-btn { font-size: 0.95rem; padding: 14px; }
+            .header-stats { flex-wrap: wrap; justify-content: center; }
+            .progress-container { order: 3; width: 100%; flex-basis: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="tablet">
+    <h1>F1 PADDOCK REVISION</h1>
+
+    <div class="header-stats">
+        <span class="stat-item stat-hp">HP: <span id="lives">3</span></span>
+        <div class="progress-container"><div id="progress-bar"></div></div>
+        <span class="stat-item stat-xp">XP: <span id="score">0</span></span>
+    </div>
+
+    <div class="quest-card" id="quiz-box">
+        <div class="question-text" id="question">Loading F1 revision tasks...</div>
+        <div class="options-grid" id="options"></div>
+        <div id="feedback"></div>
+    </div>
+</div>
+
+<script>
+    // ========== MANDATORY TRACKING DATA ==========
+    const TEST_NAME = "F1 Paddock & Broadcast Revision";
+    let userMistakes = [];
+
+    // Fisher-Yates shuffle
+    function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    // Adapted tasks: matching phrases to F1 / TV contexts + True/False
+    const questions = [
+        {
+            q: "A driver is putting on a helmet and fireproof uniform before the race. What's this?",
+            a: [
+                "The driver wears a uniform before he drives.",
+                "The team helps the driver in the garage.",
+                "My favourite sports channel is on TV.",
+                "He likes to dress in black racing gear."
+            ],
+            correct: "The driver wears a uniform before he drives."
+        },
+        {
+            q: "Mechanics are checking the car in the pit ___. What's this?",
+            a: [
+                "The team helps the driver in the garage.",
+                "The driver wears a uniform before he drives.",
+                "My favourite sports channel is on TV.",
+                "He likes to dress in black racing gear."
+            ],
+            correct: "The team helps the driver in the garage."
+        },
+        {
+            q: "A fan is watching a race broadcast on TV. What's this?",
+            a: [
+                "My favourite sports channel is on TV.",
+                "The team helps the driver in the garage.",
+                "The driver wears a uniform before he drives.",
+                "He likes to dress in black racing gear."
+            ],
+            correct: "My favourite sports channel is on TV."
+        },
+        {
+            q: "A driver is wearing a special suit and helmet. What's this?",
+            a: [
+                "He likes to dress in black racing clothes.",
+                "My favourite sports channel is on TV.",
+                "The team helps the driver in the garage.",
+                "The driver wears a uniform before he drives."
+            ],
+            correct: "He likes to dress in black racing clothes."
+        },
+        {
+            q: "True or false: The TV screen shows a soap opera in the garage.",
+            a: ["True", "False"],
+            correct: "False"
+        },
+        {
+            q: "True or false: He puts on his helmet before the race starts. It's logical. ",
+            a: ["True", "False"],
+            correct: "True"
+        },
+        {
+            q: "True or false: Driving a Formula 1 car is boring for Charles Lecler.",
+            a: ["True", "False"],
+            correct: "False"
+        },
+        {
+            q: "True or false: Mechanics are the people who drive fast.",
+            a: ["True", "False"],
+            correct: "False"
+        }
+    ];
+
+    let current = 0;
+    let score = 0;
+    let lives = 3;
+    let busy = false;
+
+    function startMission() {
+        if (current >= questions.length) {
+            document.getElementById('quiz-box').innerHTML = `
+                <h2 style="color:var(--accent-green); text-align:center; font-size:2rem;">🏁 MISSION COMPLETE</h2>
+                <p style="text-align:center; font-size:1.2rem; margin-top:10px;">F1 revision tasks finished!</p>
+                <p style="text-align:center; font-size:1.5rem; color:var(--accent-yellow); font-weight:800; margin-top:10px;">FINAL SCORE: ${score / 100}</p>
+                <div id="send-status" style="text-align:center; margin-top:15px; font-weight:bold; min-height:24px;"></div>
+                <button onclick="location.reload()" class="option-btn" style="text-align:center; width:100%; margin-top:20px; background:var(--accent-blue); color:white; border-color:var(--accent-blue);">RESTART MISSION</button>
+            `;
+            sendResultsToGoogle();
+            return;
+        }
+
+        busy = false;
+        const data = questions[current];
+        document.getElementById('question').innerText = `>> TASK ${current + 1}: ${data.q}`;
+        const container = document.getElementById('options');
+        container.innerHTML = '';
+        document.getElementById('feedback').innerText = '';
+
+        // Shuffle options with Fisher-Yates, compare by stable value
+        const shuffledOptions = shuffle(data.a);
+        const correctAnswer = data.correct;
+
+        shuffledOptions.forEach((opt) => {
+            const b = document.createElement('button');
+            b.className = 'option-btn';
+            b.innerText = `> ${opt}`;
+            b.onclick = () => {
+                if (busy) return;
+                busy = true;
+
+                document.querySelectorAll('.option-btn').forEach(btn => btn.disabled = true);
+
+                if (opt === correctAnswer) {
+                    b.classList.add('correct');
+                    score += 100;
+                    document.getElementById('score').innerText = score;
+                    document.getElementById('feedback').innerText = "✅ CORRECT!";
+                    document.getElementById('feedback').style.color = "var(--accent-green)";
+                    setTimeout(() => { current++; startMission(); }, 800);
+                } else {
+                    b.classList.add('wrong');
+                    userMistakes.push(opt);
+
+                    document.querySelectorAll('.option-btn').forEach(btn => {
+                        if (btn.innerText.includes(correctAnswer)) {
+                            btn.classList.add('correct');
+                        }
+                    });
+
+                    lives--;
+                    document.getElementById('lives').innerText = lives;
+                    document.getElementById('feedback').innerText = "❌ WRONG!";
+                    document.getElementById('feedback').style.color = "var(--accent-red)";
+
+                    if (lives <= 0) {
+                        setTimeout(() => {
+                            alert("SYSTEM OVERRIDE: You ran out of lives. Restarting...");
+                            location.reload();
+                        }, 1000);
+                    } else {
+                        setTimeout(() => { current++; startMission(); }, 1800);
+                    }
+                }
+            };
+            container.appendChild(b);
+        });
+
+        document.getElementById('progress-bar').style.width = (current / questions.length * 100) + "%";
+    }
+
+    // ========== MANDATORY GOOGLE SHEETS SENDING FUNCTION ==========
+    function sendResultsToGoogle() {
+        const url = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+        const params = new URLSearchParams();
+        params.append("name", TEST_NAME);
+        params.append("score", score / 100); // correct first-attempt answers
+        params.append("total", questions.length);
+        params.append("mistakes", userMistakes.join(', '));
+
+        const statusEl = document.getElementById('send-status');
+        statusEl.style.color = "#666";
+        statusEl.innerText = "Sending telemetry data...";
+
+        fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: params.toString()
+        })
+        .then(() => {
+            statusEl.style.color = '#38a169';
+            statusEl.innerText = "Results request sent";
+        })
+        .catch((error) => {
+            console.error("Error sending results:", error);
+            statusEl.style.color = '#e53e3e';
+            statusEl.innerText = "Failed to send results ❌.";
+        });
+    }
+
+    startMission();
+</script>
+</body>
+</html>
