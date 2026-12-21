@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Внешность и стиль · Миссия из 3 этапов</title>
+<style>
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e1b4b, #0e7490);
+  color: #0f172a;
+  padding: 20px;
+  text-align: center;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+.box {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 28px;
+  width: 100%;
+  max-width: 580px;
+  margin: 10px auto;
+  border: 2px solid #06b6d4;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0e7490;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+h1 {
+  margin: 4px 0 12px;
+  font-size: 1.7rem;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+#st {
+  background: #f0f9ff;
+  border-left: 4px solid #06b6d4;
+  border-radius: 12px;
+  padding: 16px 18px;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: #0f172a;
+  margin: 14px 0 18px;
+  text-align: left;
+}
+#act {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+button {
+  padding: 13px 20px;
+  margin: 4px;
+  border-radius: 13px;
+  border: none;
+  background: #0891b2;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 4px 10px rgba(8, 145, 178, 0.25);
+}
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #0e7490;
+}
+button:disabled {
+  cursor: default;
+}
+.ok {
+  background: #16a34a !important;
+}
+.bad {
+  background: #ef4444 !important;
+  animation: shake 0.35s;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+#ok {
+  margin-top: 14px;
+}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="meta">
+    <span id="stageTag">Этап 1 из 3</span>
+    <span id="scoreTag">Счёт: 0 / 10</span>
+  </div>
+  <h1>Миссия: Внешность и стиль</h1>
+  <h3 id="st">Этап 1: Подбери антоним</h3>
+  <div id="act"></div>
+  <div id="ok"></div>
+</div>
+
+<script>
+const TEST_NAME = "Appearance & Fashion Opposites Mission";
+let userMistakes = [];
+let score = 0;
+let firstTry = true;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showStage(stageLabel, stepNum, title, opts, correct, next) {
+  firstTry = true;
+  document.getElementById('stageTag').innerText = stageLabel + " · " + stepNum + "/10";
+  document.getElementById('scoreTag').innerText = "Счёт: " + score + " / 10";
+  document.getElementById('st').innerText = title;
+
+  var act = document.getElementById('act');
+  act.innerHTML = '';
+
+  shuffle(opts).forEach(function(w) {
+    var b = document.createElement('button');
+    b.innerText = w;
+    b.onclick = function() {
+      if (w !== correct) {
+        firstTry = false;
+        b.classList.add('bad');
+        b.disabled = true;
+        userMistakes.push(w);
+        return;
+      }
+      act.querySelectorAll('button').forEach(function(btn) { btn.disabled = true; });
+      b.classList.add('ok');
+      if (firstTry) {
+        score++;
+        document.getElementById('scoreTag').innerText = "Счёт: " + score + " / 10";
+      }
+      setTimeout(next, 420);
+    };
+    act.appendChild(b);
+  });
+}
+
+// Этап 1: Прямые антонимы (1–4)
+function s1() {
+  showStage(
+    "Этап 1: Антонимы", 1,
+    "Этап 1: Найди антоним к слову 'small' (маленький рюкзак — ___ чемодан)",
+    ["big", "narrow", "weak"],
+    "big",
+    s2
+  );
+}
+function s2() {
+  showStage(
+    "Этап 1: Антонимы", 2,
+    "Этап 1: Найди антоним к слову 'straight' (прямые волосы — ___ волосы)",
+    ["frizzy", "thick", "tall"],
+    "frizzy",
+    s3
+  );
+}
+function s3() {
+  showStage(
+    "Этап 1: Антонимы", 3,
+    "Этап 1: Найди антоним к слову 'muscular' (мускулистый атлет — ___ новичок)",
+    ["weak", "overweight", "big"],
+    "weak",
+    s4
+  );
+}
+function s4() {
+  showStage(
+    "Этап 1: Антонимы", 4,
+    "Этап 1: Найди антоним к слову 'slim' (стройное телосложение — ___)",
+    ["overweight", "narrow", "frizzy"],
+    "overweight",
+    s5
+  );
+}
+
+// Stage 2: True or False on English (5–7)
+function s5() {
+  showStage(
+    "Stage 2: True or False", 5,
+    "Stage 2: True or False? 'The opposite of a thin winter jacket is a thick winter jacket.'",
+    ["True", "False"],
+    "True",
+    s6
+  );
+}
+function s6() {
+  showStage(
+    "Stage 2: True or False", 6,
+    "Stage 2: True or False? 'The opposite of a short basketball player is a narrow basketball player.'",
+    ["True", "False"],
+    "False",
+    s7
+  );
+}
+function s7() {
+  showStage(
+    "Stage 2: True or False", 7,
+    "Stage 2: True or False? 'In a photo, Maya has fair hair, while her brother Liam has dark hair.'",
+    ["True", "False"],
+    "True",
+    s8
+  );
+}
+
+// Этап 3: Задания по контексту (8–10)
+function s8() {
+  showStage(
+    "Этап 3: Контекст", 8,
+    "Этап 3: Какое слово является антонимом к 'skinny' (худой) при описании телосложения?",
+    ["fat", "tall", "weak"],
+    "fat",
+    s9
+  );
+}
+function s9() {
+  showStage(
+    "Этап 3: Контекст", 9,
+    "Этап 3: Главный проспект очень широкий (wide), а улочка в старом городе слишком ___ для машин.",
+    ["narrow", "thick", "frizzy"],
+    "narrow",
+    s10
+  );
+}
+function s10() {
+  showStage(
+    "Этап 3: Контекст", 10,
+    "Этап 3: Худи оверсайз сейчас в моде (in fashion), а те неоновые джинсы уже ___.",
+    ["out of fashion", "dark hair", "overweight"],
+    "out of fashion",
+    end
+  );
+}
+
+function end() {
+  document.getElementById('stageTag').innerText = "Завершено";
+  document.getElementById('st').innerText = "Миссия выполнена! Итоговый счёт: " + score + " / 10";
+  document.getElementById('act').innerHTML = '<button onclick="location.reload()">Пройти ещё раз</button>';
+  sendResultsToGoogle();
+}
+
+function sendResultsToGoogle() {
+  var p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: 10,
+    mistakes: userMistakes.join(', ')
+  });
+  fetch("https://google.com", {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(function() {
+    document.getElementById('ok').innerHTML = '<h2>Миссия выполнена!</h2><span style="color:#16a34a;font-weight:bold">Results request sent!</span>';
+  });
+}
+
+s1();
+</script>
+</body>
+</html>

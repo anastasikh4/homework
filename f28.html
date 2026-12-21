@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style &amp; Idioms Challenge</title>
+<style>
+:root {
+  --hero-blue:#0f172a;
+  --hero-purple:#6366f1;
+  --hero-yellow:#facc15;
+  --comic-black:#1e293b;
+  --success:#10b981;
+  --danger:#ef4444;
+}
+body {
+  font-family:'Segoe UI', system-ui, -apple-system, sans-serif;
+  background:linear-gradient(135deg, #0f172a, #1e1b4b, #312e81);
+  color:var(--comic-black);
+  margin:0;
+  padding:16px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  user-select:none;
+  box-sizing:border-box;
+}
+#academy-card {
+  background:#ffffff;
+  width:100%;
+  max-width:600px;
+  padding:26px;
+  border:4px solid var(--comic-black);
+  border-radius:20px;
+  box-shadow:10px 10px 0 var(--hero-purple);
+}
+.header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:3px solid var(--comic-black);
+  margin-bottom:18px;
+  padding-bottom:12px;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.lvl-badge {
+  background:var(--hero-purple);
+  color:#fff;
+  padding:6px 16px;
+  display:inline-block;
+  transform:rotate(-1.5deg);
+  font-size:0.88rem;
+  font-weight:800;
+  border:3px solid var(--comic-black);
+  border-radius:8px;
+  letter-spacing:0.5px;
+}
+.score-badge {
+  background:#f1f5f9;
+  color:var(--comic-black);
+  padding:6px 14px;
+  font-size:0.9rem;
+  font-weight:800;
+  border:2px solid var(--comic-black);
+  border-radius:8px;
+}
+.stage-hint {
+  font-size:0.95rem;
+  color:#475569;
+  margin:0 0 14px;
+  text-align:center;
+  font-weight:600;
+}
+.memory-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.card {
+  height:100px;
+  cursor:pointer;
+  perspective:1000px;
+  position:relative;
+}
+.card-inner {
+  position:absolute;
+  width:100%;
+  height:100%;
+  transform-style:preserve-3d;
+  transition:0.45s;
+  border:3px solid var(--comic-black);
+  border-radius:12px;
+}
+.flipped .card-inner {
+  transform:rotateY(180deg);
+}
+.matched .card-inner {
+  border-color:var(--success);
+  box-shadow:0 0 0 2px #a7f3d0;
+}
+.face {
+  position:absolute;
+  width:100%;
+  height:100%;
+  backface-visibility:hidden;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  border-radius:9px;
+  padding:6px;
+  box-sizing:border-box;
+  text-align:center;
+}
+.front {
+  background:var(--comic-black);
+  color:var(--hero-yellow);
+  font-size:1.5rem;
+  font-weight:900;
+}
+.back {
+  background:#f8fafc;
+  transform:rotateY(180deg);
+  color:#0f172a;
+}
+.back span {
+  font-size:0.75rem;
+  font-weight:800;
+  color:var(--hero-purple);
+  text-transform:uppercase;
+  margin-bottom:3px;
+}
+.back small {
+  font-size:0.95rem;
+  font-weight:800;
+  color:#0f172a;
+}
+.prompt-box {
+  background:#f8fafc;
+  border:3px solid var(--comic-black);
+  border-radius:14px;
+  padding:16px;
+  margin-bottom:16px;
+  font-size:1.1rem;
+  line-height:1.55;
+  font-weight:600;
+  color:#0f172a;
+  text-align:left;
+}
+.prompt-box b {
+  color:var(--hero-purple);
+}
+.btn-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.hero-btn {
+  background:var(--hero-yellow);
+  border:3px solid var(--comic-black);
+  padding:14px 16px;
+  font-size:1rem;
+  cursor:pointer;
+  font-weight:800;
+  border-radius:12px;
+  box-shadow:0 4px 0 var(--comic-black);
+  transition:transform 0.12s, background 0.15s;
+  color:#0f172a;
+}
+.hero-btn:hover:not(:disabled) {
+  transform:translateY(-2px);
+  background:#fde047;
+}
+.hero-btn:active:not(:disabled) {
+  transform:translateY(2px);
+  box-shadow:0 1px 0 var(--comic-black);
+}
+.hero-btn.ok {
+  background:var(--success) !important;
+  color:#fff !important;
+}
+.hero-btn.bad {
+  background:var(--danger) !important;
+  color:#fff !important;
+  animation:shake 0.35s;
+}
+@keyframes shake {
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  75%{transform:translateX(5px)}
+}
+.tile-container {
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  margin:16px 0;
+  flex-wrap:wrap;
+}
+.tile {
+  background:var(--hero-purple);
+  color:#fff;
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:1.25rem;
+  font-weight:800;
+  border:3px solid var(--comic-black);
+  box-shadow:0 3px 0 var(--comic-black);
+  transition:transform 0.1s, opacity 0.15s;
+}
+.tile:hover {
+  transform:translateY(-2px);
+}
+.tile.used {
+  opacity:0.35;
+  pointer-events:none;
+  transform:none;
+  box-shadow:none;
+}
+.answer-slot {
+  font-size:1.85rem;
+  letter-spacing:3px;
+  border-bottom:4px dashed var(--hero-purple);
+  min-height:46px;
+  margin-bottom:14px;
+  color:var(--hero-purple);
+  text-align:center;
+  font-family:monospace;
+  font-weight:900;
+  padding:4px;
+}
+.hidden {
+  display:none;
+}
+.progress-bar {
+  height:14px;
+  background:#e2e8f0;
+  border:3px solid var(--comic-black);
+  margin-top:20px;
+  border-radius:99px;
+  overflow:hidden;
+}
+#fill {
+  height:100%;
+  background:var(--success);
+  width:0%;
+  transition:width 0.35s ease;
+}
+.send-status {
+  margin:12px 0;
+  padding:10px 14px;
+  border-radius:12px;
+  background:#e0f2fe;
+  color:#075985;
+  font-weight:700;
+  font-size:0.92rem;
+}
+.send-status.ok {
+  background:#dcfce7;
+  color:#166534;
+  border:1px solid #86efac;
+}
+.send-status.err {
+  background:#fee2e2;
+  color:#991b1b;
+  border:1px solid #fca5a5;
+}
+</style>
+</head>
+<body>
+<div id="academy-card">
+  <div class="header">
+    <div id="lvl-tag" class="lvl-badge">LEVEL 0: VOCAB MEMORY</div>
+    <div id="score-tag" class="score-badge">Score: 0 / 14</div>
+  </div>
+
+  <!-- LEVEL 0: MEMORY PAIRS -->
+  <div id="lvl0">
+    <p class="stage-hint">Match the 3 appearance vocabulary pairs to unlock Level 1!</p>
+    <div id="memory-grid" class="memory-grid"></div>
+  </div>
+
+  <!-- LEVEL 1: CONTEXT & IDIOMS QUIZ -->
+  <div id="lvl1" class="hidden" style="text-align:center">
+    <h3 id="l1-counter" style="margin-top:0">Challenge 1 / 11</h3>
+    <div id="l1-prompt" class="prompt-box"></div>
+    <div id="l1-options" class="btn-grid"></div>
+  </div>
+
+  <!-- LEVEL 2: SPELLING UNSCRAMBLE -->
+  <div id="lvl2" class="hidden" style="text-align:center">
+    <h3 id="l2-counter" style="margin-top:0">Spelling 1 / 3</h3>
+    <div id="l2-prompt" class="prompt-box"></div>
+    <div id="answer-display" class="answer-slot"></div>
+    <div id="tile-box" class="tile-container"></div>
+    <button onclick="resetUnscramble()" style="background:none;border:none;text-decoration:underline;cursor:pointer;font-weight:700;color:#475569">Clear tiles</button>
+  </div>
+
+  <!-- WIN SCREEN -->
+  <div id="win" class="hidden" style="text-align:center">
+    <h2 style="font-size:1.8rem;margin:8px 0">STYLE MASTER!</h2>
+    <p id="final-score" style="font-size:1.2rem;font-weight:800"></p>
+    <div id="st" class="send-status">⏳ Sending results...</div>
+    <button class="hero-btn" onclick="location.reload()" style="width:100%;background:var(--hero-purple);color:#fff;margin-top:10px">NEW MISSION</button>
+  </div>
+
+  <div class="progress-bar"><div id="fill"></div></div>
+</div>
+
+<script>
+const TEST_NAME = "Appearance, Idioms & Phrasal Verbs Challenge";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+
+let userMistakes = [];
+let userAnswers = [];
+let score = 0;
+let firstAttempt = true;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const memoryVocab = [
+  { w: "Bushy", e: "EYEBROWS" },
+  { w: "Crooked", e: "NOSE" },
+  { w: "Frizzy", e: "HAIR" }
+];
+
+const stage1Questions = [
+  {
+    q: "1. After months of swimming and running, Lucas has a very _____ athletic build.",
+    opts: ["slim", "bushy", "crooked", "frizzy"],
+    correct: "slim"
+  },
+  {
+    q: "2. Maya found a cool denim jacket at the mall: \"Can I _____ on this jacket before buying it?\"",
+    opts: ["try", "suit", "fit", "put"],
+    correct: "try"
+  },
+  {
+    q: "3. Our lazy tabby cat eats too many treats and has become quite _____.",
+    opts: ["overweight", "protruding", "frizzy", "worthless"],
+    correct: "overweight"
+  },
+  {
+    q: "4. Chloe has a big biology test this morning, so keep your _____ crossed for her!",
+    opts: ["fingers", "arms", "hands", "shoulders"],
+    correct: "fingers"
+  },
+  {
+    q: "5. Due to heavy rain, the outdoor skate competition has been put _____ until next Saturday.",
+    opts: ["off", "out", "on", "up"],
+    correct: "off"
+  },
+  {
+    q: "6. That creepy footsteps scene in the horror movie made my _____ stand on end!",
+    opts: ["hair", "head", "neck", "ears"],
+    correct: "hair"
+  },
+  {
+    q: "7. The vintage coin turned out to be painted plastic, not silver — it's completely _____.",
+    opts: ["worthless", "priceless", "formal", "bushy"],
+    correct: "worthless"
+  },
+  {
+    q: "8. That dark green hoodie _____ really well with your black cargo trousers.",
+    opts: ["goes", "fits", "suits", "grows"],
+    correct: "goes"
+  },
+  {
+    q: "9. Ryan has _____ much taller this year, so last winter's jeans are way too short now.",
+    opts: ["grown", "increased", "lost", "missed"],
+    correct: "grown"
+  },
+  {
+    q: "10. It's a formal awards ceremony tonight, so you really should put _____ a smart blazer.",
+    opts: ["on", "out", "off", "in"],
+    correct: "on"
+  },
+  {
+    q: "11. Hannah has _____ a lot of weight since she started training with the track team.",
+    opts: ["lost", "missed", "dropped", "left"],
+    correct: "lost"
+  }
+];
+
+const stage2Spells = [
+  {
+    hint: "Spell the word: Humid rainy weather always makes my curls go wild and <b>___</b>! (6 letters)",
+    word: "FRIZZY"
+  },
+  {
+    hint: "Spell the word: Daniel had his <b>___</b> nose fixed after a skateboarding accident. (7 letters)",
+    word: "CROOKED"
+  },
+  {
+    hint: "Spell the word: The actor wore fake <b>___</b> eyebrows for his role in the play. (5 letters)",
+    word: "BUSHY"
+  }
+];
+
+const totalScored = stage1Questions.length + stage2Spells.length;
+let currentLvl = 0, matches = 0, flipped = [], subStep = 0, unscrambleAns = "";
+
+function updateScoreUI() {
+  document.getElementById('score-tag').innerText = "Score: " + score + " / " + totalScored;
+}
+
+function loadL0() {
+  const grid = document.getElementById('memory-grid');
+  grid.innerHTML = '';
+  shuffle([...memoryVocab, ...memoryVocab]).forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'card';
+    const inner = document.createElement('div');
+    inner.className = 'card-inner';
+    inner.innerHTML = '<div class="face front">?</div><div class="face back"><span>' + c.e + '</span><small>' + c.w + '</small></div>';
+    inner.onclick = () => flip(inner, c.w);
+    el.appendChild(inner);
+    grid.appendChild(el);
+  });
+}
+
+function flip(el, word) {
+  const card = el.parentElement;
+  if (flipped.length < 2 && !card.classList.contains('flipped') && !card.classList.contains('matched')) {
+    card.classList.add('flipped');
+    flipped.push({ card, word });
+    if (flipped.length === 2) {
+      if (flipped[0].word === flipped[1].word) {
+        flipped.forEach(f => f.card.classList.add('matched'));
+        matches++;
+        flipped = [];
+        if (matches === memoryVocab.length) {
+          setTimeout(nextLevel, 650);
+        }
+      } else {
+        setTimeout(() => {
+          flipped.forEach(f => f.card.classList.remove('flipped'));
+          flipped = [];
+        }, 650);
+      }
+    }
+  }
+}
+
+function loadL1() {
+  firstAttempt = true;
+  const area = document.getElementById('l1-options');
+  area.innerHTML = '';
+  const cur = stage1Questions[subStep];
+  document.getElementById('l1-counter').innerText = 'Challenge ' + (subStep + 1) + ' / ' + stage1Questions.length;
+  document.getElementById('l1-prompt').innerHTML = cur.q;
+
+  shuffle(cur.opts).forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'hero-btn';
+    b.innerText = opt;
+    b.onclick = () => {
+      if (opt === cur.correct) {
+        area.querySelectorAll('button').forEach(btn => btn.disabled = true);
+        b.classList.add('ok');
+        userAnswers.push({ q: cur.q, chosen: opt, correct: cur.correct, ok: firstAttempt });
+        if (firstAttempt) {
+          score++;
+          updateScoreUI();
+        }
+        setTimeout(() => {
+          subStep++;
+          if (subStep < stage1Questions.length) loadL1();
+          else nextLevel();
+        }, 450);
+      } else {
+        firstAttempt = false;
+        b.classList.add('bad');
+        b.disabled = true;
+        userMistakes.push(opt);
+      }
+    };
+    area.appendChild(b);
+  });
+}
+
+function loadL2() {
+  firstAttempt = true;
+  const cur = stage2Spells[subStep];
+  const target = cur.word.toUpperCase();
+  unscrambleAns = "";
+  document.getElementById('l2-counter').innerText = 'Spelling ' + (subStep + 1) + ' / ' + stage2Spells.length;
+  document.getElementById('l2-prompt').innerHTML = cur.hint;
+  document.getElementById('answer-display').innerText = '';
+
+  const box = document.getElementById('tile-box');
+  box.innerHTML = '';
+
+  shuffle(target.split('')).forEach(l => {
+    const t = document.createElement('div');
+    t.className = 'tile';
+    t.innerText = l;
+    t.onclick = () => {
+      if (t.classList.contains('used')) return;
+      t.classList.add('used');
+      unscrambleAns += l;
+      document.getElementById('answer-display').innerText = unscrambleAns;
+
+      if (unscrambleAns === target) {
+        if (firstAttempt) {
+          score++;
+          updateScoreUI();
+        }
+        userAnswers.push({ q: cur.hint, chosen: unscrambleAns, correct: target, ok: firstAttempt });
+        document.getElementById('answer-display').style.color = 'var(--success)';
+        setTimeout(() => {
+          document.getElementById('answer-display').style.color = 'var(--hero-purple)';
+          subStep++;
+          if (subStep < stage2Spells.length) loadL2();
+          else nextLevel();
+        }, 500);
+      } else if (unscrambleAns.length >= target.length) {
+        firstAttempt = false;
+        userMistakes.push(unscrambleAns);
+        document.getElementById('answer-display').style.color = 'var(--danger)';
+        setTimeout(() => {
+          document.getElementById('answer-display').style.color = 'var(--hero-purple)';
+          resetUnscramble();
+        }, 450);
+      }
+    };
+    box.appendChild(t);
+  });
+}
+
+function resetUnscramble() {
+  unscrambleAns = "";
+  document.getElementById('answer-display').innerText = "";
+  document.querySelectorAll('#tile-box .tile').forEach(t => t.classList.remove('used'));
+}
+
+function nextLevel() {
+  document.getElementById('lvl' + currentLvl).classList.add('hidden');
+  currentLvl++;
+  subStep = 0;
+  document.getElementById('fill').style.width = (currentLvl / 3 * 100) + "%";
+
+  if (currentLvl === 1) {
+    document.getElementById('lvl1').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = "LEVEL 1: CONTEXT & IDIOMS";
+    loadL1();
+  } else if (currentLvl === 2) {
+    document.getElementById('lvl2').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = "LEVEL 2: WORD SPELLING";
+    loadL2();
+  } else {
+    document.getElementById('win').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = "MISSION COMPLETE";
+    document.getElementById('final-score').innerText = "Final Score: " + score + " / " + totalScored;
+    sendResultsToGoogle();
+  }
+}
+
+function sendResultsToGoogle() {
+  const statusEl = document.getElementById('st');
+  const p = new URLSearchParams({
+    name: TEST_NAME,
+    score: String(score),
+    total: String(totalScored),
+    mistakes: userMistakes.join(', '),
+    details: JSON.stringify(userAnswers),
+    timestamp: new Date().toISOString()
+  });
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+    },
+    body: p.toString()
+  })
+  .then(() => {
+    statusEl.className = "send-status ok";
+    statusEl.innerHTML = "✅ Results sent!";
+  })
+  .catch(() => {
+    statusEl.className = "send-status err";
+    statusEl.innerHTML = "⚠️ Could not send results automatically.";
+  });
+}
+
+loadL0();
+</script>
+</body>
+</html>
