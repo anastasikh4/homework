@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holiday Adventures · Vocabulary in Action</title>
+<style>
+:root {
+  --quiz-purple:#1e3a8a;
+  --quiz-light-purple:#0284c7;
+  --quiz-green:#16a34a;
+  --quiz-red:#e11d48;
+  --white:#ffffff;
+}
+body {
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:linear-gradient(135deg, #0ea5e9, #3b82f6, #6366f1);
+  color:var(--white);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  margin:0;
+  padding:20px;
+  box-sizing:border-box;
+}
+.quiz-container {
+  background:var(--white);
+  color:#1e293b;
+  width:100%;
+  max-width:700px;
+  padding:28px;
+  border-radius:26px;
+  box-shadow:0 16px 36px rgba(15, 23, 42, 0.25);
+  border:4px solid #bae6fd;
+}
+.header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+  gap:14px;
+}
+.progress-container {
+  flex:1;
+  background:#e0f2fe;
+  height:14px;
+  border-radius:99px;
+  overflow:hidden;
+  border:2px solid #bae6fd;
+}
+#progress-bar {
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg, #0ea5e9, #10b981);
+  transition:width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.category-tag {
+  background:linear-gradient(135deg, #f59e0b, #f97316);
+  color:#fff;
+  padding:6px 16px;
+  border-radius:20px;
+  font-size:0.78rem;
+  font-weight:900;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  box-shadow:0 3px 8px rgba(245, 158, 11, 0.3);
+  white-space:nowrap;
+}
+.badge-row {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.verb-badge {
+  background:linear-gradient(135deg,#fef08a,#fde047);
+  color:#854d0e;
+  padding:6px 15px;
+  border-radius:20px;
+  font-size:0.82rem;
+  font-weight:900;
+  border:2px solid #facc15;
+}
+.vocab-badge {
+  background:linear-gradient(135deg,#ccfbf1,#99f6e4);
+  color:#115e59;
+  padding:6px 15px;
+  border-radius:20px;
+  font-size:0.82rem;
+  font-weight:900;
+  border:2px solid #5eead4;
+}
+.question-box h2 {
+  font-size:1.22rem;
+  margin-bottom:16px;
+  line-height:1.9;
+  font-weight:700;
+  color:#0f172a;
+}
+.question-box h2 .gap {
+  display:inline-block;
+  min-width:120px;
+  border-bottom:3px dashed var(--quiz-light-purple);
+  text-align:center;
+  color:var(--quiz-light-purple);
+  font-weight:900;
+  padding:0 6px;
+  background:#f0f9ff;
+  border-radius:8px 8px 0 0;
+}
+.question-box h2 .vocab {
+  background:#fef3c7;
+  color:#92400e;
+  padding:2px 10px;
+  border-radius:8px;
+  border:1px solid #fde68a;
+}
+.question-box h2 .clue {
+  display:inline-block;
+  margin-top:8px;
+  background:#e0f2fe;
+  color:#075985;
+  padding:4px 10px;
+  border-radius:8px;
+  border:1px solid #bae6fd;
+  font-size:0.95rem;
+}
+.vocab-note {
+  background:#f0fdf4;
+  border-left:5px solid #22c55e;
+  border-radius:12px;
+  padding:12px 16px;
+  font-size:0.95rem;
+  color:#14532d;
+  margin-bottom:20px;
+  line-height:1.5;
+}
+.options-grid {
+  display:grid;
+  gap:12px;
+}
+.option-btn {
+  background:#f8fafc;
+  border:3px solid #cbd5e1;
+  padding:16px 20px;
+  border-radius:16px;
+  font-size:1.08rem;
+  text-align:left;
+  cursor:pointer;
+  font-weight:700;
+  color:#1e293b;
+  transition:all 0.2s ease;
+  box-shadow:0 3px 0 #cbd5e1;
+}
+.option-btn:hover:not(:disabled) {
+  transform:translateY(-2px);
+  border-color:#38bdf8;
+  background:#f0f9ff;
+  box-shadow:0 5px 0 #38bdf8;
+}
+.option-btn:active:not(:disabled) {
+  transform:translateY(1px);
+  box-shadow:0 1px 0 #38bdf8;
+}
+.correct {
+  background:var(--quiz-green) !important;
+  border-color:#15803d !important;
+  color:#fff !important;
+  box-shadow:0 3px 0 #15803d !important;
+}
+.wrong {
+  background:var(--quiz-red) !important;
+  border-color:#be123c !important;
+  color:#fff !important;
+  box-shadow:0 3px 0 #be123c !important;
+  animation:shake 0.35s;
+}
+@keyframes shake {
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-6px)}
+  75%{transform:translateX(6px)}
+}
+#feedback {
+  margin-top:18px;
+  text-align:center;
+  font-weight:800;
+  font-size:1.05rem;
+  min-height:26px;
+}
+.footer-btn {
+  display:none;
+  width:100%;
+  padding:16px;
+  margin-top:16px;
+  border:none;
+  border-radius:16px;
+  background:linear-gradient(135deg, #0284c7, #2563eb);
+  color:#fff;
+  font-size:1.1rem;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 5px 0 #1d4ed8;
+  letter-spacing:0.5px;
+  transition:transform 0.15s;
+}
+.footer-btn:hover {
+  transform:translateY(-2px);
+}
+.final-screen {
+  text-align:center;
+  padding:16px 8px;
+}
+.final-screen h2 {
+  font-size:2rem;
+  color:#0284c7;
+  margin-top:0;
+}
+.score-pill {
+  display:inline-block;
+  background:#fef08a;
+  color:#854d0e;
+  font-size:1.5rem;
+  font-weight:900;
+  padding:10px 26px;
+  border-radius:99px;
+  border:3px solid #facc15;
+  margin:12px 0;
+}
+.send-status {
+  margin:12px 0;
+  padding:10px 14px;
+  border-radius:12px;
+  background:#e0f2fe;
+  color:#075985;
+  font-weight:700;
+  font-size:0.95rem;
+}
+.send-status.ok {
+  background:#dcfce7;
+  color:#166534;
+  border:1px solid #86efac;
+}
+.send-status.err {
+  background:#fee2e2;
+  color:#991b1b;
+  border:1px solid #fca5a5;
+}
+.pref-section {
+  margin-top:22px;
+  text-align:left;
+  background:#f8fafc;
+  border:2px solid #cbd5e1;
+  border-radius:18px;
+  padding:16px;
+}
+.pref-section h3 {
+  margin:0 0 10px 0;
+  color:#1e3a8a;
+  font-size:1.1rem;
+}
+.pref-table {
+  width:100%;
+  border-collapse:collapse;
+  background:#fff;
+  border-radius:12px;
+  overflow:hidden;
+  font-size:0.92rem;
+}
+.pref-table th, .pref-table td {
+  border:2px solid #cbd5e1;
+  padding:8px;
+  vertical-align:top;
+  color:#1e293b;
+  width:33.3%;
+}
+.pref-table th {
+  background:#e0f2fe;
+  color:#075985;
+  font-weight:800;
+  text-align:center;
+}
+.pref-table input {
+  width:100%;
+  border:none;
+  outline:none;
+  background:transparent;
+  font-family:inherit;
+  font-size:0.92rem;
+  color:#0f172a;
+  padding:4px 0;
+}
+.restart-btn {
+  margin-top:16px;
+  display:inline-block;
+  padding:14px 28px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(135deg,#0284c7,#2563eb);
+  color:#fff;
+  font-size:1.05rem;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 4px 0 #1d4ed8;
+}
+.restart-btn:hover {
+  transform:translateY(-2px);
+}
+</style>
+</head>
+<body>
+<div class="quiz-container" id="quiz-box">
+  <div class="header">
+    <div class="progress-container"><div id="progress-bar"></div></div>
+    <div class="category-tag">Holiday Adventures</div>
+  </div>
+  <div id="content">
+    <div class="badge-row">
+      <span class="verb-badge" id="verbBadge">VERB · GO</span>
+      <span class="vocab-badge" id="vocabBadge">VOCAB</span>
+    </div>
+    <div class="question-box"><h2 id="question">Loading...</h2></div>
+    <div class="vocab-note" id="vocabNote">Vocabulary loading...</div>
+    <div class="options-grid" id="options"></div>
+  </div>
+  <div id="feedback"></div>
+  <button id="next-btn" class="footer-btn" onclick="handleNext()">NEXT ADVENTURE ➔</button>
+</div>
+
+<script>
+const TEST_NAME = "Holiday Activities & Verbs Quest";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+
+let userMistakes = [];
+let userAnswers = [];
+let score = 0;
+let currentQ = 0;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const questions = [
+  {
+    verb: "NOUN · PLACE",
+    vocabTag: "7 LETTERS",
+    vocabNote: "<b>camping</b> = sleeping in a tent in the forest or mountains.",
+    hint: "Clue: Outdoor sleepover in a tent!",
+    q: "Leo and his cousins love sleeping in a tent when they go <span class='gap'>_ _ _ _ _ _ _</span> in the pine forest.",
+    options: ["camping", "cycling", "snorkelling"],
+    correct: "camping"
+  },
+  {
+    verb: "NOUN · PLACE",
+    vocabTag: "4 LETTERS",
+    vocabNote: "<b>explore the area</b> = walk or ride around to discover a new neighbourhood or region.",
+    hint: "Clue: The region around you",
+    q: "Riding bikes with a map is a super fun way to explore the <span class='gap'>_ _ _ _</span> around our summer camp.",
+    options: ["area", "beach", "boat"],
+    correct: "area"
+  },
+  {
+    verb: "NOUN · JOURNEY",
+    vocabTag: "4 LETTERS",
+    vocabNote: "<b>a day trip</b> = a short journey to visit a place and return the same day.",
+    hint: "Clue: Short journey",
+    q: "Tomorrow morning, Maya's family is taking a day <span class='gap'>_ _ _ _</span> to see an ancient castle on the hill.",
+    options: ["trip", "tour", "town"],
+    correct: "trip"
+  },
+  {
+    verb: "NOUN · PLACE",
+    vocabTag: "4 LETTERS",
+    vocabNote: "<b>explore the city</b> = walk around streets, parks and museums in a big town.",
+    hint: "Clue: A big busy place with lots of streets",
+    q: "We put on our comfy trainers to walk around and explore the <span class='gap'>_ _ _ _</span> with our camera.",
+    options: ["city", "camping", "beach"],
+    correct: "city"
+  },
+  {
+    verb: "ADJECTIVE · FOOD",
+    vocabTag: "5 LETTERS",
+    vocabNote: "<b>local food</b> = traditional dishes made in the place you are visiting.",
+    hint: "Clue: From that exact town or country",
+    q: "At the colourful street market, Ben loves trying <span class='gap'>_ _ _ _ _</span> food like fresh fruit pies and warm bread.",
+    options: ["local", "guided", "long"],
+    correct: "local"
+  },
+  {
+    verb: "ADJECTIVE · TOUR",
+    vocabTag: "6 LETTERS",
+    vocabNote: "<b>a guided tour</b> = a visit where a friendly expert shows you around and tells stories.",
+    hint: "Clue: Someone shows you the way and tells stories",
+    q: "In the dinosaur museum, we joined a <span class='gap'>_ _ _ _ _ _</span> tour to hear amazing facts about T-Rex.",
+    options: ["guided", "local", "hiking"],
+    correct: "guided"
+  },
+  {
+    verb: "NOUN · SEA",
+    vocabTag: "4 LETTERS",
+    vocabNote: "<b>a boat trip</b> = a fun ride across the sea, river or lake on a boat.",
+    hint: "Clue: Floating on the blue water",
+    q: "The sea is calm and sunny today, so let's go on a <span class='gap'>_ _ _ _</span> trip to spot playful dolphins!",
+    options: ["boat", "beach", "bike"],
+    correct: "boat"
+  },
+  {
+    verb: "VERB · GO",
+    vocabTag: "VERB (+ -ing)",
+    vocabNote: "Use <b>go</b> with <b>-ing</b> sports and activities: <i>go cycling, go hiking, go snorkelling</i>.",
+    hint: "Choose the right verb for '-ing' activities",
+    q: "On sunny weekends, Noah and his dad always <span class='gap'>_____</span> <span class='vocab'>cycling</span> along the river path.",
+    options: ["go", "go on", "try"],
+    correct: "go"
+  },
+  {
+    verb: "VERB · GO ON",
+    vocabTag: "VERB PHRASE",
+    vocabNote: "Use <b>go on</b> with journeys and tours: <i>go on a boat trip, go on a guided tour</i>.",
+    hint: "Choose the right verb before 'a guided tour'",
+    q: "When we visit the space centre next week, we want to <span class='gap'>_____</span> <span class='vocab'>a guided tour</span> of the rockets.",
+    options: ["go on", "go to", "explore"],
+    correct: "go on"
+  },
+  {
+    verb: "VERB · GO TO",
+    vocabTag: "VERB PHRASE",
+    vocabNote: "Use <b>go to</b> when moving towards a specific place: <i>go to the beach, go to the park</i>.",
+    hint: "Choose the right verb before 'the beach'",
+    q: "Pack your sunglasses and towel! Let's <span class='gap'>_____</span> <span class='vocab'>the beach</span> and build a giant sandcastle.",
+    options: ["go to", "go on", "try"],
+    correct: "go to"
+  },
+  {
+    verb: "VERB · TRY",
+    vocabTag: "VERB",
+    vocabNote: "Use <b>try</b> when you taste new food or test a new activity for the first time.",
+    hint: "Choose the right verb before 'local food'",
+    q: "Whenever Sofia travels somewhere new, she likes to <span class='gap'>_____</span> <span class='vocab'>local food</span> at small family cafés.",
+    options: ["try", "go to", "go on"],
+    correct: "try"
+  },
+  {
+    verb: "VERB · EXPLORE",
+    vocabTag: "VERB",
+    vocabNote: "Use <b>explore</b> when you look around a new place to see what is there: <i>explore the town / city / area</i>.",
+    hint: "Choose the right verb before 'the old town'",
+    q: "After breakfast, let's take our map and <span class='gap'>_____</span> <span class='vocab'>the old town</span> to find the hidden clock tower.",
+    options: ["explore", "go", "try"],
+    correct: "explore"
+  }
+];
+
+function loadQuestion() {
+  const q = questions[currentQ];
+  document.getElementById('verbBadge').innerText = q.verb;
+  document.getElementById('vocabBadge').innerText = "TARGET · " + q.vocabTag;
+  document.getElementById('question').innerHTML =
+    q.q + "<br><span class='clue'>💡 " + q.hint + "</span>";
+  document.getElementById('vocabNote').innerHTML = "📘 Helper: " + q.vocabNote;
+  document.getElementById('progress-bar').style.width =
+    ((currentQ / questions.length) * 100) + "%";
+
+  const optionsEl = document.getElementById('options');
+  optionsEl.innerHTML = '';
+
+  shuffle(q.options).forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerText = opt;
+    btn.onclick = () => checkAnswer(opt, btn);
+    optionsEl.appendChild(btn);
+  });
+
+  document.getElementById('feedback').innerText = '';
+  document.getElementById('next-btn').style.display = 'none';
+}
+
+function checkAnswer(choice, btn) {
+  const allBtns = document.querySelectorAll('.option-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  const current = questions[currentQ];
+  const isCorrect = choice === current.correct;
+
+  userAnswers.push({
+    question: current.vocabTag,
+    chosen: choice,
+    correct: current.correct,
+    isCorrect: isCorrect
+  });
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    document.getElementById('feedback').innerHTML = "⭐ Awesome! +100 XP";
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    allBtns.forEach(b => {
+      if (b.innerText === current.correct) b.classList.add('correct');
+    });
+    userMistakes.push({
+      target: current.vocabTag,
+      chosen: choice,
+      correct: current.correct
+    });
+    document.getElementById('feedback').innerHTML =
+      "Oops! Look at the green answer and helper box.";
+  }
+
+  document.getElementById('next-btn').style.display = 'block';
+}
+
+function handleNext() {
+  currentQ++;
+  if (currentQ < questions.length) {
+    loadQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function showResults() {
+  document.getElementById('progress-bar').style.width = "100%";
+
+  const mistakesText = userMistakes.length
+    ? userMistakes.map(m => `${m.target}: chose "${m.chosen}" (correct: "${m.correct}")`).join('; ')
+    : 'None';
+
+  const quizBox = document.getElementById('quiz-box');
+  quizBox.innerHTML = `
+    <div class="final-screen">
+      <h2>🎉 Adventure Complete!</h2>
+      <p>You practised all holiday words and verbs!</p>
+      <div class="score-pill">Score: ${score} / ${questions.length}</div>
+      <div id="send-status" class="send-status">⏳ Sending results to Google Sheets...</div>
+
+      <div class="pref-section">
+        <h3>🏖️ Holiday activities: I like / I don't like / I'd like to try</h3>
+        <p style="margin:0 0 10px 0;font-size:0.9rem;color:#475569;">
+          Type your ideas for each column:
+        </p>
+        <table class="pref-table">
+          <thead>
+            <tr>
+              <th>I like</th>
+              <th>I don't like</th>
+              <th>I'd like to try</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" placeholder="e.g. going to the beach"></td>
+              <td><input type="text" placeholder="e.g. camping"></td>
+              <td><input type="text" placeholder="e.g. a boat trip"></td>
+            </tr>
+            <tr>
+              <td><input type="text" placeholder="e.g. trying local food"></td>
+              <td><input type="text" placeholder="e.g. hiking"></td>
+              <td><input type="text" placeholder="e.g. a guided tour"></td>
+            </tr>
+            <tr>
+              <td><input type="text" placeholder="e.g. snorkelling"></td>
+              <td><input type="text" placeholder="e.g. cycling"></td>
+              <td><input type="text" placeholder="e.g. exploring the city"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="font-size:0.85rem;color:#475569;margin-top:14px;">
+        Mistakes: ${mistakesText}
+      </p>
+
+      <button class="restart-btn" onclick="restartQuiz()">PLAY AGAIN 🔄</button>
+    </div>
+  `;
+
+  sendResultsToGoogle();
+}
+
+function sendResultsToGoogle() {
+  const statusEl = document.getElementById('send-status');
+  if (!statusEl) return;
+
+  const payload = new URLSearchParams({
+    name: TEST_NAME,
+    score: String(score),
+    total: String(questions.length),
+    mistakes: userMistakes.map(m => `${m.target}: ${m.chosen} -> ${m.correct}`).join('; '),
+    details: JSON.stringify(userAnswers),
+    timestamp: new Date().toISOString()
+  });
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+    },
+    body: payload.toString()
+  })
+  .then(() => {
+    statusEl.className = "send-status ok";
+    statusEl.innerHTML = "✅ Results sent!";
+  })
+  .catch(() => {
+    statusEl.className = "send-status err";
+    statusEl.innerHTML = "⚠️ Could not send automatically. Check your connection.";
+  });
+}
+
+function restartQuiz() {
+  currentQ = 0;
+  score = 0;
+  userMistakes = [];
+  userAnswers = [];
+
+  document.getElementById('quiz-box').innerHTML = `
+    <div class="header">
+      <div class="progress-container"><div id="progress-bar"></div></div>
+      <div class="category-tag">Holiday Adventures</div>
+    </div>
+    <div id="content">
+      <div class="badge-row">
+        <span class="verb-badge" id="verbBadge">VERB · GO</span>
+        <span class="vocab-badge" id="vocabBadge">VOCAB</span>
+      </div>
+      <div class="question-box"><h2 id="question">Loading...</h2></div>
+      <div class="vocab-note" id="vocabNote">Vocabulary loading...</div>
+      <div class="options-grid" id="options"></div>
+    </div>
+    <div id="feedback"></div>
+    <button id="next-btn" class="footer-btn" onclick="handleNext()">NEXT ADVENTURE ➔</button>
+  `;
+
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+</body>
+</html>

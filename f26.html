@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summer Trip Planner · Vocabulary &amp; Dialogue</title>
+<style>
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e293b, #0f766e);
+  color: #f8fafc;
+  text-align: center;
+  padding: 20px;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+}
+.card {
+  background: #ffffff;
+  color: #0f172a;
+  border-radius: 24px;
+  padding: 30px;
+  width: 100%;
+  max-width: 620px;
+  margin: 10px auto;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+  border: 2px solid #cbd5e1;
+}
+.top-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f766e;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+h1 {
+  margin: 4px 0 8px;
+  font-size: 1.75rem;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+#sub {
+  color: #0d9488;
+  font-size: 1.1rem;
+  margin: 0 0 18px;
+}
+.story-banner {
+  background: #f0fdfa;
+  border-left: 4px solid #0d9488;
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: #1e293b;
+  margin-bottom: 18px;
+}
+.prompt-text {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 12px 0 16px;
+  line-height: 1.45;
+}
+#area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.btn-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+button {
+  padding: 13px 20px;
+  border-radius: 14px;
+  border: 2px solid #0d9488;
+  background: #f0fdfa;
+  color: #0f172a;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 1rem;
+  margin: 4px;
+  transition: transform 0.14s ease, background 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 3px 8px rgba(13, 148, 136, 0.12);
+}
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #ccfbf1;
+  box-shadow: 0 6px 14px rgba(13, 148, 136, 0.22);
+}
+button:disabled {
+  cursor: default;
+}
+.ok {
+  background: #bbf7d0 !important;
+  border-color: #16a34a !important;
+  color: #14532d !important;
+}
+.bad {
+  background: #fecaca !important;
+  border-color: #dc2626 !important;
+  color: #7f1d1d !important;
+  animation: shake 0.35s;
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+#res {
+  margin-top: 16px;
+  font-size: 0.98rem;
+}
+.restart-btn {
+  background: #0f766e;
+  color: #ffffff;
+  border-color: #0f766e;
+  margin-top: 14px;
+}
+.restart-btn:hover:not(:disabled) {
+  background: #115e59;
+  color: #ffffff;
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top-meta">
+    <span id="stageBadge">Stage 1 of 2</span>
+    <span id="scoreBadge">Score: 0 / 10</span>
+  </div>
+  <h1>Summer Trip Planner</h1>
+  <h3 id="sub">Stage 1 - Match the Travel Collocations</h3>
+  <div id="area"></div>
+  <div id="res"></div>
+</div>
+
+<script>
+const TEST_NAME = "Holiday Collocations & Planning Quest";
+let userMistakes = [];
+let score = 0;
+let step1 = 0;
+let step2 = 0;
+let firstAttempt = true;
+
+const stage1Items = [
+  { prompt: "<b>_____ a souvenir</b> from a local market", opts: ["buy", "do", "stay"], right: "buy" },
+  { prompt: "<b>_____ water sports</b> like surfing or kayaking", opts: ["do", "visit", "read"], right: "do" },
+  { prompt: "<b>_____ sightseeing</b> around historic streets", opts: ["go", "buy", "stay"], right: "go" },
+  { prompt: "<b>_____ a guidebook</b> before the flight", opts: ["read", "do", "go"], right: "read" },
+  { prompt: "<b>_____ in a hotel</b> near the harbour", opts: ["stay", "visit", "buy"], right: "stay" },
+  { prompt: "<b>_____ a museum</b> with ancient sculptures", opts: ["visit", "do", "read"], right: "visit" }
+];
+
+const stage2Items = [
+  {
+    context: "Maya and her family are planning their summer trip to Sicily. They are discussing what to do on the island.",
+    prompt: "Maya: \"I'd love to check out the old castles and take photos.\"<br>Dad: \"Great idea! We can _____ on our first morning.\"",
+    opts: ["go sightseeing", "stay in a hotel", "buy a souvenir"],
+    right: "go sightseeing"
+  },
+  {
+    context: "Maya's brother Leo loves the ocean and active adventures.",
+    prompt: "Leo: \"The sea looks crystal clear! Can we _____ this afternoon?\"<br>Mum: \"Sure, let's rent paddleboards at the beach.\"",
+    opts: ["do water sports", "read a guidebook", "visit a museum"],
+    right: "do water sports"
+  },
+  {
+    context: "The family is deciding where to sleep and relax during their stay.",
+    prompt: "Mum: \"I don't want to set up a tent this time. I'd prefer to _____ with a sea view.\"",
+    opts: ["stay in a hotel", "go camping", "go hiking"],
+    right: "stay in a hotel"
+  },
+  {
+    context: "Before leaving the island, Maya wants to get something for her best friend.",
+    prompt: "Maya: \"Let's stop by that craft shop so I can _____ for Chloe.\"",
+    opts: ["buy a souvenir", "do water sports", "read a guidebook"],
+    right: "buy a souvenir"
+  }
+];
+
+const total = stage1Items.length + stage2Items.length;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function updateHeader(stageNum) {
+  document.getElementById('stageBadge').innerText = "Stage " + stageNum + " of 2";
+  document.getElementById('scoreBadge').innerText = "Score: " + score + " / " + total;
+}
+
+function startStage1() {
+  firstAttempt = true;
+  updateHeader(1);
+  const item = stage1Items[step1];
+  document.getElementById('sub').innerText = "Stage 1 - Match the Travel Collocations (" + (step1 + 1) + "/" + stage1Items.length + ")";
+  const area = document.getElementById('area');
+  area.innerHTML = '<div class="prompt-text">' + item.prompt + '</div><div class="btn-wrap" id="btns"></div>';
+  const wrap = document.getElementById('btns');
+
+  shuffle(item.opts).forEach(function(word) {
+    const b = document.createElement('button');
+    b.innerText = word;
+    b.onclick = function() {
+      pick(b, word === item.right);
+    };
+    wrap.appendChild(b);
+  });
+}
+
+function pick(btn, ok) {
+  if (ok) {
+    document.querySelectorAll('#btns button').forEach(function(x) { x.disabled = true; });
+    btn.classList.add('ok');
+    if (firstAttempt) {
+      score++;
+      updateHeader(1);
+    }
+    setTimeout(function() {
+      step1++;
+      if (step1 < stage1Items.length) {
+        startStage1();
+      } else {
+        toDialogue();
+      }
+    }, 500);
+  } else {
+    firstAttempt = false;
+    btn.classList.add('bad');
+    btn.disabled = true;
+    userMistakes.push(btn.innerText);
+  }
+}
+
+function toDialogue() {
+  firstAttempt = true;
+  updateHeader(2);
+  const item = stage2Items[step2];
+  document.getElementById('sub').innerText = "Stage 2 - Complete the Holiday Dialogue (" + (step2 + 1) + "/" + stage2Items.length + ")";
+  const area = document.getElementById('area');
+  area.innerHTML =
+    '<div class="story-banner">' + item.context + '</div>' +
+    '<div class="prompt-text">' + item.prompt + '</div>' +
+    '<div class="btn-wrap" id="btns"></div>';
+  const wrap = document.getElementById('btns');
+
+  shuffle(item.opts).forEach(function(phrase) {
+    const b = document.createElement('button');
+    b.innerText = phrase;
+    b.onclick = function() {
+      ans(b, phrase === item.right);
+    };
+    wrap.appendChild(b);
+  });
+}
+
+function ans(btn, ok) {
+  if (ok) {
+    document.querySelectorAll('#btns button').forEach(function(x) { x.disabled = true; });
+    btn.classList.add('ok');
+    if (firstAttempt) {
+      score++;
+      updateHeader(2);
+    }
+    setTimeout(function() {
+      step2++;
+      if (step2 < stage2Items.length) {
+        toDialogue();
+      } else {
+        finish();
+      }
+    }, 500);
+  } else {
+    firstAttempt = false;
+    btn.classList.add('bad');
+    btn.disabled = true;
+    userMistakes.push(btn.innerText);
+  }
+}
+
+function finish() {
+  document.getElementById('sub').innerText = "Trip Plan Complete!";
+  document.getElementById('area').innerHTML =
+    '<h2>MISSION COMPLETE!</h2>' +
+    '<p style="font-size:1.15rem;font-weight:700;">Final Score: ' + score + ' / ' + total + '</p>' +
+    '<button class="restart-btn" onclick="location.reload()">PLAY AGAIN</button>';
+  sendResultsToGoogle();
+}
+
+function sendResultsToGoogle() {
+  var p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: total,
+    mistakes: userMistakes.join(', ')
+  });
+  fetch("https://google.com", {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(function() {
+    document.getElementById('res').innerHTML = '<span style="color:#16a34a;font-weight:bold">Results request sent!</span>';
+  });
+}
+
+startStage1();
+</script>
+</body>
+</html>
