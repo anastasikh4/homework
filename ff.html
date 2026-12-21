@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Просмотр видео · Homework</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 55%, #020617 100%);
+      color: #f8fafc;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    .player-card {
+      width: 100%;
+      max-width: 920px;
+      background: #0f172a;
+      border: 3px solid #38bdf8;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 0 6px rgba(56, 189, 248, 0.12);
+    }
+
+    .player-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #0284c7;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: 1.2rem;
+      margin: 0;
+      color: #fde047;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #334155;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #000;
+    }
+
+    .player-footer {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .download-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 2px solid #eab308;
+      box-shadow: 0 4px 0 #a16207;
+      transition: transform 0.12s ease;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="player-card">
+    <div class="player-header">
+      <h1>🎬 Просмотр видео с GitHub</h1>
+      <span class="badge">clideo_editor</span>
+    </div>
+
+    <div class="video-frame">
+      <video controls preload="metadata" playsinline poster="">
+        <!-- Ветка main -->
+        <source src="https://github.com/anastasikh4/homework/raw/main/clideo_editor_d993ab2496ca4a01af46bef7d7baf356.mp4" type="video/mp4">
+        <!-- Ветка master (на случай, если основная ветка называется иначе) -->
+        <source src="https://github.com/anastasikh4/homework/raw/master/clideo_editor_d993ab2496ca4a01af46bef7d7baf356.mp4" type="video/mp4">
+        <!-- GitHub Pages -->
+        <source src="https://anastasikh4.github.io/homework/clideo_editor_d993ab2496ca4a01af46bef7d7baf356.mp4" type="video/mp4">
+        Ваш браузер не поддерживает воспроизведение MP4.
+      </video>
+    </div>
+
+    <div class="player-footer">
+      <span>Если видео не запускается, проверьте точное имя файла и ветку репозитория.</span>
+      <a class="download-btn"
+         href="https://github.com/anastasikh4/homework/raw/main/clideo_editor_d993ab2496ca4a01af46bef7d7baf356.mp4"
+         target="_blank"
+         rel="noopener">
+        ⬇ Скачать MP4
+      </a>
+    </div>
+
+    <p class="hint">
+      Совет: чтобы открыть страницу по красивой ссылке, включите <strong>GitHub Pages</strong> в настройках репозитория:
+      <em>Settings → Pages → Deploy from a branch → main / root</em>. После этого страница будет доступна по адресу
+      <code>https://anastasikh4.github.io/homework/video.html</code>.
+    </p>
+  </main>
+
+</body>
+</html>
