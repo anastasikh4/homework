@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trace the Word: Talent Show Edition</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #dbeafe 0%, #ede9fe 55%, #fef3c7 100%);
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  margin: 0;
+  min-height: 100vh;
+  align-items: center;
+}
+.card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 780px;
+  padding: 28px;
+  border-radius: 32px;
+  box-shadow: 0 14px 36px rgba(37, 99, 235, 0.16);
+  text-align: center;
+  border: 6px solid #93c5fd;
+  animation: popCard 0.35s ease-out;
+}
+@keyframes popCard {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+.progress {
+  color: #2563eb;
+  font-size: 1.25rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.word-tag {
+  display: inline-block;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #b45309;
+  border: 2px solid #f59e0b;
+  padding: 7px 20px;
+  border-radius: 99px;
+  font-weight: bold;
+  font-size: 1.05rem;
+  margin: 10px 0;
+}
+.instr-text {
+  font-size: 1.45rem;
+  color: #7c3aed;
+  font-weight: bold;
+  margin: 4px 0;
+}
+#canvas-box {
+  position: relative;
+  background: #f8fafc;
+  border: 4px dashed #60a5fa;
+  border-radius: 24px;
+  margin: 16px auto;
+  max-width: 680px;
+  height: 250px;
+  touch-action: none;
+  overflow: hidden;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  cursor: crosshair;
+}
+.trace-text {
+  position: absolute;
+  width: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(54px, 11vw, 96px);
+  color: #dbeafe;
+  user-select: none;
+  z-index: 1;
+  font-weight: bold;
+  text-align: center;
+  padding: 0 12px;
+  line-height: 1.05;
+}
+#notebook {
+  display: none;
+  padding: 32px 18px;
+  background: #fefce8;
+  border: 4px solid #facc15;
+  border-radius: 24px;
+  margin: 16px 0;
+}
+.word-show {
+  font-size: clamp(3.6rem, 11vw, 6.2rem);
+  font-weight: bold;
+  color: #1e293b;
+  line-height: 1.08;
+  word-break: break-word;
+}
+.btn-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+button {
+  padding: 13px 32px;
+  font-size: 1.18rem;
+  font-weight: bold;
+  border-radius: 24px;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition: transform 0.12s ease;
+}
+button:hover { transform: translateY(-2px); }
+button:active { transform: translateY(2px); }
+.btn-next {
+  background: #22c55e;
+  color: #fff;
+  box-shadow: 0 5px 0 #16a34a;
+}
+.btn-clear {
+  background: #f43f5e;
+  color: #fff;
+  box-shadow: 0 5px 0 #e11d48;
+}
+.btn-speak {
+  background: #8b5cf6;
+  color: #fff;
+  box-shadow: 0 5px 0 #6d28d9;
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="progress" id="info">Talent Word 1 of 11</div>
+  <div class="word-tag" id="emoji">👓 EYES</div>
+  <div class="instr-text" id="instr">Обведи слово пальчиком или мышкой!</div>
+
+  <div id="canvas-box">
+    <div class="trace-text" id="trace-text">glasses</div>
+    <canvas id="drawCanvas" width="680" height="250"></canvas>
+  </div>
+
+  <div id="notebook">
+    <div class="word-show" id="big-word">glasses</div>
+    <h2 style="color:#d97706;margin:12px 0 0;font-size:1.6rem">Запиши это слово в тетрадь! ✏️</h2>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-speak" type="button" onclick="speakWord()">🔊 Listen</button>
+    <button class="btn-clear" id="clear-btn" type="button" onclick="clearDraw()">Clear</button>
+    <button class="btn-next" type="button" onclick="goNext()">DONE</button>
+  </div>
+</div>
+
+<script>
+const TEST_NAME = "Trace the Word: Talent Show (Starlight 3)";
+let userMistakes = [];
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const rawData = [
+  { word: "glasses", tag: "👓 EYES" },
+  { word: "rabbit", tag: "🐰 ANIMAL" },
+  { word: "hop", tag: "🐇 ACTION" },
+  { word: "magician", tag: "🎩 SHOW" },
+  { word: "see", tag: "👀 EYES" },
+  { word: "dance", tag: "💃 MUSIC" },
+  { word: "jump", tag: "⬆️ ACTION" },
+  { word: "play the piano", tag: "🎹 MUSIC" },
+  { word: "swim", tag: "🏊 WATER" },
+  { word: "ride a horse", tag: "🐴 SPORT" },
+  { word: "draw", tag: "🎨 ART" }
+];
+
+let data = shuffle(rawData);
+let idx = 0, isNotebook = false, drawing = false;
+const canvas = document.getElementById('drawCanvas'), ctx = canvas.getContext('2d');
+ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.strokeStyle = '#7c3aed';
+
+function speakWord() {
+  if (!('speechSynthesis' in window) || idx >= data.length) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(data[idx].word);
+  u.lang = 'en-US';
+  u.rate = 0.85;
+  speechSynthesis.speak(u);
+}
+
+function getPos(e) {
+  const r = canvas.getBoundingClientRect();
+  const x = e.clientX || (e.touches && e.touches[0].clientX);
+  const y = e.clientY || (e.touches && e.touches[0].clientY);
+  return { x: (x - r.left) * canvas.width / r.width, y: (y - r.top) * canvas.height / r.height };
+}
+
+function start(e) { drawing = true; ctx.beginPath(); const p = getPos(e); ctx.moveTo(p.x, p.y); }
+function move(e) { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+function stop() { drawing = false; }
+
+canvas.addEventListener('mousedown', start);
+canvas.addEventListener('mousemove', move);
+window.addEventListener('mouseup', stop);
+canvas.addEventListener('touchstart', start);
+canvas.addEventListener('touchmove', move);
+canvas.addEventListener('touchend', stop);
+
+function clearDraw() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
+
+function renderCurrent() {
+  document.getElementById('trace-text').innerText = data[idx].word;
+  document.getElementById('emoji').innerText = data[idx].tag;
+  document.getElementById('info').innerText = 'Talent Word ' + (idx + 1) + ' of ' + data.length;
+  clearDraw();
+  speakWord();
+}
+
+function sendResultsToGoogle() {
+  const p = new URLSearchParams({
+    name: TEST_NAME,
+    score: data.length,
+    total: data.length,
+    mistakes: userMistakes.join(', ')
+  });
+  fetch("https://google.com", {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(() => {
+    const st = document.getElementById('st');
+    if (st) st.innerHTML = '<span style="color:#16a34a;font-weight:bold">Results request sent</span>';
+  }).catch(() => {
+    const st = document.getElementById('st');
+    if (st) st.innerHTML = '<span style="color:#dc2626;font-weight:bold">Could not send results request</span>';
+  });
+}
+
+function goNext() {
+  if (!isNotebook) {
+    document.getElementById('canvas-box').style.display = 'none';
+    document.getElementById('notebook').style.display = 'block';
+    document.getElementById('clear-btn').style.display = 'none';
+    document.getElementById('instr').innerText = 'Теперь запиши слово в тетрадь:';
+    document.getElementById('big-word').innerText = data[idx].word;
+    isNotebook = true;
+    speakWord();
+  } else {
+    idx++;
+    if (idx < data.length) {
+      isNotebook = false;
+      document.getElementById('canvas-box').style.display = 'block';
+      document.getElementById('notebook').style.display = 'none';
+      document.getElementById('clear-btn').style.display = 'inline-block';
+      document.getElementById('instr').innerText = 'Обведи слово пальчиком или мышкой!';
+      renderCurrent();
+    } else {
+      document.querySelector('.card').innerHTML =
+        '<h1 style="color:#7c3aed;font-size:2.3rem">ОТЛИЧНАЯ РАБОТА! 🌟</h1>' +
+        '<p style="font-size:1.25rem;color:#334155">Ты обвёл и записал все ' + data.length + ' слов!</p>' +
+        '<div id="st" style="margin:14px 0">Sending results...</div>' +
+        '<button class="btn-next" onclick="location.reload()">НАЧАТЬ ЗАНОВО</button>';
+      sendResultsToGoogle();
+    }
+  }
+}
+
+renderCurrent();
+</script>
+</body>
+</html>

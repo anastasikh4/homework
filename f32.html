@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magic Show Story Quest (A0+)</title>
+<style>
+:root {
+  --accent: #f59e0b;
+  --deep: #7c3aed;
+  --dark: #1e1b4b;
+  --paper: #fffbeb;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', 'Comic Sans MS', sans-serif;
+  background: radial-gradient(circle at top, #312e81 0%, var(--dark) 75%);
+  color: #1f2937;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  align-items: center;
+}
+.story-card {
+  background: var(--paper);
+  max-width: 720px;
+  width: 100%;
+  padding: 30px;
+  border-radius: 26px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45), inset 0 0 0 4px #fef3c7;
+  border: 6px solid var(--accent);
+  animation: popIn 0.4s ease-out;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.header-wrap {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.3rem);
+  color: var(--deep);
+  margin: 4px 0;
+}
+.subtitle {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #4b5563;
+  font-weight: 600;
+}
+.story-content {
+  font-size: 1.4rem;
+  line-height: 2.3;
+  background: #ffffff;
+  padding: 22px 24px;
+  border-radius: 18px;
+  border: 2px dashed #fcd34d;
+}
+.story-content p {
+  margin: 0 0 12px;
+}
+.story-content p:last-child {
+  margin-bottom: 0;
+}
+select {
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--deep);
+  background: #fef3c7;
+  border: none;
+  border-bottom: 3px dashed var(--accent);
+  border-radius: 10px 10px 4px 4px;
+  cursor: pointer;
+  padding: 4px 10px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+select:hover, select:focus {
+  background: #fde68a;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 26px;
+}
+.check-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #8b5cf6, var(--deep));
+  color: #fff;
+  border: none;
+  padding: 15px 38px;
+  font-size: 1.18rem;
+  font-weight: 900;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #4c1d95;
+  transition: transform 0.15s ease;
+}
+.check-btn:hover { transform: translateY(-2px); }
+.check-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #4c1d95; }
+.restart-btn {
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 6px 0 #065f46;
+}
+.restart-btn:active { box-shadow: 0 2px 0 #065f46; }
+#result {
+  text-align: center;
+  margin-top: 20px;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #1f2937;
+}
+.score-pill {
+  display: inline-block;
+  background: #ede9fe;
+  color: var(--deep);
+  border: 2px solid #c4b5fd;
+  padding: 8px 20px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+#st {
+  margin-top: 6px;
+  font-size: 0.98rem;
+}
+@media (max-width: 600px) {
+  .story-card { padding: 20px 16px; }
+  .story-content { font-size: 1.2rem; line-height: 2.2; padding: 16px; }
+  select { font-size: 1.05rem; padding: 3px 6px; }
+}
+</style>
+</head>
+<body>
+<div class="story-card">
+  <div class="header-wrap">
+    <span class="badge">Starlight 3 · Level A0+</span>
+    <h1>MAGIC SHOW STORY QUEST</h1>
+    <p class="subtitle">Read and choose the right word! 🌟</p>
+  </div>
+
+  <div class="story-content">
+    <p>
+      Look! Tom is a funny <select id="q1"></select> 🎩.
+      He has big <select id="q2"></select> 👓, so he can <select id="q3"></select> 👀 very well!
+    </p>
+    <p>
+      This is his white <select id="q4"></select> 🐰. It can <select id="q5"></select>!
+      Look at the dogs — they can <select id="q6"></select> 🐕.
+      Look at the frogs — they can <select id="q7"></select> 🐸!
+    </p>
+    <p>
+      Look at the fish — they can <select id="q8"></select> 🐟.
+      Look at the cats — they can <select id="q9"></select> 🐈.
+      Look at the birds — they can <select id="q10"></select> 🐦!
+    </p>
+    <p>
+      Now it is show time! Anna can <select id="q11"></select> 🎹,
+      Ben can <select id="q12"></select> 💃, Kate can <select id="q13"></select> 🎨,
+      and Sam can <select id="q14"></select> 🐴!
+    </p>
+  </div>
+
+  <div class="controls">
+    <button class="check-btn" onclick="checkAnswers()">FINISH STORY</button>
+    <button class="check-btn restart-btn" onclick="restartQuest()">PLAY AGAIN</button>
+  </div>
+  <div id="result"></div>
+</div>
+
+<script>
+const TEST_NAME = "Magic Show Story Quest A0+ (Starlight 3)";
+let userMistakes = [];
+let firstAttemptRecorded = false;
+let firstAttemptScore = 0;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const gaps = {
+  q1:  { o: ["magician", "rabbit"], r: "magician" },
+  q2:  { o: ["glasses", "horses"], r: "glasses" },
+  q3:  { o: ["see", "swim"], r: "see" },
+  q4:  { o: ["rabbit", "piano"], r: "rabbit" },
+  q5:  { o: ["hop", "fly"], r: "hop" },
+  q6:  { o: ["run", "draw"], r: "run" },
+  q7:  { o: ["jump", "fly"], r: "jump" },
+  q8:  { o: ["swim", "climb"], r: "swim" },
+  q9:  { o: ["climb", "fly"], r: "climb" },
+  q10: { o: ["fly", "swim"], r: "fly" },
+  q11: { o: ["play the piano", "ride a horse"], r: "play the piano" },
+  q12: { o: ["dance", "fly"], r: "dance" },
+  q13: { o: ["draw", "hop"], r: "draw" },
+  q14: { o: ["ride a horse", "play the piano"], r: "ride a horse" }
+};
+
+const ids = Object.keys(gaps);
+
+function populateDropdowns() {
+  ids.forEach(id => {
+    const sel = document.getElementById(id);
+    sel.style.borderColor = "#f59e0b";
+    sel.style.background = "#fef3c7";
+    sel.style.color = "#7c3aed";
+    sel.innerHTML = '<option value="">[Choose...]</option>';
+    shuffle(gaps[id].o).forEach(w => {
+      const opt = document.createElement('option');
+      opt.value = w;
+      opt.textContent = w;
+      sel.appendChild(opt);
+    });
+  });
+}
+
+function sendResultsToGoogle(score, total) {
+  const p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: total,
+    mistakes: userMistakes.join(', ')
+  });
+  fetch("https://google.com", {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(() => {
+    const st = document.getElementById('st');
+    if (st) st.innerHTML = '<span style="color:#059669">Results request sent</span>';
+  }).catch(() => {
+    const st = document.getElementById('st');
+    if (st) st.innerHTML = '<span style="color:#dc2626">Could not send results request</span>';
+  });
+}
+
+function checkAnswers() {
+  let currentScore = 0;
+  const isFirstAttempt = !firstAttemptRecorded;
+
+  ids.forEach(id => {
+    const sel = document.getElementById(id);
+    if (sel.value === gaps[id].r) {
+      currentScore++;
+      sel.style.borderColor = "#16a34a";
+      sel.style.background = "#dcfce7";
+      sel.style.color = "#15803d";
+    } else {
+      sel.style.borderColor = "#dc2626";
+      sel.style.background = "#fee2e2";
+      sel.style.color = "#b91c1c";
+      if (isFirstAttempt && sel.value) {
+        userMistakes.push(id + ":" + sel.value);
+      }
+    }
+  });
+
+  if (isFirstAttempt) {
+    firstAttemptRecorded = true;
+    firstAttemptScore = currentScore;
+    document.getElementById('result').innerHTML =
+      '<div class="score-pill">Great job! Score: ' + firstAttemptScore + ' / ' + ids.length + '</div><div id="st">Sending results...</div>';
+    sendResultsToGoogle(firstAttemptScore, ids.length);
+  } else {
+    document.getElementById('result').innerHTML =
+      '<div class="score-pill">Practice check: ' + currentScore + ' / ' + ids.length + ' (First attempt: ' + firstAttemptScore + ' / ' + ids.length + ')</div><div id="st"><span style="color:#059669">Results request sent</span></div>';
+  }
+}
+
+function restartQuest() {
+  userMistakes = [];
+  firstAttemptRecorded = false;
+  firstAttemptScore = 0;
+  document.getElementById('result').innerHTML = '';
+  populateDropdowns();
+}
+
+populateDropdowns();
+</script>
+</body>
+</html>

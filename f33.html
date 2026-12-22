@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can / Can't Grammar Chunks (12 Tasks)</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', 'Comic Sans MS', sans-serif;
+  background: radial-gradient(circle at top, #fef08a 0%, #fefce8 60%, #e0f2fe 100%);
+  color: #1f2937;
+  padding: 20px;
+  text-align: center;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.box {
+  background: #ffffff;
+  border-radius: 26px;
+  padding: 26px 24px;
+  max-width: 580px;
+  width: 100%;
+  margin: 10px auto;
+  border: 4px solid #eab308;
+  box-shadow: 0 14px 32px rgba(202, 138, 4, 0.18);
+  animation: popIn 0.35s ease-out;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #f59e0b, #eab308);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+h2 {
+  margin: 4px 0 8px;
+  font-size: 1.75rem;
+  color: #854d0e;
+}
+.progress-pill {
+  display: inline-block;
+  background: #fef9c3;
+  border: 2px solid #fde047;
+  color: #a16207;
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 4px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.prompt-card {
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.prompt-emoji {
+  font-size: 2.1rem;
+  margin-bottom: 4px;
+}
+#prompt-text {
+  margin: 0;
+  font-size: 1.08rem;
+  color: #334155;
+}
+button {
+  padding: 11px 16px;
+  margin: 5px;
+  border-radius: 14px;
+  border: 2px solid #ca8a04;
+  background: #fef9c3;
+  color: #713f12;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: inherit;
+  box-shadow: 0 3px 0 #ca8a04;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+button:hover {
+  background: #fde047;
+  transform: translateY(-2px);
+}
+button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #ca8a04;
+}
+button.used {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.action-btn {
+  padding: 12px 24px;
+  font-size: 1.05rem;
+}
+.btn-reset {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #991b1b;
+  box-shadow: 0 3px 0 #ef4444;
+}
+.btn-reset:hover { background: #fecaca; }
+.btn-check {
+  background: #22c55e;
+  border-color: #16a34a;
+  color: #fff;
+  box-shadow: 0 3px 0 #15803d;
+}
+.btn-check:hover { background: #16a34a; }
+.out {
+  min-height: 52px;
+  background: #fef9c3;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  font-weight: 900;
+  font-size: 1.25rem;
+  color: #854d0e;
+  border: 3px dashed #ca8a04;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#chunks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 8px 0;
+}
+#msg {
+  margin-top: 14px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  min-height: 28px;
+}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="badge">Starlight 3 · Grammar Builder</div>
+  <h2>Can / Can't Chunks</h2>
+  <div class="progress-pill" id="step-info">Task 1 of 12</div>
+  <div class="prompt-card">
+    <div class="prompt-emoji" id="prompt-emoji">🎸 😄</div>
+    <p id="prompt-text">Click chunks to build: <b>Том умеет играть на гитаре.</b></p>
+  </div>
+  <div class="out" id="out">...</div>
+  <div id="chunks"></div>
+  <div id="controls">
+    <button class="action-btn btn-reset" onclick="reset()">Reset</button>
+    <button class="action-btn btn-check" onclick="check()">Check</button>
+  </div>
+  <div id="msg"></div>
+</div>
+
+<script>
+const TEST_NAME = "Can / Can't Grammar Chunks 12 (Starlight 3)";
+let userMistakes = [];
+let t = [];
+let idx = 0;
+let firstAttemptScore = 0;
+let stepHadError = false;
+
+const tasks = [
+  {
+    emoji: "🎸 😄",
+    hint: "Том умеет играть на гитаре (без окончания -s и без to):",
+    chunks: ["Tom", "can", "play", "the guitar."],
+    target: "Tom can play the guitar."
+  },
+  {
+    emoji: "🛼 💥",
+    hint: "Миа не умеет кататься на роликах (отрицание can't):",
+    chunks: ["Mia", "can't", "roller", "skate."],
+    target: "Mia can't roller skate."
+  },
+  {
+    emoji: "🏊 ❌",
+    hint: "Дэн не умеет плавать быстро:",
+    chunks: ["Dan", "can't", "swim", "fast."],
+    target: "Dan can't swim fast."
+  },
+  {
+    emoji: "🐦 🎶",
+    hint: "Маленький попугай умеет петь песню:",
+    chunks: ["It", "can", "sing", "a song."],
+    target: "It can sing a song."
+  },
+  {
+    emoji: "💃 ⭐",
+    hint: "Они умеют хорошо танцевать (одинаковая форма для they):",
+    chunks: ["They", "can", "dance", "well."],
+    target: "They can dance well."
+  },
+  {
+    emoji: "🏊 ❓",
+    hint: "Вопрос и краткий ответ: «Ты умеешь плавать? — Да, умею.»",
+    chunks: ["Can", "you", "swim?", "Yes, I can."],
+    target: "Can you swim? Yes, I can."
+  },
+  {
+    emoji: "🎨 👧",
+    hint: "Кейт умеет рисовать животных:",
+    chunks: ["Kate", "can", "draw", "animals."],
+    target: "Kate can draw animals."
+  },
+  {
+    emoji: "🐴 🚫",
+    hint: "Бен не умеет ездить верхом на лошади:",
+    chunks: ["Ben", "can't", "ride", "a horse."],
+    target: "Ben can't ride a horse."
+  },
+  {
+    emoji: "🐸 ⬆️",
+    hint: "Лягушка умеет высоко прыгать:",
+    chunks: ["A frog", "can", "jump", "high."],
+    target: "A frog can jump high."
+  },
+  {
+    emoji: "🐢 🏃",
+    hint: "Черепаха не умеет бегать быстро:",
+    chunks: ["A turtle", "can't", "run", "fast."],
+    target: "A turtle can't run fast."
+  },
+  {
+    emoji: "🌳 🐒",
+    hint: "Обезьяны умеют лазать по деревьям:",
+    chunks: ["Monkeys", "can", "climb", "trees."],
+    target: "Monkeys can climb trees."
+  },
+  {
+    emoji: "✈️ ❓",
+    hint: "Вопрос и краткий ответ: «Ты умеешь летать? — Нет, не умею.»",
+    chunks: ["Can", "you", "fly?", "No, I can't."],
+    target: "Can you fly? No, I can't."
+  }
+];
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function loadTask() {
+  stepHadError = false;
+  t = [];
+  const cur = tasks[idx];
+  document.getElementById('step-info').innerText = 'Task ' + (idx + 1) + ' of ' + tasks.length;
+  document.getElementById('prompt-emoji').innerText = cur.emoji;
+  document.getElementById('prompt-text').innerHTML = 'Click chunks to build: <b>' + cur.hint + '</b>';
+  document.getElementById('out').innerText = '...';
+  document.getElementById('msg').innerText = '';
+
+  const box = document.getElementById('chunks');
+  box.innerHTML = '';
+  shuffle(cur.chunks).forEach(function(x) {
+    var b = document.createElement('button');
+    b.innerText = x;
+    b.onclick = function() {
+      if (b.classList.contains('used')) return;
+      b.classList.add('used');
+      add(x);
+    };
+    box.appendChild(b);
+  });
+}
+
+function add(x) {
+  t.push(x);
+  document.getElementById('out').innerText = t.join(' ');
+}
+
+function reset() {
+  t = [];
+  document.getElementById('out').innerText = '...';
+  document.getElementById('msg').innerText = '';
+  document.querySelectorAll('#chunks button').forEach(function(b) {
+    b.classList.remove('used');
+  });
+}
+
+function sendResultsToGoogle() {
+  var p = new URLSearchParams({
+    name: TEST_NAME,
+    score: firstAttemptScore,
+    total: tasks.length,
+    mistakes: userMistakes.join(', ')
+  });
+  fetch("https://google.com", {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(function() {
+    document.getElementById('msg').innerHTML =
+      '<span style="color:#16a34a;font-weight:bold">All done! Score: ' + firstAttemptScore + '/' + tasks.length + '. Results request sent</span>';
+  }).catch(function() {
+    document.getElementById('msg').innerHTML =
+      '<span style="color:#dc2626;font-weight:bold">All done! Score: ' + firstAttemptScore + '/' + tasks.length + '. Could not send results request</span>';
+  });
+}
+
+function check() {
+  const cur = tasks[idx];
+  const built = t.join(' ');
+  if (built === cur.target) {
+    if (!stepHadError) firstAttemptScore++;
+    document.getElementById('msg').innerHTML = '<span style="color:#16a34a;font-weight:bold">Awesome! Correct! 🌟</span>';
+    idx++;
+    if (idx < tasks.length) {
+      setTimeout(loadTask, 850);
+    } else {
+      document.getElementById('chunks').innerHTML = '';
+      document.getElementById('controls').innerHTML =
+        '<button class="action-btn btn-check" onclick="restartQuiz()">Play Again</button>';
+      sendResultsToGoogle();
+    }
+  } else {
+    stepHadError = true;
+    if (built) userMistakes.push('T' + (idx + 1) + ': ' + built);
+    reset();
+    document.getElementById('msg').innerHTML = '<span style="color:#dc2626">Try again! Look at the word order.</span>';
+  }
+}
+
+function restartQuiz() {
+  userMistakes = [];
+  idx = 0;
+  firstAttemptScore = 0;
+  document.getElementById('controls').innerHTML =
+    '<button class="action-btn btn-reset" onclick="reset()">Reset</button>' +
+    '<button class="action-btn btn-check" onclick="check()">Check</button>';
+  loadTask();
+}
+
+loadTask();
+</script>
+</body>
+</html>

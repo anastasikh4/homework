@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talent Show Hero (Can / Can't · A0+)</title>
+<style>
+:root {
+  --hero-blue: #2563eb;
+  --hero-purple: #7c3aed;
+  --hero-yellow: #facc15;
+  --comic-black: #1e293b;
+  --success: #16a34a;
+  --danger: #dc2626;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Arial Black', 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #60a5fa 0%, var(--hero-blue) 70%);
+  color: var(--comic-black);
+  margin: 0;
+  padding: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  user-select: none;
+}
+#academy-card {
+  background: #ffffff;
+  width: 98%;
+  max-width: 560px;
+  padding: 22px;
+  border: 6px solid var(--comic-black);
+  border-radius: 20px;
+  box-shadow: 10px 10px 0 var(--hero-purple);
+  animation: cardPop 0.35s ease-out;
+}
+@keyframes cardPop {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.header {
+  text-align: center;
+  border-bottom: 4px solid var(--comic-black);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+}
+.lvl-badge {
+  background: var(--hero-purple);
+  color: #fff;
+  padding: 6px 18px;
+  display: inline-block;
+  transform: rotate(-2deg);
+  font-size: 0.95rem;
+  border: 3px solid var(--comic-black);
+  border-radius: 8px;
+}
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.card {
+  height: 108px;
+  cursor: pointer;
+  perspective: 1000px;
+  position: relative;
+}
+.card-inner {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s;
+  border: 3px solid var(--comic-black);
+  border-radius: 14px;
+}
+.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+.matched .card-inner {
+  border-color: var(--success);
+  box-shadow: 0 0 0 3px #bbf7d0;
+}
+.face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  padding: 6px;
+  text-align: center;
+}
+.front {
+  background: var(--comic-black);
+  color: var(--hero-yellow);
+  font-size: 1.8rem;
+}
+.back {
+  background: #fefce8;
+  transform: rotateY(180deg);
+  color: var(--comic-black);
+}
+.back span {
+  font-size: 1.05rem;
+  color: var(--hero-purple);
+  line-height: 1.2;
+}
+.back small {
+  font-size: 1.2rem;
+  margin-top: 4px;
+}
+.scene-box {
+  background: #f8fafc;
+  border: 3px solid var(--comic-black);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.scene-emoji {
+  font-size: 3rem;
+  margin-bottom: 6px;
+  line-height: 1.1;
+}
+.scene-sentence {
+  font-size: 1.45rem;
+  color: var(--comic-black);
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 900;
+}
+.btn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.hero-btn {
+  background: var(--hero-yellow);
+  border: 3px solid var(--comic-black);
+  padding: 16px 12px;
+  font-size: 1.25rem;
+  cursor: pointer;
+  font-weight: 900;
+  border-radius: 14px;
+  box-shadow: 0 5px 0 #334155;
+  transition: transform 0.1s ease, background 0.15s ease;
+  font-family: inherit;
+  color: var(--comic-black);
+}
+.hero-btn:hover {
+  transform: translateY(-2px);
+}
+.hero-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #334155;
+}
+.hero-btn.wrong-flash {
+  background: #fecaca;
+  border-color: var(--danger);
+  color: #7f1d1d;
+}
+.hero-btn.right-flash {
+  background: #bbf7d0;
+  border-color: var(--success);
+  color: #14532d;
+}
+.tile-container {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+.tile {
+  background: var(--hero-purple);
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  border: 3px solid var(--comic-black);
+  box-shadow: 0 4px 0 var(--comic-black);
+  transition: transform 0.1s ease;
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 900;
+}
+.tile:hover {
+  transform: translateY(-2px);
+}
+.tile.used {
+  opacity: 0.35;
+  pointer-events: none;
+  transform: none;
+  box-shadow: none;
+}
+.answer-slot {
+  font-size: 1.5rem;
+  letter-spacing: 0.5px;
+  border-bottom: 5px dashed var(--hero-purple);
+  min-height: 52px;
+  padding: 6px 8px;
+  margin-bottom: 14px;
+  color: var(--hero-purple);
+  text-align: center;
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 900;
+}
+.hidden { display: none; }
+.progress-bar {
+  height: 16px;
+  background: #e2e8f0;
+  border: 3px solid var(--comic-black);
+  margin-top: 18px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#fill {
+  height: 100%;
+  background: var(--success);
+  width: 0%;
+  transition: width 0.35s ease;
+}
+.feedback-msg {
+  min-height: 26px;
+  margin-top: 10px;
+  font-size: 1rem;
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 800;
+}
+</style>
+</head>
+<body>
+<div id="academy-card">
+  <div class="header">
+    <div id="lvl-tag" class="lvl-badge">LEVEL 0: MEMORY</div>
+  </div>
+
+  <!-- STAGE 0: MEMORY -->
+  <div id="lvl0">
+    <div id="memory-grid" class="memory-grid"></div>
+  </div>
+
+  <!-- STAGE 1: CAN / CAN'T CHOICE -->
+  <div id="lvl1" class="hidden" style="text-align:center">
+    <h3 id="l1-counter" style="margin-top:0">Question 1/6</h3>
+    <div class="scene-box">
+      <div id="l1-emoji" class="scene-emoji"></div>
+      <p id="l1-prompt" class="scene-sentence"></p>
+    </div>
+    <div id="l1-options" class="btn-grid"></div>
+    <div id="l1-feedback" class="feedback-msg"></div>
+  </div>
+
+  <!-- STAGE 2: BUILD THE SENTENCE / QUESTION -->
+  <div id="lvl2" class="hidden" style="text-align:center">
+    <h3 id="l2-counter" style="margin-top:0">Build 1/3</h3>
+    <p id="l2-hint" style="margin:0 0 10px;font-family:'Segoe UI',sans-serif;font-weight:800;color:#475569;font-size:1.05rem"></p>
+    <div id="answer-display" class="answer-slot"></div>
+    <div id="tile-box" class="tile-container"></div>
+    <button onclick="resetUnscramble()" style="background:none;border:none;text-decoration:underline;cursor:pointer;font-weight:bold;color:#475569;font-size:1rem">Clear</button>
+    <div id="l2-feedback" class="feedback-msg"></div>
+  </div>
+
+  <!-- WIN SCREEN -->
+  <div id="win" class="hidden" style="text-align:center">
+    <h2 style="color:var(--hero-purple);margin-bottom:8px">SUPER STAR! 🌟</h2>
+    <p id="final-score" style="font-size:1.25rem;margin:8px 0;font-family:'Segoe UI',sans-serif;font-weight:800"></p>
+    <div id="st" style="margin:10px 0;font-family:'Segoe UI',sans-serif;font-size:0.95rem">Sending results...</div>
+    <button class="hero-btn" onclick="location.reload()" style="width:100%;background:var(--hero-blue);color:#fff;margin-top:10px">PLAY AGAIN 🔄</button>
+  </div>
+
+  <div class="progress-bar"><div id="fill"></div></div>
+</div>
+
+<script>
+const TEST_NAME = "Talent Show Hero A0+: Can and Can't";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+
+let userMistakes = [];
+let userAnswers = [];
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const memoryPairs = [
+  { w: "I can run", e: "🏃" },
+  { w: "She can sing", e: "🎤" },
+  { w: "It can't fly", e: "🚫" }
+];
+
+const l1Items = [
+  {
+    emoji: "🐦 ☁️",
+    prompt: "Birds ___ fly.",
+    clue: "Birds can fly.",
+    options: ["can", "can't"],
+    answer: "can"
+  },
+  {
+    emoji: "🐟 🚶",
+    prompt: "Fish ___ walk.",
+    clue: "Fish can't walk.",
+    options: ["can", "can't"],
+    answer: "can't"
+  },
+  {
+    emoji: "🏃 💨",
+    prompt: "I ___ run.",
+    clue: "I can run.",
+    options: ["can", "can't"],
+    answer: "can"
+  },
+  {
+    emoji: "🐘 ☁️",
+    prompt: "Elephants ___ fly.",
+    clue: "Elephants can't fly.",
+    options: ["can", "can't"],
+    answer: "can't"
+  },
+  {
+    emoji: "🎤 🎵",
+    prompt: "She ___ sing.",
+    clue: "She can sing.",
+    options: ["can", "can't"],
+    answer: "can"
+  },
+  {
+    emoji: "🐧 ☁️",
+    prompt: "Penguins ___ fly.",
+    clue: "Penguins can't fly.",
+    options: ["can", "can't"],
+    answer: "can't"
+  }
+];
+
+const l2Items = [
+  {
+    hint: "I can jump (Я умею прыгать)",
+    words: ["I", "can", "jump"],
+    target: "I can jump"
+  },
+  {
+    hint: "He can't fly (Он не умеет летать)",
+    words: ["He", "can't", "fly"],
+    target: "He can't fly"
+  },
+  {
+    hint: "Can you swim? (Ты умеешь плавать?)",
+    words: ["Can", "you", "swim", "?"],
+    target: "Can you swim ?"
+  }
+];
+
+const TOTAL_SCORED = l1Items.length + l2Items.length;
+let firstAttemptScore = 0;
+let stepHadError = false;
+
+let currentLvl = 0;
+let matches = 0;
+let flipped = [];
+let lockBoard = false;
+let subStep = 0;
+let chosenWords = [];
+
+function sendResultsToGoogle() {
+  const statusEl = document.getElementById('st');
+  if (!statusEl) return;
+
+  const p = new URLSearchParams({
+    name: TEST_NAME,
+    score: String(firstAttemptScore),
+    total: String(TOTAL_SCORED),
+    mistakes: userMistakes.join('; '),
+    details: JSON.stringify(userAnswers),
+    timestamp: new Date().toISOString()
+  });
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+    body: p.toString()
+  }).then(() => {
+    statusEl.innerHTML = '<span style="color:#16a34a;font-weight:bold">✅ Results sent!</span>';
+  }).catch(() => {
+    statusEl.innerHTML = '<span style="color:#dc2626;font-weight:bold">⚠️ Could not send</span>';
+  });
+}
+
+function loadL0() {
+  const grid = document.getElementById('memory-grid');
+  grid.innerHTML = '';
+  shuffle([...memoryPairs, ...memoryPairs]).forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'card';
+    const inner = document.createElement('div');
+    inner.className = 'card-inner';
+    inner.innerHTML = '<div class="face front">?</div><div class="face back"><span>' + c.w + '</span><small>' + c.e + '</small></div>';
+    inner.onclick = () => flip(inner, c.w);
+    el.appendChild(inner);
+    grid.appendChild(el);
+  });
+}
+
+function flip(el, word) {
+  const card = el.parentElement;
+  if (lockBoard || flipped.length >= 2 || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+  card.classList.add('flipped');
+  flipped.push({ el, word, card });
+
+  if (flipped.length === 2) {
+    if (flipped[0].word === flipped[1].word) {
+      flipped.forEach(f => f.card.classList.add('matched'));
+      matches++;
+      flipped = [];
+      if (matches === memoryPairs.length) {
+        setTimeout(nextLevel, 750);
+      }
+    } else {
+      lockBoard = true;
+      setTimeout(() => {
+        flipped.forEach(f => f.card.classList.remove('flipped'));
+        flipped = [];
+        lockBoard = false;
+      }, 750);
+    }
+  }
+}
+
+function loadL1() {
+  stepHadError = false;
+  const area = document.getElementById('l1-options');
+  const fb = document.getElementById('l1-feedback');
+  area.innerHTML = '';
+  fb.innerText = '';
+  const cur = l1Items[subStep];
+
+  document.getElementById('l1-counter').innerText = 'Question ' + (subStep + 1) + '/' + l1Items.length;
+  document.getElementById('l1-emoji').innerText = cur.emoji;
+  document.getElementById('l1-prompt').innerText = cur.prompt;
+
+  shuffle(cur.options).forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'hero-btn';
+    b.innerText = opt;
+    b.onclick = () => {
+      if (opt === cur.answer) {
+        if (!stepHadError) firstAttemptScore++;
+        userAnswers.push({ task: 'L1 Q' + (subStep + 1), chosen: opt, correct: cur.answer, ok: !stepHadError });
+        b.classList.add('right-flash');
+        fb.style.color = '#16a34a';
+        fb.innerText = 'Yes! ' + cur.clue;
+        setTimeout(() => {
+          subStep++;
+          if (subStep < l1Items.length) loadL1();
+          else nextLevel();
+        }, 950);
+      } else {
+        stepHadError = true;
+        userMistakes.push('Q' + (subStep + 1) + ': ' + opt);
+        b.classList.add('wrong-flash');
+        b.disabled = true;
+        fb.style.color = '#dc2626';
+        fb.innerText = 'Try again! Look at the picture 👀';
+      }
+    };
+    area.appendChild(b);
+  });
+}
+
+function loadL2() {
+  stepHadError = false;
+  const cur = l2Items[subStep];
+  chosenWords = [];
+  document.getElementById('l2-counter').innerText = 'Build ' + (subStep + 1) + '/' + l2Items.length;
+  document.getElementById('l2-hint').innerText = cur.hint;
+  document.getElementById('answer-display').innerText = '';
+  document.getElementById('l2-feedback').innerText = '';
+
+  const box = document.getElementById('tile-box');
+  box.innerHTML = '';
+
+  shuffle(cur.words).forEach(word => {
+    const t = document.createElement('div');
+    t.className = 'tile';
+    t.innerText = word;
+    t.onclick = () => {
+      if (t.classList.contains('used')) return;
+      t.classList.add('used');
+      chosenWords.push(word);
+      const assembled = chosenWords.join(' ');
+      document.getElementById('answer-display').innerText = assembled.replace(' ?', '?');
+
+      if (chosenWords.length === cur.words.length) {
+        if (assembled === cur.target) {
+          if (!stepHadError) firstAttemptScore++;
+          userAnswers.push({ task: 'L2 S' + (subStep + 1), chosen: assembled, correct: cur.target, ok: !stepHadError });
+          const fb = document.getElementById('l2-feedback');
+          fb.style.color = '#16a34a';
+          fb.innerText = 'Perfect! 🌟';
+          setTimeout(() => {
+            subStep++;
+            if (subStep < l2Items.length) loadL2();
+            else nextLevel();
+          }, 900);
+        } else {
+          stepHadError = true;
+          userMistakes.push('Build' + (subStep + 1) + ': ' + assembled.replace(' ?', '?'));
+          const fb = document.getElementById('l2-feedback');
+          fb.style.color = '#dc2626';
+          fb.innerText = 'Try again!';
+          setTimeout(resetUnscramble, 850);
+        }
+      }
+    };
+    box.appendChild(t);
+  });
+}
+
+function resetUnscramble() {
+  chosenWords = [];
+  document.getElementById('answer-display').innerText = '';
+  document.getElementById('l2-feedback').innerText = '';
+  document.querySelectorAll('#tile-box .tile').forEach(t => t.classList.remove('used'));
+}
+
+function nextLevel() {
+  document.getElementById('lvl' + currentLvl).classList.add('hidden');
+  currentLvl++;
+  subStep = 0;
+  document.getElementById('fill').style.width = (currentLvl / 3 * 100) + '%';
+
+  if (currentLvl === 1) {
+    document.getElementById('lvl1').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = "LEVEL 1: CAN OR CAN'T?";
+    loadL1();
+  } else if (currentLvl === 2) {
+    document.getElementById('lvl2').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = 'LEVEL 2: BUILD SENTENCES';
+    loadL2();
+  } else {
+    document.getElementById('win').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = 'MISSION COMPLETE';
+    document.getElementById('final-score').innerText = 'Score: ' + firstAttemptScore + ' / ' + TOTAL_SCORED;
+    sendResultsToGoogle();
+  }
+}
+
+loadL0();
+</script>
+</body>
+</html>

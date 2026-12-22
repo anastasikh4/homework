@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can / Can't + Translate &amp; Build (A0+)</title>
+<style>
+:root {
+  --ww-navy: #1b2a4a;
+  --ww-blue: #2563eb;
+  --ww-sky: #e0f2fe;
+  --ww-gold: #f59e0b;
+  --ww-green: #16a34a;
+  --ww-red: #dc2626;
+  --ww-card: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', 'Comic Sans MS', sans-serif;
+  background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 100%);
+  margin: 0;
+  padding: 14px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #1e293b;
+  user-select: none;
+}
+.ww-shell {
+  width: 100%;
+  max-width: 700px;
+  background: var(--ww-card);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+  border: 4px solid #38bdf8;
+}
+.ww-topbar {
+  background: var(--ww-navy);
+  color: #ffffff;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ww-title {
+  font-size: 1.05rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ww-pills {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.ww-pill {
+  background: rgba(255, 255, 255, 0.16);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.ww-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 16px 0;
+  background: #0f172a;
+}
+.ww-tab {
+  appearance: none;
+  border: 2px solid #334155;
+  border-bottom: none;
+  background: #1e293b;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  padding: 9px 14px;
+  border-radius: 12px 12px 0 0;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.ww-tab.active {
+  background: #ffffff;
+  color: #1b2a4a;
+  border-color: #38bdf8;
+}
+.ww-progress-track {
+  height: 8px;
+  background: #e2e8f0;
+  width: 100%;
+}
+.ww-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #22c55e);
+  transition: width 0.35s ease;
+}
+.ww-stage {
+  padding: 24px 20px 30px;
+  text-align: center;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.card-enter {
+  animation: slideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(24px) scale(0.98); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* LEVEL 1 */
+.ww-clue-box {
+  background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+  border: 3px solid #7dd3fc;
+  border-radius: 22px;
+  padding: 18px 14px;
+  margin-bottom: 18px;
+}
+.ww-emoji {
+  font-size: clamp(3rem, 9vw, 4.4rem);
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+.ww-sentence {
+  font-size: clamp(1.45rem, 4.4vw, 2rem);
+  font-weight: 900;
+  color: #0f172a;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ww-blank {
+  display: inline-block;
+  min-width: 100px;
+  padding: 2px 12px;
+  border-bottom: 4px dashed #2563eb;
+  color: #2563eb;
+  background: #ffffff;
+  border-radius: 10px 10px 4px 4px;
+}
+.ww-blank.filled-ok {
+  border-bottom: 4px solid var(--ww-green);
+  color: var(--ww-green);
+  background: #dcfce7;
+}
+.ww-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+}
+.ww-tile {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 4px solid #cbd5e1;
+  border-bottom-width: 8px;
+  border-radius: 20px;
+  padding: 18px 14px;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #1e293b;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.ww-tile:hover:not(:disabled) {
+  border-color: #3b82f6;
+  background: #eff6ff;
+  transform: translateY(-2px);
+}
+.ww-tile:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 4px;
+}
+.ww-tile.is-correct {
+  background: #22c55e;
+  border-color: #15803d;
+  color: #ffffff;
+  animation: bouncePop 0.35s ease;
+}
+.ww-tile.is-wrong {
+  background: #ef4444;
+  border-color: #991b1b;
+  color: #ffffff;
+  animation: shakeTile 0.35s ease;
+}
+@keyframes bouncePop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+@keyframes shakeTile {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+.ww-feedback {
+  margin-top: 14px;
+  min-height: 26px;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+/* LEVEL 2: TRANSLATE & BUILD */
+.ru-prompt {
+  background: #fff7ed;
+  border: 3px solid #fdba74;
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 14px;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #9a3412;
+  line-height: 1.35;
+}
+.ru-prompt small {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #b45309;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 4px;
+}
+.tray {
+  min-height: 60px;
+  border: 3px dashed #93c5fd;
+  border-radius: 16px;
+  background: #f8fafc;
+  padding: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+.tray-chip {
+  background: #dbeafe;
+  border: 2.5px solid #60a5fa;
+  border-bottom-width: 4px;
+  color: #1e3a8a;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 1.15rem;
+  padding: 8px 13px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.tray-chip:active {
+  transform: translateY(2px);
+}
+.pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  justify-content: center;
+  margin-bottom: 14px;
+  min-height: 52px;
+}
+.word-chip {
+  background: #ffffff;
+  border: 3px solid #cbd5e1;
+  border-bottom-width: 5px;
+  color: #1e293b;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 1.15rem;
+  padding: 9px 14px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.word-chip:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: #60a5fa;
+  transform: translateY(-2px);
+}
+.word-chip:active:not(:disabled) {
+  transform: translateY(2px);
+}
+.word-chip.used {
+  opacity: 0.35;
+  pointer-events: none;
+}
+.build-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.ww-mini-btn {
+  background: #e2e8f0;
+  border: none;
+  border-bottom: 4px solid #cbd5e1;
+  color: #334155;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 9px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.ww-mini-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+/* NOTEBOOK PROMPT */
+.notebook-box {
+  margin-top: 16px;
+  background: #fefce8;
+  border: 3px solid #facc15;
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 4px 0 #eab308;
+  animation: popIn 0.3s ease;
+}
+@keyframes popIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.notebook-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #854d0e;
+  margin-bottom: 8px;
+}
+.notebook-sentence {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #14532d;
+  background: #ffffff;
+  border: 2px dashed #86efac;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.ww-next-btn {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  border: none;
+  border-bottom: 5px solid #1e3a8a;
+  padding: 12px 24px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  border-radius: 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ww-next-btn:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+/* FINAL */
+.ww-end-card h2 {
+  font-size: 2rem;
+  color: #1e3a8a;
+  margin: 0 0 8px;
+}
+.ww-score-box {
+  display: inline-block;
+  background: #fef3c7;
+  border: 3px solid #f59e0b;
+  color: #92400e;
+  font-size: 1.55rem;
+  font-weight: 900;
+  padding: 11px 26px;
+  border-radius: 20px;
+  margin: 12px 0;
+}
+.ww-restart {
+  margin-top: 14px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  border: none;
+  border-bottom: 5px solid #1e3a8a;
+  padding: 14px 30px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  border-radius: 16px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ww-restart:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+.hidden { display: none !important; }
+
+@media (max-width: 440px) {
+  .ww-choices { gap: 10px; }
+  .ww-tile { font-size: 1.35rem; padding: 15px 10px; }
+  .ru-prompt { font-size: 1.15rem; }
+  .word-chip, .tray-chip { font-size: 1rem; padding: 8px 11px; }
+}
+</style>
+</head>
+<body>
+
+<div class="ww-shell">
+  <div class="ww-topbar">
+    <div class="ww-title">🎮 Starlight 3 · A0+</div>
+    <div class="ww-pills">
+      <div class="ww-pill" id="ww-counter">1 / 8</div>
+      <div class="ww-pill" id="ww-score-pill">⭐ 0</div>
+    </div>
+  </div>
+
+  <div class="ww-tabs">
+    <button type="button" class="ww-tab active" id="tab-level1" onclick="switchLevel(1)">1. Can / Can't</button>
+    <button type="button" class="ww-tab" id="tab-level2" onclick="switchLevel(2)">2. Translate &amp; Build</button>
+  </div>
+
+  <div class="ww-progress-track">
+    <div class="ww-progress-fill" id="ww-progress"></div>
+  </div>
+
+  <!-- LEVEL 1: CAN / CAN'T -->
+  <div class="ww-stage" id="level1-stage">
+    <div class="ww-clue-box card-enter" id="ww-card">
+      <div class="ww-emoji" id="ww-emoji">🐰 ✅</div>
+      <p class="ww-sentence">
+        <span id="ww-before">Rabbits</span>
+        <span class="ww-blank" id="ww-blank">___</span>
+        <span id="ww-after">hop.</span>
+      </p>
+    </div>
+
+    <div class="ww-choices" id="ww-choices"></div>
+    <div class="ww-feedback" id="ww-feedback"></div>
+  </div>
+
+  <!-- LEVEL 2: TRANSLATE & BUILD + NOTEBOOK -->
+  <div class="ww-stage hidden" id="level2-stage">
+    <div class="ru-prompt" id="l2-ru-prompt">
+      <small>Переведи с русского на английский</small>
+      <span id="l2-ru-text">Я умею прыгать.</span>
+    </div>
+
+    <div class="tray" id="l2-tray"></div>
+    <div class="pool" id="l2-pool"></div>
+
+    <div class="build-actions">
+      <button type="button" class="ww-mini-btn" onclick="clearLevel2Tray()">Clear ⬅</button>
+    </div>
+
+    <div class="ww-feedback" id="l2-feedback"></div>
+
+    <div class="notebook-box hidden" id="notebookBox">
+      <div class="notebook-title">✍️ Запиши это предложение в тетрадь:</div>
+      <div class="notebook-sentence" id="notebookSentence"></div>
+      <button type="button" class="ww-next-btn" id="notebookNextBtn" onclick="nextLevel2Question()">Следующее предложение ➡</button>
+    </div>
+  </div>
+
+  <!-- FINAL SUMMARY STAGE -->
+  <div class="ww-stage ww-end-card hidden" id="ww-end-stage">
+    <div style="font-size:3.3rem;margin-bottom:4px">🏆</div>
+    <h2>Game Complete!</h2>
+    <div class="ww-score-box" id="ww-final-score">Score: 0 / 14</div>
+    <div id="st" style="font-size:0.98rem;font-weight:700;margin-top:6px;color:#475569">Sending results...</div>
+    <div>
+      <button type="button" class="ww-restart" onclick="restartAll()">Play Again 🔄</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const TEST_NAME = "Can/Can't + Translate & Build A0+ (Starlight 3)";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+
+let userMistakes = [];
+let userAnswers = [];
+
+/* ========== LEVEL 1 DATA ========== */
+const level1Items = [
+  { id: "q1", emoji: "🐰 ✅", before: "Rabbits", after: "hop.", opts: ["can", "can't"], ans: "can" },
+  { id: "q2", emoji: "🐢 ❌", before: "Turtles", after: "jump.", opts: ["can", "can't"], ans: "can't" },
+  { id: "q3", emoji: "🐕 ✅", before: "Dogs", after: "run.", opts: ["can", "can't"], ans: "can" },
+  { id: "q4", emoji: "🐧 ❌", before: "Penguins", after: "fly.", opts: ["can", "can't"], ans: "can't" },
+  { id: "q5", emoji: "🐟 ✅", before: "Fish", after: "swim.", opts: ["can", "can't"], ans: "can" },
+  { id: "q6", emoji: "🐒 ✅", before: "Monkeys", after: "climb.", opts: ["can", "can't"], ans: "can" },
+  { id: "q7", emoji: "🐘 ❌", before: "Elephants", after: "fly.", opts: ["can", "can't"], ans: "can't" },
+  { id: "q8", emoji: "🐠 ❌", before: "Goldfish", after: "run.", opts: ["can", "can't"], ans: "can't" }
+];
+
+/* ========== LEVEL 2 DATA ========== */
+const level2Items = [
+  {
+    id: "t1",
+    ru: "Я умею прыгать.",
+    words: ["I", "can", "jump."],
+    target: "I can jump."
+  },
+  {
+    id: "t2",
+    ru: "Он не умеет летать.",
+    words: ["He", "can't", "fly."],
+    target: "He can't fly."
+  },
+  {
+    id: "t3",
+    ru: "Ты умеешь плавать?",
+    words: ["Can", "you", "swim?"],
+    target: "Can you swim?"
+  },
+  {
+    id: "t4",
+    ru: "Собаки умеют бегать.",
+    words: ["Dogs", "can", "run."],
+    target: "Dogs can run."
+  },
+  {
+    id: "t5",
+    ru: "Пингвины не умеют летать.",
+    words: ["Penguins", "can't", "fly."],
+    target: "Penguins can't fly."
+  },
+  {
+    id: "t6",
+    ru: "Она умеет петь.",
+    words: ["She", "can", "sing."],
+    target: "She can sing."
+  }
+];
+
+const TOTAL_Q = level1Items.length + level2Items.length;
+
+let currentLevel = 1;
+let idx1 = 0;
+let score1 = 0;
+let hadError1 = false;
+let locked1 = false;
+
+let idx2 = 0;
+let score2 = 0;
+let tray2 = [];
+let hadError2 = false;
+let locked2 = false;
+
+function shuffle(a) {
+  const arr = a.slice();
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function totalScore() {
+  return score1 + score2;
+}
+
+function updateTopUI() {
+  document.getElementById('ww-score-pill').textContent = '⭐ ' + totalScore();
+
+  if (currentLevel === 1) {
+    document.getElementById('ww-counter').textContent = (idx1 + 1) + ' / ' + level1Items.length;
+    document.getElementById('ww-progress').style.width = ((idx1 / level1Items.length) * 100) + '%';
+  } else {
+    document.getElementById('ww-counter').textContent = (idx2 + 1) + ' / ' + level2Items.length;
+    document.getElementById('ww-progress').style.width = ((idx2 / level2Items.length) * 100) + '%';
+  }
+
+  document.getElementById('tab-level1').classList.toggle('active', currentLevel === 1);
+  document.getElementById('tab-level2').classList.toggle('active', currentLevel === 2);
+}
+
+/* ========== LEVEL SWITCH ========== */
+function switchLevel(lvl) {
+  if (locked1 || locked2) return;
+  currentLevel = lvl;
+  document.getElementById('level1-stage').classList.toggle('hidden', lvl !== 1);
+  document.getElementById('level2-stage').classList.toggle('hidden', lvl !== 2);
+  document.getElementById('ww-end-stage').classList.add('hidden');
+
+  if (lvl === 1) {
+    renderLevel1();
+  } else {
+    renderLevel2();
+  }
+  updateTopUI();
+}
+
+/* ========== LEVEL 1 RENDER ========== */
+function renderLevel1() {
+  locked1 = false;
+  hadError1 = false;
+  const item = level1Items[idx1];
+
+  const card = document.getElementById('ww-card');
+  card.classList.remove('card-enter');
+  void card.offsetWidth;
+  card.classList.add('card-enter');
+
+  document.getElementById('ww-emoji').textContent = item.emoji;
+  document.getElementById('ww-before').textContent = item.before;
+  const blank = document.getElementById('ww-blank');
+  blank.textContent = '___';
+  blank.classList.remove('filled-ok');
+  document.getElementById('ww-after').textContent = item.after;
+  document.getElementById('ww-feedback').textContent = '';
+
+  const box = document.getElementById('ww-choices');
+  box.innerHTML = '';
+
+  shuffle(item.opts).forEach(opt => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ww-tile';
+    btn.textContent = opt;
+    btn.onclick = () => handleLevel1Answer(btn, opt);
+    box.appendChild(btn);
+  });
+
+  updateTopUI();
+}
+
+function handleLevel1Answer(btn, chosen) {
+  if (locked1) return;
+  const item = level1Items[idx1];
+  const fb = document.getElementById('ww-feedback');
+
+  if (chosen === item.ans) {
+    locked1 = true;
+    btn.classList.add('is-correct');
+    if (!hadError1) score1++;
+
+    userAnswers.push({ level: 1, id: item.id, chosen, correct: item.ans, ok: !hadError1 });
+
+    const blank = document.getElementById('ww-blank');
+    blank.textContent = item.ans;
+    blank.classList.add('filled-ok');
+
+    fb.style.color = '#16a34a';
+    fb.textContent = '✅ ' + item.before + ' ' + item.ans + ' ' + item.after;
+
+    setTimeout(() => {
+      locked1 = false;
+      idx1++;
+      if (idx1 < level1Items.length) {
+        renderLevel1();
+      } else {
+        currentLevel = 2;
+        document.getElementById('level1-stage').classList.add('hidden');
+        document.getElementById('level2-stage').classList.remove('hidden');
+        renderLevel2();
+        updateTopUI();
+      }
+    }, 1050);
+  } else {
+    hadError1 = true;
+    btn.classList.add('is-wrong');
+    btn.disabled = true;
+    userMistakes.push(item.id + ': ' + chosen);
+    fb.style.color = '#dc2626';
+    fb.textContent = '❌ Try the other one!';
+  }
+}
+
+/* ========== LEVEL 2 RENDER ========== */
+function renderLevel2() {
+  if (idx2 >= level2Items.length) {
+    finishGame();
+    return;
+  }
+
+  locked2 = false;
+  hadError2 = false;
+  tray2 = [];
+
+  const item = level2Items[idx2];
+
+  document.getElementById('l2-ru-text').textContent = item.ru;
+  document.getElementById('l2-feedback').textContent = '';
+  document.getElementById('notebookBox').classList.add('hidden');
+  document.getElementById('notebookSentence').textContent = '';
+
+  drawLevel2();
+  updateTopUI();
+}
+
+function drawLevel2() {
+  const item = level2Items[idx2];
+  const trayEl = document.getElementById('l2-tray');
+  const poolEl = document.getElementById('l2-pool');
+
+  trayEl.innerHTML = '';
+  poolEl.innerHTML = '';
+
+  tray2.forEach((w, i) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'tray-chip';
+    chip.textContent = w;
+    chip.onclick = () => {
+      if (locked2) return;
+      tray2.splice(i, 1);
+      drawLevel2();
+      document.getElementById('l2-feedback').textContent = '';
+    };
+    trayEl.appendChild(chip);
+  });
+
+  const allWords = item.words;
+  const usedCounts = {};
+  tray2.forEach(w => usedCounts[w] = (usedCounts[w] || 0) + 1);
+
+  const remaining = [];
+  const tempCount = {};
+  allWords.forEach(w => {
+    tempCount[w] = (tempCount[w] || 0) + 1;
+    const used = usedCounts[w] || 0;
+    if (tempCount[w] > used) {
+      remaining.push(w);
+    }
+  });
+
+  shuffle(remaining).forEach(w => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'word-chip';
+    chip.textContent = w;
+    chip.onclick = () => {
+      if (locked2) return;
+      tray2.push(w);
+      drawLevel2();
+      checkLevel2Complete();
+    };
+    poolEl.appendChild(chip);
+  });
+}
+
+function clearLevel2Tray() {
+  if (locked2) return;
+  tray2 = [];
+  document.getElementById('l2-feedback').textContent = '';
+  drawLevel2();
+}
+
+function checkLevel2Complete() {
+  const item = level2Items[idx2];
+  if (tray2.length !== item.words.length) return;
+
+  const built = tray2.join(' ');
+  const fb = document.getElementById('l2-feedback');
+
+  if (built === item.target) {
+    locked2 = true;
+    if (!hadError2) score2++;
+
+    userAnswers.push({ level: 2, id: item.id, chosen: built, correct: item.target, ok: !hadError2 });
+
+    fb.style.color = '#16a34a';
+    fb.textContent = '✅ Correct!';
+
+    document.getElementById('notebookSentence').textContent = item.target;
+    document.getElementById('notebookBox').classList.remove('hidden');
+
+    updateTopUI();
+  } else {
+    hadError2 = true;
+    userMistakes.push(item.id + ': ' + built);
+    fb.style.color = '#dc2626';
+    fb.textContent = '❌ Check word order. Try again!';
+
+    setTimeout(() => {
+      if (locked2) return;
+      tray2 = [];
+      drawLevel2();
+      document.getElementById('l2-feedback').textContent = '';
+    }, 900);
+  }
+}
+
+function nextLevel2Question() {
+  locked2 = false;
+  idx2++;
+  if (idx2 < level2Items.length) {
+    renderLevel2();
+  } else {
+    finishGame();
+  }
+}
+
+/* ========== FINAL ========== */
+function finishGame() {
+  document.getElementById('ww-progress').style.width = '100%';
+  document.getElementById('level1-stage').classList.add('hidden');
+  document.getElementById('level2-stage').classList.add('hidden');
+  document.getElementById('ww-end-stage').classList.remove('hidden');
+
+  document.getElementById('ww-final-score').textContent =
+    'Score: ' + totalScore() + ' / ' + TOTAL_Q;
+
+  sendResultsToGoogle();
+}
+
+function sendResultsToGoogle() {
+  const statusEl = document.getElementById('st');
+  if (!statusEl) return;
+
+  const p = new URLSearchParams({
+    name: TEST_NAME,
+    score: String(totalScore()),
+    total: String(TOTAL_Q),
+    mistakes: userMistakes.join('; '),
+    details: JSON.stringify(userAnswers),
+    timestamp: new Date().toISOString()
+  });
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+    },
+    body: p.toString()
+  }).then(() => {
+    statusEl.innerHTML = '✅ Results sent!';
+    statusEl.style.color = '#16a34a';
+  }).catch(() => {
+    statusEl.innerHTML = '⚠️ Could not send results';
+    statusEl.style.color = '#dc2626';
+  });
+}
+
+function restartAll() {
+  currentLevel = 1;
+  idx1 = 0;
+  score1 = 0;
+  hadError1 = false;
+  locked1 = false;
+
+  idx2 = 0;
+  score2 = 0;
+  tray2 = [];
+  hadError2 = false;
+  locked2 = false;
+
+  userMistakes = [];
+  userAnswers = [];
+
+  document.getElementById('ww-end-stage').classList.add('hidden');
+  document.getElementById('level1-stage').classList.remove('hidden');
+  document.getElementById('level2-stage').classList.add('hidden');
+  document.getElementById('ww-progress').style.width = '0%';
+
+  const st = document.getElementById('st');
+  if (st) {
+    st.textContent = 'Sending results...';
+    st.style.color = '#475569';
+  }
+
+  renderLevel1();
+}
+
+/* ========== INIT ========== */
+renderLevel1();
+</script>
+</body>
+</html>
