@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holiday Collocations — Verb + Activity · Duolingo</title>
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Nunito','Segoe UI',Tahoma,sans-serif;-webkit-tap-highlight-color:transparent;}
+
+    :root{
+        --duo-green:#58CC02;
+        --duo-green-dark:#46A302;
+        --duo-green-light:#D7FFB8;
+        --duo-blue:#1CB0F6;
+        --duo-blue-dark:#1899D6;
+        --duo-red:#FF4B4B;
+        --duo-red-dark:#E03E3E;
+        --duo-yellow:#FFC800;
+        --duo-yellow-dark:#E5B200;
+        --duo-gray:#E5E5E5;
+        --duo-gray-dark:#AFAFAF;
+        --duo-text:#3C3C3C;
+        --duo-text-light:#777777;
+        --duo-purple:#CE82FF;
+    }
+
+    body{
+        background:#FFFFFF;
+        color:var(--duo-text);
+        min-height:100vh;
+        display:flex;
+        flex-direction:column;
+        overflow-x:hidden;
+    }
+
+    /* ========== TOP BAR ========== */
+    .topbar{
+        position:sticky;top:0;background:#fff;
+        border-bottom:2px solid var(--duo-gray);
+        padding:12px 16px;z-index:50;
+    }
+    .topbar-inner{
+        max-width:760px;margin:0 auto;
+        display:flex;align-items:center;gap:14px;
+    }
+    .close-btn{
+        width:32px;height:32px;border:none;background:transparent;
+        color:var(--duo-gray-dark);font-size:24px;font-weight:900;
+        cursor:pointer;line-height:1;flex-shrink:0;
+        transition:.2s;border-radius:8px;
+    }
+    .close-btn:hover{background:#F7F7F7;color:var(--duo-text);}
+
+    .progress-track{
+        flex:1;height:16px;background:var(--duo-gray);
+        border-radius:8px;overflow:hidden;position:relative;
+    }
+    .progress-fill{
+        height:100%;width:0%;background:var(--duo-green);
+        border-radius:8px;transition:width .5s cubic-bezier(.4,0,.2,1);
+        position:relative;
+    }
+    .progress-fill::after{
+        content:"";position:absolute;top:3px;left:8px;right:8px;height:4px;
+        background:rgba(255,255,255,.4);border-radius:2px;
+    }
+
+    .hearts{
+        display:flex;align-items:center;gap:3px;
+        font-weight:900;color:var(--duo-red);
+        font-size:17px;flex-shrink:0;
+        min-width:60px;justify-content:flex-end;
+    }
+    .heart{transition:.3s;}
+    .heart.lost{opacity:.2;transform:scale(.7);}
+
+    .xp-badge{
+        background:var(--duo-yellow);color:#7A5C00;
+        padding:4px 10px;border-radius:20px;
+        font-weight:900;font-size:13px;flex-shrink:0;
+    }
+
+    /* ========== MAIN ========== */
+    main{
+        flex:1;display:flex;flex-direction:column;
+        max-width:760px;width:100%;margin:0 auto;
+        padding:24px 20px 160px;
+    }
+
+    .question-wrap{flex:1;animation:slideIn .35s cubic-bezier(.4,0,.2,1);}
+    @keyframes slideIn{from{opacity:0;transform:translateX(30px);}to{opacity:1;transform:translateX(0);}}
+
+    .q-num{
+        color:var(--duo-text-light);font-weight:800;font-size:13px;
+        letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px;
+    }
+    .q-text{
+        font-size:22px;font-weight:900;color:var(--duo-text);
+        line-height:1.35;margin-bottom:20px;
+    }
+
+    /* ========== COLLOCATION TABLE ========== */
+    .forms-table{
+        display:grid;
+        grid-template-columns:1fr 1.5fr 1fr;
+        gap:10px;
+        margin-bottom:22px;
+    }
+    .form-box{
+        padding:18px 12px;
+        border-radius:16px;
+        text-align:center;
+        border:3px solid;
+        box-shadow:0 4px 0 rgba(0,0,0,.15);
+        position:relative;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+    }
+    .form-box .label{
+        display:block;
+        font-size:10px;
+        font-weight:900;
+        letter-spacing:1.2px;
+        text-transform:uppercase;
+        margin-bottom:6px;
+        opacity:.85;
+    }
+    .form-box .word{
+        display:block;
+        font-size:21px;
+        font-weight:900;
+        letter-spacing:.3px;
+        word-break:break-word;
+        line-height:1.2;
+    }
+    .form-box .emoji-only{
+        font-size:38px;
+        line-height:1;
+    }
+    .form-box.inf{
+        background:#DBEAFE;
+        border-color:#3B82F6;
+        color:#1E40AF;
+    }
+    .form-box.ps{
+        background:#FEF3C7;
+        border-color:#F59E0B;
+        color:#92400E;
+    }
+    .form-box.pp{
+        background:#E0E7FF;
+        border-color:#6366F1;
+        color:#3730A3;
+    }
+    .form-box.blank{
+        background:#F3F4F6;
+        border-color:#D1D5DB;
+        color:#9CA3AF;
+    }
+    .form-box.blank .word{
+        color:#9CA3AF;
+        font-size:22px;
+        letter-spacing:4px;
+    }
+    .form-box.revealed.correct{
+        background:var(--duo-green-light);
+        border-color:var(--duo-green);
+        color:var(--duo-green-dark);
+    }
+    .form-box.revealed.wrong{
+        background:#FFDFE0;
+        border-color:var(--duo-red);
+        color:var(--duo-red-dark);
+        animation:shake .4s;
+    }
+    @keyframes shake{
+        0%,100%{transform:translateX(0);}
+        25%{transform:translateX(-8px);}
+        75%{transform:translateX(8px);}
+    }
+
+    /* ========== OPTIONS ========== */
+    .options{display:flex;flex-direction:column;gap:12px;}
+
+    .option{
+        background:#fff;border:2px solid var(--duo-gray);
+        border-bottom-width:4px;border-radius:14px;
+        padding:16px 20px;cursor:pointer;
+        font-size:16px;font-weight:700;color:var(--duo-text);
+        text-align:left;transition:all .1s ease;
+        display:flex;align-items:center;gap:12px;
+        font-family:inherit;
+    }
+    .option:hover:not(.disabled){
+        background:#F7F7F7;border-color:var(--duo-gray-dark);
+    }
+    .option:active:not(.disabled){
+        transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px;
+    }
+    .option .key{
+        display:inline-flex;align-items:center;justify-content:center;
+        width:28px;height:28px;border:2px solid var(--duo-gray);
+        border-radius:8px;font-size:13px;font-weight:900;
+        color:var(--duo-text-light);flex-shrink:0;
+    }
+    .option.selected{
+        background:#DDF4FF;border-color:var(--duo-blue);
+    }
+    .option.selected .key{
+        background:var(--duo-blue);border-color:var(--duo-blue);color:#fff;
+    }
+    .option.correct{
+        background:var(--duo-green-light);border-color:var(--duo-green);
+        color:var(--duo-green-dark);
+    }
+    .option.correct .key{
+        background:var(--duo-green);border-color:var(--duo-green);color:#fff;
+    }
+    .option.incorrect{
+        background:#FFDFE0;border-color:var(--duo-red);
+        color:var(--duo-red-dark);animation:shake .4s;
+    }
+    .option.incorrect .key{
+        background:var(--duo-red);border-color:var(--duo-red);color:#fff;
+    }
+    .option.disabled{cursor:default;}
+
+    /* ========== FEEDBACK BANNER ========== */
+    .feedback-banner{
+        position:fixed;bottom:0;left:0;right:0;
+        background:var(--duo-green-light);
+        border-top:2px solid var(--duo-green);
+        padding:16px 20px 24px;
+        transform:translateY(100%);
+        transition:transform .3s cubic-bezier(.4,0,.2,1);
+        z-index:40;
+    }
+    .feedback-banner.show{transform:translateY(0);}
+    .feedback-banner.wrong{
+        background:#FFDFE0;border-top-color:var(--duo-red);
+    }
+    .feedback-inner{
+        max-width:760px;margin:0 auto;
+        display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    }
+    .feedback-icon{
+        width:48px;height:48px;background:#fff;border-radius:50%;
+        display:flex;align-items:center;justify-content:center;
+        font-size:24px;flex-shrink:0;
+    }
+    .feedback-text{flex:1;min-width:200px;}
+    .feedback-title{
+        font-weight:900;font-size:18px;color:var(--duo-green-dark);
+        margin-bottom:2px;
+    }
+    .feedback-banner.wrong .feedback-title{color:var(--duo-red-dark);}
+    .feedback-sub{
+        font-weight:700;font-size:13px;color:var(--duo-text-light);
+    }
+    .feedback-btn{
+        background:var(--duo-green);color:#fff;
+        border:none;border-bottom:4px solid var(--duo-green-dark);
+        border-radius:12px;padding:12px 28px;
+        font-weight:900;font-size:15px;letter-spacing:1px;
+        text-transform:uppercase;cursor:pointer;transition:.1s;
+        flex-shrink:0;font-family:inherit;
+    }
+    .feedback-btn:hover{filter:brightness(1.05);}
+    .feedback-btn:active{
+        transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px;
+    }
+    .feedback-banner.wrong .feedback-btn{
+        background:var(--duo-red);border-bottom-color:var(--duo-red-dark);
+    }
+
+    /* ========== CHECK BAR ========== */
+    .check-bar{
+        position:fixed;bottom:0;left:0;right:0;
+        background:#fff;border-top:2px solid var(--duo-gray);
+        padding:16px 20px 24px;z-index:30;
+    }
+    .check-bar-inner{
+        max-width:760px;margin:0 auto;
+        display:flex;justify-content:space-between;gap:14px;
+    }
+    .btn-skip{
+        background:#fff;color:var(--duo-gray-dark);
+        border:2px solid var(--duo-gray);border-bottom-width:4px;
+        border-radius:12px;padding:14px 22px;
+        font-weight:900;font-size:15px;letter-spacing:1px;
+        text-transform:uppercase;cursor:pointer;transition:.1s;
+        font-family:inherit;
+    }
+    .btn-skip:hover{background:#F7F7F7;}
+    .btn-check{
+        flex:1;background:var(--duo-green);color:#fff;
+        border:none;border-bottom:4px solid var(--duo-green-dark);
+        border-radius:12px;padding:14px 22px;
+        font-weight:900;font-size:15px;letter-spacing:1px;
+        text-transform:uppercase;cursor:pointer;transition:.1s;
+        font-family:inherit;
+    }
+    .btn-check:disabled{
+        background:var(--duo-gray);border-bottom-color:var(--duo-gray-dark);
+        color:var(--duo-gray-dark);cursor:not-allowed;
+    }
+    .btn-check:not(:disabled):hover{filter:brightness(1.05);}
+    .btn-check:not(:disabled):active{
+        transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px;
+    }
+
+    /* ========== SCREENS ========== */
+    .screen{
+        flex:1;display:flex;flex-direction:column;
+        align-items:center;justify-content:center;
+        text-align:center;padding:20px;animation:slideIn .4s;
+    }
+    .mascot{
+        font-size:84px;margin-bottom:16px;
+        animation:bounce 2s infinite;
+    }
+    @keyframes bounce{
+        0%,100%{transform:translateY(0);}
+        50%{transform:translateY(-10px);}
+    }
+    .screen h1{
+        font-size:30px;font-weight:900;
+        color:var(--duo-text);margin-bottom:12px;
+    }
+    .screen p{
+        font-size:16px;font-weight:700;
+        color:var(--duo-text-light);
+        margin-bottom:24px;max-width:520px;line-height:1.5;
+    }
+    .screen .btn-check{
+        max-width:280px;width:100%;flex:none;
+    }
+    .rule-cards{
+        display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;justify-content:center;
+    }
+    .rule-card{
+        padding:10px 14px;border-radius:12px;
+        border:2px solid;font-weight:900;font-size:13px;
+        letter-spacing:.3px;
+    }
+    .rule-card.inf{background:#DBEAFE;border-color:#3B82F6;color:#1E40AF;}
+    .rule-card.ps{background:#FEF3C7;border-color:#F59E0B;color:#92400E;}
+    .rule-card.pp{background:#D1FAE5;border-color:#10B981;color:#065F46;}
+    .result-stats{
+        display:flex;gap:16px;margin-bottom:24px;
+        flex-wrap:wrap;justify-content:center;
+    }
+    .result-stat{
+        background:#F7F7F7;border:2px solid var(--duo-gray);
+        border-radius:14px;padding:14px 22px;min-width:100px;
+    }
+    .result-stat .val{
+        font-size:22px;font-weight:900;color:var(--duo-yellow-dark);
+    }
+    .result-stat .lbl{
+        font-size:11px;font-weight:900;color:var(--duo-text-light);
+        letter-spacing:1px;text-transform:uppercase;margin-top:2px;
+    }
+    .status-msg {
+        font-size: 1.05rem;
+        font-weight: 800;
+        margin-bottom: 18px;
+        min-height: 24px;
+    }
+
+    /* ========== MOBILE ========== */
+    @media(max-width:600px){
+        .q-text{font-size:18px;}
+        .option{font-size:14px;padding:14px 16px;}
+        .option .key{width:24px;height:24px;font-size:12px;}
+        .feedback-inner{gap:10px;}
+        .feedback-btn{padding:12px 20px;font-size:14px;}
+        .mascot{font-size:68px;}
+        .screen h1{font-size:24px;}
+        .forms-table{grid-template-columns:1fr;}
+        .form-box .word{font-size:19px;}
+    }
+</style>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="topbar" id="topbar">
+        <div class="topbar-inner">
+            <button class="close-btn" id="closeBtn" aria-label="Close">✕</button>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="hearts" id="hearts"></div>
+            <div class="xp-badge" id="xpBadge">+0 XP</div>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <main id="main"></main>
+
+    <!-- CHECK BAR -->
+    <div class="check-bar" id="checkBar">
+        <div class="check-bar-inner">
+            <button class="btn-skip" id="skipBtn">Skip</button>
+            <button class="btn-check" id="checkBtn" disabled>Check</button>
+        </div>
+    </div>
+
+    <!-- FEEDBACK BANNER -->
+    <div class="feedback-banner" id="feedbackBanner">
+        <div class="feedback-inner">
+            <div class="feedback-icon" id="feedbackIcon">✓</div>
+            <div class="feedback-text">
+                <div class="feedback-title" id="feedbackTitle">Nice!</div>
+                <div class="feedback-sub" id="feedbackSub"></div>
+            </div>
+            <button class="feedback-btn" id="continueBtn">Continue</button>
+        </div>
+    </div>
+
+<script>
+// ========== TRACKING DATA ==========
+const TEST_NAME = "Holiday Activities & Verb Collocations";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+let userMistakes = [];
+
+/* ============================================================
+DATA — 5 target verb groups & teen travel contexts
+============================================================ */
+const VERB_GROUPS = [
+    {
+        id: 'go',
+        verb: 'go',
+        activities: 'cycling, camping, hiking, snorkelling',
+        examples: [
+            {
+                prompt: 'Liam packed his tent and mountain bike for the weekend.',
+                phrase: 'camping & cycling',
+                isLike: true,
+                emoji: '👍',
+                explanation: 'Use «go» before -ing outdoor activities: go cycling, go camping, go hiking, go snorkelling.'
+            },
+            {
+                prompt: 'Maya hates waking up early for long mountain trails or underwater reefs.',
+                phrase: 'hiking & snorkelling',
+                isLike: false,
+                emoji: '👎',
+                explanation: 'Use «go» with -ing activities: go hiking, go snorkelling.'
+            }
+        ]
+    },
+    {
+        id: 'go_on',
+        verb: 'go on',
+        activities: 'a boat trip, a guided tour',
+        examples: [
+            {
+                prompt: 'Our class booked tickets to sail along the coast and see dolphins.',
+                phrase: 'a boat trip',
+                isLike: true,
+                emoji: '👍',
+                explanation: 'Use «go on» for organized trips and excursions: go on a boat trip, go on a guided tour.'
+            },
+            {
+                prompt: 'Noah finds walking behind a museum guide for two hours super boring.',
+                phrase: 'a guided tour',
+                isLike: false,
+                emoji: '👎',
+                explanation: 'Use «go on» with excursions: go on a guided tour.'
+            }
+        ]
+    },
+    {
+        id: 'go_to',
+        verb: 'go to',
+        activities: 'the beach',
+        examples: [
+            {
+                prompt: 'As soon as summer starts, Chloe grabs her sunglasses and heads for the sand.',
+                phrase: 'the beach',
+                isLike: true,
+                emoji: '👍',
+                explanation: 'Use «go to» for a destination/place: go to the beach.'
+            },
+            {
+                prompt: 'Ethan gets sunburnt easily, so he avoids spending all afternoon by the sea.',
+                phrase: 'the beach',
+                isLike: false,
+                emoji: '👎',
+                explanation: 'Use «go to» before the place: go to the beach.'
+            }
+        ]
+    },
+    {
+        id: 'try',
+        verb: 'try',
+        activities: 'local food',
+        examples: [
+            {
+                prompt: 'Whenever Zoe visits a new street market, she orders dishes she has never tasted before.',
+                phrase: 'local food',
+                isLike: true,
+                emoji: '👍',
+                explanation: 'Use «try» for tasting new dishes: try local food.'
+            },
+            {
+                prompt: 'Sam is a picky eater and skips spicy regional snacks when travelling.',
+                phrase: 'local food',
+                isLike: false,
+                emoji: '👎',
+                explanation: 'Use «try» when sampling regional cuisine: try local food.'
+            }
+        ]
+    },
+    {
+        id: 'explore',
+        verb: 'explore',
+        activities: 'the area / city / town',
+        examples: [
+            {
+                prompt: 'Alex loves putting on headphones and wandering through unknown neighbourhoods.',
+                phrase: 'the area / city',
+                isLike: true,
+                emoji: '👍',
+                explanation: 'Use «explore» for discovering places around you: explore the area / city / town.'
+            },
+            {
+                prompt: 'Mia gets tired walking around a crowded town centre without a map.',
+                phrase: 'the town',
+                isLike: false,
+                emoji: '👎',
+                explanation: 'Use «explore» with places you discover: explore the area / city / town.'
+            }
+        ]
+    }
+];
+
+const ALL_VERBS = ['go', 'go on', 'go to', 'try', 'explore'];
+
+function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+function formatOption(isLike, verb) {
+    return `${isLike ? "I like" : "I don't like"} to ${verb}`;
+}
+
+function buildQuestions() {
+    const qs = [];
+    VERB_GROUPS.forEach(group => {
+        group.examples.forEach(ex => {
+            const correctOpt = formatOption(ex.isLike, group.verb);
+            const distractorPool = [];
+
+            // Opposite opinion with same verb
+            distractorPool.push(formatOption(!ex.isLike, group.verb));
+
+            // Other verbs with both opinions
+            ALL_VERBS.filter(v => v !== group.verb).forEach(v => {
+                distractorPool.push(formatOption(ex.isLike, v));
+                distractorPool.push(formatOption(!ex.isLike, v));
+            });
+
+            const distractors = shuffle(distractorPool).slice(0, 3);
+            const options = shuffle([correctOpt, ...distractors]);
+
+            qs.push({
+                verb: group.verb,
+                phrase: ex.phrase,
+                isLike: ex.isLike,
+                emoji: ex.emoji,
+                q: ex.prompt,
+                options: options,
+                correct: correctOpt,
+                correctVerb: group.verb,
+                explanation: `${correctOpt} (${group.verb} ${ex.phrase}) — ${ex.explanation}`
+            });
+        });
+    });
+    return shuffle(qs);
+}
+
+let QUESTIONS = buildQuestions();
+
+/* ============================================================
+STATE
+============================================================ */
+let current = 0;
+let hearts = 3;
+let xp = 0;
+let correctCount = 0;
+let wrongCount = 0;
+let selected = null;
+let answered = false;
+
+const main = document.getElementById('main');
+const topbar = document.getElementById('topbar');
+const checkBar = document.getElementById('checkBar');
+const feedbackBanner = document.getElementById('feedbackBanner');
+const checkBtn = document.getElementById('checkBtn');
+const skipBtn = document.getElementById('skipBtn');
+const continueBtn = document.getElementById('continueBtn');
+const progressFill = document.getElementById('progressFill');
+const heartsEl = document.getElementById('hearts');
+const xpBadge = document.getElementById('xpBadge');
+
+/* ============================================================
+UTILS
+============================================================ */
+function renderHearts() {
+    heartsEl.innerHTML = '';
+    for (let i = 0; i < 3; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'heart' + (i < hearts ? '' : ' lost');
+        sp.textContent = '❤️';
+        heartsEl.appendChild(sp);
+    }
+}
+
+function renderXP() {
+    xpBadge.textContent = '+' + xp + ' XP';
+}
+
+function updateProgress() {
+    progressFill.style.width = (current / QUESTIONS.length) * 100 + '%';
+}
+
+/* ============================================================
+START SCREEN
+============================================================ */
+function showStart() {
+    topbar.style.display = 'none';
+    checkBar.style.display = 'none';
+    feedbackBanner.classList.remove('show');
+    main.innerHTML = `
+        <div class="screen">
+            <div class="mascot">🧭</div>
+            <h1>Holiday Activities</h1>
+            <p>Look at the activity and the 👍 / 👎 emoji, then choose the correct phrase with <strong>I like to...</strong> or <strong>I don't like to...</strong>.</p>
+            <div class="rule-cards">
+                <span class="rule-card inf">👍 I like to...</span>
+                <span class="rule-card ps">👎 I don't like to...</span>
+                <span class="rule-card pp">go / go on / go to / try / explore</span>
+            </div>
+            <p>You have 3 hearts ❤️ and ${QUESTIONS.length} questions.</p>
+            <button id="startBtn" class="btn-check">Start</button>
+        </div>
+    `;
+    document.getElementById('startBtn').addEventListener('click', startQuiz);
+}
+
+/* ============================================================
+START
+============================================================ */
+function startQuiz() {
+    QUESTIONS = buildQuestions();
+    current = 0;
+    hearts = 3;
+    xp = 0;
+    correctCount = 0;
+    wrongCount = 0;
+    userMistakes = [];
+
+    topbar.style.display = 'block';
+    renderHearts();
+    renderXP();
+    updateProgress();
+    renderQuestion();
+}
+
+/* ============================================================
+RENDER QUESTION
+============================================================ */
+function renderQuestion() {
+    const q = QUESTIONS[current];
+    selected = null;
+    answered = false;
+    checkBtn.disabled = true;
+    checkBtn.textContent = 'Check';
+    checkBtn.style.display = '';
+    skipBtn.style.display = '';
+    checkBar.style.display = 'block';
+    feedbackBanner.classList.remove('show', 'wrong');
+
+    const verbBox = `<div class="form-box blank"><span class="label">Phrase</span><span class="word">? ? ?</span></div>`;
+    const actBox  = `<div class="form-box ps"><span class="label">Activity</span><span class="word">${q.phrase}</span></div>`;
+    const prefBox = `<div class="form-box pp"><span class="label">Opinion</span><span class="emoji-only">${q.emoji}</span></div>`;
+
+    const letters = ['A', 'B', 'C', 'D'];
+    const optsHTML = q.options.map((opt, i) =>
+        `<button class="option" data-idx="${i}"><span class="key">${letters[i]}</span><span>${opt}</span></button>`
+    ).join('');
+
+    main.innerHTML = `
+        <div class="question-wrap">
+            <div class="q-num">Question ${current + 1} of ${QUESTIONS.length}</div>
+            <div class="q-text">${q.q}</div>
+            <div class="forms-table" id="formsTable">
+                ${verbBox}
+                ${actBox}
+                ${prefBox}
+            </div>
+            <div class="options">
+                ${optsHTML}
+            </div>
+        </div>
+    `;
+
+    main.querySelectorAll('.option').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (answered) return;
+            main.querySelectorAll('.option').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selected = Number(btn.dataset.idx);
+            checkBtn.disabled = false;
+        });
+    });
+
+    updateProgress();
+}
+
+/* ============================================================
+CHECK
+============================================================ */
+checkBtn.addEventListener('click', () => {
+    if (answered || selected === null) return;
+    answered = true;
+
+    const q = QUESTIONS[current];
+    const userAnswer = q.options[selected];
+    const isCorrect = (userAnswer === q.correct);
+
+    if (!isCorrect) {
+        userMistakes.push(`${q.phrase} (${q.emoji}): ${userAnswer} | expected: ${q.correct}`);
+    }
+
+    main.querySelectorAll('.option').forEach(btn => {
+        btn.classList.add('disabled');
+        const idx = Number(btn.dataset.idx);
+        const val = q.options[idx];
+        if (val === q.correct) btn.classList.add('correct');
+        else if (idx === selected) btn.classList.add('incorrect');
+    });
+
+    const table = document.getElementById('formsTable');
+    const boxes = table.querySelectorAll('.form-box');
+    const blankBox = [...boxes].find(b => b.classList.contains('blank'));
+    if (blankBox) {
+        blankBox.classList.remove('blank');
+        blankBox.classList.add('revealed', isCorrect ? 'correct' : 'wrong');
+        blankBox.querySelector('.word').textContent = q.correct;
+    }
+
+    if (isCorrect) {
+        correctCount++;
+        xp += 10;
+    } else {
+        wrongCount++;
+        hearts = Math.max(0, hearts - 1);
+    }
+
+    renderHearts();
+    renderXP();
+    progressFill.style.width = ((current + 1) / QUESTIONS.length) * 100 + '%';
+    showFeedback(isCorrect, q.explanation);
+});
+
+/* ============================================================
+FEEDBACK
+============================================================ */
+function showFeedback(isCorrect, explanation) {
+    checkBar.style.display = 'none';
+    feedbackBanner.classList.remove('wrong');
+
+    if (isCorrect) {
+        document.getElementById('feedbackIcon').textContent = '✓';
+        document.getElementById('feedbackTitle').textContent = 'Spot on!';
+        document.getElementById('feedbackIcon').style.color = 'var(--duo-green)';
+    } else {
+        feedbackBanner.classList.add('wrong');
+        document.getElementById('feedbackIcon').textContent = '✕';
+        document.getElementById('feedbackTitle').textContent = 'Not quite…';
+        document.getElementById('feedbackIcon').style.color = 'var(--duo-red)';
+    }
+
+    document.getElementById('feedbackSub').textContent = explanation;
+    feedbackBanner.classList.add('show');
+}
+
+continueBtn.addEventListener('click', () => {
+    feedbackBanner.classList.remove('show');
+    current++;
+    if (hearts <= 0) { showFail(); return; }
+    if (current >= QUESTIONS.length) { showEnd(); return; }
+    renderQuestion();
+});
+
+/* ============================================================
+SKIP / CLOSE
+============================================================ */
+skipBtn.addEventListener('click', () => {
+    if (answered) return;
+    answered = true;
+
+    const q = QUESTIONS[current];
+    wrongCount++;
+    hearts = Math.max(0, hearts - 1);
+    renderHearts();
+    userMistakes.push(`Skipped (${q.phrase}, ${q.emoji}): ${q.correct}`);
+
+    main.querySelectorAll('.option').forEach(btn => {
+        btn.classList.add('disabled');
+        if (q.options[Number(btn.dataset.idx)] === q.correct) btn.classList.add('correct');
+    });
+
+    const blankBox = [...document.querySelectorAll('.form-box')].find(b => b.classList.contains('blank'));
+    if (blankBox) {
+        blankBox.classList.remove('blank');
+        blankBox.classList.add('revealed', 'wrong');
+        blankBox.querySelector('.word').textContent = q.correct;
+    }
+
+    showFeedback(false, q.explanation);
+});
+
+document.getElementById('closeBtn').addEventListener('click', () => {
+    if (confirm('Quit the quiz?')) showStart();
+});
+
+/* ============================================================
+END / FAIL & SEND RESULTS
+============================================================ */
+function showEnd() {
+    topbar.style.display = 'none';
+    checkBar.style.display = 'none';
+    feedbackBanner.classList.remove('show');
+
+    const total = QUESTIONS.length;
+    const pct = Math.round((correctCount / total) * 100);
+    let emoji, title, msg;
+
+    if (pct === 100) { emoji = '🏆'; title = 'FLAWLESS!'; msg = 'You nailed every verb collocation!'; }
+    else if (pct >= 80) { emoji = '🔥'; title = 'GREAT JOB!'; msg = 'Solid work — almost 100%.'; }
+    else if (pct >= 50) { emoji = '👍'; title = 'GOOD EFFORT!'; msg = 'Review the tricky verb pairs and try again.'; }
+    else { emoji = '💪'; title = 'KEEP GOING!'; msg = 'Review go / go on / go to / try / explore and retry.'; }
+
+    main.innerHTML = `
+        <div class="screen">
+            <div class="mascot">${emoji}</div>
+            <h1>${title}</h1>
+            <div class="result-stats">
+                <div class="result-stat"><div class="val">${xp}</div><div class="lbl">XP</div></div>
+                <div class="result-stat"><div class="val">${correctCount}/${total}</div><div class="lbl">Correct</div></div>
+                <div class="result-stat"><div class="val">${pct}%</div><div class="lbl">Accuracy</div></div>
+            </div>
+            <p>${msg}</p>
+            <div id="send-status" class="status-msg"></div>
+            <button id="retryBtn" class="btn-check">Try again</button>
+        </div>
+    `;
+
+    sendResultsToGoogle(correctCount, total);
+    document.getElementById('retryBtn').addEventListener('click', startQuiz);
+}
+
+function showFail() {
+    topbar.style.display = 'none';
+    checkBar.style.display = 'none';
+    feedbackBanner.classList.remove('show');
+
+    main.innerHTML = `
+        <div class="screen">
+            <div class="mascot">💔</div>
+            <h1>Out of hearts!</h1>
+            <p>Check the verb collocations and give it another shot.</p>
+            <div class="result-stats">
+                <div class="result-stat"><div class="val">${xp}</div><div class="lbl">XP</div></div>
+                <div class="result-stat"><div class="val">${correctCount}/${QUESTIONS.length}</div><div class="lbl">Correct</div></div>
+            </div>
+            <div id="send-status" class="status-msg"></div>
+            <button id="retryBtn" class="btn-check">Try again</button>
+        </div>
+    `;
+
+    sendResultsToGoogle(correctCount, QUESTIONS.length);
+    document.getElementById('retryBtn').addEventListener('click', startQuiz);
+}
+
+// ========== GOOGLE APPS SCRIPT SENDING FUNCTION ==========
+function sendResultsToGoogle(score, total) {
+    const formData = new URLSearchParams();
+    formData.append("name", TEST_NAME);
+    formData.append("score", String(score));
+    formData.append("total", String(total));
+    formData.append("mistakes", userMistakes.join('; '));
+    formData.append("timestamp", new Date().toISOString());
+
+    const statusEl = document.getElementById('send-status');
+    if (statusEl) {
+        statusEl.style.color = "#777";
+        statusEl.innerText = "Sending results...";
+    }
+
+    fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+        },
+        body: formData.toString()
+    })
+    .then(() => {
+        if (statusEl) {
+            statusEl.style.color = '#58CC02';
+            statusEl.innerText = "Results request sent";
+        }
+    })
+    .catch((error) => {
+        console.error("Error sending results:", error);
+        if (statusEl) {
+            statusEl.style.color = '#FF4B4B';
+            statusEl.innerText = "Could not send results request";
+        }
+    });
+}
+
+/* ============================================================
+INIT
+============================================================ */
+showStart();
+</script>
+</body>
+</html>

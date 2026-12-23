@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holiday Dreams &amp; Travel Plans — Sentence Unscramble</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: radial-gradient(circle at top, #fce7f3 0%, #fdf2f8 55%, #e0e7ff 100%);
+  color: #1f2937;
+  padding: 20px;
+  text-align: center;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.box {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 28px 24px;
+  max-width: 700px;
+  width: 100%;
+  margin: 16px auto;
+  box-shadow: 0 14px 34px rgba(219, 39, 119, 0.14);
+  border: 2px solid #fbcfe8;
+  animation: popIn 0.35s ease-out;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+h3 {
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: #be185d;
+  background: #fdf2f8;
+  border: 1.5px solid #f9a8d4;
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+}
+
+#step-label {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #6b7280;
+  margin: 4px 0 12px;
+}
+
+#dialogue-prompt {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin: 0 0 18px;
+  color: #0f172a;
+}
+
+#answer-slot {
+  min-height: 64px;
+  border: 2px dashed #db2777;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  background: #fffafc;
+}
+
+#bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 18px;
+  min-height: 54px;
+}
+
+.phrase-chip {
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: 2px solid #db2777;
+  background: #fce7f3;
+  color: #831843;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: inherit;
+  transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 0 #be185d;
+  line-height: 1.25;
+}
+
+.phrase-chip:hover {
+  background: #fbcfe8;
+  transform: translateY(-1px);
+}
+
+.phrase-chip:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #be185d;
+}
+
+.phrase-chip.selected-chip {
+  background: #fef08a;
+  border-color: #ca8a04;
+  color: #713f12;
+  box-shadow: 0 4px 0 #a16207;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+button {
+  padding: 13px 24px;
+  border-radius: 14px;
+  border: 2px solid #db2777;
+  background: #fce7f3;
+  color: #831843;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 15.5px;
+  font-family: inherit;
+  transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 0 #be185d;
+}
+
+button:hover:not(:disabled) {
+  background: #fbcfe8;
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #be185d;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.btn-check {
+  background: linear-gradient(135deg, #db2777, #9d174d);
+  color: #ffffff;
+  border-color: #831843;
+}
+
+.btn-clear {
+  background: #f3f4f6;
+  color: #374151;
+  border-color: #d1d5db;
+  box-shadow: 0 4px 0 #9ca3af;
+}
+
+#feedback-line {
+  min-height: 24px;
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.notebook-box {
+  background: #fdf2f8;
+  border: 2px dashed #db2777;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 14px 0;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.restart-btn {
+  background: linear-gradient(135deg, #db2777, #9d174d);
+  color: #ffffff;
+  border-color: #831843;
+  margin-top: 10px;
+}
+
+@media (max-width: 520px) {
+  .phrase-chip { padding: 10px 14px; font-size: 14.5px; }
+  #dialogue-prompt { font-size: 1rem; }
+  button { padding: 11px 16px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h3>TRAVEL CHAT | POINTS: <span id="pts">0</span></h3>
+  <p id="step-label">Question 1 of 10 · Put the 3-word chunks in order</p>
+  <p id="dialogue-prompt">Loading...</p>
+
+  <div id="answer-slot"></div>
+  <div id="bank"></div>
+
+  <div class="controls">
+    <button type="button" class="btn-clear" id="clearBtn">Clear</button>
+    <button type="button" class="btn-check" id="checkBtn" disabled>Check</button>
+  </div>
+
+  <div id="feedback-line"></div>
+  <div id="end"></div>
+</div>
+
+<script>
+const TEST_NAME = "Holiday Dreams & Ideas — 3-Word Chunk Unscramble";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+
+let userMistakes = [];
+
+// Each question is split into 3-word (or final 2-word) CHUNKS shown on ONE button
+const questions = [
+  {
+    id: "q1",
+    speaker: "Maya: \"I'd love to ride a mountain bike along forest trails this summer.\" — Leo: \"So you'd like to ___!\"",
+    chunks: ["I'd like to", "go cycling in", "the forest."],
+    answer: "I'd like to go cycling in the forest."
+  },
+  {
+    id: "q2",
+    speaker: "Noah: \"Imagine sleeping in a tent next to horses and green fields.\" — Maya: \"Cool, you want to ___!\"",
+    chunks: ["I'd like to", "go camping on", "a farm."],
+    answer: "I'd like to go camping on a farm."
+  },
+  {
+    id: "q3",
+    speaker: "Chloe: \"I want to wear a mask and watch colourful fish under the waves.\" — Sam: \"You'd like to ___!\"",
+    chunks: ["I'd like to", "go snorkelling in", "the sea with", "fish."],
+    answer: "I'd like to go snorkelling in the sea with fish."
+  },
+  {
+    id: "q4",
+    speaker: "Liam: \"Walking all day among tall pine trees sounds amazing.\" — Zara: \"Definitely! You'd like to ___.\"",
+    chunks: ["I'd like to", "go hiking in", "the forest."],
+    answer: "I'd like to go hiking in the forest."
+  },
+  {
+    id: "q5",
+    speaker: "Eva: \"Let's sail across the bay and spot sea birds from the deck.\" — Lucas: \"Yes! I'd like to ___.\"",
+    chunks: ["I'd like to", "go on a", "boat trip in", "the sea."],
+    answer: "I'd like to go on a boat trip in the sea."
+  },
+  {
+    id: "q6",
+    speaker: "Lucas: \"We're right next to an old art gallery.\" — Eva: \"A good idea is to go on a ___.\"",
+    chunks: ["A good idea", "is to go on", "a guided tour", "of a museum."],
+    answer: "A good idea is to go on a guided tour of a museum."
+  },
+  {
+    id: "q7",
+    speaker: "Zara: \"What should we do after sunset in Rome?\" — Liam: \"Let's ___ and see the lights.\"",
+    chunks: ["Let's explore the", "city in the", "evening and see", "the lights."],
+    answer: "Let's explore the city in the evening and see the lights."
+  },
+  {
+    id: "q8",
+    speaker: "Sam: \"It's 32 degrees and sunny today!\" — Chloe: \"Why don't you ___?\"",
+    chunks: ["Why don't you", "go on a trip", "to the beach?"],
+    answer: "Why don't you go on a trip to the beach?"
+  },
+  {
+    id: "q9",
+    speaker: "Maya: \"We have an hour before dinner.\" — Noah: \"It's nice to ___ near your hotel.\"",
+    chunks: ["It's nice to", "explore the area", "near your hotel."],
+    answer: "It's nice to explore the area near your hotel."
+  },
+  {
+    id: "q10",
+    speaker: "Leo: \"Any tips for our trip to Lisbon?\" — Maya: \"Don't forget to ___ because it is often delicious.\"",
+    chunks: ["Don't forget to", "try the local", "food because it", "is often delicious."],
+    answer: "Don't forget to try the local food because it is often delicious."
+  }
+];
+
+let currentIdx = 0;
+let score = 0;
+let hadMistakeOnCurrent = false;
+let chosen = [];
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderQuestion() {
+  hadMistakeOnCurrent = false;
+  chosen = [];
+  const q = questions[currentIdx];
+
+  document.getElementById('step-label').innerText =
+    'Question ' + (currentIdx + 1) + ' of ' + questions.length + ' · Put the 3-word chunks in order';
+  document.getElementById('dialogue-prompt').innerText = q.speaker;
+  document.getElementById('feedback-line').innerText = '';
+
+  renderSlotsAndBank();
+}
+
+function renderSlotsAndBank() {
+  const q = questions[currentIdx];
+  const slotEl = document.getElementById('answer-slot');
+  const bankEl = document.getElementById('bank');
+
+  slotEl.innerHTML = '';
+  bankEl.innerHTML = '';
+
+  // Chosen chunks in answer slot
+  chosen.forEach(function(w, idx) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'phrase-chip selected-chip';
+    chip.innerText = w;
+    chip.onclick = function() {
+      chosen.splice(idx, 1);
+      renderSlotsAndBank();
+    };
+    slotEl.appendChild(chip);
+  });
+
+  // Remaining chunks in bank
+  const usedCounts = {};
+  chosen.forEach(function(w) { usedCounts[w] = (usedCounts[w] || 0) + 1; });
+
+  const tempCounts = {};
+  const remaining = [];
+  q.chunks.forEach(function(w) {
+    tempCounts[w] = (tempCounts[w] || 0) + 1;
+    if (tempCounts[w] > (usedCounts[w] || 0)) {
+      remaining.push(w);
+    }
+  });
+
+  shuffle(remaining).forEach(function(w) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'phrase-chip';
+    chip.innerText = w;
+    chip.onclick = function() {
+      chosen.push(w);
+      renderSlotsAndBank();
+    };
+    bankEl.appendChild(chip);
+  });
+
+  document.getElementById('checkBtn').disabled = chosen.length === 0;
+}
+
+document.getElementById('clearBtn').addEventListener('click', function() {
+  chosen = [];
+  renderSlotsAndBank();
+  document.getElementById('feedback-line').innerText = '';
+});
+
+document.getElementById('checkBtn').addEventListener('click', function() {
+  const q = questions[currentIdx];
+  const fb = document.getElementById('feedback-line');
+  const built = chosen.join(' ');
+
+  if (built === q.answer) {
+    fb.style.color = '#16a34a';
+    fb.innerText = 'Spot on! ' + q.answer;
+
+    if (!hadMistakeOnCurrent) {
+      score++;
+      document.getElementById('pts').innerText = score * 10;
+    }
+
+    document.getElementById('checkBtn').disabled = true;
+    document.getElementById('clearBtn').disabled = true;
+
+    setTimeout(function() {
+      document.getElementById('clearBtn').disabled = false;
+      currentIdx++;
+      if (currentIdx < questions.length) {
+        renderQuestion();
+      } else {
+        done();
+      }
+    }, 1150);
+  } else {
+    hadMistakeOnCurrent = true;
+    userMistakes.push(q.id + ': ' + built);
+    fb.style.color = '#dc2626';
+    fb.innerText = 'Not quite — check the chunk order and try again!';
+  }
+});
+
+function done() {
+  document.getElementById('step-label').innerText = 'All ' + questions.length + ' dialogues completed!';
+  document.getElementById('dialogue-prompt').style.display = 'none';
+  document.getElementById('answer-slot').style.display = 'none';
+  document.getElementById('bank').style.display = 'none';
+  document.querySelector('.controls').style.display = 'none';
+  document.getElementById('feedback-line').innerText = '';
+
+  const notesHtml = questions.slice(0, 4).map(function(q) {
+    return '• <b>' + q.answer + '</b>';
+  }).join('<br>');
+
+  document.getElementById('end').innerHTML =
+    '<h2>DIALOGUE COMPLETE!</h2>' +
+    '<p>First-attempt score: <b>' + score + ' / ' + questions.length + '</b></p>' +
+    '<div class="notebook-box">Write in your notebook:<br>' + notesHtml + '</div>' +
+    '<div id="send-status" style="margin:10px 0;font-weight:bold">Sending results...</div>' +
+    '<button type="button" class="restart-btn" onclick="restartQuiz()">PLAY AGAIN</button>';
+
+  sendResultsToGoogle();
+}
+
+function sendResultsToGoogle() {
+  const p = new URLSearchParams({
+    name: TEST_NAME,
+    score: String(score),
+    total: String(questions.length),
+    mistakes: userMistakes.join(', ')
+  });
+
+  const statusEl = document.getElementById('send-status');
+  if (statusEl) statusEl.innerHTML = 'Sending results...';
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+    },
+    body: p.toString()
+  }).then(function() {
+    if (statusEl) statusEl.innerHTML = 'Results request sent';
+  }).catch(function() {
+    if (statusEl) statusEl.innerHTML = 'Could not send results request';
+  });
+}
+
+function restartQuiz() {
+  currentIdx = 0;
+  score = 0;
+  userMistakes = [];
+  document.getElementById('pts').innerText = '0';
+  document.getElementById('dialogue-prompt').style.display = 'block';
+  document.getElementById('answer-slot').style.display = 'flex';
+  document.getElementById('bank').style.display = 'flex';
+  document.querySelector('.controls').style.display = 'flex';
+  document.getElementById('end').innerHTML = '';
+  document.getElementById('clearBtn').disabled = false;
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
