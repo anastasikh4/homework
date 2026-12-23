@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Art Museum Phrases · Fill in the Blank</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #eef6ff;
+      --bg2: #f7f0ff;
+      --bg3: #fff7e8;
+      --card: #ffffff;
+      --ink: #172033;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --green: #58cc02;
+      --green-dark: #46a302;
+      --green-soft: #dcffc4;
+      --red: #ff4b4b;
+      --red-dark: #d33131;
+      --red-soft: #ffe1e2;
+      --blue: #1cb0f6;
+      --blue-dark: #0d8ecf;
+      --blue-soft: #ddf4ff;
+      --purple: #8b5cf6;
+      --purple-dark: #6d28d9;
+      --purple-soft: #f1e8ff;
+      --orange: #ff9f1c;
+      --orange-dark: #d97706;
+      --orange-soft: #fff0d6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(139, 92, 246, 0.18), transparent 35%),
+        radial-gradient(circle at 90% 10%, rgba(28, 176, 246, 0.18), transparent 35%),
+        radial-gradient(circle at 50% 100%, rgba(255, 159, 28, 0.14), transparent 40%),
+        linear-gradient(160deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    /* Floating decorative blobs */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(2px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+      animation: floatBlob 9s ease-in-out infinite alternate;
+    }
+
+    body::before {
+      width: 150px;
+      height: 150px;
+      top: -50px;
+      right: -40px;
+      background: radial-gradient(circle at 30% 30%, #c4b5fd, #8b5cf6);
+    }
+
+    body::after {
+      width: 120px;
+      height: 120px;
+      bottom: -35px;
+      left: -30px;
+      background: radial-gradient(circle at 30% 30%, #7dd3fc, #1cb0f6);
+      animation-delay: 2s;
+    }
+
+    @keyframes floatBlob {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(18px) scale(1.08); }
+    }
+
+    .app {
+      width: 100%;
+      max-width: 560px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 16px 26px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* TOP BAR */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand-chip {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #5b21b6;
+      background: #ede9fe;
+      border: 2px solid #c4b5fd;
+      border-radius: 999px;
+      padding: 5px 10px;
+      white-space: nowrap;
+      box-shadow: 0 3px 0 #c4b5fd;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      position: relative;
+    }
+
+    .progress-track {
+      height: 18px;
+      background: #ffffff;
+      border: 2.5px solid #dbe4f0;
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: 0 3px 0 #dbe4f0;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #58cc02, #8be52b);
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 6px;
+      right: 6px;
+      height: 4px;
+      background: rgba(255,255,255,0.45);
+      border-radius: 99px;
+    }
+
+    .progress-bubble {
+      position: absolute;
+      top: -9px;
+      right: 0;
+      transform: translateX(35%);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 2px 6px;
+      color: #475569;
+      box-shadow: 0 2px 0 #cbd5e1;
+      display: none;
+    }
+
+    .counter-pill {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #0369a1;
+      background: #e0f2fe;
+      border: 2px solid #7dd3fc;
+      padding: 5px 11px;
+      border-radius: 999px;
+      box-shadow: 0 3px 0 #7dd3fc;
+      white-space: nowrap;
+    }
+
+    /* QUESTION CARD */
+    .question-card {
+      background: var(--card);
+      border: 2.5px solid #dbe4f0;
+      border-bottom: 7px solid #dbe4f0;
+      border-radius: 28px;
+      padding: 22px 20px 24px;
+      box-shadow: 0 10px 0 rgba(148, 163, 184, 0.18);
+      margin-bottom: 18px;
+      transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+      animation: cardEnter 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .question-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 8px;
+      background: linear-gradient(90deg, #8b5cf6, #1cb0f6, #58cc02, #ff9f1c);
+      opacity: 0.9;
+    }
+
+    @keyframes cardEnter {
+      0% { transform: translateY(12px) scale(0.98); opacity: 0.6; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .question-card.flash-green {
+      animation: flashGreen 0.55s ease;
+    }
+
+    .question-card.flash-red {
+      animation: flashRed 0.55s ease, shakeCard 0.45s ease;
+    }
+
+    @keyframes flashGreen {
+      0% { background: #ffffff; }
+      30% { background: #edffdf; border-color: #86efac; }
+      100% { background: #ffffff; }
+    }
+
+    @keyframes flashRed {
+      0% { background: #ffffff; }
+      30% { background: #ffe9ea; border-color: #fca5a5; }
+      100% { background: #ffffff; }
+    }
+
+    @keyframes shakeCard {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-9px); }
+      40% { transform: translateX(9px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .topic-badge {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #6d28d9;
+      background: var(--purple-soft);
+      border: 2px solid #d8b4fe;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 0 #d8b4fe;
+    }
+
+    .prompt-label {
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    .ru-hint {
+      font-size: 17px;
+      font-weight: 800;
+      color: #1e3a8a;
+      background: linear-gradient(180deg, #eef7ff, #ddf1ff);
+      border: 2px solid #bae6fd;
+      border-left: 6px solid #38bdf8;
+      padding: 10px 14px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      line-height: 1.45;
+      box-shadow: 0 3px 0 #bae6fd;
+    }
+
+    .sentence {
+      font-family: 'Nunito', sans-serif;
+      font-size: 23px;
+      font-weight: 900;
+      line-height: 1.5;
+      color: #0f172a;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 100px;
+      text-align: center;
+      color: #2563eb;
+      border-bottom: 4px dashed #60a5fa;
+      padding: 0 8px 2px;
+      margin: 0 2px;
+      font-weight: 900;
+      background: #eff6ff;
+      border-radius: 10px 10px 4px 4px;
+      transition: all 0.25s ease;
+    }
+
+    .blank-slot.revealed {
+      color: var(--green-dark);
+      border-bottom: 4px solid var(--green);
+      background: var(--green-soft);
+    }
+
+    .blank-slot.wrong-reveal {
+      color: #991b1b;
+      border-bottom: 4px solid var(--red);
+      background: var(--red-soft);
+    }
+
+    /* OPTIONS */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .option-btn {
+      appearance: none;
+      border: 2.5px solid #dbe4f0;
+      border-bottom: 7px solid #cbd5e1;
+      background: #ffffff;
+      color: #172033;
+      font-family: 'Nunito', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      padding: 14px 12px;
+      border-radius: 18px;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+      touch-action: manipulation;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      text-align: left;
+      min-height: 68px;
+      line-height: 1.2;
+      box-shadow: 0 3px 0 rgba(148, 163, 184, 0.18);
+    }
+
+    .option-btn .key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: #f1f5f9;
+      border: 2px solid #e2e8f0;
+      color: #475569;
+    }
+
+    .option-btn:nth-child(1) .key { background: #e0f2fe; border-color: #7dd3fc; color: #0369a1; }
+    .option-btn:nth-child(2) .key { background: #f3e8ff; border-color: #d8b4fe; color: #6d28d9; }
+    .option-btn:nth-child(3) .key { background: #fff0d6; border-color: #fcd34d; color: #b45309; }
+    .option-btn:nth-child(4) .key { background: #dcfce7; border-color: #86efac; color: #15803d; }
+
+    .option-btn:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #93c5fd;
+      transform: translateY(-2px);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(4px);
+      border-bottom-width: 3px;
+      box-shadow: none;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.95;
+    }
+
+    .option-btn.correct {
+      background: var(--green-soft);
+      border-color: #86efac;
+      border-bottom-color: var(--green);
+      color: var(--green-dark);
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--green);
+    }
+
+    .option-btn.wrong {
+      background: var(--red-soft);
+      border-color: #fca5a5;
+      border-bottom-color: var(--red);
+      color: #b91c1c;
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--red);
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.42;
+    }
+
+    /* FEEDBACK */
+    .feedback-area {
+      margin-top: auto;
+      padding-top: 16px;
+      min-height: 86px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .feedback-banner {
+      border-radius: 18px;
+      padding: 14px 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transform: translateY(30px);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.22s ease;
+      pointer-events: none;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.08);
+    }
+
+    .feedback-banner.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .feedback-banner.ok {
+      background: var(--green-soft);
+      border: 2.5px solid #86efac;
+      border-bottom: 5px solid var(--green);
+      color: #2b6e00;
+    }
+
+    .feedback-banner.bad {
+      background: var(--red-soft);
+      border: 2.5px solid #fca5a5;
+      border-bottom: 5px solid var(--red);
+      color: #991b1b;
+      font-size: 15.5px;
+    }
+
+    .feedback-sub {
+      font-family: 'Nunito', sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      opacity: 0.9;
+      white-space: nowrap;
+    }
+
+    /* RESULT SCREEN */
+    .result-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      flex: 1;
+      padding: 20px 10px;
+      animation: popIn 0.4s ease;
+      position: relative;
+    }
+
+    .result-screen.active {
+      display: flex;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .trophy {
+      font-size: 78px;
+      margin-bottom: 8px;
+      animation: bounceTrophy 1.2s infinite ease-in-out;
+      filter: drop-shadow(0 6px 0 rgba(0,0,0,0.08));
+    }
+
+    @keyframes bounceTrophy {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .score-ring {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 6px solid #e2e8f0;
+      border-bottom-color: var(--green);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 0 #e2e8f0;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .score-ring::after {
+      content: "🎨";
+      position: absolute;
+      top: -16px;
+      right: -10px;
+      font-size: 30px;
+      transform: rotate(15deg);
+    }
+
+    .score-big {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 44px;
+      font-weight: 700;
+      color: var(--green-dark);
+      line-height: 1;
+    }
+
+    .score-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-top: 4px;
+      letter-spacing: 0.8px;
+    }
+
+    .result-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin: 0 0 8px;
+    }
+
+    .result-sub {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 28px;
+      max-width: 340px;
+      line-height: 1.45;
+    }
+
+    .retry-btn {
+      appearance: none;
+      width: 100%;
+      max-width: 320px;
+      background: var(--green);
+      color: #ffffff;
+      border: none;
+      border-bottom: 7px solid var(--green-dark);
+      border-radius: 18px;
+      padding: 16px 24px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.08);
+      transition: transform 0.1s ease;
+      touch-action: manipulation;
+    }
+
+    .retry-btn:active {
+      transform: translateY(4px);
+      border-bottom-width: 3px;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 420px) {
+      .sentence {
+        font-size: 20px;
+      }
+
+      .blank-slot {
+        min-width: 80px;
+      }
+
+      .option-btn {
+        font-size: 16px;
+        min-height: 62px;
+        padding: 12px 10px;
+      }
+
+      .option-btn .key {
+        width: 28px;
+        height: 28px;
+        font-size: 13px;
+      }
+
+      .brand-chip {
+        display: none;
+      }
+    }
+
+    @media (max-width: 340px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <!-- TOP PROGRESS -->
+    <div class="top-bar" id="topBar">
+      <div class="brand-chip">🎨 Art Quiz</div>
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+      <div class="counter-pill" id="counterPill">1 / 10</div>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quizScreen" style="display:flex; flex-direction:column; flex:1;">
+      <div class="question-card" id="questionCard">
+        <span class="topic-badge">🖼️ Art Museum · Phrases</span>
+        <div class="prompt-label">Translate into English:</div>
+        <div class="ru-hint" id="ruHint"></div>
+        <div class="sentence" id="sentence"></div>
+      </div>
+
+      <div class="options-grid" id="optionsGrid"></div>
+
+      <div class="feedback-area">
+        <div class="feedback-banner" id="feedbackBanner">
+          <span id="feedbackText"></span>
+          <span class="feedback-sub" id="feedbackSub"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div class="result-screen" id="resultScreen">
+      <div class="trophy">🏆</div>
+      <div class="score-ring">
+        <div class="score-big" id="finalScore">10/10</div>
+        <div class="score-label">SCORE</div>
+      </div>
+      <h2 class="result-title" id="resultTitle">You are an Art Master!</h2>
+      <p class="result-sub" id="resultSub">You know all the museum phrases by heart.</p>
+      <button class="retry-btn" id="retryBtn">Restart 🔄</button>
+    </div>
+  </div>
+
+  <script>
+    const PHRASES = [
+      {
+        ru: "Я никогда не видел такой огромный художественный музей!",
+        en: "I’ve never seen such a huge art museum!",
+        blank: "huge"
+      },
+      {
+        ru: "Не по этикету говорить так громко.",
+        en: "It’s not proper etiquette to speak that loudly.",
+        blank: "etiquette"
+      },
+      {
+        ru: "На какие произведения искусства ты сейчас смотришь?",
+        en: "Which art pieces are you looking at now?",
+        blank: "pieces"
+      },
+      {
+        ru: "Я всегда хотел увидеть это.",
+        en: "I’ve always wanted to see this.",
+        blank: "wanted"
+      },
+      {
+        ru: "Я не могу оторвать глаз от её глаз.",
+        en: "I cannot take my eyes off her eyes.",
+        blank: "take"
+      },
+      {
+        ru: "Нам нельзя фотографировать в этом музее.",
+        en: "We can’t take pictures in this museum.",
+        blank: "pictures"
+      },
+      {
+        ru: "Эта картина немного жутковатая.",
+        en: "This painting is a little bit freaky.",
+        blank: "freaky"
+      },
+      {
+        ru: "Вот что делает абстрактную картину такой привлекательной.",
+        en: "That’s what makes an abstract painting so attractive.",
+        blank: "abstract"
+      },
+      {
+        ru: "Кажется, будто художник очень любит звёзды и луну.",
+        en: "This painting seems like the painter loves the stars and the moon a lot.",
+        blank: "painter"
+      },
+      {
+        ru: "Я просто увидел её название здесь внизу.",
+        en: "I just saw its title at the bottom here.",
+        blank: "title"
+      }
+    ];
+
+    const ALL_ANSWERS = PHRASES.map(p => p.blank);
+
+    let quiz = [];
+    let currentIndex = 0;
+    let score = 0;
+    let locked = false;
+    let advanceTimer = null;
+
+    const progressFill = document.getElementById("progressFill");
+    const counterPill = document.getElementById("counterPill");
+    const questionCard = document.getElementById("questionCard");
+    const ruHint = document.getElementById("ruHint");
+    const sentenceEl = document.getElementById("sentence");
+    const optionsGrid = document.getElementById("optionsGrid");
+    const feedbackBanner = document.getElementById("feedbackBanner");
+    const feedbackText = document.getElementById("feedbackText");
+    const feedbackSub = document.getElementById("feedbackSub");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+    const finalScore = document.getElementById("finalScore");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultSub = document.getElementById("resultSub");
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildQuiz() {
+      quiz = shuffle(PHRASES).map(item => {
+        const distractors = shuffle(
+          ALL_ANSWERS.filter(w => w !== item.blank)
+        ).slice(0, 3);
+
+        const options = shuffle([item.blank, ...distractors]);
+        return { ...item, options };
+      });
+
+      currentIndex = 0;
+      score = 0;
+      locked = false;
+      clearTimeout(advanceTimer);
+    }
+
+    function makeSentenceHTML(item) {
+      const idx = item.en.indexOf(item.blank);
+      if (idx === -1) return item.en;
+
+      const before = item.en.slice(0, idx);
+      const after = item.en.slice(idx + item.blank.length);
+
+      return before + '<span class="blank-slot" id="blankSlot">_____</span>' + after;
+    }
+
+    function renderQuestion() {
+      locked = false;
+      const item = quiz[currentIndex];
+
+      counterPill.textContent = `${currentIndex + 1} / ${quiz.length}`;
+      progressFill.style.width = `${(currentIndex / quiz.length) * 100}%`;
+
+      ruHint.textContent = item.ru;
+      sentenceEl.innerHTML = makeSentenceHTML(item);
+
+      questionCard.style.animation = "none";
+      void questionCard.offsetWidth;
+      questionCard.style.animation = "";
+
+      questionCard.classList.remove("flash-green", "flash-red");
+      feedbackBanner.classList.remove("show", "ok", "bad");
+      feedbackText.textContent = "";
+      feedbackSub.textContent = "";
+
+      optionsGrid.innerHTML = "";
+
+      const letters = ["A", "B", "C", "D"];
+
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.dataset.word = opt;
+
+        const key = document.createElement("span");
+        key.className = "key";
+        key.textContent = letters[i];
+
+        const label = document.createElement("span");
+        label.textContent = opt;
+
+        btn.appendChild(key);
+        btn.appendChild(label);
+        btn.addEventListener("click", () => handleAnswer(opt, btn));
+
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    function vibrateWrong() {
+      if ("vibrate" in navigator) {
+        try {
+          navigator.vibrate([110, 55, 110]);
+        } catch (e) {}
+      }
+    }
+
+    function handleAnswer(chosen, clickedBtn) {
+      if (locked) return;
+      locked = true;
+
+      const item = quiz[currentIndex];
+      const isCorrect = chosen.toLowerCase() === item.blank.toLowerCase();
+      const allBtns = Array.from(optionsGrid.querySelectorAll(".option-btn"));
+      const blankSlot = document.getElementById("blankSlot");
+
+      allBtns.forEach(b => (b.disabled = true));
+
+      if (isCorrect) {
+        score++;
+        clickedBtn.classList.add("correct");
+
+        allBtns.forEach(b => {
+          if (b !== clickedBtn) b.classList.add("dimmed");
+        });
+
+        blankSlot.textContent = item.blank;
+        blankSlot.classList.add("revealed");
+
+        questionCard.classList.add("flash-green");
+
+        feedbackBanner.classList.add("show", "ok");
+        feedbackText.textContent = "Correct! Nice work.";
+        feedbackSub.textContent = "+1 point";
+
+        advanceTimer = setTimeout(nextQuestion, 1150);
+      } else {
+        clickedBtn.classList.add("wrong");
+        vibrateWrong();
+
+        allBtns.forEach(b => {
+          if (b.dataset.word.toLowerCase() === item.blank.toLowerCase()) {
+            b.classList.add("correct");
+          } else if (b !== clickedBtn) {
+            b.classList.add("dimmed");
+          }
+        });
+
+        blankSlot.textContent = item.blank;
+        blankSlot.classList.add("wrong-reveal");
+
+        questionCard.classList.add("flash-red");
+
+        feedbackBanner.classList.add("show", "bad");
+        feedbackText.textContent = `Correct answer: ${item.blank}`;
+        feedbackSub.textContent = "Check the sentence";
+
+        advanceTimer = setTimeout(nextQuestion, 1950);
+      }
+    }
+
+    function nextQuestion() {
+      clearTimeout(advanceTimer);
+
+      if (currentIndex < quiz.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      progressFill.style.width = "100%";
+      counterPill.textContent = `${quiz.length} / ${quiz.length}`;
+
+      quizScreen.style.display = "none";
+      resultScreen.classList.add("active");
+
+      finalScore.textContent = `${score}/${quiz.length}`;
+
+      const pct = Math.round((score / quiz.length) * 100);
+
+      if (pct === 100) {
+        resultTitle.textContent = "Perfect! 🎉";
+        resultSub.textContent = "You mastered all 10 art museum phrases without a mistake.";
+      } else if (pct >= 70) {
+        resultTitle.textContent = "Great job! 🌟";
+        resultSub.textContent = "You have a strong grasp of museum vocabulary.";
+      } else if (pct >= 40) {
+        resultTitle.textContent = "Good effort! 💪";
+        resultSub.textContent = "Review the tricky art words and try again.";
+      } else {
+        resultTitle.textContent = "Keep practising! 📚";
+        resultSub.textContent = "Try the quiz again — repetition helps lock in new phrases.";
+      }
+    }
+
+    function startQuiz() {
+      clearTimeout(advanceTimer);
+      buildQuiz();
+      resultScreen.classList.remove("active");
+      quizScreen.style.display = "flex";
+      renderQuestion();
+    }
+
+    document.getElementById("retryBtn").addEventListener("click", startQuiz);
+
+    startQuiz();
+  </script>
+</body>
+</html>

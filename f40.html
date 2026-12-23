@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food &amp; Meals Dialogue Quest</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #065f46 0%, #059669 50%, #10b981 100%);
+  color: #ffffff;
+  text-align: center;
+  padding: 20px;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.card {
+  background: #ffffff;
+  color: #111827;
+  border-radius: 24px;
+  padding: 28px 24px;
+  max-width: 600px;
+  width: 100%;
+  margin: 16px auto;
+  box-shadow: 0 18px 40px rgba(6, 78, 59, 0.35);
+  animation: fadeUp 0.35s ease-out;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.badge {
+  display: inline-block;
+  background: #d1fae5;
+  color: #065f46;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+h1 {
+  margin: 4px 0 6px;
+  font-size: 1.75rem;
+  color: #064e3b;
+}
+#sub {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+  color: #047857;
+}
+.clue-box {
+  background: #f0fdf4;
+  border: 2px solid #a7f3d0;
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: #1f2937;
+  text-align: left;
+}
+#opts-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+button {
+  padding: 12px 18px;
+  border-radius: 12px;
+  border: 2px solid #10b981;
+  background: #ecfdf5;
+  color: #065f46;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 15px;
+  font-family: inherit;
+  margin: 4px;
+  transition: transform 0.12s ease, background 0.15s ease;
+  box-shadow: 0 3px 0 #059669;
+}
+button:hover:not(:disabled) {
+  background: #d1fae5;
+  transform: translateY(-2px);
+}
+button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #059669;
+}
+button:disabled {
+  cursor: default;
+}
+.ok {
+  background: #bbf7d0 !important;
+  border-color: #16a34a !important;
+  color: #14532d !important;
+  box-shadow: 0 3px 0 #15803d !important;
+}
+.bad {
+  background: #fecaca !important;
+  border-color: #dc2626 !important;
+  color: #7f1d1d !important;
+  box-shadow: 0 3px 0 #b91c1c !important;
+}
+#fb {
+  min-height: 24px;
+  margin-top: 12px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+#res {
+  margin-top: 14px;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="badge">Good Food · Vocabulary &amp; Dialogue</div>
+  <h1>Food &amp; Meals Quest!</h1>
+  <h3 id="sub">Stage 1 - Match the Food Product!</h3>
+  <div id="area"></div>
+  <div id="res"></div>
+</div>
+
+<script>
+const TEST_NAME = "Good Food & Meals Dialogue Quest (9 Questions)";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+
+let userMistakes = [];
+let score = 0;
+
+const stage1Items = [
+  {
+    id: "s1_1",
+    clue: "This is a baked food. You use it to make toast and sandwiches.",
+    options: [
+      { label: "bread", ok: true },
+      { label: "yoghurt", ok: false },
+      { label: "orange juice", ok: false },
+      { label: "fish", ok: false }
+    ]
+  },
+  {
+    id: "s1_2",
+    clue: "These are vegetables that grow under the ground. You can boil them or make chips.",
+    options: [
+      { label: "potatoes", ok: true },
+      { label: "cereal", ok: false },
+      { label: "cheese", ok: false },
+      { label: "chicken", ok: false }
+    ]
+  },
+  {
+    id: "s1_3",
+    clue: "This is a cold dish with green leaves, cucumber and tomatoes.",
+    options: [
+      { label: "salad", ok: true },
+      { label: "bread", ok: false },
+      { label: "chicken", ok: false },
+      { label: "cereal", ok: false }
+    ]
+  },
+  {
+    id: "s1_4",
+    clue: "This is a creamy dairy food. It is nice with banana or berries.",
+    options: [
+      { label: "yoghurt", ok: true },
+      { label: "potatoes", ok: false },
+      { label: "fish", ok: false },
+      { label: "salad", ok: false }
+    ]
+  }
+];
+
+const stage2Items = [
+  {
+    id: "s2_1",
+    prompt: "Maya: We have fresh rolls and ham. Let's make a ham ___ for lunch!",
+    options: [
+      { w: "sandwich", ok: true },
+      { w: "cereal", ok: false },
+      { w: "yoghurt", ok: false }
+    ]
+  },
+  {
+    id: "s2_2",
+    prompt: "Noah: Are there long ___ for the hot dogs? — Chloe: Yes, next to the buns.",
+    options: [
+      { w: "sausages", ok: true },
+      { w: "biscuits", ok: false },
+      { w: "potatoes", ok: false }
+    ]
+  },
+  {
+    id: "s2_3",
+    prompt: "Zoe: Do you want orange ___ or cold ___ with lunch? — Sam: Just water, thanks!",
+    options: [
+      { w: "juice / water", ok: true },
+      { w: "bread / cheese", ok: false },
+      { w: "salad / tuna", ok: false }
+    ]
+  },
+  {
+    id: "s2_4",
+    prompt: "Eva: I want to try those sweet ___ with strawberry jam! — Leo: Here, take one!",
+    options: [
+      { w: "biscuits", ok: true },
+      { w: "sausages", ok: false },
+      { w: "tomatoes", ok: false }
+    ]
+  },
+  {
+    id: "s2_5",
+    prompt: "Ben: I eat ___ at 7:30 before school. I also pack a pear because I love ___.",
+    options: [
+      { w: "breakfast / fruit", ok: true },
+      { w: "dinner / meat", ok: false },
+      { w: "lunch / fish", ok: false }
+    ]
+  }
+];
+
+const total = stage1Items.length + stage2Items.length; // 4 + 5 = 9
+let s1Idx = 0;
+let s2Idx = 0;
+let hadError = false;
+let locked = false;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startStage1() {
+  locked = false;
+  hadError = false;
+  const item = stage1Items[s1Idx];
+
+  document.getElementById('sub').innerText =
+    'Stage 1 (' + (s1Idx + 1) + '/' + stage1Items.length + ') - Match the Food Product!';
+
+  var area = document.getElementById('area');
+  area.innerHTML =
+    '<div class="clue-box">' + item.clue + '</div>' +
+    '<div id="opts-wrap"></div>' +
+    '<div id="fb"></div>';
+
+  var wrap = document.getElementById('opts-wrap');
+  shuffle(item.options).forEach(function(it) {
+    var b = document.createElement('button');
+    b.innerText = it.label;
+    b.onclick = function() { pick(b, it.ok, item.id); };
+    wrap.appendChild(b);
+  });
+}
+
+function pick(btn, ok, itemId) {
+  if (locked) return;
+  var fb = document.getElementById('fb');
+  if (ok) {
+    locked = true;
+    btn.classList.add('ok');
+    document.querySelectorAll('#opts-wrap button').forEach(function(b) { b.disabled = true; });
+    if (!hadError) score++;
+    fb.style.color = '#16a34a';
+    fb.innerText = 'Spot on!';
+    setTimeout(function() {
+      s1Idx++;
+      if (s1Idx < stage1Items.length) startStage1();
+      else toDialogue();
+    }, 550);
+  } else {
+    hadError = true;
+    btn.classList.add('bad');
+    btn.disabled = true;
+    userMistakes.push(itemId + ': ' + btn.innerText);
+    fb.style.color = '#dc2626';
+    fb.innerText = 'Not quite — try another food product!';
+  }
+}
+
+function toDialogue() {
+  locked = false;
+  hadError = false;
+  const item = stage2Items[s2Idx];
+
+  document.getElementById('sub').innerText =
+    'Stage 2 (' + (s2Idx + 1) + '/' + stage2Items.length + ') - Complete the dialogue';
+
+  var area = document.getElementById('area');
+  area.innerHTML =
+    '<div class="clue-box">' + item.prompt + '</div>' +
+    '<div id="opts-wrap"></div>' +
+    '<div id="fb"></div>';
+
+  var wrap = document.getElementById('opts-wrap');
+  shuffle(item.options).forEach(function(it) {
+    var b = document.createElement('button');
+    b.innerText = it.w;
+    b.onclick = function() { ans(b, it.ok, item.id); };
+    wrap.appendChild(b);
+  });
+}
+
+function ans(btn, ok, itemId) {
+  if (locked) return;
+  var fb = document.getElementById('fb');
+  if (ok) {
+    locked = true;
+    btn.classList.add('ok');
+    document.querySelectorAll('#opts-wrap button').forEach(function(b) { b.disabled = true; });
+    if (!hadError) score++;
+    fb.style.color = '#16a34a';
+    fb.innerText = 'Great choice!';
+    setTimeout(function() {
+      s2Idx++;
+      if (s2Idx < stage2Items.length) toDialogue();
+      else finish();
+    }, 550);
+  } else {
+    hadError = true;
+    btn.classList.add('bad');
+    btn.disabled = true;
+    userMistakes.push(itemId + ': ' + btn.innerText);
+    fb.style.color = '#dc2626';
+    fb.innerText = 'Check the dialogue and try again!';
+  }
+}
+
+function finish() {
+  document.getElementById('sub').innerText = 'All stages complete!';
+  document.getElementById('area').innerHTML =
+    '<h2 style="color:#065f46;margin:10px 0">YAY! COMPLETE!</h2>' +
+    '<p style="font-size:1.15rem;font-weight:700">First-Attempt Score: ' + score + '/' + total + '</p>' +
+    '<button onclick="restartAll()">PLAY AGAIN</button>';
+  sendResultsToGoogle();
+}
+
+function restartAll() {
+  score = 0;
+  s1Idx = 0;
+  s2Idx = 0;
+  userMistakes = [];
+  document.getElementById('res').innerHTML = '';
+  startStage1();
+}
+
+function sendResultsToGoogle() {
+  var p = new URLSearchParams({
+    name: TEST_NAME,
+    score: String(score),
+    total: String(total),
+    mistakes: userMistakes.join(', '),
+    timestamp: new Date().toISOString()
+  });
+
+  var resEl = document.getElementById('res');
+  if (resEl) {
+    resEl.style.color = '#475569';
+    resEl.innerHTML = 'Sending results...';
+  }
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+    },
+    body: p.toString()
+  }).then(function() {
+    if (resEl) {
+      resEl.style.color = '#15803d';
+      resEl.innerHTML = 'Results request sent';
+    }
+  }).catch(function() {
+    if (resEl) {
+      resEl.style.color = '#dc2626';
+      resEl.innerHTML = 'Could not send results request';
+    }
+  });
+}
+
+startStage1();
+</script>
+</body>
+</html>

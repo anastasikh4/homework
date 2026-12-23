@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food &amp; Meals Hero</title>
+<style>
+:root {
+  --hero-blue: #2563eb;
+  --hero-purple: #7c3aed;
+  --hero-yellow: #facc15;
+  --comic-black: #1e293b;
+  --success: #16a34a;
+  --danger: #dc2626;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Arial Black', 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #3b82f6 0%, var(--hero-blue) 75%);
+  color: var(--comic-black);
+  margin: 0;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  user-select: none;
+}
+#academy-card {
+  background: #ffffff;
+  width: 96%;
+  max-width: 580px;
+  padding: 24px;
+  border: 6px solid var(--comic-black);
+  border-radius: 18px;
+  box-shadow: 10px 10px 0 var(--hero-purple);
+  animation: cardPop 0.35s ease-out;
+}
+@keyframes cardPop {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.header {
+  text-align: center;
+  border-bottom: 4px solid var(--comic-black);
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+}
+.lvl-badge {
+  background: var(--hero-purple);
+  color: #fff;
+  padding: 6px 16px;
+  display: inline-block;
+  transform: rotate(-2deg);
+  font-size: 0.9rem;
+  border: 3px solid var(--comic-black);
+  border-radius: 8px;
+}
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.card {
+  height: 102px;
+  cursor: pointer;
+  perspective: 1000px;
+  position: relative;
+}
+.card-inner {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.45s;
+  border: 3px solid var(--comic-black);
+  border-radius: 12px;
+}
+.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+.matched .card-inner {
+  border-color: var(--success);
+  box-shadow: 0 0 0 3px #bbf7d0;
+}
+.face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  padding: 6px;
+  text-align: center;
+}
+.front {
+  background: var(--comic-black);
+  color: var(--hero-yellow);
+  font-size: 1.5rem;
+}
+.back {
+  background: #fefce8;
+  transform: rotateY(180deg);
+  color: var(--comic-black);
+}
+.back span {
+  font-size: 0.85rem;
+  color: var(--hero-purple);
+  line-height: 1.15;
+}
+.back small {
+  font-size: 0.78rem;
+  margin-top: 4px;
+  color: #334155;
+  font-family: 'Segoe UI', sans-serif;
+  font-weight: 800;
+}
+.context-box {
+  background: #f8fafc;
+  border: 3px solid var(--comic-black);
+  border-radius: 14px;
+  padding: 15px 16px;
+  margin-bottom: 14px;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #0f172a;
+}
+.btn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.hero-btn {
+  background: var(--hero-yellow);
+  border: 3px solid var(--comic-black);
+  padding: 14px 12px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 900;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 #334155;
+  font-family: inherit;
+  transition: transform 0.1s ease, background 0.15s ease;
+  color: var(--comic-black);
+}
+.hero-btn:hover {
+  transform: translateY(-2px);
+}
+.hero-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #334155;
+}
+.hero-btn.wrong-btn {
+  background: #fecaca;
+  border-color: var(--danger);
+  color: #7f1d1d;
+}
+.hero-btn.right-btn {
+  background: #bbf7d0;
+  border-color: var(--success);
+  color: #14532d;
+}
+.tile-container {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+.tile {
+  background: var(--hero-purple);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1.3rem;
+  border: 3px solid var(--comic-black);
+  box-shadow: 0 4px 0 var(--comic-black);
+  transition: transform 0.1s ease;
+  letter-spacing: 1px;
+}
+.tile:hover {
+  transform: translateY(-2px);
+}
+.tile.used {
+  opacity: 0.35;
+  pointer-events: none;
+  transform: none;
+  box-shadow: none;
+}
+.answer-slot {
+  font-size: 1.85rem;
+  letter-spacing: 3px;
+  border-bottom: 5px dashed var(--hero-purple);
+  min-height: 46px;
+  margin-bottom: 14px;
+  color: var(--hero-purple);
+  text-align: center;
+  font-family: monospace;
+  font-weight: 900;
+}
+.hidden { display: none; }
+.progress-bar {
+  height: 13px;
+  background: #e2e8f0;
+  border: 3px solid var(--comic-black);
+  margin-top: 18px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+#fill {
+  height: 100%;
+  background: var(--success);
+  width: 0%;
+  transition: width 0.35s ease;
+}
+.fb-line {
+  min-height: 22px;
+  margin-top: 10px;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+</style>
+</head>
+<body>
+<div id="academy-card">
+  <div class="header"><div id="lvl-tag" class="lvl-badge">LEVEL 0: FOOD MEMORY</div></div>
+
+  <!-- STAGE 0: MEMORY -->
+  <div id="lvl0"><div id="memory-grid" class="memory-grid"></div></div>
+
+  <!-- STAGE 1: CONTEXT & DIALOGUE COMPLETION -->
+  <div id="lvl1" class="hidden" style="text-align:center">
+    <h3 id="l1-counter" style="margin-top:0">Question 1/6</h3>
+    <div id="l1-prompt" class="context-box"></div>
+    <div id="l1-options" class="btn-grid"></div>
+    <div id="l1-fb" class="fb-line"></div>
+  </div>
+
+  <!-- STAGE 2: SPELLING SCRAMBLE -->
+  <div id="lvl2" class="hidden" style="text-align:center">
+    <h3 id="l2-counter" style="margin-top:0">Spelling 1/3</h3>
+    <div id="l2-clue" class="context-box"></div>
+    <div id="answer-display" class="answer-slot"></div>
+    <div id="tile-box" class="tile-container"></div>
+    <button onclick="resetUnscramble()" style="background:none;border:none;text-decoration:underline;cursor:pointer;font-weight:bold;color:#475569">Clear tiles</button>
+    <div id="l2-fb" class="fb-line"></div>
+  </div>
+
+  <!-- WIN SCREEN -->
+  <div id="win" class="hidden" style="text-align:center">
+    <h2 style="color:var(--hero-purple);margin-bottom:8px">FOOD &amp; MEALS HERO!</h2>
+    <p id="final-score" style="font-family:'Segoe UI',sans-serif;font-weight:800;font-size:1.1rem"></p>
+    <div id="st" style="font-family:'Segoe UI',sans-serif;font-size:0.95rem;margin:8px 0">Sending results...</div>
+    <button class="hero-btn" onclick="location.reload()" style="width:100%;background:var(--hero-blue);color:#fff;margin-top:10px">NEW MISSION</button>
+  </div>
+
+  <div class="progress-bar"><div id="fill"></div></div>
+</div>
+
+<script>
+const TEST_NAME = "Food & Meals Hero: Dialogue & Vocabulary";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+
+let userMistakes = [];
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const memoryFoods = [
+  { w: "yoghurt", e: "🥄 DAIRY" },
+  { w: "sausages", e: "🌭 HOT DOGS" },
+  { w: "orange juice", e: "🧃 DRINK" }
+];
+
+const l1Questions = [
+  {
+    prompt: "Alex: «Are there any long ___ for the hot dogs?» — Mia: «Yes, right next to the bread rolls.»",
+    clue: "Are there any long sausages for the hot dogs?",
+    options: ["sausages", "biscuits", "potatoes", "yoghurt"],
+    answer: "sausages"
+  },
+  {
+    prompt: "Leo: «We've got fresh bread and sliced ham.» — Zoe: «Great, let's make a quick ham ___ for lunch!»",
+    clue: "Let's make a quick ham sandwich for lunch!",
+    options: ["sandwich", "cereal", "pasta", "salad"],
+    answer: "sandwich"
+  },
+  {
+    prompt: "Sam: «What do you usually have at 7:30 a.m. before school?» — Eva: «I always eat ___ at 7:30 a.m.»",
+    clue: "I always eat breakfast at 7:30 a.m.",
+    options: ["breakfast", "dinner", "tuna", "chicken"],
+    answer: "breakfast"
+  },
+  {
+    prompt: "Noah: «Do you eat ___ like apples and bananas?» — Chloe: «Yeah, I bring an apple to school every day.»",
+    clue: "Do you eat fruit like apples and bananas?",
+    options: ["fruit", "vegetables", "meat", "fish"],
+    answer: "fruit"
+  },
+  {
+    prompt: "Maya: «Why is your dad roasting ___ tonight?» — Liam: «Because it's our favourite meat for dinner!»",
+    clue: "Roast chicken is our favourite meat for dinner!",
+    options: ["chicken", "tuna", "cereal", "biscuit"],
+    answer: "chicken"
+  },
+  {
+    prompt: "Ben: «I'm making a fresh green ___ with tomatoes and cucumber.» — Kate: «Awesome, that looks super healthy!»",
+    clue: "I'm making a fresh green salad with tomatoes and cucumber.",
+    options: ["salad", "pasta", "yoghurt", "orange juice"],
+    answer: "salad"
+  }
+];
+
+// Spelling split into 2-letter chunks (plus final 1 or 2 letters if odd length)
+const l2Spelling = [
+  {
+    word: "BISCUIT",
+    chunks: ["BI", "SC", "UI", "T"],
+    clue: "A crunchy sweet snack you have with a cup of tea 🍪"
+  },
+  {
+    word: "CEREAL",
+    chunks: ["CE", "RE", "AL"],
+    clue: "Corn flakes you pour cold milk over in the morning 🥣"
+  },
+  {
+    word: "YOGHURT",
+    chunks: ["YO", "GH", "UR", "T"],
+    clue: "Creamy dairy food you can mix with sliced banana 🥄"
+  }
+];
+
+const TOTAL_SCORED = l1Questions.length + l2Spelling.length;
+let firstAttemptScore = 0;
+let itemHadError = false;
+
+let currentLvl = 0;
+let matches = 0;
+let flipped = [];
+let lockCards = false;
+let subStep = 0;
+let unscrambleAns = "";
+
+function sendResultsToGoogle() {
+  const p = new URLSearchParams({
+    name: TEST_NAME,
+    score: String(firstAttemptScore),
+    total: String(TOTAL_SCORED),
+    mistakes: userMistakes.join(', '),
+    timestamp: new Date().toISOString()
+  });
+
+  const statusEl = document.getElementById('st');
+  if (statusEl) {
+    statusEl.innerHTML = 'Sending results...';
+  }
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+    },
+    body: p.toString()
+  }).then(() => {
+    if (statusEl) {
+      statusEl.innerHTML =
+        '<span style="color:#16a34a;font-weight:bold">Results request sent</span>';
+    }
+  }).catch(() => {
+    if (statusEl) {
+      statusEl.innerHTML =
+        '<span style="color:#dc2626;font-weight:bold">Could not send results request</span>';
+    }
+  });
+}
+
+function loadL0() {
+  const grid = document.getElementById('memory-grid');
+  grid.innerHTML = '';
+  shuffle([...memoryFoods, ...memoryFoods]).forEach(c => {
+    const el = document.createElement('div');
+    el.className = 'card';
+    const inner = document.createElement('div');
+    inner.className = 'card-inner';
+    inner.innerHTML =
+      '<div class="face front">?</div>' +
+      '<div class="face back"><span>' + c.w + '</span><small>' + c.e + '</small></div>';
+    inner.onclick = () => flip(inner, c.w);
+    el.appendChild(inner);
+    grid.appendChild(el);
+  });
+}
+
+function flip(el, word) {
+  const card = el.parentElement;
+  if (lockCards || flipped.length >= 2 || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+  card.classList.add('flipped');
+  flipped.push({ el, word, card });
+
+  if (flipped.length === 2) {
+    if (flipped[0].word === flipped[1].word) {
+      flipped.forEach(f => f.card.classList.add('matched'));
+      matches++;
+      flipped = [];
+      if (matches === memoryFoods.length) setTimeout(nextLevel, 700);
+    } else {
+      lockCards = true;
+      setTimeout(() => {
+        flipped.forEach(f => f.card.classList.remove('flipped'));
+        flipped = [];
+        lockCards = false;
+      }, 700);
+    }
+  }
+}
+
+function loadL1() {
+  itemHadError = false;
+  const area = document.getElementById('l1-options');
+  const fb = document.getElementById('l1-fb');
+  area.innerHTML = '';
+  fb.innerText = '';
+  const cur = l1Questions[subStep];
+
+  document.getElementById('l1-counter').innerText = 'Question ' + (subStep + 1) + '/' + l1Questions.length;
+  document.getElementById('l1-prompt').innerText = cur.prompt;
+
+  shuffle(cur.options).forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'hero-btn';
+    b.innerText = opt;
+    b.onclick = () => {
+      if (opt === cur.answer) {
+        if (!itemHadError) firstAttemptScore++;
+        b.classList.add('right-btn');
+        fb.style.color = '#16a34a';
+        fb.innerText = 'Correct! ' + cur.clue;
+        setTimeout(() => {
+          subStep++;
+          if (subStep < l1Questions.length) loadL1();
+          else nextLevel();
+        }, 850);
+      } else {
+        itemHadError = true;
+        b.classList.add('wrong-btn');
+        b.disabled = true;
+        userMistakes.push('L1-Q' + (subStep + 1) + ': ' + opt);
+        fb.style.color = '#dc2626';
+        fb.innerText = 'Not quite — check the meal context and try again!';
+      }
+    };
+    area.appendChild(b);
+  });
+}
+
+function loadL2() {
+  itemHadError = false;
+  const cur = l2Spelling[subStep];
+  const target = cur.word;
+  unscrambleAns = "";
+
+  document.getElementById('l2-counter').innerText = 'Spelling ' + (subStep + 1) + '/' + l2Spelling.length;
+  document.getElementById('l2-clue').innerText = cur.clue;
+  document.getElementById('answer-display').innerText = '';
+  document.getElementById('l2-fb').innerText = '';
+
+  const box = document.getElementById('tile-box');
+  box.innerHTML = '';
+
+  shuffle(cur.chunks).forEach(chunk => {
+    const t = document.createElement('div');
+    t.className = 'tile';
+    t.innerText = chunk;
+    t.onclick = () => {
+      if (t.classList.contains('used')) return;
+      t.classList.add('used');
+      unscrambleAns += chunk;
+      document.getElementById('answer-display').innerText = unscrambleAns;
+
+      if (unscrambleAns === target) {
+        if (!itemHadError) firstAttemptScore++;
+        const fb = document.getElementById('l2-fb');
+        fb.style.color = '#16a34a';
+        fb.innerText = 'Spot on! ' + target;
+        setTimeout(() => {
+          subStep++;
+          if (subStep < l2Spelling.length) loadL2();
+          else nextLevel();
+        }, 700);
+      } else if (unscrambleAns.length >= target.length) {
+        itemHadError = true;
+        userMistakes.push('L2-' + target + ': ' + unscrambleAns);
+        const fb = document.getElementById('l2-fb');
+        fb.style.color = '#dc2626';
+        fb.innerText = 'Check the chunks and try again!';
+        setTimeout(resetUnscramble, 550);
+      }
+    };
+    box.appendChild(t);
+  });
+}
+
+function resetUnscramble() {
+  unscrambleAns = "";
+  document.getElementById('answer-display').innerText = "";
+  document.getElementById('l2-fb').innerText = "";
+  document.querySelectorAll('#tile-box .tile').forEach(t => t.classList.remove('used'));
+}
+
+function nextLevel() {
+  document.getElementById('lvl' + currentLvl).classList.add('hidden');
+  currentLvl++;
+  subStep = 0;
+  document.getElementById('fill').style.width = (currentLvl / 3 * 100) + "%";
+
+  if (currentLvl === 1) {
+    document.getElementById('lvl1').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = "LEVEL 1: MEAL DIALOGUES";
+    loadL1();
+  } else if (currentLvl === 2) {
+    document.getElementById('lvl2').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = "LEVEL 2: FOOD SPELLING";
+    loadL2();
+  } else {
+    document.getElementById('win').classList.remove('hidden');
+    document.getElementById('lvl-tag').innerText = "MISSION COMPLETE";
+    document.getElementById('final-score').innerText =
+      'First-attempt score: ' + firstAttemptScore + ' / ' + TOTAL_SCORED;
+    sendResultsToGoogle();
+  }
+}
+
+loadL0();
+</script>
+</body>
+</html>
