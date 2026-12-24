@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can &amp; Can't Talent Mission</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #f97316 0%, #fb923c 45%, #fbbf24 100%);
+  text-align: center;
+  padding: 20px;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.box {
+  background: #ffffff;
+  color: #1f2937;
+  border-radius: 28px;
+  padding: 28px 24px;
+  max-width: 560px;
+  width: 100%;
+  margin: 16px auto;
+  box-shadow: 0 14px 32px rgba(154, 52, 18, 0.25);
+  border: 4px solid #fed7aa;
+  animation: popIn 0.35s ease-out;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  color: #9a3412;
+  background: #ffedd5;
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 999px;
+}
+.badge-icon {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 18px;
+  background: #fff7ed;
+  border: 3px solid #fdba74;
+  color: #ea580c;
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  margin: 12px 0;
+}
+#q {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #1e293b;
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin: 8px 0 16px;
+}
+#opts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+button {
+  padding: 14px 18px;
+  margin: 0;
+  border-radius: 14px;
+  border: 3px solid #f97316;
+  background: #fff7ed;
+  color: #9a3412;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-family: inherit;
+  box-shadow: 0 4px 0 #ea580c;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+button:hover:not(:disabled) {
+  background: #ffedd5;
+  transform: translateY(-2px);
+}
+button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #ea580c;
+}
+button:disabled {
+  cursor: default;
+}
+.ok {
+  background: #bbf7d0 !important;
+  border-color: #16a34a !important;
+  color: #14532d !important;
+  box-shadow: 0 4px 0 #15803d !important;
+}
+.bad {
+  background: #fecaca !important;
+  border-color: #dc2626 !important;
+  color: #7f1d1d !important;
+  box-shadow: 0 4px 0 #b91c1c !important;
+}
+#out {
+  margin-top: 14px;
+  font-size: 1rem;
+  min-height: 24px;
+}
+</style>
+</head>
+<body>
+<div class="box">
+  <h3>Mission <span id="num">1</span> / <span id="tot"></span> | SCORE: <span id="sc">0</span></h3>
+  <div><div class="badge-icon" id="em"></div></div>
+  <p id="q"></p>
+  <div id="opts"></div>
+  <div id="out"></div>
+</div>
+
+<script>
+const TEST_NAME = "Can & Can't Word Order & Action Phrases";
+let userMistakes = [];
+let score = 0;
+let step = 0;
+let locked = false;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const qs = [
+  // Part 1: Put the Words in the Correct Order (fresh characters & contexts, same grammar target)
+  {
+    e: "🧩 WORD ORDER · QUESTION",
+    q: "Put the words in the correct order: draw / your brother / can ?",
+    o: [
+      "Can your brother draw?",
+      "Your brother can draw?",
+      "Can draw your brother?"
+    ],
+    r: "Can your brother draw?"
+  },
+  {
+    e: "🧩 WORD ORDER · NEGATIVE",
+    q: "Put the words in the correct order: ride / she / can't / a horse",
+    o: [
+      "She can't ride a horse.",
+      "She ride can't a horse.",
+      "Can't she ride a horse."
+    ],
+    r: "She can't ride a horse."
+  },
+  {
+    e: "🧩 WORD ORDER · POSITIVE",
+    q: "Put the words in the correct order: play / Leo / can / the guitar",
+    o: [
+      "Leo can play the guitar.",
+      "Leo play can the guitar.",
+      "Can Leo play the guitar."
+    ],
+    r: "Leo can play the guitar."
+  },
+  {
+    e: "🧩 WORD ORDER · QUESTION",
+    q: "Put the words in the correct order: swim / can / Tom ?",
+    o: [
+      "Can Tom swim?",
+      "Tom can swim?",
+      "Can swim Tom?"
+    ],
+    r: "Can Tom swim?"
+  },
+  {
+    e: "🧩 WORD ORDER · NEGATIVE",
+    q: "Put the words in the correct order: fly / we / can't",
+    o: [
+      "We can't fly.",
+      "We fly can't.",
+      "Can't we fly."
+    ],
+    r: "We can't fly."
+  },
+
+  // Part 2: Translate Word Combinations (RU → EN, fresh context prompts)
+  {
+    e: "🌍 TRANSLATE · RU → EN",
+    q: "Translate into English: «бегать быстро» 🐆",
+    o: ["run fast", "jump high", "ride a bike"],
+    r: "run fast"
+  },
+  {
+    e: "🌍 TRANSLATE · RU → EN",
+    q: "Translate into English: «прыгать высоко» 🐸",
+    o: ["jump high", "run fast", "play the piano"],
+    r: "jump high"
+  },
+  {
+    e: "🌍 TRANSLATE · RU → EN",
+    q: "Translate into English: «заниматься карате» 🥋",
+    o: ["do karate", "do magic tricks", "drive a car"],
+    r: "do karate"
+  },
+  {
+    e: "🌍 TRANSLATE · RU → EN",
+    q: "Translate into English: «показывать фокусы» 🎩",
+    o: ["do magic tricks", "do karate", "speak English"],
+    r: "do magic tricks"
+  },
+  {
+    e: "🌍 TRANSLATE · RU → EN",
+    q: "Translate into English: «водить машину» 🚗",
+    o: ["drive a car", "ride a bike", "run fast"],
+    r: "drive a car"
+  },
+  {
+    e: "🌍 TRANSLATE · RU → EN",
+    q: "Translate into English: «говорить по-английски» 🇬🇧",
+    o: ["speak English", "play the piano", "do magic tricks"],
+    r: "speak English"
+  }
+];
+
+document.getElementById('tot').innerText = qs.length;
+
+function render() {
+  locked = false;
+  var q = qs[step];
+  document.getElementById('num').innerText = step + 1;
+  document.getElementById('em').innerText = q.e;
+  document.getElementById('q').innerText = q.q;
+  var box = document.getElementById('opts');
+  box.innerHTML = '';
+
+  shuffle(q.o).forEach(function(w) {
+    var b = document.createElement('button');
+    b.innerText = w;
+    b.onclick = function() { ans(w, b); };
+    box.appendChild(b);
+  });
+}
+
+function ans(w, b) {
+  if (locked) return;
+  locked = true;
+  document.querySelectorAll('#opts button').forEach(function(btn) { btn.disabled = true; });
+
+  if (w === qs[step].r) {
+    b.classList.add('ok');
+    score++;
+    document.getElementById('sc').innerText = score;
+  } else {
+    b.classList.add('bad');
+    userMistakes.push('Q' + (step + 1) + ': ' + w);
+    document.querySelectorAll('#opts button').forEach(function(btn) {
+      if (btn.innerText === qs[step].r) btn.classList.add('ok');
+    });
+  }
+
+  setTimeout(function() {
+    step++;
+    if (step < qs.length) {
+      render();
+    } else {
+      finish();
+    }
+  }, 850);
+}
+
+function finish() {
+  document.getElementById('opts').innerHTML =
+    '<button onclick="restartMission()">Play Again 🌟</button>';
+  document.getElementById('em').innerText = '🏆 WINNER!';
+  document.getElementById('q').innerText =
+    'Awesome job! Final score: ' + score + ' / ' + qs.length;
+  sendResultsToGoogle();
+}
+
+function restartMission() {
+  score = 0;
+  step = 0;
+  userMistakes = [];
+  document.getElementById('sc').innerText = '0';
+  document.getElementById('out').innerHTML = '';
+  render();
+}
+
+function sendResultsToGoogle() {
+  var p = new URLSearchParams({
+    name: TEST_NAME,
+    score: score,
+    total: qs.length,
+    mistakes: userMistakes.join(', ')
+  });
+  document.getElementById('out').innerHTML = '<span style="color:#4b5563">Sending results...</span>';
+
+  fetch("https://google.com", {
+    method: "POST",
+    mode: "no-cors",
+    body: p
+  }).then(function() {
+    document.getElementById('out').innerHTML =
+      '<span style="color:#16a34a;font-weight:bold">Results request sent</span>';
+  }).catch(function() {
+    document.getElementById('out').innerHTML =
+      '<span style="color:#dc2626;font-weight:bold">Could not send results request</span>';
+  });
+}
+
+render();
+</script>
+</body>
+</html>

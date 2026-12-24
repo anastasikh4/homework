@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abilities &amp; Little Alien Mission</title>
+    <style>
+        :root {
+            --pink: #ff6b9d;
+            --purple: #9b59b6;
+            --text-dark: #2c3e50;
+            --yellow: #ffc93c;
+            --green: #58cc02;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Comic Neue', 'Arial Rounded MT Bold', 'Comic Sans MS', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 40%, #c2e9fb 100%);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        #game-frame {
+            background: rgba(255, 255, 255, 0.95);
+            width: 90%;
+            max-width: 640px;
+            padding: 26px;
+            border-radius: 40px;
+            text-align: center;
+            border: 6px solid #fff;
+            box-shadow: 0 15px 40px rgba(155, 89, 182, 0.25);
+            position: relative;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .level-badge {
+            background: #f3e5ff;
+            color: var(--purple);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 14px;
+        }
+        .score-badge {
+            background: linear-gradient(135deg, var(--pink), var(--purple));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 14px;
+            box-shadow: 0 4px 0 rgba(155,89,182,0.3);
+        }
+
+        /* HERO SCENE */
+        .hero-scene {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+            margin: 12px 0 22px;
+            padding: 16px 12px;
+            background: linear-gradient(180deg, #fef8ff 0%, #f3e9ff 100%);
+            border-radius: 24px;
+            border: 2px dashed #d5b8e8;
+        }
+
+        .hero-emoji {
+            font-size: 4.5rem;
+            line-height: 1;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .hint-pair {
+            display: flex;
+            gap: 14px;
+        }
+
+        .hint-item {
+            background: #fff;
+            border: 2px solid #ffe27a;
+            border-radius: 16px;
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            min-width: 78px;
+            box-shadow: 0 3px 0 #f5d76e;
+            transition: 0.3s;
+        }
+        .hint-item.revealed {
+            border-color: var(--green);
+            background: #f2ffe4;
+            box-shadow: 0 3px 0 #47a302;
+        }
+        .hint-item .h-emoji {
+            font-size: 2.2rem;
+            line-height: 1;
+        }
+        .hint-item .h-label {
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #b88302;
+            text-transform: uppercase;
+        }
+        .hint-item.revealed .h-label {
+            color: var(--green);
+        }
+
+        /* SENTENCE BOX */
+        .sentence-box {
+            background: #fdf9ff;
+            padding: 22px;
+            border-radius: 25px;
+            font-size: 1.25rem;
+            margin-bottom: 22px;
+            line-height: 2;
+            border: 2px dashed #d5b8e8;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .ru-prompt {
+            display: block;
+            font-size: 1.05rem;
+            color: var(--purple);
+            background: #f3e5ff;
+            padding: 4px 14px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        /* Inline emoji hint before each gap */
+        .inline-emoji {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            background: #fff8db;
+            border: 2px solid #ffe27a;
+            border-radius: 12px;
+            padding: 2px 10px;
+            margin: 0 4px;
+            vertical-align: middle;
+            line-height: 1.2;
+            transition: 0.3s;
+        }
+        .inline-emoji.revealed {
+            background: #e9ffd6;
+            border-color: var(--green);
+        }
+
+        .gap {
+            display: inline-block;
+            min-width: 95px;
+            background: #fff3cd;
+            border-bottom: 3px solid var(--yellow);
+            padding: 3px 12px;
+            border-radius: 10px;
+            color: #e67e22;
+            font-weight: 900;
+            transition: 0.3s;
+            text-align: center;
+        }
+        .gap.filled {
+            background: #d7ffb1;
+            border-bottom-color: var(--green);
+            color: #4a9c00;
+        }
+
+        /* OPTIONS */
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+        .option-btn {
+            background: white;
+            border: 2px solid #ddd;
+            border-bottom-width: 4px;
+            padding: 14px 22px;
+            font-size: 1.1rem;
+            font-weight: 900;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: 0.15s;
+            color: var(--text-dark);
+            font-family: inherit;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: #f6f0ff;
+            border-color: var(--purple);
+            transform: translateY(-2px);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+        .option-btn:disabled {
+            cursor: default;
+            opacity: 0.4;
+        }
+        .option-btn.correct {
+            background: #d7ffb1 !important;
+            border-color: var(--green) !important;
+            color: #4a9c00 !important;
+            opacity: 1 !important;
+        }
+        .option-btn.wrong {
+            background: #ffdfe0 !important;
+            border-color: #ff4b4b !important;
+            color: #ea2b2b !important;
+            opacity: 1 !important;
+        }
+
+        /* WIN SCREEN */
+        #win-screen { display: none; }
+        #win-screen h1 {
+            font-size: 2rem;
+            color: var(--purple);
+            margin-bottom: 8px;
+        }
+        #win-screen p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 14px;
+        }
+        #win-screen button {
+            padding: 16px 36px;
+            border-radius: 20px;
+            border: none;
+            border-bottom: 5px solid #6c3483;
+            background: var(--purple);
+            color: white;
+            font-weight: 900;
+            font-size: 1rem;
+            font-family: inherit;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        #win-screen button:active {
+            transform: translateY(3px);
+            border-bottom-width: 2px;
+        }
+
+        .final-stars {
+            font-size: 2rem;
+            letter-spacing: 6px;
+            margin: 10px 0 14px;
+        }
+
+        #send-status {
+            font-weight: 900;
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+            min-height: 22px;
+        }
+
+        @media (max-width: 480px) {
+            .sentence-box { font-size: 1rem; padding: 14px; line-height: 1.9; }
+            .hero-emoji { font-size: 3rem; }
+            .hint-item { min-width: 64px; padding: 8px 10px; }
+            .hint-item .h-emoji { font-size: 1.7rem; }
+            .inline-emoji { font-size: 1.25rem; padding: 1px 8px; }
+            .option-btn { padding: 12px 16px; font-size: 0.95rem; }
+            .level-badge, .score-badge { font-size: 12px; padding: 6px 12px; }
+            .gap { min-width: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-frame">
+    <div id="play-screen">
+        <div class="header">
+            <div class="level-badge">Card <span id="lvl-num">1</span>/6</div>
+            <div class="score-badge">⭐ Points: <span id="score">0</span></div>
+        </div>
+
+        <!-- HERO + HINT PREVIEW -->
+        <div class="hero-scene">
+            <div class="hero-emoji" id="hero">👽</div>
+            <div class="hint-pair">
+                <div class="hint-item" id="hint-1">
+                    <span class="h-emoji" id="hint-1-emoji">❓</span>
+                    <span class="h-label" id="hint-1-label">Part 1</span>
+                </div>
+                <div class="hint-item" id="hint-2">
+                    <span class="h-emoji" id="hint-2-emoji">❓</span>
+                    <span class="h-label" id="hint-2-label">Part 2</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sentence-box" id="sentence"></div>
+        <div class="options" id="options"></div>
+    </div>
+
+    <div id="win-screen">
+        <h1>🚀 Mission Complete!</h1>
+        <p>You translated all the sentences and finished the alien story!</p>
+        <div class="final-stars" id="final-stars">⭐⭐⭐</div>
+        <div id="send-status"></div>
+        <button onclick="resetGame()">Play Again 🔄</button>
+    </div>
+</div>
+
+<script>
+    const TEST_NAME = "Can & Can't Translation & Little Alien Story";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+
+    let userMistakes = [];
+
+    function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    const missions = [
+        {
+            hero: "💃",
+            hint1Emoji: "✅", hint1Label: "умею",
+            hint2Emoji: "💃", hint2Label: "танцевать",
+            text: "Я умею танцевать.I ✅ 💃!",
+            answers: ["can", "dance"],
+            options: ["can", "dance", "can't", "swim"]
+        },
+        {
+            hero: "🏊‍♀️",
+            hint1Emoji: "❌", hint1Label: "не умеет",
+            hint2Emoji: "🏊‍♀️", hint2Label: "плавать",
+            text: "Она не умеет плавать.She ❌ 🏊‍♀️.",
+            answers: ["can't", "swim"],
+            options: ["can't", "swim", "can", "fly"]
+        },
+        {
+            hero: "🎹",
+            hint1Emoji: "❓", hint1Label: "ты умеешь?",
+            hint2Emoji: "🎹", hint2Label: "пианино",
+            text: "Ты умеешь играть на пианино?❓ you play the 🎹?",
+            answers: ["Can", "piano"],
+            options: ["Can", "piano", "Do", "guitar"]
+        },
+        {
+            hero: "🐶",
+            hint1Emoji: "❌", hint1Label: "не умеют",
+            hint2Emoji: "📖", hint2Label: "читать",
+            text: "Мой брат умеет рисовать, а собаки не умеют читать.My brother can draw, but dogs ❌ 📖.",
+            answers: ["can't", "read"],
+            options: ["can't", "read", "can", "talk"]
+        },
+        {
+            hero: "👽",
+            hint1Emoji: "👽", hint1Label: "инопланетянин",
+            hint2Emoji: "🌙", hint2Label: "луна",
+            text: "Story: Я смешной инопланетянин. Я живу на луне.I am a funny 👽. I live on a 🌙.",
+            answers: ["alien", "moon"],
+            options: ["alien", "moon", "robot", "house"]
+        },
+        {
+            hero: "🚀",
+            hint1Emoji: "⬆️", hint1Label: "прыгать",
+            hint2Emoji: "📦", hint2Label: "коробка",
+            text: "Story: Я люблю игры! Я умею прыгать, но не умею готовить. Я сплю в коробке.I like games! I can ⬆️, but I can't cook. I sleep in a 📦.",
+            answers: ["jump", "box"],
+            options: ["jump", "box", "sing", "desk"]
+        }
+    ];
+
+    let currentLevel = 0;
+    let currentStep = 0;
+    let score = 0;
+    let firstAttemptCorrect = 0;
+    let stepHadError = false;
+
+    function loadLevel() {
+        const m = missions[currentLevel];
+        stepHadError = false;
+
+        document.getElementById('lvl-num').innerText = currentLevel + 1;
+        document.getElementById('hero').innerText = m.hero;
+
+        document.getElementById('hint-1-emoji').innerText = m.hint1Emoji;
+        document.getElementById('hint-1-label').innerText = m.hint1Label;
+        document.getElementById('hint-1').classList.remove('revealed');
+
+        document.getElementById('hint-2-emoji').innerText = m.hint2Emoji;
+        document.getElementById('hint-2-label').innerText = m.hint2Label;
+        document.getElementById('hint-2').classList.remove('revealed');
+
+        // Format sentence: split Russian prompt and English part
+        let rawText = m.text.replace(/([.!?])([A-Z]|❓)/g, '$1<br>$2');
+        let parts = rawText.split('<br>');
+
+        let englishPart = parts.length > 1 ? parts[1] : parts[0];
+        let russianPart = parts.length > 1 ? parts[0] : '';
+
+        // Replace hint emojis with inline emoji + gap
+        const makeGap = (step) =>
+            `<span class="inline-emoji" id="ie${step}">${step === 1 ? m.hint1Emoji : m.hint2Emoji}</span><span class="gap" id="g${step}">___</span>`;
+
+        englishPart = englishPart
+            .replace(m.hint1Emoji, makeGap(1))
+            .replace(m.hint2Emoji, makeGap(2));
+
+        let finalHTML = '';
+        if (russianPart) {
+            finalHTML += `<span class="ru-prompt">${russianPart}</span>`;
+        }
+        finalHTML += `<span>${englishPart}</span>`;
+
+        document.getElementById('sentence').innerHTML = finalHTML;
+
+        const optionsEl = document.getElementById('options');
+        optionsEl.innerHTML = '';
+        const shuffled = shuffle(m.options);
+        shuffled.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = opt;
+            btn.onclick = () => handleChoice(btn, opt);
+            optionsEl.appendChild(btn);
+        });
+    }
+
+    function handleChoice(btn, val) {
+        const m = missions[currentLevel];
+
+        // Case-insensitive check for first letter like "Can" vs "can"
+        const isCorrect = (val.toLowerCase() === m.answers[currentStep].toLowerCase());
+
+        if (isCorrect) {
+            btn.classList.add('correct');
+            btn.disabled = true;
+            if (!stepHadError) {
+                firstAttemptCorrect++;
+            }
+
+            const gap = document.getElementById(`g${currentStep + 1}`);
+            gap.innerText = val;
+            gap.classList.add('filled');
+
+            const inlineEmoji = document.getElementById(`ie${currentStep + 1}`);
+            if (inlineEmoji) inlineEmoji.classList.add('revealed');
+
+            const hintCard = document.getElementById(`hint-${currentStep + 1}`);
+            if (hintCard) hintCard.classList.add('revealed');
+
+            score += 10;
+            document.getElementById('score').innerText = score;
+            if (navigator.vibrate) navigator.vibrate(25);
+
+            currentStep++;
+            stepHadError = false;
+
+            if (currentStep === 2) {
+                setTimeout(() => {
+                    currentLevel++;
+                    currentStep = 0;
+                    if (currentLevel < missions.length) {
+                        loadLevel();
+                    } else {
+                        showWin();
+                    }
+                }, 950);
+            }
+        } else {
+            stepHadError = true;
+            userMistakes.push(`Card${currentLevel + 1}-Gap${currentStep + 1}: ${val}`);
+            btn.classList.add('wrong');
+            btn.disabled = true;
+            if (navigator.vibrate) navigator.vibrate([40, 40, 80]);
+            setTimeout(() => {
+                btn.classList.remove('wrong');
+                btn.disabled = false;
+            }, 600);
+        }
+    }
+
+    function sendResultsToGoogle() {
+        const totalGaps = missions.length * 2;
+        const params = new URLSearchParams({
+            name: TEST_NAME,
+            score: String(firstAttemptCorrect),
+            total: String(totalGaps),
+            mistakes: userMistakes.join(', '),
+            timestamp: new Date().toISOString()
+        });
+
+        const statusEl = document.getElementById('send-status');
+        statusEl.style.color = '#666';
+        statusEl.innerText = 'Sending results...';
+
+        fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+            },
+            body: params.toString()
+        }).then(() => {
+            statusEl.style.color = '#58cc02';
+            statusEl.innerText = 'Results sent successfully! ✅';
+        }).catch(() => {
+            statusEl.style.color = '#ea2b2b';
+            statusEl.innerText = 'Could not send results request';
+        });
+    }
+
+    function showWin() {
+        document.getElementById('play-screen').style.display = 'none';
+        document.getElementById('win-screen').style.display = 'block';
+
+        let stars = '⭐';
+        if (firstAttemptCorrect >= 10) stars = '⭐⭐⭐';
+        else if (firstAttemptCorrect >= 6) stars = '⭐⭐';
+        document.getElementById('final-stars').innerText = stars;
+
+        launchConfetti();
+        sendResultsToGoogle();
+    }
+
+    function resetGame() {
+        currentLevel = 0;
+        currentStep = 0;
+        score = 0;
+        firstAttemptCorrect = 0;
+        stepHadError = false;
+        userMistakes = [];
+
+        document.getElementById('score').innerText = '0';
+        document.getElementById('send-status').innerText = '';
+        document.getElementById('win-screen').style.display = 'none';
+        document.getElementById('play-screen').style.display = 'block';
+        loadLevel();
+    }
+
+    function launchConfetti() {
+        const colors = ['#ff6b9d', '#9b59b6', '#ffc93c', '#58cc02', '#1cb0f6'];
+        for (let i = 0; i < 60; i++) {
+            const c = document.createElement('div');
+            c.style.position = 'fixed';
+            c.style.top = '-12px';
+            c.style.left = Math.random() * 100 + 'vw';
+            c.style.width = '10px';
+            c.style.height = '14px';
+            c.style.background = colors[Math.floor(Math.random() * colors.length)];
+            c.style.pointerEvents = 'none';
+            c.style.zIndex = '999';
+            c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+            c.style.animation = `fall ${Math.random() * 2 + 2}s linear ${Math.random() * 0.8}s forwards`;
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 5000);
+        }
+        if (!document.getElementById('confetti-style')) {
+            const style = document.createElement('style');
+            style.id = 'confetti-style';
+            style.textContent = `@keyframes fall { 0% { transform: translateY(-10px) rotate(0deg); opacity: 1; } 100% { transform: translateY(105vh) rotate(720deg); opacity: 0.4; } }`;
+            document.head.appendChild(style);
+        }
+    }
+
+    loadLevel();
+</script>
+</body>
+</html>

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can &amp; Can't · Unscramble the Sentence</title>
+<style>
+:root {
+  --quiz-purple: #461a42;
+  --quiz-light-purple: #8854d0;
+  --quiz-green: #26de81;
+  --quiz-red: #eb3b5a;
+  --white: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: 'Comic Sans MS', 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #6c2bd9 0%, var(--quiz-purple) 80%);
+  color: var(--white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+.quiz-container {
+  background: var(--white);
+  color: #333;
+  width: 94%;
+  max-width: 700px;
+  padding: 28px;
+  border-radius: 24px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+  border: 4px solid #c084fc;
+  animation: popCard 0.35s ease-out;
+}
+@keyframes popCard {
+  from { opacity: 0; transform: scale(0.97) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+.progress-container {
+  flex: 1;
+  background: #eee;
+  height: 14px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+#progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #8854d0, #26de81);
+  transition: width 0.4s ease;
+}
+.category-tag {
+  background: var(--quiz-light-purple);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.badge-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.verb-badge {
+  background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+  color: #7a5500;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+.vocab-badge {
+  background: linear-gradient(135deg, #d4f5e9, #a8e6cf);
+  color: #0f5132;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+.question-box h2 {
+  font-size: 1.22rem;
+  margin-bottom: 14px;
+  line-height: 1.75;
+  font-weight: 700;
+  color: #1e293b;
+}
+.question-box h2 .vocab {
+  background: #fff8dc;
+  color: #7a5500;
+  padding: 2px 9px;
+  border-radius: 8px;
+  border: 1px solid #fde68a;
+}
+.question-box h2 .clue {
+  background: #e0f3ff;
+  color: #004085;
+  padding: 2px 9px;
+  border-radius: 8px;
+  border: 1px solid #bae6fd;
+  display: inline-block;
+  margin-top: 6px;
+}
+.vocab-note {
+  background: #f0fdf4;
+  border-left: 5px solid #26de81;
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 0.94rem;
+  color: #155724;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+/* ANSWER SLOT */
+#answer-slot {
+  min-height: 68px;
+  border: 3px dashed var(--quiz-light-purple);
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  background: #faf5ff;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+#answer-slot.correct-slot {
+  background: #d1fae5;
+  border-color: #16a34a;
+}
+#answer-slot.wrong-slot {
+  background: #ffe4e6;
+  border-color: #be123c;
+}
+
+/* WORD CHIPS */
+.word-chip {
+  background: #ffffff;
+  border: 2.5px solid var(--quiz-light-purple);
+  border-bottom: 4px solid #6c2bd9;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #461a42;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.1s ease, background 0.15s ease;
+  user-select: none;
+}
+.word-chip:hover {
+  background: #f3e8ff;
+  transform: translateY(-1px);
+}
+.word-chip:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.word-chip.placed {
+  background: #ede9fe;
+  border-color: #6c2bd9;
+  color: #3b0764;
+  border-bottom-style: solid;
+}
+
+.word-chip.correct-chip {
+  background: #bbf7d0 !important;
+  border-color: #16a34a !important;
+  color: #14532d !important;
+}
+
+.word-chip.wrong-chip {
+  background: #fecaca !important;
+  border-color: #be123c !important;
+  color: #7f1d1d !important;
+}
+
+#word-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+  min-height: 52px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 14px;
+  border: 2px solid #e2e8f0;
+}
+
+/* CONTROLS */
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+.control-btn {
+  flex: 1;
+  padding: 13px 20px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  transition: transform 0.1s ease;
+}
+.btn-clear {
+  background: #f1f5f9;
+  color: #475569;
+  border-bottom: 4px solid #cbd5e1;
+  flex: 0 0 130px;
+}
+.btn-clear:active { transform: translateY(2px); border-bottom-width: 2px; }
+.btn-check {
+  background: linear-gradient(135deg, #8854d0, #6c2bd9);
+  color: #fff;
+  border-bottom: 4px solid #4c1d95;
+}
+.btn-check:disabled {
+  background: #cbd5e1;
+  border-bottom-color: #94a3b8;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+.btn-check:not(:disabled):active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+.btn-check:not(:disabled):hover { filter: brightness(1.08); }
+
+#feedback {
+  margin-top: 14px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  min-height: 26px;
+}
+.feedback-ok { color: #15803d; }
+.feedback-bad { color: #be123c; }
+
+.footer-btn {
+  display: none;
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 14px;
+  background: var(--quiz-light-purple);
+  color: #fff;
+  font-size: 1.08rem;
+  font-weight: 900;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #5b21b6;
+  transition: transform 0.12s ease;
+}
+.footer-btn:hover { transform: translateY(-2px); }
+.footer-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #5b21b6; }
+
+.final-screen { text-align: center; padding: 26px 14px; }
+.final-screen h2 { font-size: 2rem; color: #461a42; margin: 10px 0; }
+.score-pill {
+  display: inline-block;
+  background: #fef08a;
+  color: #7a5500;
+  font-size: 1.5rem;
+  font-weight: 900;
+  padding: 10px 26px;
+  border-radius: 99px;
+  border: 3px solid #facc15;
+  margin: 12px 0;
+}
+.restart-btn {
+  margin-top: 16px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #8854d0, #6c2bd9);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 900;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 4px 0 #4c1d95;
+}
+.restart-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #4c1d95; }
+</style>
+</head>
+<body>
+<div class="quiz-container" id="quiz-box">
+  <div class="header">
+    <div class="progress-container"><div id="progress-bar"></div></div>
+    <div class="category-tag" id="stageCounter">1 / 10</div>
+  </div>
+  <div id="content">
+    <div class="badge-row">
+      <span class="verb-badge" id="verbBadge">TASK · TRANSLATION</span>
+      <span class="vocab-badge" id="vocabBadge">CAN / CAN'T</span>
+    </div>
+    <div class="question-box"><h2 id="question">Loading...</h2></div>
+    <div class="vocab-note" id="vocabNote">Hint loading...</div>
+
+    <div id="answer-slot"></div>
+    <div id="word-bank"></div>
+
+    <div class="controls">
+      <button class="control-btn btn-clear" id="clearBtn">↺ Clear</button>
+      <button class="control-btn btn-check" id="checkBtn" disabled>Check ✓</button>
+    </div>
+  </div>
+  <div id="feedback"></div>
+  <button id="next-btn" class="footer-btn" onclick="handleNext()">NEXT QUESTION 🌟</button>
+</div>
+
+<script>
+const TEST_NAME = "Can & Can't — Unscramble Sentences";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_Olh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+
+let userMistakes = [];
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const STORY_BOX = "<b>Story:</b> «I am a funny green alien. I live on a moon. I like games. I can jump and run. I can't drive or read. I sleep in a box.»";
+
+const questions = [
+  {
+    id: "Q1",
+    verb: "POSITIVE · CAN",
+    vocabTag: "RU → EN · Unscramble",
+    vocabNote: "Remember: <b>Я умею...</b> = <b>I can...</b> (no 'to').",
+    hint: "Build the English sentence 💃",
+    q: "Translate: <span class='vocab'>«Я умею танцевать.»</span>",
+    words: ["I", "can", "dance"]
+  },
+  {
+    id: "Q2",
+    verb: "NEGATIVE · CAN'T",
+    vocabTag: "RU → EN · Unscramble",
+    vocabNote: "Remember: <b>Она не умеет...</b> = <b>She can't...</b>",
+    hint: "Build the English sentence 🏊‍♀️❌",
+    q: "Translate: <span class='vocab'>«Она не умеет плавать.»</span>",
+    words: ["She", "can't", "swim"]
+  },
+  {
+    id: "Q3",
+    verb: "QUESTION · CAN YOU...?",
+    vocabTag: "RU → EN · Unscramble",
+    vocabNote: "Questions with ability start with <b>Can</b>.",
+    hint: "Build the English question 🎹❓",
+    q: "Translate: <span class='vocab'>«Ты умеешь играть на пианино?»</span>",
+    words: ["Can", "you", "play", "the", "piano", "?"]
+  },
+  {
+    id: "Q4",
+    verb: "FAMILY · CAN",
+    vocabTag: "RU → EN · Unscramble",
+    vocabNote: "<b>can</b> does NOT change for <b>my brother</b> (no -s).",
+    hint: "Build the English sentence 🎤",
+    q: "Translate: <span class='vocab'>«Мой брат умеет петь.»</span>",
+    words: ["My", "brother", "can", "sing"]
+  },
+  {
+    id: "Q5",
+    verb: "ANIMALS · CAN'T",
+    vocabTag: "RU → EN · Unscramble",
+    vocabNote: "<b>Не умеют</b> = <b>can't</b>.",
+    hint: "Build the English sentence 🐕🚗❌",
+    q: "Translate: <span class='vocab'>«Собаки не умеют водить машину.»</span>",
+    words: ["Dogs", "can't", "drive", "a", "car"]
+  },
+  {
+    id: "Q6",
+    verb: "STORY · ABILITIES",
+    vocabTag: "Word Bank: jump · run",
+    vocabNote: STORY_BOX,
+    hint: "Unscramble the alien's sentence 👽⬆️",
+    q: "Build the sentence from the story:",
+    words: ["I", "can", "jump", "and", "run"]
+  },
+  {
+    id: "Q7",
+    verb: "STORY · TRANSLATION",
+    vocabTag: "Word Bank: alien · moon",
+    vocabNote: STORY_BOX,
+    hint: "Translate and unscramble 🌙",
+    q: "Translate: <span class='clue'>«Я смешной зелёный инопланетянин.»</span>",
+    words: ["I", "am", "a", "funny", "green", "alien"]
+  },
+  {
+    id: "Q8",
+    verb: "STORY · CAN'T",
+    vocabTag: "Word Bank: drive · read",
+    vocabNote: STORY_BOX,
+    hint: "Unscramble what the alien cannot do 🚫",
+    q: "Build the sentence from the story:",
+    words: ["I", "can't", "drive", "or", "read"]
+  },
+  {
+    id: "Q9",
+    verb: "STORY · TRANSLATION",
+    vocabTag: "Word Bank: games",
+    vocabNote: STORY_BOX,
+    hint: "Translate and unscramble 🎮",
+    q: "Translate: <span class='clue'>«Я люблю игры.»</span>",
+    words: ["I", "like", "games"]
+  },
+  {
+    id: "Q10",
+    verb: "STORY · COMPLETION",
+    vocabTag: "Word Bank: box",
+    vocabNote: STORY_BOX,
+    hint: "Unscramble the last sentence 📦",
+    q: "Build the sentence from the story:",
+    words: ["I", "sleep", "in", "a", "box"]
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let placedTokens = [];
+let availableTokens = [];
+let answered = false;
+
+function normalizeTokens(tokens) {
+  return tokens.map(t => t.toLowerCase()).filter(t => t !== "." && t !== ",").join(" ");
+}
+
+function renderTokens(tokens) {
+  // Attach punctuation like ? to previous word for display
+  let out = "";
+  tokens.forEach((t, i) => {
+    if (t === "?" || t === "." || t === ",") {
+      out += t;
+    } else {
+      out += (i > 0 && !["?", ".", ","].includes(tokens[i-1]) ? " " : "") + t;
+    }
+  });
+  return out;
+}
+
+function loadQuestion() {
+  const q = questions[currentQ];
+  answered = false;
+  placedTokens = [];
+  availableTokens = shuffle(q.words);
+
+  document.getElementById('stageCounter').innerText = (currentQ + 1) + " / " + questions.length;
+  document.getElementById('verbBadge').innerText = q.verb;
+  document.getElementById('vocabBadge').innerText = q.vocabTag;
+  document.getElementById('question').innerHTML =
+    q.q + "<br><span class='clue'>💡 " + q.hint + "</span>";
+  document.getElementById('vocabNote').innerHTML = q.vocabNote;
+  document.getElementById('progress-bar').style.width = (currentQ / questions.length) * 100 + "%";
+
+  document.getElementById('feedback').innerText = '';
+  document.getElementById('feedback').className = '';
+  document.getElementById('next-btn').style.display = 'none';
+  document.getElementById('checkBtn').disabled = true;
+  document.getElementById('clearBtn').disabled = false;
+
+  renderAll();
+}
+
+function renderAll() {
+  const slotEl = document.getElementById('answer-slot');
+  const bankEl = document.getElementById('word-bank');
+
+  slotEl.innerHTML = '';
+  bankEl.innerHTML = '';
+  slotEl.classList.remove('correct-slot', 'wrong-slot');
+
+  // Answer slot chips
+  placedTokens.forEach((tok, idx) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'word-chip placed';
+    chip.textContent = tok;
+    chip.onclick = () => {
+      if (answered) return;
+      placedTokens.splice(idx, 1);
+      availableTokens.push(tok);
+      renderAll();
+    };
+    slotEl.appendChild(chip);
+  });
+
+  // Bank chips
+  availableTokens.forEach((tok, idx) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'word-chip';
+    chip.textContent = tok;
+    chip.onclick = () => {
+      if (answered) return;
+      availableTokens.splice(idx, 1);
+      placedTokens.push(tok);
+      renderAll();
+    };
+    bankEl.appendChild(chip);
+  });
+
+  document.getElementById('checkBtn').disabled = placedTokens.length === 0 || answered;
+}
+
+document.getElementById('clearBtn').addEventListener('click', () => {
+  if (answered) return;
+  availableTokens = availableTokens.concat(placedTokens);
+  placedTokens = [];
+  document.getElementById('feedback').innerText = '';
+  document.getElementById('feedback').className = '';
+  renderAll();
+});
+
+document.getElementById('checkBtn').addEventListener('click', () => {
+  if (answered || placedTokens.length === 0) return;
+
+  const q = questions[currentQ];
+  const userStr = normalizeTokens(placedTokens);
+  const targetStr = normalizeTokens(q.words);
+  const isCorrect = userStr === targetStr;
+
+  answered = true;
+  const slotEl = document.getElementById('answer-slot');
+  slotEl.classList.add(isCorrect ? 'correct-slot' : 'wrong-slot');
+
+  // Color chips
+  const chips = slotEl.querySelectorAll('.word-chip');
+  chips.forEach(c => c.classList.add(isCorrect ? 'correct-chip' : 'wrong-chip'));
+
+  if (isCorrect) {
+    score++;
+    document.getElementById('feedback').innerHTML = "Awesome! +100 XP 🌟";
+    document.getElementById('feedback').className = 'feedback-ok';
+  } else {
+    userMistakes.push(q.id + ": " + renderTokens(placedTokens));
+    document.getElementById('feedback').innerHTML =
+      "Not quite! Correct: <b>" + renderTokens(q.words) + "</b>";
+    document.getElementById('feedback').className = 'feedback-bad';
+  }
+
+  document.getElementById('checkBtn').disabled = true;
+  document.getElementById('clearBtn').disabled = true;
+  document.getElementById('next-btn').style.display = 'block';
+});
+
+function handleNext() {
+  currentQ++;
+  if (currentQ < questions.length) {
+    loadQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function sendResultsToGoogle() {
+  const p = new URLSearchParams({
+    name: TEST_NAME,
+    score: String(score),
+    total: String(questions.length),
+    mistakes: userMistakes.join(', '),
+    timestamp: new Date().toISOString()
+  });
+
+  const statusEl = document.getElementById('send-status');
+  if (statusEl) {
+    statusEl.innerHTML = 'Sending results...';
+    statusEl.style.color = '#475569';
+  }
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+    },
+    body: p.toString()
+  }).then(() => {
+    if (statusEl) {
+      statusEl.innerHTML = 'Results request sent ✅';
+      statusEl.style.color = '#15803d';
+    }
+  }).catch(() => {
+    if (statusEl) {
+      statusEl.innerHTML = 'Could not send results request';
+      statusEl.style.color = '#dc2626';
+    }
+  });
+}
+
+function showResults() {
+  document.getElementById('progress-bar').style.width = "100%";
+  document.getElementById('quiz-box').innerHTML = `
+    <div class="final-screen">
+      <div style="font-size: 64px;">🏆</div>
+      <h2>Great Work!</h2>
+      <div class="score-pill">Score: ${score} / ${questions.length}</div>
+      <div id="send-status" style="font-size: 0.95rem; font-weight: 800; margin: 12px 0; color: #475569;">Sending results...</div>
+      <button class="restart-btn" onclick="restartQuiz()">TRY AGAIN 🔄</button>
+    </div>
+  `;
+  sendResultsToGoogle();
+}
+
+function restartQuiz() {
+  currentQ = 0;
+  score = 0;
+  userMistakes = [];
+  document.getElementById('quiz-box').innerHTML = `
+    <div class="header">
+      <div class="progress-container"><div id="progress-bar"></div></div>
+      <div class="category-tag" id="stageCounter">1 / 10</div>
+    </div>
+    <div id="content">
+      <div class="badge-row">
+        <span class="verb-badge" id="verbBadge">TASK · TRANSLATION</span>
+        <span class="vocab-badge" id="vocabBadge">CAN / CAN'T</span>
+      </div>
+      <div class="question-box"><h2 id="question">Loading...</h2></div>
+      <div class="vocab-note" id="vocabNote">Hint loading...</div>
+
+      <div id="answer-slot"></div>
+      <div id="word-bank"></div>
+
+      <div class="controls">
+        <button class="control-btn btn-clear" id="clearBtn">↺ Clear</button>
+        <button class="control-btn btn-check" id="checkBtn" disabled>Check ✓</button>
+      </div>
+    </div>
+    <div id="feedback"></div>
+    <button id="next-btn" class="footer-btn" onclick="handleNext()">NEXT QUESTION 🌟</button>
+  `;
+
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    if (answered) return;
+    availableTokens = availableTokens.concat(placedTokens);
+    placedTokens = [];
+    document.getElementById('feedback').innerText = '';
+    document.getElementById('feedback').className = '';
+    renderAll();
+  });
+
+  document.getElementById('checkBtn').addEventListener('click', () => {
+    if (answered || placedTokens.length === 0) return;
+    const q = questions[currentQ];
+    const userStr = normalizeTokens(placedTokens);
+    const targetStr = normalizeTokens(q.words);
+    const isCorrect = userStr === targetStr;
+    answered = true;
+    const slotEl = document.getElementById('answer-slot');
+    slotEl.classList.add(isCorrect ? 'correct-slot' : 'wrong-slot');
+    const chips = slotEl.querySelectorAll('.word-chip');
+    chips.forEach(c => c.classList.add(isCorrect ? 'correct-chip' : 'wrong-chip'));
+
+    if (isCorrect) {
+      score++;
+      document.getElementById('feedback').innerHTML = "Awesome! +100 XP 🌟";
+      document.getElementById('feedback').className = 'feedback-ok';
+    } else {
+      userMistakes.push(q.id + ": " + renderTokens(placedTokens));
+      document.getElementById('feedback').innerHTML =
+        "Not quite! Correct: <b>" + renderTokens(q.words) + "</b>";
+      document.getElementById('feedback').className = 'feedback-bad';
+    }
+    document.getElementById('checkBtn').disabled = true;
+    document.getElementById('clearBtn').disabled = true;
+    document.getElementById('next-btn').style.display = 'block';
+  });
+
+  loadQuestion();
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
