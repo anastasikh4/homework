@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Life &amp; Grammar: 12 Laps Challenge</title>
+    <style>
+        :root {
+            --f1-red: #e10600;
+            --f1-blue: #0284c7;
+            --correct-green: #16a34a;
+            --wrong-red: #dc2626;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a; /* Dark Navy */
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --quest-gold: #d97706;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-light);
+            background-image: radial-gradient(circle at top, #fff7ed 0%, #f1f5f9 55%, #eff6ff 100%);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            padding: 20px;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .score-tracker {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-bottom: 2px solid var(--f1-red);
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.15rem;
+            z-index: 100;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 16px rgba(225, 6, 0, 0.12);
+            letter-spacing: 1px;
+            backdrop-filter: blur(8px);
+            color: var(--text-main);
+        }
+
+        .mission-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 2px solid var(--border-color);
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        h1, h2 {
+            text-transform: uppercase;
+            text-align: center;
+            margin: 10px 0;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+
+        h1 {
+            color: var(--f1-red);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin: 0 0 28px;
+            font-weight: 600;
+        }
+
+        .quest-box {
+            border-bottom: 1px solid var(--border-color);
+            padding: 24px 0;
+            transition: border-color 0.25s ease;
+        }
+
+        .quest-box.solved {
+            border-bottom-color: rgba(22, 163, 74, 0.35);
+        }
+
+        /* IMAGE STYLING */
+        .quest-image-container {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 10px;
+            margin: 10px auto;
+            border: 1px solid var(--border-color);
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+            background-color: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quest-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .scene-badge {
+            width: 100%;
+            max-width: 420px;
+            padding: 12px 18px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            margin: 14px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 0.95rem;
+        }
+
+        .scene-badge span.icon {
+            font-size: 1.5rem;
+        }
+
+        .quest-prompt {
+            text-align: center;
+            font-size: 1.12rem;
+            line-height: 1.6;
+            margin: 12px 0 6px;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .variant-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .variant-btn {
+            background: #ffffff;
+            color: var(--text-main);
+            border: 2px solid #cbd5e1;
+            padding: 12px 24px;
+            cursor: pointer;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        .variant-btn:hover:not(.locked) {
+            border-color: var(--f1-blue);
+            background: #f0f9ff;
+            transform: translateY(-2px);
+        }
+
+        .variant-btn.correct {
+            background-color: var(--correct-green) !important;
+            border-color: #15803d;
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(22, 163, 74, 0.35);
+        }
+
+        .variant-btn.wrong {
+            background-color: var(--wrong-red) !important;
+            border-color: #b91c1c;
+            opacity: 0.85;
+            color: #ffffff;
+        }
+
+        .reading-text {
+            background: #f0f9ff;
+            padding: 14px 18px;
+            border-left: 4px solid var(--f1-blue);
+            margin: 12px auto;
+            max-width: 620px;
+            font-style: italic;
+            color: #334155;
+            border-radius: 0 8px 8px 0;
+            text-align: center;
+        }
+
+        .finish-panel {
+            display: none;
+            margin-top: 28px;
+            padding: 24px;
+            border: 2px solid #eab308;
+            background: linear-gradient(135deg, #fef9c3, #ffedd5);
+            border-radius: 14px;
+            text-align: center;
+            animation: popIn 0.35s ease;
+            color: var(--text-main);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .restart-btn {
+            margin-top: 16px;
+            background: var(--f1-red);
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.15s;
+        }
+
+        .restart-btn:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        #send-status {
+            margin-top: 12px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 600px) {
+            .mission-container { padding: 16px; }
+            h1 { font-size: 1.45rem; }
+            .variant-btn { width: 100%; max-width: 280px; }
+            .quest-image-container { height: 160px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="score-tracker">
+    RACE PROGRESS: <span id="score">0</span> / 12 LAPS | RANK: <span id="rank" style="color: var(--f1-red)">ROOKIE</span>
+</div>
+
+<div class="mission-container">
+    <h1>DAILY LIFE &amp; GRAMMAR: 12 LAPS</h1>
+    <p class="subtitle">Do / Does / Don't / Doesn't &amp; Daily Routine Vocabulary</p>
+
+    <div id="quests-root"></div>
+
+    <div class="finish-panel" id="finish-panel">
+        <h2 style="color: var(--quest-gold);">🏆 CHEQUERED FLAG! CHALLENGE COMPLETE</h2>
+        <p style="font-size: 1.15rem; margin: 10px 0;">First-Attempt Score: <strong id="final-score">0 / 12</strong></p>
+        <div id="send-status"></div>
+        <button type="button" class="restart-btn" onclick="restartRace()">Play Again</button>
+    </div>
+</div>
+
+<script>
+    const TEST_NAME = "Daily Life & Grammar: 12 Laps";
+    // Note: This endpoint is from your original code. Ensure it is still active if you want to save scores.
+    const ENDPOINT = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYlETAxewsLsnooK/exec";
+    let userMistakes = [];
+
+    function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+
+    /* 
+       HOW TO CHANGE IMAGES:
+       Replace the URL inside the quotes for 'image' with any link from the internet.
+       Example: image: "https://images.unsplash.com/photo-12345..."
+    */
+
+    const quests = [
+        {
+            id: "Lap01",
+            title: "Lap 01: Morning Hygiene",
+            icon: "🪥",
+            badgeText: "DAILY ROUTINE",
+            // Image from Unsplash (Toothbrush)
+            image: "https://avatars.mds.yandex.net/i?id=3a7eca24db2144c159684a7e0edcfc68_l-5305442-images-thumbs&n=13",
+            prompt: "\"He ______ brush his teeth late.\"",
+            options: ["DOESN'T", "DON'T", "ISN'T"],
+            answer: "DOESN'T"
+        },
+        {
+            id: "Lap02",
+            title: "Lap 02: School Uniform",
+            icon: "👔",
+            badgeText: "SCHOOL RULES",
+            // Image from Unsplash (School Uniform/Tie)
+            image: "https://www.zrkuban.ru/media/GT9XFzhD.jpeg",
+            prompt: "\"______ they wear a uniform at work?\"",
+            options: ["DO", "DOES", "ARE"],
+            answer: "DO"
+        },
+        {
+            id: "Lap03",
+            title: "Lap 03: Family Gardening",
+            icon: "🍅",
+            badgeText: "WEEKEND GARDENING",
+            // Image from Unsplash (Tomatoes/Garden)
+            image: "https://i.imgur.com/mHMQLT3.jpeg?fb",
+            prompt: "\" ______he grow flowers in his greenhouse.\"",
+            options: ["DOES", "DO", "IS"],
+            answer: "DOES"
+        },
+        {
+            id: "Lap04",
+            title: "Lap 04: Getting Ready",
+            icon: "🧦",
+            badgeText: "GETTING READY",
+            // Image from Unsplash (Clothes/Socks)
+            image: "https://i.pinimg.com/736x/65/53/ab/6553ab0431b6f8ab05f6f70d89ae2748.jpg",
+            prompt: "\"We ______ get dressed before breakfast.\"",
+            options: ["DON'T", "DOESN'T", "AREN'T"],
+            answer: "DON'T"
+        },
+        {
+            id: "Lap05",
+            title: "Lap 05: Weekend Plans",
+            icon: "⛺",
+            badgeText: "OUTDOOR ACTIVITIES",
+            // Image from Unsplash (Camping Tent)
+            image: "https://i.pinimg.com/736x/2b/58/16/2b5816ac794e2a82402584eecbe1d1ff.jpg",
+            prompt: "\"Where ______ you go camping last summer?\"",
+            options: ["DID", "DO", "DOES"],
+            answer: "DID"
+        },
+        {
+            id: "Lap06",
+            title: "Lap 06: Musical Taste",
+            icon: "🎸",
+            badgeText: "MUSIC PREFERENCES",
+            // Image from Unsplash (Guitar)
+            image: "https://autosport.com.ru/files/news/2017/12/19/24845085_136276770384729_9006978394637729792_n1.jpg",
+            prompt: "\"Rock music isn't my thing. I ______ like loud guitars.\"",
+            options: ["DON'T", "DOESN'T", "AM NOT"],
+            answer: "DON'T"
+        },
+        {
+            id: "Lap07",
+            title: "Lap 07: Evening Event",
+            icon: "🎤",
+            badgeText: "LIVE ENTERTAINMENT",
+            // Image from Unsplash (Concert Crowd)
+            image: "https://i.ytimg.com/vi/8AYy-BcjRXg/maxresdefault.jpg",
+            prompt: "\"______ he want to go to the concert on Saturday?\"",
+            options: ["DOES", "DO", "IS"],
+            answer: "DOES"
+        },
+        {
+            id: "Lap08",
+            title: "Lap 08: Helping at Home",
+            icon: "🏠",
+            badgeText: "FAMILY CHORES",
+            // Image from Unsplash (Cleaning/House)
+            image: "https://avatars.mds.yandex.net/i?id=8a1abadc5f80c5a48f099f631650a79b71cde0e1-5870148-images-thumbs&n=13",
+            prompt: "\"He always helps his team. He ______ sleep.\"",
+            options: ["DOESN'T", "DON'T", "ISN'T"],
+            answer: "DOESN'T"
+        },
+        {
+            id: "Lap09",
+            title: "Lap 09: TV Guide",
+            icon: "📺",
+            badgeText: "TV SCHEDULE",
+            // Image from Unsplash (Television)
+            image: "https://avatars.mds.yandex.net/i?id=88b603d59930338c44f37b2cbb545f6d_l-4286137-images-thumbs&n=13",
+            prompt: "\"What time ______ the news start tonight?\"",
+            options: ["DOES", "DO", "IS"],
+            answer: "DOES"
+        },
+        {
+            id: "Lap10",
+            title: "Lap 10: School Life",
+            icon: "🛏️",
+            badgeText: "BOARDING SCHOOL",
+            // Image from Unsplash (Bedroom/Dorm)
+            image: "https://yandex-images.clstorage.net/H5KP60i80/93a5b1NI/7-sx1uDBunPznRKNZiH6QI1petjFysNdEyS27E3nGRuTGtsOg7dZHAV2aW8kdwc4D7ckzkfWd5WxFLp2JtGmWe66VZYEID9309ln6XJAP_DZGL444A_GDIKhMk6L1Jq4xdnJ_VCEr7-XZsg68aNxzs6iMolw0OHml0AfYiMXMTm-GiKjJWYZYOHOcC1UBZjzjB9Z20XacA4FduR-qLdJeee6ys-SNq0MdTW5TJDyMM2ZAjF7YWDT17SiviMy5nFLj4gjwOcHGpJRfXHt56e6gJ9PWhmUuQJcJIVmrlsGKEvG2ms9YXWt73VFSP1QwMDf-HBxqqASUDfFAc0CgvaB-Sx6I3GU18qgAyzijdVmWvDcDen7p-rybAWF9s_aBxl4lIiJnNFnTt-2BisM4qLC_3jzALiTISH29EFuEeDGoSqM-HNi1WW5IEDOYA5kBDrBvs4ZuvWp8y6EVIWNWmbqGaSIup2RB76OV5ZJHGOScx3rI6Ea0PLTtRVQ_QKyRxC5HpigEzd3GVLQvVAO9_QZ4U_eqsuka9CONPXEHftESzlEuytckMVMvTSn2t7ikkBeeHGxCaFiYCQk8x9R8-YyyzwLYkAGJ8kh4ZwSLjSUOeHPDIhatUmAX6XmlJ26lvsqpFj4nfDFrM9m16mtM8IDTYrA8SuwQuBmtlKvQkKFgau9iAHhliYak9AfMG5VNavgDN6pKvWpwD6FtNb_KAQ7WlTby0yixw8tZvYrb0ICcG-5AmL4UBAhJ8awLABxViP4rOiyEOa0K0PjrxGdd3ZI0g_fW7oHe-EdFJbEjHplK2v3e1ld4ycOTkU1yA-D42E8WzCTOpNyY6blYv9AcyfQqOzrEPO3J9pAI67wDTQ0CdCezBkqZXmzvRXUpI-6FMs5torobdMGTm3k53g9IaIzLjkDkAkREaIUxHKsE0LlgVjeOhBR1vW6g4DdMl03drnynz0KygXr8RzHFpROaHcKY",
+            prompt: "\" ______ they sleep in a dormitory?\"",
+            options: ["DO", "DOES", "ARE"],
+            answer: "DO"
+        },
+        {
+            id: "Lap11",
+            title: "Lap 11: Media Choice",
+            icon: "📻",
+            badgeText: "RADIO & TV",
+            // Image from Unsplash (Radio/Microphone)
+            image: "https://images.unsplash.com/photo-1590845947698-8924d7409b56?auto=format&fit=crop&w=600&q=80",
+            prompt: "\"I ______ listen to the radio in the morning.\"",
+            options: ["DON'T", "DOESN'T", "NOT"],
+            answer: "DON'T"
+        },
+        {
+            id: "Lap12",
+            title: "🏆 FINAL BOSS: Campfire Skills",
+            icon: "🔥",
+            badgeText: "CAMPING FINALE",
+            // Image from Unsplash (Campfire)
+            image: "https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=600&q=80",
+            reading: "\"We go camping every autumn. We learn how to survive outdoors.\"",
+            prompt: "\"The leader teaches us how to drive. It ______ easy!\"",
+            options: ["ISN'T", "DOESN'T", "DON'T"],
+            answer: "ISN'T",
+            isBoss: true
+        }
+    ];
+
+    let completedCount = 0;
+    let firstAttemptScore = 0;
+    let resultsSent = false;
+
+    function updateScore() {
+        document.getElementById('score').innerText = completedCount;
+        let rank = "ROOKIE";
+        if (completedCount >= 3) rank = "MID-FIELD RACER";
+        if (completedCount >= 6) rank = "PODIUM CONTENDER";
+        if (completedCount >= 9) rank = "QUALIFYING PRO";
+        if (completedCount === quests.length) rank = "🏆 P1 CHAMPION";
+        document.getElementById('rank').innerText = rank;
+    }
+
+    function sendResultsToGoogle() {
+        const statusEl = document.getElementById('send-status');
+        statusEl.style.color = "#64748b";
+        statusEl.innerText = "Sending results...";
+        const params = new URLSearchParams({
+            name: TEST_NAME,
+            score: firstAttemptScore,
+            total: quests.length,
+            mistakes: userMistakes.join(', ')
+        });
+        fetch(ENDPOINT, {
+            method: "POST",
+            mode: "no-cors",
+            body: params
+        }).then(() => {
+            statusEl.style.color = "#16a34a";
+            statusEl.innerText = "Results request sent";
+        }).catch(() => {
+            statusEl.style.color = "#dc2626";
+            statusEl.innerText = "Could not send results request";
+        });
+    }
+
+    function renderQuests() {
+        const root = document.getElementById('quests-root');
+        root.innerHTML = '';
+        quests.forEach((q) => {
+            let hadError = false;
+            let solved = false;
+            const box = document.createElement('div');
+            box.className = 'quest-box';
+            if (q.isBoss) {
+                box.style.border = '2px solid var(--f1-red)';
+                box.style.padding = '22px';
+                box.style.background = '#fef2f2';
+                box.style.borderRadius = '10px';
+                box.style.marginTop = '16px';
+            }
+
+            const title = document.createElement('h2');
+            if (q.isBoss) title.style.color = 'var(--quest-gold)';
+            title.textContent = q.title;
+            box.appendChild(title);
+
+            // ADD IMAGE HERE
+            if (q.image) {
+                const imgContainer = document.createElement('div');
+                imgContainer.className = 'quest-image-container';
+                const img = document.createElement('img');
+                img.src = q.image;
+                img.alt = q.title;
+                img.className = 'quest-image';
+                imgContainer.appendChild(img);
+                box.appendChild(imgContainer);
+            }
+
+            if (q.icon && !q.image) {
+                const badge = document.createElement('div');
+                badge.className = 'scene-badge';
+                badge.innerHTML = `<span class="icon">${q.icon}</span><span>${q.badgeText}</span>`;
+                box.appendChild(badge);
+            } else if (q.icon) {
+                 // Small badge even with image
+                 const badge = document.createElement('div');
+                badge.className = 'scene-badge';
+                badge.style.maxWidth = "250px";
+                badge.style.padding = "8px";
+                badge.innerHTML = `<span class="icon">${q.icon}</span><span>${q.badgeText}</span>`;
+                box.appendChild(badge);
+            }
+
+            if (q.reading) {
+                const readDiv = document.createElement('div');
+                readDiv.className = 'reading-text';
+                readDiv.textContent = q.reading;
+                box.appendChild(readDiv);
+            }
+
+            const promptP = document.createElement('p');
+            promptP.className = 'quest-prompt';
+            promptP.innerHTML = `<b>${q.prompt}</b>`;
+            box.appendChild(promptP);
+
+            const grid = document.createElement('div');
+            grid.className = 'variant-grid';
+
+            shuffle(q.options).forEach((optText) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'variant-btn';
+                btn.textContent = optText;
+                btn.onclick = function() {
+                    if (solved || btn.classList.contains('wrong')) return;
+                    if (optText === q.answer) {
+                        solved = true;
+                        btn.classList.add('correct');
+                        box.classList.add('solved');
+                        grid.querySelectorAll('button').forEach(b => {
+                            b.classList.add('locked');
+                            b.style.pointerEvents = 'none';
+                        });
+                        if (!hadError) {
+                            firstAttemptScore++;
+                        }
+                        completedCount++;
+                        updateScore();
+                        if (completedCount === quests.length) {
+                            document.getElementById('final-score').textContent = `${firstAttemptScore} / ${quests.length}`;
+                            document.getElementById('finish-panel').style.display = 'block';
+                            if (!resultsSent) {
+                                resultsSent = true;
+                                sendResultsToGoogle();
+                            }
+                        }
+                    } else {
+                        hadError = true;
+                        btn.classList.add('wrong');
+                        btn.style.pointerEvents = 'none';
+                        userMistakes.push(`${q.id}: ${optText}`);
+                    }
+                };
+                grid.appendChild(btn);
+            });
+
+            box.appendChild(grid);
+            root.appendChild(box);
+        });
+    }
+
+    function restartRace() {
+        completedCount = 0;
+        firstAttemptScore = 0;
+        resultsSent = false;
+        userMistakes = [];
+        updateScore();
+        document.getElementById('send-status').innerText = '';
+        document.getElementById('finish-panel').style.display = 'none';
+        renderQuests();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderQuests();
+</script>
+</body>
+</html>

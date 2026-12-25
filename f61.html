@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Motorsport &amp; Track Telemetry: Grand Prix Challenge</title>
+<style>
+  :root {
+    --f1-red: #e10600;
+    --f1-dark: #15151e;
+    --f1-light: #f8fafc;
+    --panel: #ffffff;
+    --panel-soft: #f3f6fb;
+    --border: #d7deea;
+    --text: #172033;
+    --muted: #5b667a;
+    --success-green: #2e7d32;
+    --gold: #b8860b;
+    --gold-soft: #fff8dc;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #eef3f9;
+    background-image:
+      radial-gradient(circle at top right, #ffffff 0%, #eef3f9 55%, #e4ebf5 100%);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+  }
+
+  .dashboard {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--panel);
+    border: 4px solid var(--f1-red);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 10px 26px rgba(23, 32, 51, 0.12);
+  }
+
+  .hud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 3px dashed var(--f1-red);
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+  }
+
+  .hud-title h1 {
+    margin: 0;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--f1-red);
+    text-shadow: 1px 1px 0px #fff;
+  }
+
+  .hud-title p {
+    color: var(--muted) !important;
+  }
+
+  .score-box {
+    background: #ffffff;
+    border: 2px solid var(--gold);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #7a4b00;
+    text-align: center;
+    box-shadow: 0 3px 0 #ead9a8;
+  }
+
+  .mission-card {
+    background: var(--panel);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
+    border-left: 8px solid var(--f1-red);
+    box-shadow: 0 4px 12px rgba(23, 32, 51, 0.07);
+  }
+
+  .mission-card h2 {
+    margin-top: 0;
+    color: var(--text);
+    text-transform: uppercase;
+    font-size: 1.35rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mission-desc {
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+  }
+
+  .select-box, .input-box {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    min-width: 190px;
+    max-width: 100%;
+    text-align: left;
+    margin: 5px 0;
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }
+
+  .select-box:focus, .input-box:focus {
+    border-color: var(--f1-red);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(225, 6, 0, 0.12);
+  }
+
+  .field-correct {
+    background-color: #e8f7e9 !important;
+    border-color: #4caf50 !important;
+    color: #1b5e20 !important;
+  }
+
+  .field-wrong {
+    background-color: #ffe8e8 !important;
+    border-color: #e53935 !important;
+    color: #8e1b1b !important;
+  }
+
+  .word-bank {
+    background: var(--panel-soft);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .word-badge {
+    background: #ffffff;
+    border: 1px solid #d7deea;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+    box-shadow: 0 2px 0 #e8edf5;
+  }
+
+  .scene-icon {
+    font-size: 1.5rem;
+  }
+
+  .match-row {
+    background: var(--panel-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .match-sentence {
+    flex: 1 1 320px;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--text);
+  }
+
+  .scramble-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+    background: var(--panel-soft);
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    transition: all 0.25s ease;
+  }
+
+  .tf-statement {
+    flex: 1 1 340px;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--text);
+  }
+
+  .tf-btn-group {
+    display: flex;
+    gap: 8px;
+  }
+
+  .tf-choice {
+    background: #ffffff;
+    color: var(--text);
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: bold;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: 0.18s ease;
+    box-shadow: 0 2px 0 #e2e8f0;
+  }
+
+  .tf-choice:hover {
+    border-color: var(--gold);
+    background: #fffdf3;
+  }
+
+  .tf-choice.selected {
+    background: var(--f1-red);
+    border-color: var(--f1-red);
+    color: #ffffff;
+    box-shadow: 0 2px 0 #a30000;
+  }
+
+  .action-btn {
+    background: var(--success-green);
+    color: #ffffff;
+    border: none;
+    padding: 11px 22px;
+    font-size: 0.98rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 10px;
+    box-shadow: 0 3px 0 #1b5e20;
+  }
+
+  .action-btn:hover {
+    background: #256b2a;
+    transform: translateY(-1px);
+  }
+
+  .action-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #1b5e20;
+  }
+
+  .feedback {
+    margin-top: 12px;
+    font-weight: bold;
+    font-size: 1.05rem;
+  }
+
+  .correct-msg { color: #2e7d32; }
+  .wrong-msg { color: #c62828; }
+
+  #podium {
+    display: none;
+    text-align: center;
+    background: var(--gold-soft);
+    border: 3px solid var(--gold);
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    animation: fadeIn 0.4s ease;
+    color: #3b2f00;
+  }
+
+  #podium h2 {
+    color: #7a4b00 !important;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  #send-status {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 10px; }
+    .dashboard { padding: 14px; }
+    .hud-title h1 { font-size: 1.45rem; }
+    .match-row, .scramble-container { align-items: flex-start; }
+    .select-box { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+  <div class="hud-header">
+    <div class="hud-title">
+      <h1>🏁 Race Control</h1>
+      <p style="margin:5px 0 0 0;">Motorsport &amp; Adjectives · Teen Track Edition</p>
+    </div>
+    <div class="score-box">
+      SCORE: <span id="total-points">0</span> / 80 PTS
+    </div>
+  </div>
+
+  <div class="mission-card" id="mission1">
+    <h2>📸 Mission 1: Match the Track Scenes</h2>
+    <div class="mission-desc">Read each sentence with <b>It's + adjective + to + verb</b> and match it to the right paddock scene.</div>
+
+    <div class="word-bank" id="scene-bank"></div>
+
+    <div id="m1-rows"></div>
+
+    <button class="action-btn" onclick="checkMission1()">Check Matches</button>
+    <div id="m1-feedback" class="feedback"></div>
+  </div>
+
+  <div class="mission-card" id="mission2">
+    <h2>🏎️ Mission 2: True or False?</h2>
+    <div class="mission-desc">Evaluate each statement about racing life, gear, and emotions. Select <b>True</b> or <b>False</b>.</div>
+
+    <div id="m2-rows"></div>
+
+    <button class="action-btn" onclick="checkMission2()">Verify Telemetry</button>
+    <div id="m2-feedback" class="feedback"></div>
+  </div>
+
+  <div id="podium">
+    <h2>🏆 P1 Finish! Grand Prix Victory!</h2>
+    <p style="margin: 5px 0;">All telemetry verified! First-attempt accuracy: <strong id="final-summary">0 / 8</strong></p>
+    <div id="send-status"></div>
+    <button class="action-btn" style="background: var(--f1-red); margin-top: 14px; box-shadow: 0 3px 0 #8a0400;" onclick="restartChallenge()">Restart Session</button>
+  </div>
+</div>
+
+<script>
+  const TEST_NAME = "Motorsport & Adjectives: Matching & True/False";
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIETAxewsLsnooK/exec";
+
+  let userMistakes = [];
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  const mission1Data = [
+    {
+      id: "m1-q1",
+      sentence: "1. It's terrible to watch reality shows ...",
+      sceneId: "scene_interview",
+      sceneLabel: " before a live paddock interview.",
+      sceneIcon: "🎙️🏁"
+    },
+    {
+      id: "m1-q2",
+      sentence: "2. It's not wonderful to test a broken ",
+      sceneId: "scene_broken",
+      sceneLabel: "car on a dirty road.",
+      sceneIcon: "🔧🔥"
+    },
+    {
+      id: "m1-q3",
+      sentence: "3. It's exciting to wear uniforms .",
+      sceneId: "scene_white_car",
+      sceneLabel: "during the race time",
+      sceneIcon: "🏎️💨"
+    },
+    {
+      id: "m1-q4",
+      sentence: "4. It's enjoyable to win and ",
+      sceneId: "scene_fireworks",
+      sceneLabel: "watch night fireworks.",
+      sceneIcon: "🏆🎆"
+    }
+  ];
+
+  const mission2Data = [
+    {
+      id: "m2-q1",
+      statement: "1. Drivers wear terrible, old gloves to feel sad during a race.",
+      correct: "False"
+    },
+    {
+      id: "m2-q2",
+      statement: "2. Happy Max puts on his  racing suit before the live interview because he  likes it.",
+      correct: "True"
+    },
+    {
+      id: "m2-q3",
+      statement: "3. It's boring to speed down the main straight at 300 km/h.",
+      correct: "False"
+    },
+    {
+      id: "m2-q4",
+      statement: "4. Watching fireworks after crossing the finish line in P1 is a real fun.",
+      correct: "True"
+    }
+  ];
+
+  let pointsM1 = 0;
+  let pointsM2 = 0;
+  let m1Completed = false;
+  let m2Completed = false;
+  let resultsSent = false;
+
+  const firstAttemptRecorded = {};
+  const firstAttemptCorrect = {};
+  const m2Selections = {};
+
+  function renderMission1() {
+    const bankEl = document.getElementById('scene-bank');
+    const rowsEl = document.getElementById('m1-rows');
+    const shuffledScenes = shuffle(mission1Data);
+
+    bankEl.innerHTML = shuffledScenes.map(sc => `
+      <div class="word-badge">
+        <span class="scene-icon">${sc.sceneIcon}</span>
+        <span>${sc.sceneLabel}</span>
+      </div>
+    `).join('');
+
+    rowsEl.innerHTML = mission1Data.map(item => {
+      const opts = shuffle(mission1Data).map(opt =>
+        `<option value="${opt.sceneId}">${opt.sceneLabel}</option>`
+      ).join('');
+      return `
+        <div class="match-row">
+          <div class="match-sentence">${item.sentence}</div>
+          <select id="${item.id}" class="select-box">
+            <option value="">-- Choose scene --</option>
+            ${opts}
+          </select>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderMission2() {
+    const rowsEl = document.getElementById('m2-rows');
+    rowsEl.innerHTML = mission2Data.map(item => {
+      const btns = shuffle(["True", "False"]).map(val =>
+        `<button type="button" class="tf-choice" data-q="${item.id}" data-val="${val}" onclick="selectTF('${item.id}', '${val}', this)">${val}</button>`
+      ).join('');
+      return `
+        <div class="scramble-container" id="box-${item.id}">
+          <div class="tf-statement">${item.statement}</div>
+          <div class="tf-btn-group">${btns}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function selectTF(qId, val, btn) {
+    m2Selections[qId] = val;
+    const parent = btn.parentElement;
+    parent.querySelectorAll('.tf-choice').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  function updateHUD() {
+    document.getElementById('total-points').innerText = pointsM1 + pointsM2;
+    if (m1Completed && m2Completed) {
+      const totalItems = mission1Data.length + mission2Data.length;
+      const firstScore = Object.values(firstAttemptCorrect).filter(Boolean).length;
+      document.getElementById('final-summary').innerText = `${firstScore} / ${totalItems}`;
+      document.getElementById('podium').style.display = 'block';
+
+      if (!resultsSent) {
+        resultsSent = true;
+        sendResultsToGoogle(firstScore, totalItems);
+      }
+    }
+  }
+
+  function handleHighlight(elementId, isCorrect) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    if (isCorrect) {
+      el.classList.remove('field-wrong');
+      el.classList.add('field-correct');
+    } else {
+      el.classList.remove('field-correct');
+      el.classList.add('field-wrong');
+    }
+  }
+
+  function checkMission1() {
+    let allRight = true;
+
+    mission1Data.forEach(item => {
+      const val = document.getElementById(item.id).value;
+      const ok = (val === item.sceneId);
+      handleHighlight(item.id, ok);
+
+      if (!firstAttemptRecorded[item.id] && val !== "") {
+        firstAttemptRecorded[item.id] = true;
+        firstAttemptCorrect[item.id] = ok;
+      }
+
+      if (!ok) {
+        allRight = false;
+        if (val !== "") {
+          userMistakes.push(`${item.id}: ${val}`);
+        }
+      }
+    });
+
+    if (allRight) {
+      pointsM1 = 40;
+      m1Completed = true;
+      document.getElementById('m1-feedback').innerHTML =
+        `<span class="correct-msg">🟢 Track Scenes Matched! +40 Points! Perfect telemetry.</span>`;
+    } else {
+      pointsM1 = 0;
+      document.getElementById('m1-feedback').innerHTML =
+        `<span class="wrong-msg">🔴 Alignment Error! Check the red boxes and try again.</span>`;
+    }
+
+    updateHUD();
+  }
+
+  function checkMission2() {
+    let allRight = true;
+
+    mission2Data.forEach(item => {
+      const chosen = m2Selections[item.id] || "";
+      const ok = (chosen === item.correct);
+      handleHighlight('box-' + item.id, ok);
+
+      if (!firstAttemptRecorded[item.id] && chosen !== "") {
+        firstAttemptRecorded[item.id] = true;
+        firstAttemptCorrect[item.id] = ok;
+      }
+
+      if (!ok) {
+        allRight = false;
+        if (chosen !== "") {
+          userMistakes.push(`${item.id}: ${chosen}`);
+        }
+      }
+    });
+
+    if (allRight) {
+      pointsM2 = 40;
+      m2Completed = true;
+      document.getElementById('m2-feedback').innerHTML =
+        `<span class="correct-msg">🟢 Paddock Check Verified! +40 Points! All statements accurate.</span>`;
+    } else {
+      pointsM2 = 0;
+      document.getElementById('m2-feedback').innerHTML =
+        `<span class="wrong-msg">🔴 Signal Mismatch! Check the red rows and try again.</span>`;
+    }
+
+    updateHUD();
+  }
+
+  function sendResultsToGoogle(score, total) {
+    const statusEl = document.getElementById('send-status');
+    statusEl.style.color = '#5b667a';
+    statusEl.innerText = 'Sending results...';
+
+    const params = new URLSearchParams({
+      name: TEST_NAME,
+      score: String(score),
+      total: String(total),
+      mistakes: userMistakes.join(', '),
+      timestamp: new Date().toISOString()
+    });
+
+    fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+      },
+      body: params.toString()
+    }).then(() => {
+      statusEl.style.color = '#2e7d32';
+      statusEl.innerHTML = "✅ Results sent successfully!";
+    }).catch(() => {
+      statusEl.style.color = '#c62828';
+      statusEl.innerHTML = "Could not send results request";
+    });
+  }
+
+  function restartChallenge() {
+    pointsM1 = 0;
+    pointsM2 = 0;
+    m1Completed = false;
+    m2Completed = false;
+    resultsSent = false;
+    userMistakes = [];
+
+    Object.keys(firstAttemptRecorded).forEach(k => delete firstAttemptRecorded[k]);
+    Object.keys(firstAttemptCorrect).forEach(k => delete firstAttemptCorrect[k]);
+    Object.keys(m2Selections).forEach(k => delete m2Selections[k]);
+
+    document.getElementById('total-points').innerText = '0';
+    document.getElementById('m1-feedback').innerHTML = '';
+    document.getElementById('m2-feedback').innerHTML = '';
+    document.getElementById('send-status').innerHTML = '';
+    document.getElementById('podium').style.display = 'none';
+
+    renderMission1();
+    renderMission2();
+  }
+
+  renderMission1();
+  renderMission2();
+</script>
+</body>
+</html>

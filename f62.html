@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Paddock Routine &amp; Racing Vocabulary: Grand Prix Challenge</title>
+<style>
+  :root {
+    --f1-red: #e10600;
+    --text-main: #172033;
+    --text-muted: #5b667a;
+    --panel-bg: #ffffff;
+    --panel-soft: #f3f6fb;
+    --border-light: #d7deea;
+    --success-green: #2e7d32;
+    --gold: #b8860b;
+    --gold-soft: #fff8dc;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #eef3f9;
+    background-image: radial-gradient(circle at top right, #ffffff 0%, #eef3f9 55%, #e4ebf5 100%);
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px;
+  }
+
+  .dashboard {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--panel-bg);
+    border: 4px solid var(--f1-red);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 10px 26px rgba(23, 32, 51, 0.12);
+  }
+
+  .hud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 3px dashed var(--f1-red);
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+  }
+
+  .hud-title h1 {
+    margin: 0;
+    font-size: 2.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--f1-red);
+    text-shadow: 1px 1px 0px #fff;
+  }
+
+  .hud-subtitle {
+    margin: 5px 0 0 0;
+    color: var(--text-muted);
+  }
+
+  .score-box {
+    background: #ffffff;
+    border: 2px solid var(--gold);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #7a4b00;
+    text-align: center;
+    box-shadow: 0 3px 0 #ead9a8;
+  }
+
+  .mission-card {
+    background: var(--panel-bg);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border-light);
+    border-left: 8px solid var(--f1-red);
+    box-shadow: 0 4px 12px rgba(23, 32, 51, 0.07);
+  }
+
+  .mission-card h2 {
+    margin-top: 0;
+    color: var(--text-main);
+    text-transform: uppercase;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mission-desc {
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+  }
+
+  .select-box, .input-box {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    color: var(--text-main);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 1rem;
+    min-width: 145px;
+    text-align: center;
+    margin: 5px;
+    transition: all 0.25s ease;
+  }
+
+  .select-box:focus, .input-box:focus {
+    border-color: var(--f1-red);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(225, 6, 0, 0.12);
+  }
+
+  .field-correct {
+    background-color: #e8f7e9 !important;
+    border-color: #4caf50 !important;
+    color: #1b5e20 !important;
+  }
+
+  .field-wrong {
+    background-color: #ffe8e8 !important;
+    border-color: #e53935 !important;
+    color: #8e1b1b !important;
+  }
+
+  .word-bank {
+    background: var(--panel-soft);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    border: 1px solid var(--border-light);
+  }
+
+  .word-badge {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+  }
+
+  .scramble-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+    background: var(--panel-soft);
+    border: 1px solid var(--border-light);
+    padding: 12px;
+    border-radius: 8px;
+    line-height: 1.7;
+    color: var(--text-main);
+  }
+
+  .letter-block {
+    background: #fff3e0;
+    color: #c2410c;
+    border: 1px solid #fdba74;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 0.85rem;
+  }
+
+  .action-btn {
+    background: var(--success-green);
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 10px;
+    box-shadow: 0 3px 0 #1b5e20;
+  }
+
+  .action-btn:hover {
+    background: #256b2a;
+    transform: translateY(-1px);
+  }
+
+  .action-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #1b5e20;
+  }
+
+  .feedback {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 1.05rem;
+  }
+
+  .correct-msg { color: #2e7d32; }
+  .wrong-msg { color: #c62828; }
+
+  #podium {
+    display: none;
+    text-align: center;
+    background: var(--gold-soft);
+    border: 3px solid var(--gold);
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+    animation: fadeIn 0.4s ease;
+    color: #3b2f00;
+  }
+
+  #podium h2 {
+    color: #7a4b00 !important;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  #send-status {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+  <div class="hud-header">
+    <div class="hud-title">
+      <h1>🏁 Race Control</h1>
+      <p class="hud-subtitle">Paddock Vocabulary &amp; Driver Routine · Teen Edition</p>
+    </div>
+    <div class="score-box">
+      SCORE: <span id="total-points">0</span> / 60 PTS
+    </div>
+  </div>
+
+  <div class="mission-card" id="mission1">
+    <h2>🛠️ Mission 1: Paddock &amp; Track Vocabulary</h2>
+    <div class="mission-desc">Select the right word from each dropdown menu to complete the motorsport statements.</div>
+
+    <div class="word-bank" id="m1-bank"></div>
+
+    <div id="m1-sentences" style="line-height: 2.3;"></div>
+
+    <button class="action-btn" onclick="checkMission1()">Check Telemetry</button>
+    <div id="m1-feedback" class="feedback"></div>
+  </div>
+
+  <div class="mission-card" id="mission2">
+    <h2>🏎️ Mission 2: Driver Race-Day Routine</h2>
+    <div class="mission-desc">Complete the routine log with the missing phrasal verb particles, adjectives, or nouns from the word bank.</div>
+
+    <div class="word-bank" id="m2-bank"></div>
+
+    <div id="m2-rows"></div>
+
+    <button class="action-btn" onclick="checkMission2()">Verify Driver Log</button>
+    <div id="m2-feedback" class="feedback"></div>
+  </div>
+
+  <div id="podium">
+    <h2 style="margin: 0 0 10px 0;">🏆 P1 Finish! Grand Prix Victory!</h2>
+    <p style="margin: 5px 0;">All systems verified! First-attempt accuracy: <strong id="final-summary">0 / 12</strong></p>
+    <div id="send-status"></div>
+    <button class="action-btn" style="background: var(--f1-red); margin-top: 14px; box-shadow: 0 3px 0 #8a0400;" onclick="restartChallenge()">Restart Session</button>
+  </div>
+</div>
+
+<script>
+  const TEST_NAME = "Motorsport Vocabulary & Driver Routine";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIeta5qiTShRaCYIeta5qiTShRaCYI/exec";
+  // NOTE: keep your working URL below:
+  const GOOGLE_URL = "https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIeta5qiTShRaCYIeta5qiTShRaCYI/exec";
+
+  let userMistakes = [];
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  const m1Gaps = [
+    { id: "m1-q1", answer: "uniform", options: ["uniform", "shower", "interview", "broken"] },
+    { id: "m1-q2", answer: "shower", options: ["shower", "uniform", "terrible", "clean"] },
+
+    { id: "m1-q4", answer: "formula", options: ["formula", "broken", "shower", "uniform"] },
+    { id: "m1-q5", answer: "clean", options: ["clean", "unhealthy", "interview", "terrible"] },
+    { id: "m1-q6", answer: "interview", options: ["interview", "uniform", "formula", "shower"] },
+    { id: "m1-q7", answer: "terrible", options: ["terrible", "enjoyable", "clean", "wonderful"] }
+  ];
+
+  // Sentence templates with placeholder IDs. Shuffled on every render.
+  const m1SentenceTemplates = [
+    { text: "Pit-lane engineers wear a team {m1-q1} every day at the circuit." },
+    { text: "What about a hot {m1-q2} after the final lap?" },
+    { text: "My favourite motorsport series is {m1-q4} race on TV today, and drivers usually race on {m1-q5} roads." },
+    { text: "After crossing the finish line, racers answer media questions in a live {m1-q6}." },
+    { text: "Is it fun to race on a wet, broken track? No, it is {m1-q7}." }
+  ];
+
+  const m2Items = [
+    {
+      id: "m2-q1",
+      before: "On Sunday morning, Lewis gets",
+      after: "at 6:45 am and drinks fresh orange juice.",
+      clue: "o u",
+      answer: "up"
+    },
+    {
+      id: "m2-q2",
+      before: "Lando puts",
+      after: "his British racing suit and  helmet before starting.",
+      clue: "n o",
+      answer: "on"
+    },
+    {
+      id: "m2-q3",
+      before: "Fernando thinks that Monaco is not boring at all, it is",
+      after: ".",
+      clue: "i n g a m a z",
+      answer: "amazing"
+    },
+    {
+      id: "m2-q4",
+      before: "After the podium ceremony, engineers take",
+      after: "their heavy safety boots.",
+      clue: "o f o",
+      answer: "off"
+    },
+    {
+      id: "m2-q5",
+      before: "Charles goes to sleep at 11:00 pm on Friday night in a quiet",
+      after: ".",
+      clue: "o t h e l",
+      answer: "hotel"
+    }
+  ];
+
+  let pointsM1 = 0;
+  let pointsM2 = 0;
+  let m1Completed = false;
+  let m2Completed = false;
+  let resultsSent = false;
+
+  const firstAttemptRecorded = {};
+  const firstAttemptCorrect = {};
+
+  function buildSelectHTML(gapObj) {
+    const opts = shuffle(gapObj.options).map(o => `<option value="${o}">${o}</option>`).join('');
+    return `<select id="${gapObj.id}" class="select-box"><option value="">choose</option>${opts}</select>`;
+  }
+
+  function renderMissions() {
+    // Word banks — shuffled
+    const m1Words = shuffle(["uniform", "shower", "unhealthy", "formula", "clean", "interview", "terrible"]);
+    document.getElementById('m1-bank').innerHTML = m1Words.map(w => `<span class="word-badge">${w}</span>`).join('');
+
+    const m2Words = shuffle(["?"]);
+    document.getElementById('m2-bank').innerHTML = m2Words.map(w => `<span class="word-badge">${w}</span>`).join('');
+
+    // Gap map — build once
+    const gMap = {};
+    m1Gaps.forEach(g => { gMap[g.id] = buildSelectHTML(g); });
+
+    // Shuffle sentence templates each render (so order changes on reset/reload)
+    const shuffledTemplates = shuffle(m1SentenceTemplates);
+    const m1Html = shuffledTemplates.map((tpl, idx) => {
+      let html = tpl.text.replace(/\{([^}]+)\}/g, (_, id) => gMap[id] || id);
+      return `${idx + 1}. ${html}`;
+    }).join('<br>');
+    document.getElementById('m1-sentences').innerHTML = m1Html;
+
+    // Mission 2 — shuffle items, add dynamic numbering
+    const shuffledM2 = shuffle(m2Items);
+    document.getElementById('m2-rows').innerHTML = shuffledM2.map((item, idx) => `
+      <div class="scramble-container">
+        <div>
+          ${idx + 1}. ${item.before}
+          <input type="text" id="${item.id}" class="input-box" placeholder="Type word...">
+          ${item.after}
+        </div>
+        <span class="letter-block">${item.clue}</span>
+      </div>
+    `).join('');
+  }
+
+  function updateHUD() {
+    document.getElementById('total-points').innerText = pointsM1 + pointsM2;
+
+    if (m1Completed && m2Completed) {
+      const totalItems = m1Gaps.length + m2Items.length;
+      const firstScore = Object.values(firstAttemptCorrect).filter(Boolean).length;
+
+      document.getElementById('final-summary').innerText = `${firstScore} / ${totalItems}`;
+      document.getElementById('podium').style.display = 'block';
+
+      if (!resultsSent) {
+        resultsSent = true;
+        sendResultsToGoogle(firstScore, totalItems);
+      }
+    }
+  }
+
+  function handleHighlight(elementId, isCorrect) {
+    const el = document.getElementById(elementId);
+    if (!el) return;
+    if (isCorrect) {
+      el.classList.remove('field-wrong');
+      el.classList.add('field-correct');
+    } else {
+      el.classList.remove('field-correct');
+      el.classList.add('field-wrong');
+    }
+  }
+
+  function checkMission1() {
+    let allRight = true;
+
+    m1Gaps.forEach(g => {
+      const val = document.getElementById(g.id).value;
+      const ok = (val === g.answer);
+      handleHighlight(g.id, ok);
+
+      if (!firstAttemptRecorded[g.id] && val !== "") {
+        firstAttemptRecorded[g.id] = true;
+        firstAttemptCorrect[g.id] = ok;
+        if (!ok) {
+          userMistakes.push(val);
+        }
+      }
+
+      if (!ok) {
+        allRight = false;
+      }
+    });
+
+    if (allRight) {
+      pointsM1 = 30;
+      m1Completed = true;
+      document.getElementById('m1-feedback').innerHTML =
+        `<span class="correct-msg">🟢 Telemetry Verified! +30 Points! All paddock terms match.</span>`;
+    } else {
+      pointsM1 = 0;
+      document.getElementById('m1-feedback').innerHTML =
+        `<span class="wrong-msg">🔴 Signal Mismatch! Check the red highlights and try again.</span>`;
+    }
+
+    updateHUD();
+  }
+
+  function checkMission2() {
+    let allRight = true;
+
+    m2Items.forEach(item => {
+      const val = document.getElementById(item.id).value.trim().toLowerCase();
+      const ok = (val === item.answer);
+      handleHighlight(item.id, ok);
+
+      if (!firstAttemptRecorded[item.id] && val !== "") {
+        firstAttemptRecorded[item.id] = true;
+        firstAttemptCorrect[item.id] = ok;
+        if (!ok) {
+          userMistakes.push(val);
+        }
+      }
+
+      if (!ok) {
+        allRight = false;
+      }
+    });
+
+    if (allRight) {
+      pointsM2 = 30;
+      m2Completed = true;
+      document.getElementById('m2-feedback').innerHTML =
+        `<span class="correct-msg">🟢 Driver Log Confirmed! +30 Points! Routine locked in.</span>`;
+    } else {
+      pointsM2 = 0;
+      document.getElementById('m2-feedback').innerHTML =
+        `<span class="wrong-msg">🔴 Pit Error! Check the red fields and try again.</span>`;
+    }
+
+    updateHUD();
+  }
+
+  function sendResultsToGoogle(score, total) {
+    const statusEl = document.getElementById('send-status');
+    statusEl.style.color = '#5b667a';
+    statusEl.innerText = 'Sending results...';
+
+    const params = new URLSearchParams({
+      name: TEST_NAME,
+      score: String(score),
+      total: String(total),
+      mistakes: userMistakes.join(', ')
+    });
+
+    fetch("https://script.google.com/macros/s/AKfycbxZDFh5oa4GAU6RMvWX_OIh0GeLTbolr7P-6cCtbCNT5qiTShRaCYIeta5qiTShRaCYIeta5qiTShRaCYI/exec", {
+      method: "POST",
+      mode: "no-cors",
+      body: params
+    }).then(() => {
+      statusEl.style.color = "#2e7d32";
+      statusEl.innerHTML = "Results sent successfully! ✅";
+    }).catch(() => {
+      statusEl.style.color = "#c62828";
+      statusEl.innerHTML = "Could not send results request";
+    });
+  }
+
+  function restartChallenge() {
+    pointsM1 = 0;
+    pointsM2 = 0;
+    m1Completed = false;
+    m2Completed = false;
+    resultsSent = false;
+    userMistakes = [];
+
+    Object.keys(firstAttemptRecorded).forEach(k => delete firstAttemptRecorded[k]);
+    Object.keys(firstAttemptCorrect).forEach(k => delete firstAttemptCorrect[k]);
+
+    document.getElementById('total-points').innerText = '0';
+    document.getElementById('m1-feedback').innerHTML = '';
+    document.getElementById('m2-feedback').innerHTML = '';
+    document.getElementById('send-status').innerHTML = '';
+    document.getElementById('podium').style.display = 'none';
+
+    renderMissions();
+  }
+
+  renderMissions();
+</script>
+</body>
+</html>
